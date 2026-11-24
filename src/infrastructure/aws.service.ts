@@ -17,26 +17,28 @@ export class AwsService {
 
   constructor(private readonly configService: ConfigService) {
     this.bucketName = this.configService.get<string>('AWS_BUCKET_NAME') || '';
+
     this.region = this.configService.get<string>('AWS_REGION') || 'us-east-1';
 
-    const accessKeyId =
-      this.configService.get<string>('AWS_ACCESS_KEY_ID') || '';
-    const secretAccessKey =
-      this.configService.get<string>('AWS_SECRET_ACCESS_KEY') || '';
+    const accessKeyId = this.configService.get<string>('AWS_ACCESS_KEY_ID');
 
-    const credentials = {
-      accessKeyId: accessKeyId,
-      secretAccessKey: secretAccessKey,
-    };
+    const secretAccessKey = this.configService.get<string>(
+      'AWS_SECRET_ACCESS_KEY',
+    );
+
+    const credentials =
+      accessKeyId && secretAccessKey
+        ? { accessKeyId, secretAccessKey }
+        : undefined;
 
     this.s3Client = new S3Client({
       region: this.region,
-      credentials,
+      ...(credentials && { credentials }),
     });
 
     this.sesClient = new SESClient({
       region: this.region,
-      credentials,
+      ...(credentials && { credentials }),
     });
   }
 
