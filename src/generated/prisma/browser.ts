@@ -143,6 +143,11 @@ export type UserCredential = Prisma.UserCredentialModel
  */
 export type CaseStudy = Prisma.CaseStudyModel
 /**
+ * Model Service
+ * 
+ */
+export type Service = Prisma.ServiceModel
+/**
  * Model Website
  * 
  */
