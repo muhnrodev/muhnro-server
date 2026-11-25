@@ -9,7 +9,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ProjectService } from './project.service';
-import { CreateProjectDto, UpdateProjectDto } from './project.dto';
+import {
+  CreateProjectDto,
+  ProjectCreateDto,
+  UpdateProjectDto,
+} from './project.dto';
 import { JwtAuthGuard } from 'src/modules/auth/guards/jwt-auth.guard';
 
 @Controller('projects')
@@ -29,7 +33,7 @@ export class ProjectController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  async createProject(@Body() data: CreateProjectDto) {
+  async createProject(@Body() data: ProjectCreateDto) {
     return this.projectService.createProject(data);
   }
 

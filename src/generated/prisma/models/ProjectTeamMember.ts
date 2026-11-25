@@ -601,6 +601,14 @@ export type ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.ProjectTeamMemberScalarWhereInput | Prisma.ProjectTeamMemberScalarWhereInput[]
 }
 
+export type FloatFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type ProjectTeamMemberCreateWithoutTeamMemberInput = {
   id?: string
   assignedDate?: Date | string

@@ -47,7 +47,7 @@ export class CreateClientDto {
 
   @IsString()
   @IsOptional()
-  logoId?: string;
+  logo?: string;
 
   @IsString()
   addressLine1: string;

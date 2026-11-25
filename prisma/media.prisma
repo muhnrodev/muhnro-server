@@ -47,8 +47,6 @@ model Media {
     articles                        Article[]
     caseStudies                     CaseStudy[]
     projectImages                   ProjectImage[]
-    logos                           Client[]
-    projects                        Project[]
     services                        Service[]
 
 

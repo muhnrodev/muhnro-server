@@ -20,14 +20,26 @@ export type ProjectStakeholderModel = runtime.Types.Result.DefaultSelection<Pris
 
 export type AggregateProjectStakeholder = {
   _count: ProjectStakeholderCountAggregateOutputType | null
+  _avg: ProjectStakeholderAvgAggregateOutputType | null
+  _sum: ProjectStakeholderSumAggregateOutputType | null
   _min: ProjectStakeholderMinAggregateOutputType | null
   _max: ProjectStakeholderMaxAggregateOutputType | null
+}
+
+export type ProjectStakeholderAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ProjectStakeholderSumAggregateOutputType = {
+  order: number | null
 }
 
 export type ProjectStakeholderMinAggregateOutputType = {
   id: string | null
   projectId: string | null
   stakeholderId: string | null
+  roleTitle: string | null
+  order: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +48,8 @@ export type ProjectStakeholderMaxAggregateOutputType = {
   id: string | null
   projectId: string | null
   stakeholderId: string | null
+  roleTitle: string | null
+  order: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,16 +58,28 @@ export type ProjectStakeholderCountAggregateOutputType = {
   id: number
   projectId: number
   stakeholderId: number
+  roleTitle: number
+  order: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
+export type ProjectStakeholderAvgAggregateInputType = {
+  order?: true
+}
+
+export type ProjectStakeholderSumAggregateInputType = {
+  order?: true
+}
+
 export type ProjectStakeholderMinAggregateInputType = {
   id?: true
   projectId?: true
   stakeholderId?: true
+  roleTitle?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +88,8 @@ export type ProjectStakeholderMaxAggregateInputType = {
   id?: true
   projectId?: true
   stakeholderId?: true
+  roleTitle?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +98,8 @@ export type ProjectStakeholderCountAggregateInputType = {
   id?: true
   projectId?: true
   stakeholderId?: true
+  roleTitle?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -113,6 +143,18 @@ export type ProjectStakeholderAggregateArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ProjectStakeholderAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ProjectStakeholderSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ProjectStakeholderMinAggregateInputType
@@ -143,6 +185,8 @@ export type ProjectStakeholderGroupByArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   _count?: ProjectStakeholderCountAggregateInputType | true
+  _avg?: ProjectStakeholderAvgAggregateInputType
+  _sum?: ProjectStakeholderSumAggregateInputType
   _min?: ProjectStakeholderMinAggregateInputType
   _max?: ProjectStakeholderMaxAggregateInputType
 }
@@ -151,9 +195,13 @@ export type ProjectStakeholderGroupByOutputType = {
   id: string
   projectId: string
   stakeholderId: string
+  roleTitle: string | null
+  order: number
   createdAt: Date
   updatedAt: Date
   _count: ProjectStakeholderCountAggregateOutputType | null
+  _avg: ProjectStakeholderAvgAggregateOutputType | null
+  _sum: ProjectStakeholderSumAggregateOutputType | null
   _min: ProjectStakeholderMinAggregateOutputType | null
   _max: ProjectStakeholderMaxAggregateOutputType | null
 }
@@ -180,6 +228,8 @@ export type ProjectStakeholderWhereInput = {
   id?: Prisma.StringFilter<"ProjectStakeholder"> | string
   projectId?: Prisma.StringFilter<"ProjectStakeholder"> | string
   stakeholderId?: Prisma.StringFilter<"ProjectStakeholder"> | string
+  roleTitle?: Prisma.StringNullableFilter<"ProjectStakeholder"> | string | null
+  order?: Prisma.IntFilter<"ProjectStakeholder"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
@@ -190,6 +240,8 @@ export type ProjectStakeholderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
+  roleTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
@@ -198,26 +250,33 @@ export type ProjectStakeholderOrderByWithRelationInput = {
 
 export type ProjectStakeholderWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  projectId_stakeholderId?: Prisma.ProjectStakeholderProjectIdStakeholderIdCompoundUniqueInput
   AND?: Prisma.ProjectStakeholderWhereInput | Prisma.ProjectStakeholderWhereInput[]
   OR?: Prisma.ProjectStakeholderWhereInput[]
   NOT?: Prisma.ProjectStakeholderWhereInput | Prisma.ProjectStakeholderWhereInput[]
   projectId?: Prisma.StringFilter<"ProjectStakeholder"> | string
   stakeholderId?: Prisma.StringFilter<"ProjectStakeholder"> | string
+  roleTitle?: Prisma.StringNullableFilter<"ProjectStakeholder"> | string | null
+  order?: Prisma.IntFilter<"ProjectStakeholder"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   stakeholder?: Prisma.XOR<Prisma.StakeholderScalarRelationFilter, Prisma.StakeholderWhereInput>
-}, "id">
+}, "id" | "projectId_stakeholderId">
 
 export type ProjectStakeholderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
+  roleTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectStakeholderCountOrderByAggregateInput
+  _avg?: Prisma.ProjectStakeholderAvgOrderByAggregateInput
   _max?: Prisma.ProjectStakeholderMaxOrderByAggregateInput
   _min?: Prisma.ProjectStakeholderMinOrderByAggregateInput
+  _sum?: Prisma.ProjectStakeholderSumOrderByAggregateInput
 }
 
 export type ProjectStakeholderScalarWhereWithAggregatesInput = {
@@ -227,12 +286,16 @@ export type ProjectStakeholderScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ProjectStakeholder"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"ProjectStakeholder"> | string
   stakeholderId?: Prisma.StringWithAggregatesFilter<"ProjectStakeholder"> | string
+  roleTitle?: Prisma.StringNullableWithAggregatesFilter<"ProjectStakeholder"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ProjectStakeholder"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectStakeholder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectStakeholder"> | Date | string
 }
 
 export type ProjectStakeholderCreateInput = {
   id?: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutStakeholdersInput
@@ -243,12 +306,16 @@ export type ProjectStakeholderUncheckedCreateInput = {
   id?: string
   projectId: string
   stakeholderId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectStakeholderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutStakeholdersNestedInput
@@ -259,6 +326,8 @@ export type ProjectStakeholderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -267,12 +336,16 @@ export type ProjectStakeholderCreateManyInput = {
   id?: string
   projectId: string
   stakeholderId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectStakeholderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -281,6 +354,8 @@ export type ProjectStakeholderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -295,18 +370,31 @@ export type ProjectStakeholderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ProjectStakeholderProjectIdStakeholderIdCompoundUniqueInput = {
+  projectId: string
+  stakeholderId: string
+}
+
 export type ProjectStakeholderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
+  roleTitle?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectStakeholderAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ProjectStakeholderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
+  roleTitle?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -315,8 +403,14 @@ export type ProjectStakeholderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
+  roleTitle?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectStakeholderSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ProjectStakeholderCreateNestedManyWithoutStakeholderInput = {
@@ -405,6 +499,8 @@ export type ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput = {
 
 export type ProjectStakeholderCreateWithoutStakeholderInput = {
   id?: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutStakeholdersInput
@@ -413,6 +509,8 @@ export type ProjectStakeholderCreateWithoutStakeholderInput = {
 export type ProjectStakeholderUncheckedCreateWithoutStakeholderInput = {
   id?: string
   projectId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -450,12 +548,16 @@ export type ProjectStakeholderScalarWhereInput = {
   id?: Prisma.StringFilter<"ProjectStakeholder"> | string
   projectId?: Prisma.StringFilter<"ProjectStakeholder"> | string
   stakeholderId?: Prisma.StringFilter<"ProjectStakeholder"> | string
+  roleTitle?: Prisma.StringNullableFilter<"ProjectStakeholder"> | string | null
+  order?: Prisma.IntFilter<"ProjectStakeholder"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectStakeholder"> | Date | string
 }
 
 export type ProjectStakeholderCreateWithoutProjectInput = {
   id?: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   stakeholder: Prisma.StakeholderCreateNestedOneWithoutProjectStakeholdersInput
@@ -464,6 +566,8 @@ export type ProjectStakeholderCreateWithoutProjectInput = {
 export type ProjectStakeholderUncheckedCreateWithoutProjectInput = {
   id?: string
   stakeholderId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -497,12 +601,16 @@ export type ProjectStakeholderUpdateManyWithWhereWithoutProjectInput = {
 export type ProjectStakeholderCreateManyStakeholderInput = {
   id?: string
   projectId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectStakeholderUpdateWithoutStakeholderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutStakeholdersNestedInput
@@ -511,6 +619,8 @@ export type ProjectStakeholderUpdateWithoutStakeholderInput = {
 export type ProjectStakeholderUncheckedUpdateWithoutStakeholderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -518,6 +628,8 @@ export type ProjectStakeholderUncheckedUpdateWithoutStakeholderInput = {
 export type ProjectStakeholderUncheckedUpdateManyWithoutStakeholderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -525,12 +637,16 @@ export type ProjectStakeholderUncheckedUpdateManyWithoutStakeholderInput = {
 export type ProjectStakeholderCreateManyProjectInput = {
   id?: string
   stakeholderId: string
+  roleTitle?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectStakeholderUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stakeholder?: Prisma.StakeholderUpdateOneRequiredWithoutProjectStakeholdersNestedInput
@@ -539,6 +655,8 @@ export type ProjectStakeholderUpdateWithoutProjectInput = {
 export type ProjectStakeholderUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -546,6 +664,8 @@ export type ProjectStakeholderUncheckedUpdateWithoutProjectInput = {
 export type ProjectStakeholderUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -556,6 +676,8 @@ export type ProjectStakeholderSelect<ExtArgs extends runtime.Types.Extensions.In
   id?: boolean
   projectId?: boolean
   stakeholderId?: boolean
+  roleTitle?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -566,6 +688,8 @@ export type ProjectStakeholderSelectCreateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   projectId?: boolean
   stakeholderId?: boolean
+  roleTitle?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -576,6 +700,8 @@ export type ProjectStakeholderSelectUpdateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   projectId?: boolean
   stakeholderId?: boolean
+  roleTitle?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -586,11 +712,13 @@ export type ProjectStakeholderSelectScalar = {
   id?: boolean
   projectId?: boolean
   stakeholderId?: boolean
+  roleTitle?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectStakeholderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "stakeholderId" | "createdAt" | "updatedAt", ExtArgs["result"]["projectStakeholder"]>
+export type ProjectStakeholderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "stakeholderId" | "roleTitle" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["projectStakeholder"]>
 export type ProjectStakeholderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   stakeholder?: boolean | Prisma.StakeholderDefaultArgs<ExtArgs>
@@ -614,6 +742,8 @@ export type $ProjectStakeholderPayload<ExtArgs extends runtime.Types.Extensions.
     id: string
     projectId: string
     stakeholderId: string
+    roleTitle: string | null
+    order: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["projectStakeholder"]>
@@ -1044,6 +1174,8 @@ export interface ProjectStakeholderFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectStakeholder", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectStakeholder", 'String'>
   readonly stakeholderId: Prisma.FieldRef<"ProjectStakeholder", 'String'>
+  readonly roleTitle: Prisma.FieldRef<"ProjectStakeholder", 'String'>
+  readonly order: Prisma.FieldRef<"ProjectStakeholder", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ProjectStakeholder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProjectStakeholder", 'DateTime'>
 }

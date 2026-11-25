@@ -17,12 +17,12 @@ model Location {
     updatedAt                       DateTime @updatedAt
     isDeleted                       Boolean  @default(false)
     deletedAt                       DateTime?
-
-    projects                        Project[]
+    
 
     @@index([name])
     @@index([country, region, city])
     @@index([isDeleted, createdAt])
+    projectLocations ProjectLocation[]
 }
 
 
@@ -83,10 +83,9 @@ model Industry {
     createdAt           DateTime @default(now())
     updatedAt           DateTime @updatedAt
 
-    projects            Project[]
     reports             ReportIndustry[]
     articles            Article[]
     caseStudies         CaseStudy[]
-
     clients Client[]
+    projectIndustries ProjectIndustry[]
 }

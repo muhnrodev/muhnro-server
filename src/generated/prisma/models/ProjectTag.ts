@@ -25,19 +25,16 @@ export type AggregateProjectTag = {
 }
 
 export type ProjectTagMinAggregateOutputType = {
-  id: string | null
   projectId: string | null
   tagId: string | null
 }
 
 export type ProjectTagMaxAggregateOutputType = {
-  id: string | null
   projectId: string | null
   tagId: string | null
 }
 
 export type ProjectTagCountAggregateOutputType = {
-  id: number
   projectId: number
   tagId: number
   _all: number
@@ -45,19 +42,16 @@ export type ProjectTagCountAggregateOutputType = {
 
 
 export type ProjectTagMinAggregateInputType = {
-  id?: true
   projectId?: true
   tagId?: true
 }
 
 export type ProjectTagMaxAggregateInputType = {
-  id?: true
   projectId?: true
   tagId?: true
 }
 
 export type ProjectTagCountAggregateInputType = {
-  id?: true
   projectId?: true
   tagId?: true
   _all?: true
@@ -136,7 +130,6 @@ export type ProjectTagGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 export type ProjectTagGroupByOutputType = {
-  id: string
   projectId: string
   tagId: string
   _count: ProjectTagCountAggregateOutputType | null
@@ -163,7 +156,6 @@ export type ProjectTagWhereInput = {
   AND?: Prisma.ProjectTagWhereInput | Prisma.ProjectTagWhereInput[]
   OR?: Prisma.ProjectTagWhereInput[]
   NOT?: Prisma.ProjectTagWhereInput | Prisma.ProjectTagWhereInput[]
-  id?: Prisma.StringFilter<"ProjectTag"> | string
   projectId?: Prisma.StringFilter<"ProjectTag"> | string
   tagId?: Prisma.StringFilter<"ProjectTag"> | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
@@ -171,7 +163,6 @@ export type ProjectTagWhereInput = {
 }
 
 export type ProjectTagOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   tagId?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
@@ -179,7 +170,7 @@ export type ProjectTagOrderByWithRelationInput = {
 }
 
 export type ProjectTagWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
+  projectId_tagId?: Prisma.ProjectTagProjectIdTagIdCompoundUniqueInput
   AND?: Prisma.ProjectTagWhereInput | Prisma.ProjectTagWhereInput[]
   OR?: Prisma.ProjectTagWhereInput[]
   NOT?: Prisma.ProjectTagWhereInput | Prisma.ProjectTagWhereInput[]
@@ -187,10 +178,9 @@ export type ProjectTagWhereUniqueInput = Prisma.AtLeast<{
   tagId?: Prisma.StringFilter<"ProjectTag"> | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   tag?: Prisma.XOR<Prisma.TagScalarRelationFilter, Prisma.TagWhereInput>
-}, "id">
+}, "projectId_tagId">
 
 export type ProjectTagOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   tagId?: Prisma.SortOrder
   _count?: Prisma.ProjectTagCountOrderByAggregateInput
@@ -202,47 +192,40 @@ export type ProjectTagScalarWhereWithAggregatesInput = {
   AND?: Prisma.ProjectTagScalarWhereWithAggregatesInput | Prisma.ProjectTagScalarWhereWithAggregatesInput[]
   OR?: Prisma.ProjectTagScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProjectTagScalarWhereWithAggregatesInput | Prisma.ProjectTagScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"ProjectTag"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"ProjectTag"> | string
   tagId?: Prisma.StringWithAggregatesFilter<"ProjectTag"> | string
 }
 
 export type ProjectTagCreateInput = {
-  id?: string
   project: Prisma.ProjectCreateNestedOneWithoutTagsInput
   tag: Prisma.TagCreateNestedOneWithoutProjectTagsInput
 }
 
 export type ProjectTagUncheckedCreateInput = {
-  id?: string
   projectId: string
   tagId: string
 }
 
 export type ProjectTagUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTagsNestedInput
   tag?: Prisma.TagUpdateOneRequiredWithoutProjectTagsNestedInput
 }
 
 export type ProjectTagUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   tagId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ProjectTagCreateManyInput = {
-  id?: string
   projectId: string
   tagId: string
 }
 
 export type ProjectTagUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+
 }
 
 export type ProjectTagUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   tagId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -257,20 +240,22 @@ export type ProjectTagOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ProjectTagProjectIdTagIdCompoundUniqueInput = {
+  projectId: string
+  tagId: string
+}
+
 export type ProjectTagCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   tagId?: Prisma.SortOrder
 }
 
 export type ProjectTagMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   tagId?: Prisma.SortOrder
 }
 
 export type ProjectTagMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   tagId?: Prisma.SortOrder
 }
@@ -360,12 +345,10 @@ export type ProjectTagUncheckedUpdateManyWithoutProjectNestedInput = {
 }
 
 export type ProjectTagCreateWithoutTagInput = {
-  id?: string
   project: Prisma.ProjectCreateNestedOneWithoutTagsInput
 }
 
 export type ProjectTagUncheckedCreateWithoutTagInput = {
-  id?: string
   projectId: string
 }
 
@@ -399,18 +382,15 @@ export type ProjectTagScalarWhereInput = {
   AND?: Prisma.ProjectTagScalarWhereInput | Prisma.ProjectTagScalarWhereInput[]
   OR?: Prisma.ProjectTagScalarWhereInput[]
   NOT?: Prisma.ProjectTagScalarWhereInput | Prisma.ProjectTagScalarWhereInput[]
-  id?: Prisma.StringFilter<"ProjectTag"> | string
   projectId?: Prisma.StringFilter<"ProjectTag"> | string
   tagId?: Prisma.StringFilter<"ProjectTag"> | string
 }
 
 export type ProjectTagCreateWithoutProjectInput = {
-  id?: string
   tag: Prisma.TagCreateNestedOneWithoutProjectTagsInput
 }
 
 export type ProjectTagUncheckedCreateWithoutProjectInput = {
-  id?: string
   tagId: string
 }
 
@@ -441,49 +421,40 @@ export type ProjectTagUpdateManyWithWhereWithoutProjectInput = {
 }
 
 export type ProjectTagCreateManyTagInput = {
-  id?: string
   projectId: string
 }
 
 export type ProjectTagUpdateWithoutTagInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTagsNestedInput
 }
 
 export type ProjectTagUncheckedUpdateWithoutTagInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ProjectTagUncheckedUpdateManyWithoutTagInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ProjectTagCreateManyProjectInput = {
-  id?: string
   tagId: string
 }
 
 export type ProjectTagUpdateWithoutProjectInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   tag?: Prisma.TagUpdateOneRequiredWithoutProjectTagsNestedInput
 }
 
 export type ProjectTagUncheckedUpdateWithoutProjectInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   tagId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ProjectTagUncheckedUpdateManyWithoutProjectInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   tagId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
 
 export type ProjectTagSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   projectId?: boolean
   tagId?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -491,7 +462,6 @@ export type ProjectTagSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 }, ExtArgs["result"]["projectTag"]>
 
 export type ProjectTagSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   projectId?: boolean
   tagId?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -499,7 +469,6 @@ export type ProjectTagSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 }, ExtArgs["result"]["projectTag"]>
 
 export type ProjectTagSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   projectId?: boolean
   tagId?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -507,12 +476,11 @@ export type ProjectTagSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 }, ExtArgs["result"]["projectTag"]>
 
 export type ProjectTagSelectScalar = {
-  id?: boolean
   projectId?: boolean
   tagId?: boolean
 }
 
-export type ProjectTagOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "tagId", ExtArgs["result"]["projectTag"]>
+export type ProjectTagOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"projectId" | "tagId", ExtArgs["result"]["projectTag"]>
 export type ProjectTagInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   tag?: boolean | Prisma.TagDefaultArgs<ExtArgs>
@@ -533,7 +501,6 @@ export type $ProjectTagPayload<ExtArgs extends runtime.Types.Extensions.Internal
     tag: Prisma.$TagPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
     projectId: string
     tagId: string
   }, ExtArgs["result"]["projectTag"]>
@@ -619,8 +586,8 @@ export interface ProjectTagDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * // Get first 10 ProjectTags
    * const projectTags = await prisma.projectTag.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const projectTagWithIdOnly = await prisma.projectTag.findMany({ select: { id: true } })
+   * // Only select the `projectId`
+   * const projectTagWithProjectIdOnly = await prisma.projectTag.findMany({ select: { projectId: true } })
    * 
    */
   findMany<T extends ProjectTagFindManyArgs>(args?: Prisma.SelectSubset<T, ProjectTagFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -664,9 +631,9 @@ export interface ProjectTagDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Create many ProjectTags and only return the `id`
-   * const projectTagWithIdOnly = await prisma.projectTag.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ProjectTags and only return the `projectId`
+   * const projectTagWithProjectIdOnly = await prisma.projectTag.createManyAndReturn({
+   *   select: { projectId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -755,9 +722,9 @@ export interface ProjectTagDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Update zero or more ProjectTags and only return the `id`
-   * const projectTagWithIdOnly = await prisma.projectTag.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ProjectTags and only return the `projectId`
+   * const projectTagWithProjectIdOnly = await prisma.projectTag.updateManyAndReturn({
+   *   select: { projectId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -961,7 +928,6 @@ export interface Prisma__ProjectTagClient<T, Null = never, ExtArgs extends runti
  * Fields of the ProjectTag model
  */
 export interface ProjectTagFieldRefs {
-  readonly id: Prisma.FieldRef<"ProjectTag", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectTag", 'String'>
   readonly tagId: Prisma.FieldRef<"ProjectTag", 'String'>
 }

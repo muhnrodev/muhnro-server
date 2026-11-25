@@ -1,0 +1,33 @@
+model WorkCategory {
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  name        String  @unique
+  slug        String  @unique
+  description String? @db.Text
+  order       Int     @default(0)
+  isActive    Boolean @default(true) // hide from pickers without breaking old projects
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  work     Work[]
+  projects Project[] // projects whose breadcrumb is this category
+}
+
+model Work {
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  name        String //  "Mobile Application Development"
+  slug        String  @unique
+  description String? @db.Text // short line for a future Services/Work page
+  categoryId  String? // optional: a discipline can stand alone (e.g. "Project Governance")
+  order       Int     @default(0)
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  category WorkCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  projects ProjectWork[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId])
+}

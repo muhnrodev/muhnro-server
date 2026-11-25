@@ -31,7 +31,8 @@ export type ClientMinAggregateOutputType = {
   industryId: string | null
   addressId: string | null
   notes: string | null
-  logoId: string | null
+  website: string | null
+  logo: string | null
   stakeholderId: string | null
   email: string | null
   phone: string | null
@@ -48,7 +49,8 @@ export type ClientMaxAggregateOutputType = {
   industryId: string | null
   addressId: string | null
   notes: string | null
-  logoId: string | null
+  website: string | null
+  logo: string | null
   stakeholderId: string | null
   email: string | null
   phone: string | null
@@ -65,7 +67,8 @@ export type ClientCountAggregateOutputType = {
   industryId: number
   addressId: number
   notes: number
-  logoId: number
+  website: number
+  logo: number
   stakeholderId: number
   email: number
   phone: number
@@ -84,7 +87,8 @@ export type ClientMinAggregateInputType = {
   industryId?: true
   addressId?: true
   notes?: true
-  logoId?: true
+  website?: true
+  logo?: true
   stakeholderId?: true
   email?: true
   phone?: true
@@ -101,7 +105,8 @@ export type ClientMaxAggregateInputType = {
   industryId?: true
   addressId?: true
   notes?: true
-  logoId?: true
+  website?: true
+  logo?: true
   stakeholderId?: true
   email?: true
   phone?: true
@@ -118,7 +123,8 @@ export type ClientCountAggregateInputType = {
   industryId?: true
   addressId?: true
   notes?: true
-  logoId?: true
+  website?: true
+  logo?: true
   stakeholderId?: true
   email?: true
   phone?: true
@@ -208,7 +214,8 @@ export type ClientGroupByOutputType = {
   industryId: string
   addressId: string | null
   notes: string | null
-  logoId: string | null
+  website: string | null
+  logo: string | null
   stakeholderId: string | null
   email: string | null
   phone: string | null
@@ -246,7 +253,8 @@ export type ClientWhereInput = {
   industryId?: Prisma.StringFilter<"Client"> | string
   addressId?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
-  logoId?: Prisma.StringNullableFilter<"Client"> | string | null
+  website?: Prisma.StringNullableFilter<"Client"> | string | null
+  logo?: Prisma.StringNullableFilter<"Client"> | string | null
   stakeholderId?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -254,7 +262,6 @@ export type ClientWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
-  logo?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
   stakeholder?: Prisma.XOR<Prisma.StakeholderNullableScalarRelationFilter, Prisma.StakeholderWhereInput> | null
   address?: Prisma.XOR<Prisma.ClientAddressNullableScalarRelationFilter, Prisma.ClientAddressWhereInput> | null
   industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
@@ -269,7 +276,8 @@ export type ClientOrderByWithRelationInput = {
   industryId?: Prisma.SortOrder
   addressId?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  logoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
   stakeholderId?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -277,7 +285,6 @@ export type ClientOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  logo?: Prisma.MediaOrderByWithRelationInput
   stakeholder?: Prisma.StakeholderOrderByWithRelationInput
   address?: Prisma.ClientAddressOrderByWithRelationInput
   industry?: Prisma.IndustryOrderByWithRelationInput
@@ -296,7 +303,8 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   industryId?: Prisma.StringFilter<"Client"> | string
   addressId?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
-  logoId?: Prisma.StringNullableFilter<"Client"> | string | null
+  website?: Prisma.StringNullableFilter<"Client"> | string | null
+  logo?: Prisma.StringNullableFilter<"Client"> | string | null
   stakeholderId?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -304,7 +312,6 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
-  logo?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
   stakeholder?: Prisma.XOR<Prisma.StakeholderNullableScalarRelationFilter, Prisma.StakeholderWhereInput> | null
   address?: Prisma.XOR<Prisma.ClientAddressNullableScalarRelationFilter, Prisma.ClientAddressWhereInput> | null
   industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
@@ -319,7 +326,8 @@ export type ClientOrderByWithAggregationInput = {
   industryId?: Prisma.SortOrder
   addressId?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  logoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
   stakeholderId?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -342,7 +350,8 @@ export type ClientScalarWhereWithAggregatesInput = {
   industryId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   addressId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
-  logoId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  website?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  logo?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   stakeholderId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
@@ -357,13 +366,14 @@ export type ClientCreateInput = {
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
   address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
   industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
@@ -378,7 +388,8 @@ export type ClientUncheckedCreateInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -395,13 +406,14 @@ export type ClientUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
   address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
   industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
@@ -416,7 +428,8 @@ export type ClientUncheckedUpdateInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -435,7 +448,8 @@ export type ClientCreateManyInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -450,6 +464,8 @@ export type ClientUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -465,7 +481,8 @@ export type ClientUncheckedUpdateManyInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -497,7 +514,8 @@ export type ClientCountOrderByAggregateInput = {
   industryId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -514,7 +532,8 @@ export type ClientMaxOrderByAggregateInput = {
   industryId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -531,7 +550,8 @@ export type ClientMinOrderByAggregateInput = {
   industryId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
-  logoId?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
   stakeholderId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -585,48 +605,6 @@ export type ClientUncheckedUpdateManyWithoutIndustryNestedInput = {
   connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
   update?: Prisma.ClientUpdateWithWhereUniqueWithoutIndustryInput | Prisma.ClientUpdateWithWhereUniqueWithoutIndustryInput[]
   updateMany?: Prisma.ClientUpdateManyWithWhereWithoutIndustryInput | Prisma.ClientUpdateManyWithWhereWithoutIndustryInput[]
-  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
-}
-
-export type ClientCreateNestedManyWithoutLogoInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput> | Prisma.ClientCreateWithoutLogoInput[] | Prisma.ClientUncheckedCreateWithoutLogoInput[]
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutLogoInput | Prisma.ClientCreateOrConnectWithoutLogoInput[]
-  createMany?: Prisma.ClientCreateManyLogoInputEnvelope
-  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-}
-
-export type ClientUncheckedCreateNestedManyWithoutLogoInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput> | Prisma.ClientCreateWithoutLogoInput[] | Prisma.ClientUncheckedCreateWithoutLogoInput[]
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutLogoInput | Prisma.ClientCreateOrConnectWithoutLogoInput[]
-  createMany?: Prisma.ClientCreateManyLogoInputEnvelope
-  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-}
-
-export type ClientUpdateManyWithoutLogoNestedInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput> | Prisma.ClientCreateWithoutLogoInput[] | Prisma.ClientUncheckedCreateWithoutLogoInput[]
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutLogoInput | Prisma.ClientCreateOrConnectWithoutLogoInput[]
-  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutLogoInput | Prisma.ClientUpsertWithWhereUniqueWithoutLogoInput[]
-  createMany?: Prisma.ClientCreateManyLogoInputEnvelope
-  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  update?: Prisma.ClientUpdateWithWhereUniqueWithoutLogoInput | Prisma.ClientUpdateWithWhereUniqueWithoutLogoInput[]
-  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutLogoInput | Prisma.ClientUpdateManyWithWhereWithoutLogoInput[]
-  deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
-}
-
-export type ClientUncheckedUpdateManyWithoutLogoNestedInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput> | Prisma.ClientCreateWithoutLogoInput[] | Prisma.ClientUncheckedCreateWithoutLogoInput[]
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutLogoInput | Prisma.ClientCreateOrConnectWithoutLogoInput[]
-  upsert?: Prisma.ClientUpsertWithWhereUniqueWithoutLogoInput | Prisma.ClientUpsertWithWhereUniqueWithoutLogoInput[]
-  createMany?: Prisma.ClientCreateManyLogoInputEnvelope
-  set?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  disconnect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  delete?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  connect?: Prisma.ClientWhereUniqueInput | Prisma.ClientWhereUniqueInput[]
-  update?: Prisma.ClientUpdateWithWhereUniqueWithoutLogoInput | Prisma.ClientUpdateWithWhereUniqueWithoutLogoInput[]
-  updateMany?: Prisma.ClientUpdateManyWithWhereWithoutLogoInput | Prisma.ClientUpdateManyWithWhereWithoutLogoInput[]
   deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
@@ -747,13 +725,14 @@ export type ClientCreateWithoutIndustryInput = {
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
   address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
   projects?: Prisma.ProjectCreateNestedManyWithoutClientInput
@@ -766,7 +745,8 @@ export type ClientUncheckedCreateWithoutIndustryInput = {
   description?: string | null
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -814,7 +794,8 @@ export type ClientScalarWhereInput = {
   industryId?: Prisma.StringFilter<"Client"> | string
   addressId?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
-  logoId?: Prisma.StringNullableFilter<"Client"> | string | null
+  website?: Prisma.StringNullableFilter<"Client"> | string | null
+  logo?: Prisma.StringNullableFilter<"Client"> | string | null
   stakeholderId?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -824,80 +805,19 @@ export type ClientScalarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
 }
 
-export type ClientCreateWithoutLogoInput = {
-  id?: string
-  name: string
-  description?: string | null
-  notes?: string | null
-  email?: string | null
-  phone?: string | null
-  isDeleted?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
-  address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
-  projects?: Prisma.ProjectCreateNestedManyWithoutClientInput
-  contacts?: Prisma.ClientContactCreateNestedManyWithoutClientInput
-}
-
-export type ClientUncheckedCreateWithoutLogoInput = {
-  id?: string
-  name: string
-  description?: string | null
-  industryId: string
-  addressId?: string | null
-  notes?: string | null
-  stakeholderId?: string | null
-  email?: string | null
-  phone?: string | null
-  isDeleted?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutClientInput
-  contacts?: Prisma.ClientContactUncheckedCreateNestedManyWithoutClientInput
-}
-
-export type ClientCreateOrConnectWithoutLogoInput = {
-  where: Prisma.ClientWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput>
-}
-
-export type ClientCreateManyLogoInputEnvelope = {
-  data: Prisma.ClientCreateManyLogoInput | Prisma.ClientCreateManyLogoInput[]
-  skipDuplicates?: boolean
-}
-
-export type ClientUpsertWithWhereUniqueWithoutLogoInput = {
-  where: Prisma.ClientWhereUniqueInput
-  update: Prisma.XOR<Prisma.ClientUpdateWithoutLogoInput, Prisma.ClientUncheckedUpdateWithoutLogoInput>
-  create: Prisma.XOR<Prisma.ClientCreateWithoutLogoInput, Prisma.ClientUncheckedCreateWithoutLogoInput>
-}
-
-export type ClientUpdateWithWhereUniqueWithoutLogoInput = {
-  where: Prisma.ClientWhereUniqueInput
-  data: Prisma.XOR<Prisma.ClientUpdateWithoutLogoInput, Prisma.ClientUncheckedUpdateWithoutLogoInput>
-}
-
-export type ClientUpdateManyWithWhereWithoutLogoInput = {
-  where: Prisma.ClientScalarWhereInput
-  data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutLogoInput>
-}
-
 export type ClientCreateWithoutContactsInput = {
   id?: string
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
   address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
   industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
@@ -911,7 +831,8 @@ export type ClientUncheckedCreateWithoutContactsInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -943,13 +864,14 @@ export type ClientUpdateWithoutContactsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
   address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
   industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
@@ -963,7 +885,8 @@ export type ClientUncheckedUpdateWithoutContactsInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -979,13 +902,14 @@ export type ClientCreateWithoutAddressInput = {
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
   industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
   projects?: Prisma.ProjectCreateNestedManyWithoutClientInput
@@ -998,7 +922,8 @@ export type ClientUncheckedCreateWithoutAddressInput = {
   description?: string | null
   industryId: string
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -1041,13 +966,14 @@ export type ClientCreateWithoutStakeholderInput = {
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
   industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
   projects?: Prisma.ProjectCreateNestedManyWithoutClientInput
@@ -1061,7 +987,8 @@ export type ClientUncheckedCreateWithoutStakeholderInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
@@ -1103,13 +1030,14 @@ export type ClientCreateWithoutProjectsInput = {
   name: string
   description?: string | null
   notes?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  logo?: Prisma.MediaCreateNestedOneWithoutLogosInput
   stakeholder?: Prisma.StakeholderCreateNestedOneWithoutClientsInput
   address?: Prisma.ClientAddressCreateNestedOneWithoutClientsInput
   industry: Prisma.IndustryCreateNestedOneWithoutClientsInput
@@ -1123,7 +1051,8 @@ export type ClientUncheckedCreateWithoutProjectsInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -1155,13 +1084,14 @@ export type ClientUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
   address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
   industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
@@ -1175,7 +1105,8 @@ export type ClientUncheckedUpdateWithoutProjectsInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1192,7 +1123,8 @@ export type ClientCreateManyIndustryInput = {
   description?: string | null
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -1207,13 +1139,14 @@ export type ClientUpdateWithoutIndustryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
   address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutClientNestedInput
@@ -1226,7 +1159,8 @@ export type ClientUncheckedUpdateWithoutIndustryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1244,75 +1178,8 @@ export type ClientUncheckedUpdateManyWithoutIndustryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type ClientCreateManyLogoInput = {
-  id?: string
-  name: string
-  description?: string | null
-  industryId: string
-  addressId?: string | null
-  notes?: string | null
-  stakeholderId?: string | null
-  email?: string | null
-  phone?: string | null
-  isDeleted?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type ClientUpdateWithoutLogoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
-  address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
-  projects?: Prisma.ProjectUpdateManyWithoutClientNestedInput
-  contacts?: Prisma.ClientContactUpdateManyWithoutClientNestedInput
-}
-
-export type ClientUncheckedUpdateWithoutLogoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  projects?: Prisma.ProjectUncheckedUpdateManyWithoutClientNestedInput
-  contacts?: Prisma.ClientContactUncheckedUpdateManyWithoutClientNestedInput
-}
-
-export type ClientUncheckedUpdateManyWithoutLogoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1328,7 +1195,8 @@ export type ClientCreateManyAddressInput = {
   description?: string | null
   industryId: string
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   stakeholderId?: string | null
   email?: string | null
   phone?: string | null
@@ -1343,13 +1211,14 @@ export type ClientUpdateWithoutAddressInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   stakeholder?: Prisma.StakeholderUpdateOneWithoutClientsNestedInput
   industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutClientNestedInput
@@ -1362,7 +1231,8 @@ export type ClientUncheckedUpdateWithoutAddressInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1380,7 +1250,8 @@ export type ClientUncheckedUpdateManyWithoutAddressInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stakeholderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1397,7 +1268,8 @@ export type ClientCreateManyStakeholderInput = {
   industryId: string
   addressId?: string | null
   notes?: string | null
-  logoId?: string | null
+  website?: string | null
+  logo?: string | null
   email?: string | null
   phone?: string | null
   isDeleted?: boolean
@@ -1411,13 +1283,14 @@ export type ClientUpdateWithoutStakeholderInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  logo?: Prisma.MediaUpdateOneWithoutLogosNestedInput
   address?: Prisma.ClientAddressUpdateOneWithoutClientsNestedInput
   industry?: Prisma.IndustryUpdateOneRequiredWithoutClientsNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutClientNestedInput
@@ -1431,7 +1304,8 @@ export type ClientUncheckedUpdateWithoutStakeholderInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1449,7 +1323,8 @@ export type ClientUncheckedUpdateManyWithoutStakeholderInput = {
   industryId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1505,7 +1380,8 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   industryId?: boolean
   addressId?: boolean
   notes?: boolean
-  logoId?: boolean
+  website?: boolean
+  logo?: boolean
   stakeholderId?: boolean
   email?: boolean
   phone?: boolean
@@ -1513,7 +1389,6 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
@@ -1529,7 +1404,8 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   industryId?: boolean
   addressId?: boolean
   notes?: boolean
-  logoId?: boolean
+  website?: boolean
+  logo?: boolean
   stakeholderId?: boolean
   email?: boolean
   phone?: boolean
@@ -1537,7 +1413,6 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
@@ -1550,7 +1425,8 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   industryId?: boolean
   addressId?: boolean
   notes?: boolean
-  logoId?: boolean
+  website?: boolean
+  logo?: boolean
   stakeholderId?: boolean
   email?: boolean
   phone?: boolean
@@ -1558,7 +1434,6 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
@@ -1571,7 +1446,8 @@ export type ClientSelectScalar = {
   industryId?: boolean
   addressId?: boolean
   notes?: boolean
-  logoId?: boolean
+  website?: boolean
+  logo?: boolean
   stakeholderId?: boolean
   email?: boolean
   phone?: boolean
@@ -1581,9 +1457,8 @@ export type ClientSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "industryId" | "addressId" | "notes" | "logoId" | "stakeholderId" | "email" | "phone" | "isDeleted" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "industryId" | "addressId" | "notes" | "website" | "logo" | "stakeholderId" | "email" | "phone" | "isDeleted" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
@@ -1592,13 +1467,11 @@ export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
 }
 export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  logo?: boolean | Prisma.Client$logoArgs<ExtArgs>
   stakeholder?: boolean | Prisma.Client$stakeholderArgs<ExtArgs>
   address?: boolean | Prisma.Client$addressArgs<ExtArgs>
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
@@ -1607,7 +1480,6 @@ export type ClientIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Client"
   objects: {
-    logo: Prisma.$MediaPayload<ExtArgs> | null
     stakeholder: Prisma.$StakeholderPayload<ExtArgs> | null
     address: Prisma.$ClientAddressPayload<ExtArgs> | null
     industry: Prisma.$IndustryPayload<ExtArgs>
@@ -1621,7 +1493,8 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     industryId: string
     addressId: string | null
     notes: string | null
-    logoId: string | null
+    website: string | null
+    logo: string | null
     stakeholderId: string | null
     email: string | null
     phone: string | null
@@ -2023,7 +1896,6 @@ readonly fields: ClientFieldRefs;
  */
 export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  logo<T extends Prisma.Client$logoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$logoArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stakeholder<T extends Prisma.Client$stakeholderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$stakeholderArgs<ExtArgs>>): Prisma.Prisma__StakeholderClient<runtime.Types.Result.GetResult<Prisma.$StakeholderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   address<T extends Prisma.Client$addressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$addressArgs<ExtArgs>>): Prisma.Prisma__ClientAddressClient<runtime.Types.Result.GetResult<Prisma.$ClientAddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   industry<T extends Prisma.IndustryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IndustryDefaultArgs<ExtArgs>>): Prisma.Prisma__IndustryClient<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -2064,7 +1936,8 @@ export interface ClientFieldRefs {
   readonly industryId: Prisma.FieldRef<"Client", 'String'>
   readonly addressId: Prisma.FieldRef<"Client", 'String'>
   readonly notes: Prisma.FieldRef<"Client", 'String'>
-  readonly logoId: Prisma.FieldRef<"Client", 'String'>
+  readonly website: Prisma.FieldRef<"Client", 'String'>
+  readonly logo: Prisma.FieldRef<"Client", 'String'>
   readonly stakeholderId: Prisma.FieldRef<"Client", 'String'>
   readonly email: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
@@ -2470,25 +2343,6 @@ export type ClientDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Clients to delete.
    */
   limit?: number
-}
-
-/**
- * Client.logo
- */
-export type Client$logoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Media
-   */
-  select?: Prisma.MediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Media
-   */
-  omit?: Prisma.MediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaInclude<ExtArgs> | null
-  where?: Prisma.MediaWhereInput
 }
 
 /**

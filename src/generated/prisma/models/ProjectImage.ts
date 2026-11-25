@@ -20,46 +20,88 @@ export type ProjectImageModel = runtime.Types.Result.DefaultSelection<Prisma.$Pr
 
 export type AggregateProjectImage = {
   _count: ProjectImageCountAggregateOutputType | null
+  _avg: ProjectImageAvgAggregateOutputType | null
+  _sum: ProjectImageSumAggregateOutputType | null
   _min: ProjectImageMinAggregateOutputType | null
   _max: ProjectImageMaxAggregateOutputType | null
+}
+
+export type ProjectImageAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ProjectImageSumAggregateOutputType = {
+  order: number | null
 }
 
 export type ProjectImageMinAggregateOutputType = {
   id: string | null
   projectId: string | null
   mediaId: string | null
+  slot: $Enums.ProjectImageSlot | null
+  altText: string | null
+  caption: string | null
+  order: number | null
 }
 
 export type ProjectImageMaxAggregateOutputType = {
   id: string | null
   projectId: string | null
   mediaId: string | null
+  slot: $Enums.ProjectImageSlot | null
+  altText: string | null
+  caption: string | null
+  order: number | null
 }
 
 export type ProjectImageCountAggregateOutputType = {
   id: number
   projectId: number
   mediaId: number
+  slot: number
+  altText: number
+  caption: number
+  order: number
   _all: number
 }
 
+
+export type ProjectImageAvgAggregateInputType = {
+  order?: true
+}
+
+export type ProjectImageSumAggregateInputType = {
+  order?: true
+}
 
 export type ProjectImageMinAggregateInputType = {
   id?: true
   projectId?: true
   mediaId?: true
+  slot?: true
+  altText?: true
+  caption?: true
+  order?: true
 }
 
 export type ProjectImageMaxAggregateInputType = {
   id?: true
   projectId?: true
   mediaId?: true
+  slot?: true
+  altText?: true
+  caption?: true
+  order?: true
 }
 
 export type ProjectImageCountAggregateInputType = {
   id?: true
   projectId?: true
   mediaId?: true
+  slot?: true
+  altText?: true
+  caption?: true
+  order?: true
   _all?: true
 }
 
@@ -101,6 +143,18 @@ export type ProjectImageAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ProjectImageAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ProjectImageSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ProjectImageMinAggregateInputType
@@ -131,6 +185,8 @@ export type ProjectImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: ProjectImageCountAggregateInputType | true
+  _avg?: ProjectImageAvgAggregateInputType
+  _sum?: ProjectImageSumAggregateInputType
   _min?: ProjectImageMinAggregateInputType
   _max?: ProjectImageMaxAggregateInputType
 }
@@ -139,7 +195,13 @@ export type ProjectImageGroupByOutputType = {
   id: string
   projectId: string
   mediaId: string
+  slot: $Enums.ProjectImageSlot
+  altText: string | null
+  caption: string | null
+  order: number
   _count: ProjectImageCountAggregateOutputType | null
+  _avg: ProjectImageAvgAggregateOutputType | null
+  _sum: ProjectImageSumAggregateOutputType | null
   _min: ProjectImageMinAggregateOutputType | null
   _max: ProjectImageMaxAggregateOutputType | null
 }
@@ -166,6 +228,10 @@ export type ProjectImageWhereInput = {
   id?: Prisma.StringFilter<"ProjectImage"> | string
   projectId?: Prisma.StringFilter<"ProjectImage"> | string
   mediaId?: Prisma.StringFilter<"ProjectImage"> | string
+  slot?: Prisma.EnumProjectImageSlotFilter<"ProjectImage"> | $Enums.ProjectImageSlot
+  altText?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  caption?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  order?: Prisma.IntFilter<"ProjectImage"> | number
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   media?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
 }
@@ -174,28 +240,43 @@ export type ProjectImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
+  slot?: Prisma.SortOrder
+  altText?: Prisma.SortOrderInput | Prisma.SortOrder
+  caption?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
   media?: Prisma.MediaOrderByWithRelationInput
 }
 
 export type ProjectImageWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  projectId_mediaId?: Prisma.ProjectImageProjectIdMediaIdCompoundUniqueInput
   AND?: Prisma.ProjectImageWhereInput | Prisma.ProjectImageWhereInput[]
   OR?: Prisma.ProjectImageWhereInput[]
   NOT?: Prisma.ProjectImageWhereInput | Prisma.ProjectImageWhereInput[]
   projectId?: Prisma.StringFilter<"ProjectImage"> | string
   mediaId?: Prisma.StringFilter<"ProjectImage"> | string
+  slot?: Prisma.EnumProjectImageSlotFilter<"ProjectImage"> | $Enums.ProjectImageSlot
+  altText?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  caption?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  order?: Prisma.IntFilter<"ProjectImage"> | number
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   media?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
-}, "id">
+}, "id" | "projectId_mediaId">
 
 export type ProjectImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
+  slot?: Prisma.SortOrder
+  altText?: Prisma.SortOrderInput | Prisma.SortOrder
+  caption?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   _count?: Prisma.ProjectImageCountOrderByAggregateInput
+  _avg?: Prisma.ProjectImageAvgOrderByAggregateInput
   _max?: Prisma.ProjectImageMaxOrderByAggregateInput
   _min?: Prisma.ProjectImageMinOrderByAggregateInput
+  _sum?: Prisma.ProjectImageSumOrderByAggregateInput
 }
 
 export type ProjectImageScalarWhereWithAggregatesInput = {
@@ -205,10 +286,18 @@ export type ProjectImageScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ProjectImage"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"ProjectImage"> | string
   mediaId?: Prisma.StringWithAggregatesFilter<"ProjectImage"> | string
+  slot?: Prisma.EnumProjectImageSlotWithAggregatesFilter<"ProjectImage"> | $Enums.ProjectImageSlot
+  altText?: Prisma.StringNullableWithAggregatesFilter<"ProjectImage"> | string | null
+  caption?: Prisma.StringNullableWithAggregatesFilter<"ProjectImage"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ProjectImage"> | number
 }
 
 export type ProjectImageCreateInput = {
   id?: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
   project: Prisma.ProjectCreateNestedOneWithoutImagesInput
   media: Prisma.MediaCreateNestedOneWithoutProjectImagesInput
 }
@@ -217,10 +306,18 @@ export type ProjectImageUncheckedCreateInput = {
   id?: string
   projectId: string
   mediaId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   project?: Prisma.ProjectUpdateOneRequiredWithoutImagesNestedInput
   media?: Prisma.MediaUpdateOneRequiredWithoutProjectImagesNestedInput
 }
@@ -229,22 +326,38 @@ export type ProjectImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageCreateManyInput = {
   id?: string
   projectId: string
   mediaId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageListRelationFilter = {
@@ -257,22 +370,47 @@ export type ProjectImageOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ProjectImageProjectIdMediaIdCompoundUniqueInput = {
+  projectId: string
+  mediaId: string
+}
+
 export type ProjectImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
+  slot?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
+  caption?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ProjectImageAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ProjectImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
+  slot?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
+  caption?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ProjectImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
+  slot?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
+  caption?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ProjectImageSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ProjectImageCreateNestedManyWithoutMediaInput = {
@@ -359,14 +497,26 @@ export type ProjectImageUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.ProjectImageScalarWhereInput | Prisma.ProjectImageScalarWhereInput[]
 }
 
+export type EnumProjectImageSlotFieldUpdateOperationsInput = {
+  set?: $Enums.ProjectImageSlot
+}
+
 export type ProjectImageCreateWithoutMediaInput = {
   id?: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
   project: Prisma.ProjectCreateNestedOneWithoutImagesInput
 }
 
 export type ProjectImageUncheckedCreateWithoutMediaInput = {
   id?: string
   projectId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageCreateOrConnectWithoutMediaInput = {
@@ -402,16 +552,28 @@ export type ProjectImageScalarWhereInput = {
   id?: Prisma.StringFilter<"ProjectImage"> | string
   projectId?: Prisma.StringFilter<"ProjectImage"> | string
   mediaId?: Prisma.StringFilter<"ProjectImage"> | string
+  slot?: Prisma.EnumProjectImageSlotFilter<"ProjectImage"> | $Enums.ProjectImageSlot
+  altText?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  caption?: Prisma.StringNullableFilter<"ProjectImage"> | string | null
+  order?: Prisma.IntFilter<"ProjectImage"> | number
 }
 
 export type ProjectImageCreateWithoutProjectInput = {
   id?: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
   media: Prisma.MediaCreateNestedOneWithoutProjectImagesInput
 }
 
 export type ProjectImageUncheckedCreateWithoutProjectInput = {
   id?: string
   mediaId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageCreateOrConnectWithoutProjectInput = {
@@ -443,41 +605,73 @@ export type ProjectImageUpdateManyWithWhereWithoutProjectInput = {
 export type ProjectImageCreateManyMediaInput = {
   id?: string
   projectId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   project?: Prisma.ProjectUpdateOneRequiredWithoutImagesNestedInput
 }
 
 export type ProjectImageUncheckedUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageUncheckedUpdateManyWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageCreateManyProjectInput = {
   id?: string
   mediaId: string
+  slot?: $Enums.ProjectImageSlot
+  altText?: string | null
+  caption?: string | null
+  order?: number
 }
 
 export type ProjectImageUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   media?: Prisma.MediaUpdateOneRequiredWithoutProjectImagesNestedInput
 }
 
 export type ProjectImageUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ProjectImageUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  slot?: Prisma.EnumProjectImageSlotFieldUpdateOperationsInput | $Enums.ProjectImageSlot
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -486,6 +680,10 @@ export type ProjectImageSelect<ExtArgs extends runtime.Types.Extensions.Internal
   id?: boolean
   projectId?: boolean
   mediaId?: boolean
+  slot?: boolean
+  altText?: boolean
+  caption?: boolean
+  order?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   media?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectImage"]>
@@ -494,6 +692,10 @@ export type ProjectImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   projectId?: boolean
   mediaId?: boolean
+  slot?: boolean
+  altText?: boolean
+  caption?: boolean
+  order?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   media?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectImage"]>
@@ -502,6 +704,10 @@ export type ProjectImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   projectId?: boolean
   mediaId?: boolean
+  slot?: boolean
+  altText?: boolean
+  caption?: boolean
+  order?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   media?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectImage"]>
@@ -510,9 +716,13 @@ export type ProjectImageSelectScalar = {
   id?: boolean
   projectId?: boolean
   mediaId?: boolean
+  slot?: boolean
+  altText?: boolean
+  caption?: boolean
+  order?: boolean
 }
 
-export type ProjectImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "mediaId", ExtArgs["result"]["projectImage"]>
+export type ProjectImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "mediaId" | "slot" | "altText" | "caption" | "order", ExtArgs["result"]["projectImage"]>
 export type ProjectImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   media?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
@@ -536,6 +746,10 @@ export type $ProjectImagePayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: string
     projectId: string
     mediaId: string
+    slot: $Enums.ProjectImageSlot
+    altText: string | null
+    caption: string | null
+    order: number
   }, ExtArgs["result"]["projectImage"]>
   composites: {}
 }
@@ -964,6 +1178,10 @@ export interface ProjectImageFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectImage", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectImage", 'String'>
   readonly mediaId: Prisma.FieldRef<"ProjectImage", 'String'>
+  readonly slot: Prisma.FieldRef<"ProjectImage", 'ProjectImageSlot'>
+  readonly altText: Prisma.FieldRef<"ProjectImage", 'String'>
+  readonly caption: Prisma.FieldRef<"ProjectImage", 'String'>
+  readonly order: Prisma.FieldRef<"ProjectImage", 'Int'>
 }
     
 

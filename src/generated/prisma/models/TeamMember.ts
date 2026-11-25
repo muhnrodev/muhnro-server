@@ -458,6 +458,11 @@ export type TeamMemberMinOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
 }
 
+export type TeamMemberNullableScalarRelationFilter = {
+  is?: Prisma.TeamMemberWhereInput | null
+  isNot?: Prisma.TeamMemberWhereInput | null
+}
+
 export type TeamMemberScalarRelationFilter = {
   is?: Prisma.TeamMemberWhereInput
   isNot?: Prisma.TeamMemberWhereInput
@@ -473,10 +478,12 @@ export type TeamMemberCreateNestedOneWithoutProjectsInput = {
   connect?: Prisma.TeamMemberWhereUniqueInput
 }
 
-export type TeamMemberUpdateOneRequiredWithoutProjectsNestedInput = {
+export type TeamMemberUpdateOneWithoutProjectsNestedInput = {
   create?: Prisma.XOR<Prisma.TeamMemberCreateWithoutProjectsInput, Prisma.TeamMemberUncheckedCreateWithoutProjectsInput>
   connectOrCreate?: Prisma.TeamMemberCreateOrConnectWithoutProjectsInput
   upsert?: Prisma.TeamMemberUpsertWithoutProjectsInput
+  disconnect?: Prisma.TeamMemberWhereInput | boolean
+  delete?: Prisma.TeamMemberWhereInput | boolean
   connect?: Prisma.TeamMemberWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamMemberUpdateToOneWithWhereWithoutProjectsInput, Prisma.TeamMemberUpdateWithoutProjectsInput>, Prisma.TeamMemberUncheckedUpdateWithoutProjectsInput>
 }

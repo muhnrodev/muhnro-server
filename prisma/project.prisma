@@ -1,64 +1,109 @@
 model Project {
-    id                   String         @id @default(dbgenerated("gen_random_uuid()"))
-    code                 String
-    slug                 String         @unique
-    title                String
-    subtitle             String?
-    description          String?        @db.Text
-    clientId             String
-    industryId           String
-    startDate            DateTime
-    endDate              DateTime?
-    story                String
-    locationId           String
-    projectLeadId        String
-    budget               Float
-    status               ProjectStatus  @default(ACTIVE)
-    featuredImageId      String
-    serviceSummary       String
+    id                                 String            @id @default(dbgenerated("gen_random_uuid()"))
+    code                               String            @unique
+    slug                               String            @unique
+    title                              String
+    heroDescription                    String?
+    heroImageUrl                       String?
+    heroImageAlt                       String?
+    categoryId                         String?
+    introLead                          String?           @db.Text
+    introBody                          String?           @db.Text
+    story                              String?           @db.Text
+    clientContext                      String?           @db.Text
+    detailMode                         ProjectDetailMode @default(FEATURES)
+    status                             ProjectStatus     @default(ACTIVE)
+    startDate                          DateTime?
+    endDate                            DateTime?
+    projectLeadId                      String?
+    budget                             Decimal?         @db.Decimal(12, 2)
+    budgetCurrency                     String           @default("USD")
+    publishStatus                      PublishStatus    @default(DRAFT)
+    publishedAt                        DateTime?
+    hiddenSections                     String[]         @default([])
+    seoTitle                           String?
+    seoDescription                     String?
+    clientId                           String
+    createdAt                          DateTime         @default(now())
+    updatedAt                          DateTime         @updatedAt
+    client                             Client           @relation(fields: [clientId], references: [id])
+    category                           WorkCategory?    @relation(fields: [categoryId], references: [id])
+    projectLead                        TeamMember?      @relation(fields: [projectLeadId], references: [teamMemberId])
 
-    createdAt            DateTime @default(now())
-    updatedAt            DateTime @updatedAt
+    industries                         ProjectIndustry[]
+    locations                          ProjectLocation[]
+    work                               ProjectWork[]
+    tags                               ProjectTag[]
+    teamMembers                        ProjectTeamMember[]
+    stakeholders                       ProjectStakeholder[]
+    metrics                            ProjectMetric[]
+    features                           ProjectFeature[]
+    showcase                           ProjectShowcaseBlock[]
+    partners                           ProjectPartner[]
+    images                             ProjectImage[]
+    notes                              ProjectNote[]
 
-    client               Client         @relation(fields: [clientId], references: [id])
-    industry             Industry       @relation(fields: [industryId], references: [industryId])
-    location             Location       @relation(fields: [locationId], references: [locationId])
-    projectLead          TeamMember     @relation(fields: [projectLeadId], references: [teamMemberId])
-    featuredImage        Media          @relation(fields: [featuredImageId], references: [id])
-
-    teamMembers          ProjectTeamMember[]
-    stakeholders         ProjectStakeholder[]
-    tags                 ProjectTag[]
-    images               ProjectImage[]
-    notes                ProjectNote[]
-
-
-    // serviceActivities   ProjectServiceActivity[]
-    // articles            Article[]
 }
+
+
+model ProjectIndustry {
+  projectId                             String
+  industryId                            String
+  order                                 Int    @default(0)
+
+  project                               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  industry                              Industry @relation(fields: [industryId], references: [industryId])
+
+  @@id([projectId, industryId])
+}
+
+model ProjectLocation {
+  projectId                             String
+  locationId                            String
+  order                                 Int    @default(0)
+
+  project                               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  location                              Location @relation(fields: [locationId], references: [locationId])
+
+  @@id([projectId, locationId])
+}
+
+model ProjectWork {
+  projectId String
+  workId    String
+  order     Int    @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  work    Work    @relation(fields: [workId], references: [id])
+
+  @@id([projectId, workId])
+}
+
+model ProjectTag {
+  projectId String
+  tagId     String
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [tagId])
+
+  @@id([projectId, tagId]) // previously nothing stopped duplicate tags
+}
+
 
 model ProjectStakeholder {
-    id                     String   @id @default(dbgenerated("gen_random_uuid()"))
-    projectId              String
-    stakeholderId          String
+  id            String   @id @default(dbgenerated("gen_random_uuid()"))
+  projectId     String
+  stakeholderId String
+  roleTitle     String?
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-    createdAt              DateTime @default(now())
-    updatedAt              DateTime @updatedAt
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  stakeholder Stakeholder @relation(fields: [stakeholderId], references: [stakeholderId])
 
-    project                Project     @relation(fields: [projectId], references: [id])
-    stakeholder            Stakeholder @relation(fields: [stakeholderId], references: [stakeholderId])
+  @@unique([projectId, stakeholderId])
 }
-
-// model ProjectServiceActivity {
-//     projectActivityId String   @id @default(dbgenerated("gen_random_uuid()"))
-//     projectId         String
-//     activityId        String
-//     notes             String?
-//     createdAt         DateTime @default(now())
-
-//     project           Project        @relation(fields: [projectId], references: [id])
-//     serviceActivity   ServiceActivity @relation(fields: [activityId], references: [activityId])
-// }
 
 model ProjectTeamMember {
     id                      String   @id @default(dbgenerated("gen_random_uuid()"))
@@ -77,32 +122,83 @@ model ProjectTeamMember {
     teamRole                TeamRole     @relation(fields: [roleId], references: [id])
 }
 
-model ProjectTag {
-    id        String   @id @default(dbgenerated("gen_random_uuid()"))
-    projectId String
-    tagId     String
+model ProjectMetric {
+  id              String       @id @default(dbgenerated("gen_random_uuid()"))
+  projectId       String
+  label           String 
+  value           String?
+  description     String?      @db.Text
+  reportingPeriod String?
+  baseline        String?
+  status          MetricStatus @default(PENDING)
+  order           Int          @default(0)
 
-    project   Project @relation(fields: [projectId], references: [id])
-    tag       Tag     @relation(fields: [tagId], references: [tagId])
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
 
-model ProjectImage {
-    id                      String   @id @default(dbgenerated("gen_random_uuid()"))
-    projectId               String
-    mediaId                 String
+model ProjectFeature {
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  projectId   String
+  title       String
+  description String? @db.Text
+  image     String? 
+  imageAlt    String?
+  order       Int     @default(0)
 
-    project                 Project   @relation(fields: [projectId], references: [id])
-    media                   Media @relation(fields: [mediaId], references: [id])
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectShowcaseBlock {
+  id           String         @id @default(dbgenerated("gen_random_uuid()"))
+  projectId    String
+  heading      String 
+  body         String?        @db.Text
+  image      String?
+  imageAlt     String?
+  layout       ShowcaseLayout
+  textPosition TextPosition   @default(LEFT)
+  order        Int            @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectPartner {
+  id        String  @id @default(dbgenerated("gen_random_uuid()"))
+  projectId String
+  name      String
+  logo      String? 
+  logoAlt   String?
+  url       String? 
+  published Boolean @default(false) 
+  order     Int     @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+
+model ProjectImage {
+  id        String           @id @default(dbgenerated("gen_random_uuid()"))
+  projectId String
+  mediaId   String
+  slot      ProjectImageSlot @default(GALLERY)
+  altText   String? //          required at publish
+  caption   String?
+  order     Int              @default(0)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  media   Media   @relation(fields: [mediaId], references: [id])
+
+  @@unique([projectId, mediaId])
 }
 
 model ProjectNote {
-    id                      String   @id @default(dbgenerated("gen_random_uuid()"))
-    projectId               String
-    authorId                String
-    noteType                NoteType
-    body                    String
-    createdAt               DateTime @default(now())
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
+  projectId String
+  authorId  String
+  noteType  NoteType
+  body      String   @db.Text
+  createdAt DateTime @default(now())
 
-    project                 Project  @relation(fields: [projectId], references: [id])
-    author                  TeamMember @relation(fields: [authorId], references: [teamMemberId])
+  project Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  author  TeamMember @relation(fields: [authorId], references: [teamMemberId])
 }

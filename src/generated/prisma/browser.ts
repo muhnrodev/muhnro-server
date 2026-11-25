@@ -148,6 +148,16 @@ export type CaseStudy = Prisma.CaseStudyModel
  */
 export type Service = Prisma.ServiceModel
 /**
+ * Model WorkCategory
+ * 
+ */
+export type WorkCategory = Prisma.WorkCategoryModel
+/**
+ * Model Work
+ * 
+ */
+export type Work = Prisma.WorkModel
+/**
  * Model Website
  * 
  */
@@ -288,6 +298,26 @@ export type Stakeholder = Prisma.StakeholderModel
  */
 export type Project = Prisma.ProjectModel
 /**
+ * Model ProjectIndustry
+ * 
+ */
+export type ProjectIndustry = Prisma.ProjectIndustryModel
+/**
+ * Model ProjectLocation
+ * 
+ */
+export type ProjectLocation = Prisma.ProjectLocationModel
+/**
+ * Model ProjectWork
+ * 
+ */
+export type ProjectWork = Prisma.ProjectWorkModel
+/**
+ * Model ProjectTag
+ * 
+ */
+export type ProjectTag = Prisma.ProjectTagModel
+/**
  * Model ProjectStakeholder
  * 
  */
@@ -298,10 +328,25 @@ export type ProjectStakeholder = Prisma.ProjectStakeholderModel
  */
 export type ProjectTeamMember = Prisma.ProjectTeamMemberModel
 /**
- * Model ProjectTag
+ * Model ProjectMetric
  * 
  */
-export type ProjectTag = Prisma.ProjectTagModel
+export type ProjectMetric = Prisma.ProjectMetricModel
+/**
+ * Model ProjectFeature
+ * 
+ */
+export type ProjectFeature = Prisma.ProjectFeatureModel
+/**
+ * Model ProjectShowcaseBlock
+ * 
+ */
+export type ProjectShowcaseBlock = Prisma.ProjectShowcaseBlockModel
+/**
+ * Model ProjectPartner
+ * 
+ */
+export type ProjectPartner = Prisma.ProjectPartnerModel
 /**
  * Model ProjectImage
  * 

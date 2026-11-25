@@ -316,7 +316,7 @@ export type LocationWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   isDeleted?: Prisma.BoolFilter<"Location"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Location"> | Date | string | null
-  projects?: Prisma.ProjectListRelationFilter
+  projectLocations?: Prisma.ProjectLocationListRelationFilter
 }
 
 export type LocationOrderByWithRelationInput = {
@@ -337,7 +337,7 @@ export type LocationOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  projects?: Prisma.ProjectOrderByRelationAggregateInput
+  projectLocations?: Prisma.ProjectLocationOrderByRelationAggregateInput
 }
 
 export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -361,7 +361,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   isDeleted?: Prisma.BoolFilter<"Location"> | boolean
   deletedAt?: Prisma.DateTimeNullableFilter<"Location"> | Date | string | null
-  projects?: Prisma.ProjectListRelationFilter
+  projectLocations?: Prisma.ProjectLocationListRelationFilter
 }, "locationId">
 
 export type LocationOrderByWithAggregationInput = {
@@ -430,7 +430,7 @@ export type LocationCreateInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   deletedAt?: Date | string | null
-  projects?: Prisma.ProjectCreateNestedManyWithoutLocationInput
+  projectLocations?: Prisma.ProjectLocationCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateInput = {
@@ -451,7 +451,7 @@ export type LocationUncheckedCreateInput = {
   updatedAt?: Date | string
   isDeleted?: boolean
   deletedAt?: Date | string | null
-  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutLocationInput
+  projectLocations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUpdateInput = {
@@ -472,7 +472,7 @@ export type LocationUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  projects?: Prisma.ProjectUpdateManyWithoutLocationNestedInput
+  projectLocations?: Prisma.ProjectLocationUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateInput = {
@@ -493,7 +493,7 @@ export type LocationUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  projects?: Prisma.ProjectUncheckedUpdateManyWithoutLocationNestedInput
+  projectLocations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyInput = {
@@ -643,21 +643,21 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type LocationCreateNestedOneWithoutProjectsInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutProjectsInput, Prisma.LocationUncheckedCreateWithoutProjectsInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProjectsInput
+export type LocationCreateNestedOneWithoutProjectLocationsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutProjectLocationsInput, Prisma.LocationUncheckedCreateWithoutProjectLocationsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProjectLocationsInput
   connect?: Prisma.LocationWhereUniqueInput
 }
 
-export type LocationUpdateOneRequiredWithoutProjectsNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutProjectsInput, Prisma.LocationUncheckedCreateWithoutProjectsInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProjectsInput
-  upsert?: Prisma.LocationUpsertWithoutProjectsInput
+export type LocationUpdateOneRequiredWithoutProjectLocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutProjectLocationsInput, Prisma.LocationUncheckedCreateWithoutProjectLocationsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutProjectLocationsInput
+  upsert?: Prisma.LocationUpsertWithoutProjectLocationsInput
   connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutProjectsInput, Prisma.LocationUpdateWithoutProjectsInput>, Prisma.LocationUncheckedUpdateWithoutProjectsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutProjectLocationsInput, Prisma.LocationUpdateWithoutProjectLocationsInput>, Prisma.LocationUncheckedUpdateWithoutProjectLocationsInput>
 }
 
-export type LocationCreateWithoutProjectsInput = {
+export type LocationCreateWithoutProjectLocationsInput = {
   locationId?: string
   name: string
   description?: string | null
@@ -677,7 +677,7 @@ export type LocationCreateWithoutProjectsInput = {
   deletedAt?: Date | string | null
 }
 
-export type LocationUncheckedCreateWithoutProjectsInput = {
+export type LocationUncheckedCreateWithoutProjectLocationsInput = {
   locationId?: string
   name: string
   description?: string | null
@@ -697,23 +697,23 @@ export type LocationUncheckedCreateWithoutProjectsInput = {
   deletedAt?: Date | string | null
 }
 
-export type LocationCreateOrConnectWithoutProjectsInput = {
+export type LocationCreateOrConnectWithoutProjectLocationsInput = {
   where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutProjectsInput, Prisma.LocationUncheckedCreateWithoutProjectsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutProjectLocationsInput, Prisma.LocationUncheckedCreateWithoutProjectLocationsInput>
 }
 
-export type LocationUpsertWithoutProjectsInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutProjectsInput, Prisma.LocationUncheckedUpdateWithoutProjectsInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutProjectsInput, Prisma.LocationUncheckedCreateWithoutProjectsInput>
+export type LocationUpsertWithoutProjectLocationsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutProjectLocationsInput, Prisma.LocationUncheckedUpdateWithoutProjectLocationsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutProjectLocationsInput, Prisma.LocationUncheckedCreateWithoutProjectLocationsInput>
   where?: Prisma.LocationWhereInput
 }
 
-export type LocationUpdateToOneWithWhereWithoutProjectsInput = {
+export type LocationUpdateToOneWithWhereWithoutProjectLocationsInput = {
   where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutProjectsInput, Prisma.LocationUncheckedUpdateWithoutProjectsInput>
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutProjectLocationsInput, Prisma.LocationUncheckedUpdateWithoutProjectLocationsInput>
 }
 
-export type LocationUpdateWithoutProjectsInput = {
+export type LocationUpdateWithoutProjectLocationsInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -733,7 +733,7 @@ export type LocationUpdateWithoutProjectsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type LocationUncheckedUpdateWithoutProjectsInput = {
+export type LocationUncheckedUpdateWithoutProjectLocationsInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -759,11 +759,11 @@ export type LocationUncheckedUpdateWithoutProjectsInput = {
  */
 
 export type LocationCountOutputType = {
-  projects: number
+  projectLocations: number
 }
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  projects?: boolean | LocationCountOutputTypeCountProjectsArgs
+  projectLocations?: boolean | LocationCountOutputTypeCountProjectLocationsArgs
 }
 
 /**
@@ -779,8 +779,8 @@ export type LocationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * LocationCountOutputType without action
  */
-export type LocationCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProjectWhereInput
+export type LocationCountOutputTypeCountProjectLocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectLocationWhereInput
 }
 
 
@@ -802,7 +802,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   isDeleted?: boolean
   deletedAt?: boolean
-  projects?: boolean | Prisma.Location$projectsArgs<ExtArgs>
+  projectLocations?: boolean | Prisma.Location$projectLocationsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
@@ -868,7 +868,7 @@ export type LocationSelectScalar = {
 
 export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"locationId" | "name" | "description" | "country" | "region" | "city" | "addressLine1" | "addressLine2" | "postalCode" | "gpsLat" | "gpsLong" | "isVirtual" | "provider" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  projects?: boolean | Prisma.Location$projectsArgs<ExtArgs>
+  projectLocations?: boolean | Prisma.Location$projectLocationsArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -877,7 +877,7 @@ export type LocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Location"
   objects: {
-    projects: Prisma.$ProjectPayload<ExtArgs>[]
+    projectLocations: Prisma.$ProjectLocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     locationId: string
@@ -1291,7 +1291,7 @@ readonly fields: LocationFieldRefs;
  */
 export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  projects<T extends Prisma.Location$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectLocations<T extends Prisma.Location$projectLocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$projectLocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1731,27 +1731,27 @@ export type LocationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Location.projects
+ * Location.projectLocations
  */
-export type Location$projectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Location$projectLocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Project
+   * Select specific fields to fetch from the ProjectLocation
    */
-  select?: Prisma.ProjectSelect<ExtArgs> | null
+  select?: Prisma.ProjectLocationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Project
+   * Omit specific fields from the ProjectLocation
    */
-  omit?: Prisma.ProjectOmit<ExtArgs> | null
+  omit?: Prisma.ProjectLocationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProjectInclude<ExtArgs> | null
-  where?: Prisma.ProjectWhereInput
-  orderBy?: Prisma.ProjectOrderByWithRelationInput | Prisma.ProjectOrderByWithRelationInput[]
-  cursor?: Prisma.ProjectWhereUniqueInput
+  include?: Prisma.ProjectLocationInclude<ExtArgs> | null
+  where?: Prisma.ProjectLocationWhereInput
+  orderBy?: Prisma.ProjectLocationOrderByWithRelationInput | Prisma.ProjectLocationOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectLocationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProjectScalarFieldEnum | Prisma.ProjectScalarFieldEnum[]
+  distinct?: Prisma.ProjectLocationScalarFieldEnum | Prisma.ProjectLocationScalarFieldEnum[]
 }
 
 /**

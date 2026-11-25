@@ -27,11 +27,11 @@ export type AggregateProject = {
 }
 
 export type ProjectAvgAggregateOutputType = {
-  budget: number | null
+  budget: runtime.Decimal | null
 }
 
 export type ProjectSumAggregateOutputType = {
-  budget: number | null
+  budget: runtime.Decimal | null
 }
 
 export type ProjectMinAggregateOutputType = {
@@ -39,19 +39,26 @@ export type ProjectMinAggregateOutputType = {
   code: string | null
   slug: string | null
   title: string | null
-  subtitle: string | null
-  description: string | null
-  clientId: string | null
-  industryId: string | null
+  heroDescription: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  categoryId: string | null
+  introLead: string | null
+  introBody: string | null
+  story: string | null
+  clientContext: string | null
+  detailMode: $Enums.ProjectDetailMode | null
+  status: $Enums.ProjectStatus | null
   startDate: Date | null
   endDate: Date | null
-  story: string | null
-  locationId: string | null
   projectLeadId: string | null
-  budget: number | null
-  status: $Enums.ProjectStatus | null
-  featuredImageId: string | null
-  serviceSummary: string | null
+  budget: runtime.Decimal | null
+  budgetCurrency: string | null
+  publishStatus: $Enums.PublishStatus | null
+  publishedAt: Date | null
+  seoTitle: string | null
+  seoDescription: string | null
+  clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -61,19 +68,26 @@ export type ProjectMaxAggregateOutputType = {
   code: string | null
   slug: string | null
   title: string | null
-  subtitle: string | null
-  description: string | null
-  clientId: string | null
-  industryId: string | null
+  heroDescription: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  categoryId: string | null
+  introLead: string | null
+  introBody: string | null
+  story: string | null
+  clientContext: string | null
+  detailMode: $Enums.ProjectDetailMode | null
+  status: $Enums.ProjectStatus | null
   startDate: Date | null
   endDate: Date | null
-  story: string | null
-  locationId: string | null
   projectLeadId: string | null
-  budget: number | null
-  status: $Enums.ProjectStatus | null
-  featuredImageId: string | null
-  serviceSummary: string | null
+  budget: runtime.Decimal | null
+  budgetCurrency: string | null
+  publishStatus: $Enums.PublishStatus | null
+  publishedAt: Date | null
+  seoTitle: string | null
+  seoDescription: string | null
+  clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -83,19 +97,27 @@ export type ProjectCountAggregateOutputType = {
   code: number
   slug: number
   title: number
-  subtitle: number
-  description: number
-  clientId: number
-  industryId: number
+  heroDescription: number
+  heroImageUrl: number
+  heroImageAlt: number
+  categoryId: number
+  introLead: number
+  introBody: number
+  story: number
+  clientContext: number
+  detailMode: number
+  status: number
   startDate: number
   endDate: number
-  story: number
-  locationId: number
   projectLeadId: number
   budget: number
-  status: number
-  featuredImageId: number
-  serviceSummary: number
+  budgetCurrency: number
+  publishStatus: number
+  publishedAt: number
+  hiddenSections: number
+  seoTitle: number
+  seoDescription: number
+  clientId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -115,19 +137,26 @@ export type ProjectMinAggregateInputType = {
   code?: true
   slug?: true
   title?: true
-  subtitle?: true
-  description?: true
-  clientId?: true
-  industryId?: true
+  heroDescription?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  categoryId?: true
+  introLead?: true
+  introBody?: true
+  story?: true
+  clientContext?: true
+  detailMode?: true
+  status?: true
   startDate?: true
   endDate?: true
-  story?: true
-  locationId?: true
   projectLeadId?: true
   budget?: true
-  status?: true
-  featuredImageId?: true
-  serviceSummary?: true
+  budgetCurrency?: true
+  publishStatus?: true
+  publishedAt?: true
+  seoTitle?: true
+  seoDescription?: true
+  clientId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -137,19 +166,26 @@ export type ProjectMaxAggregateInputType = {
   code?: true
   slug?: true
   title?: true
-  subtitle?: true
-  description?: true
-  clientId?: true
-  industryId?: true
+  heroDescription?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  categoryId?: true
+  introLead?: true
+  introBody?: true
+  story?: true
+  clientContext?: true
+  detailMode?: true
+  status?: true
   startDate?: true
   endDate?: true
-  story?: true
-  locationId?: true
   projectLeadId?: true
   budget?: true
-  status?: true
-  featuredImageId?: true
-  serviceSummary?: true
+  budgetCurrency?: true
+  publishStatus?: true
+  publishedAt?: true
+  seoTitle?: true
+  seoDescription?: true
+  clientId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -159,19 +195,27 @@ export type ProjectCountAggregateInputType = {
   code?: true
   slug?: true
   title?: true
-  subtitle?: true
-  description?: true
-  clientId?: true
-  industryId?: true
+  heroDescription?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  categoryId?: true
+  introLead?: true
+  introBody?: true
+  story?: true
+  clientContext?: true
+  detailMode?: true
+  status?: true
   startDate?: true
   endDate?: true
-  story?: true
-  locationId?: true
   projectLeadId?: true
   budget?: true
-  status?: true
-  featuredImageId?: true
-  serviceSummary?: true
+  budgetCurrency?: true
+  publishStatus?: true
+  publishedAt?: true
+  hiddenSections?: true
+  seoTitle?: true
+  seoDescription?: true
+  clientId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -268,19 +312,27 @@ export type ProjectGroupByOutputType = {
   code: string
   slug: string
   title: string
-  subtitle: string | null
-  description: string | null
-  clientId: string
-  industryId: string
-  startDate: Date
-  endDate: Date | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  categoryId: string | null
+  introLead: string | null
+  introBody: string | null
+  story: string | null
+  clientContext: string | null
+  detailMode: $Enums.ProjectDetailMode
   status: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate: Date | null
+  endDate: Date | null
+  projectLeadId: string | null
+  budget: runtime.Decimal | null
+  budgetCurrency: string
+  publishStatus: $Enums.PublishStatus
+  publishedAt: Date | null
+  hiddenSections: string[]
+  seoTitle: string | null
+  seoDescription: string | null
+  clientId: string
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -313,29 +365,42 @@ export type ProjectWhereInput = {
   code?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
-  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringNullableFilter<"Project"> | string | null
-  clientId?: Prisma.StringFilter<"Project"> | string
-  industryId?: Prisma.StringFilter<"Project"> | string
-  startDate?: Prisma.DateTimeFilter<"Project"> | Date | string
-  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
-  story?: Prisma.StringFilter<"Project"> | string
-  locationId?: Prisma.StringFilter<"Project"> | string
-  projectLeadId?: Prisma.StringFilter<"Project"> | string
-  budget?: Prisma.FloatFilter<"Project"> | number
+  heroDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
+  categoryId?: Prisma.StringNullableFilter<"Project"> | string | null
+  introLead?: Prisma.StringNullableFilter<"Project"> | string | null
+  introBody?: Prisma.StringNullableFilter<"Project"> | string | null
+  story?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientContext?: Prisma.StringNullableFilter<"Project"> | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFilter<"Project"> | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFilter<"Project"> | string
-  serviceSummary?: Prisma.StringFilter<"Project"> | string
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  projectLeadId?: Prisma.StringNullableFilter<"Project"> | string | null
+  budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
+  publishStatus?: Prisma.EnumPublishStatusFilter<"Project"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  hiddenSections?: Prisma.StringNullableListFilter<"Project">
+  seoTitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
-  industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
-  location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  projectLead?: Prisma.XOR<Prisma.TeamMemberScalarRelationFilter, Prisma.TeamMemberWhereInput>
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  category?: Prisma.XOR<Prisma.WorkCategoryNullableScalarRelationFilter, Prisma.WorkCategoryWhereInput> | null
+  projectLead?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
+  industries?: Prisma.ProjectIndustryListRelationFilter
+  locations?: Prisma.ProjectLocationListRelationFilter
+  work?: Prisma.ProjectWorkListRelationFilter
+  tags?: Prisma.ProjectTagListRelationFilter
   teamMembers?: Prisma.ProjectTeamMemberListRelationFilter
   stakeholders?: Prisma.ProjectStakeholderListRelationFilter
-  tags?: Prisma.ProjectTagListRelationFilter
+  metrics?: Prisma.ProjectMetricListRelationFilter
+  features?: Prisma.ProjectFeatureListRelationFilter
+  showcase?: Prisma.ProjectShowcaseBlockListRelationFilter
+  partners?: Prisma.ProjectPartnerListRelationFilter
   images?: Prisma.ProjectImageListRelationFilter
   notes?: Prisma.ProjectNoteListRelationFilter
 }
@@ -345,86 +410,120 @@ export type ProjectOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
-  clientId?: Prisma.SortOrder
-  industryId?: Prisma.SortOrder
-  startDate?: Prisma.SortOrder
-  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  story?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  projectLeadId?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
+  heroDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  introLead?: Prisma.SortOrderInput | Prisma.SortOrder
+  introBody?: Prisma.SortOrderInput | Prisma.SortOrder
+  story?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientContext?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailMode?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
-  serviceSummary?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  projectLeadId?: Prisma.SortOrderInput | Prisma.SortOrder
+  budget?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  hiddenSections?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
-  industry?: Prisma.IndustryOrderByWithRelationInput
-  location?: Prisma.LocationOrderByWithRelationInput
+  category?: Prisma.WorkCategoryOrderByWithRelationInput
   projectLead?: Prisma.TeamMemberOrderByWithRelationInput
-  featuredImage?: Prisma.MediaOrderByWithRelationInput
+  industries?: Prisma.ProjectIndustryOrderByRelationAggregateInput
+  locations?: Prisma.ProjectLocationOrderByRelationAggregateInput
+  work?: Prisma.ProjectWorkOrderByRelationAggregateInput
+  tags?: Prisma.ProjectTagOrderByRelationAggregateInput
   teamMembers?: Prisma.ProjectTeamMemberOrderByRelationAggregateInput
   stakeholders?: Prisma.ProjectStakeholderOrderByRelationAggregateInput
-  tags?: Prisma.ProjectTagOrderByRelationAggregateInput
+  metrics?: Prisma.ProjectMetricOrderByRelationAggregateInput
+  features?: Prisma.ProjectFeatureOrderByRelationAggregateInput
+  showcase?: Prisma.ProjectShowcaseBlockOrderByRelationAggregateInput
+  partners?: Prisma.ProjectPartnerOrderByRelationAggregateInput
   images?: Prisma.ProjectImageOrderByRelationAggregateInput
   notes?: Prisma.ProjectNoteOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  code?: string
   slug?: string
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
-  code?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
-  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringNullableFilter<"Project"> | string | null
-  clientId?: Prisma.StringFilter<"Project"> | string
-  industryId?: Prisma.StringFilter<"Project"> | string
-  startDate?: Prisma.DateTimeFilter<"Project"> | Date | string
-  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
-  story?: Prisma.StringFilter<"Project"> | string
-  locationId?: Prisma.StringFilter<"Project"> | string
-  projectLeadId?: Prisma.StringFilter<"Project"> | string
-  budget?: Prisma.FloatFilter<"Project"> | number
+  heroDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
+  categoryId?: Prisma.StringNullableFilter<"Project"> | string | null
+  introLead?: Prisma.StringNullableFilter<"Project"> | string | null
+  introBody?: Prisma.StringNullableFilter<"Project"> | string | null
+  story?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientContext?: Prisma.StringNullableFilter<"Project"> | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFilter<"Project"> | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFilter<"Project"> | string
-  serviceSummary?: Prisma.StringFilter<"Project"> | string
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  projectLeadId?: Prisma.StringNullableFilter<"Project"> | string | null
+  budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
+  publishStatus?: Prisma.EnumPublishStatusFilter<"Project"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  hiddenSections?: Prisma.StringNullableListFilter<"Project">
+  seoTitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
-  industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
-  location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  projectLead?: Prisma.XOR<Prisma.TeamMemberScalarRelationFilter, Prisma.TeamMemberWhereInput>
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  category?: Prisma.XOR<Prisma.WorkCategoryNullableScalarRelationFilter, Prisma.WorkCategoryWhereInput> | null
+  projectLead?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
+  industries?: Prisma.ProjectIndustryListRelationFilter
+  locations?: Prisma.ProjectLocationListRelationFilter
+  work?: Prisma.ProjectWorkListRelationFilter
+  tags?: Prisma.ProjectTagListRelationFilter
   teamMembers?: Prisma.ProjectTeamMemberListRelationFilter
   stakeholders?: Prisma.ProjectStakeholderListRelationFilter
-  tags?: Prisma.ProjectTagListRelationFilter
+  metrics?: Prisma.ProjectMetricListRelationFilter
+  features?: Prisma.ProjectFeatureListRelationFilter
+  showcase?: Prisma.ProjectShowcaseBlockListRelationFilter
+  partners?: Prisma.ProjectPartnerListRelationFilter
   images?: Prisma.ProjectImageListRelationFilter
   notes?: Prisma.ProjectNoteListRelationFilter
-}, "id" | "slug">
+}, "id" | "code" | "slug">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
-  clientId?: Prisma.SortOrder
-  industryId?: Prisma.SortOrder
-  startDate?: Prisma.SortOrder
-  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  story?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  projectLeadId?: Prisma.SortOrder
-  budget?: Prisma.SortOrder
+  heroDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  introLead?: Prisma.SortOrderInput | Prisma.SortOrder
+  introBody?: Prisma.SortOrderInput | Prisma.SortOrder
+  story?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientContext?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailMode?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
-  serviceSummary?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  projectLeadId?: Prisma.SortOrderInput | Prisma.SortOrder
+  budget?: Prisma.SortOrderInput | Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  hiddenSections?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -442,19 +541,27 @@ export type ProjectScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Project"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Project"> | string
   title?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
-  clientId?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  industryId?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  startDate?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
-  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
-  story?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  locationId?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  projectLeadId?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  budget?: Prisma.FloatWithAggregatesFilter<"Project"> | number
+  heroDescription?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  heroImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  heroImageAlt?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  categoryId?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  introLead?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  introBody?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  story?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  clientContext?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  detailMode?: Prisma.EnumProjectDetailModeWithAggregatesFilter<"Project"> | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringWithAggregatesFilter<"Project"> | string
-  serviceSummary?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+  projectLeadId?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  budget?: Prisma.DecimalNullableWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  publishStatus?: Prisma.EnumPublishStatusWithAggregatesFilter<"Project"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+  hiddenSections?: Prisma.StringNullableListFilter<"Project">
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  clientId?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -464,24 +571,39 @@ export type ProjectCreateInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
@@ -491,24 +613,39 @@ export type ProjectUncheckedCreateInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
@@ -518,24 +655,39 @@ export type ProjectUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
@@ -545,24 +697,39 @@ export type ProjectUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -572,19 +739,27 @@ export type ProjectCreateManyInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -594,14 +769,24 @@ export type ProjectUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -611,19 +796,27 @@ export type ProjectUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -638,24 +831,40 @@ export type ProjectOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  subtitle?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  clientId?: Prisma.SortOrder
-  industryId?: Prisma.SortOrder
+  heroDescription?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  introLead?: Prisma.SortOrder
+  introBody?: Prisma.SortOrder
+  story?: Prisma.SortOrder
+  clientContext?: Prisma.SortOrder
+  detailMode?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  story?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   projectLeadId?: Prisma.SortOrder
   budget?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
-  serviceSummary?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  hiddenSections?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -669,19 +878,26 @@ export type ProjectMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  subtitle?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  clientId?: Prisma.SortOrder
-  industryId?: Prisma.SortOrder
+  heroDescription?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  introLead?: Prisma.SortOrder
+  introBody?: Prisma.SortOrder
+  story?: Prisma.SortOrder
+  clientContext?: Prisma.SortOrder
+  detailMode?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  story?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   projectLeadId?: Prisma.SortOrder
   budget?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
-  serviceSummary?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -691,19 +907,26 @@ export type ProjectMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  subtitle?: Prisma.SortOrder
-  description?: Prisma.SortOrder
-  clientId?: Prisma.SortOrder
-  industryId?: Prisma.SortOrder
+  heroDescription?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  introLead?: Prisma.SortOrder
+  introBody?: Prisma.SortOrder
+  story?: Prisma.SortOrder
+  clientContext?: Prisma.SortOrder
+  detailMode?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
-  story?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   projectLeadId?: Prisma.SortOrder
   budget?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
-  serviceSummary?: Prisma.SortOrder
+  budgetCurrency?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -717,129 +940,45 @@ export type ProjectScalarRelationFilter = {
   isNot?: Prisma.ProjectWhereInput
 }
 
-export type ProjectCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput> | Prisma.ProjectCreateWithoutLocationInput[] | Prisma.ProjectUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationInput | Prisma.ProjectCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.ProjectCreateManyLocationInputEnvelope
+export type ProjectCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput> | Prisma.ProjectCreateWithoutCategoryInput[] | Prisma.ProjectUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCategoryInput | Prisma.ProjectCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.ProjectCreateManyCategoryInputEnvelope
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUncheckedCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput> | Prisma.ProjectCreateWithoutLocationInput[] | Prisma.ProjectUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationInput | Prisma.ProjectCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.ProjectCreateManyLocationInputEnvelope
+export type ProjectUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput> | Prisma.ProjectCreateWithoutCategoryInput[] | Prisma.ProjectUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCategoryInput | Prisma.ProjectCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.ProjectCreateManyCategoryInputEnvelope
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput> | Prisma.ProjectCreateWithoutLocationInput[] | Prisma.ProjectUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationInput | Prisma.ProjectCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutLocationInput | Prisma.ProjectUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.ProjectCreateManyLocationInputEnvelope
+export type ProjectUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput> | Prisma.ProjectCreateWithoutCategoryInput[] | Prisma.ProjectUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCategoryInput | Prisma.ProjectCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ProjectUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.ProjectCreateManyCategoryInputEnvelope
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutLocationInput | Prisma.ProjectUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutLocationInput | Prisma.ProjectUpdateManyWithWhereWithoutLocationInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ProjectUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutCategoryInput | Prisma.ProjectUpdateManyWithWhereWithoutCategoryInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
-export type ProjectUncheckedUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput> | Prisma.ProjectCreateWithoutLocationInput[] | Prisma.ProjectUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationInput | Prisma.ProjectCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutLocationInput | Prisma.ProjectUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.ProjectCreateManyLocationInputEnvelope
+export type ProjectUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput> | Prisma.ProjectCreateWithoutCategoryInput[] | Prisma.ProjectUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCategoryInput | Prisma.ProjectCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ProjectUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.ProjectCreateManyCategoryInputEnvelope
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutLocationInput | Prisma.ProjectUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutLocationInput | Prisma.ProjectUpdateManyWithWhereWithoutLocationInput[]
-  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
-}
-
-export type ProjectCreateNestedManyWithoutIndustryInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput> | Prisma.ProjectCreateWithoutIndustryInput[] | Prisma.ProjectUncheckedCreateWithoutIndustryInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustryInput | Prisma.ProjectCreateOrConnectWithoutIndustryInput[]
-  createMany?: Prisma.ProjectCreateManyIndustryInputEnvelope
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-}
-
-export type ProjectUncheckedCreateNestedManyWithoutIndustryInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput> | Prisma.ProjectCreateWithoutIndustryInput[] | Prisma.ProjectUncheckedCreateWithoutIndustryInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustryInput | Prisma.ProjectCreateOrConnectWithoutIndustryInput[]
-  createMany?: Prisma.ProjectCreateManyIndustryInputEnvelope
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-}
-
-export type ProjectUpdateManyWithoutIndustryNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput> | Prisma.ProjectCreateWithoutIndustryInput[] | Prisma.ProjectUncheckedCreateWithoutIndustryInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustryInput | Prisma.ProjectCreateOrConnectWithoutIndustryInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutIndustryInput | Prisma.ProjectUpsertWithWhereUniqueWithoutIndustryInput[]
-  createMany?: Prisma.ProjectCreateManyIndustryInputEnvelope
-  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutIndustryInput | Prisma.ProjectUpdateWithWhereUniqueWithoutIndustryInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutIndustryInput | Prisma.ProjectUpdateManyWithWhereWithoutIndustryInput[]
-  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
-}
-
-export type ProjectUncheckedUpdateManyWithoutIndustryNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput> | Prisma.ProjectCreateWithoutIndustryInput[] | Prisma.ProjectUncheckedCreateWithoutIndustryInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustryInput | Prisma.ProjectCreateOrConnectWithoutIndustryInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutIndustryInput | Prisma.ProjectUpsertWithWhereUniqueWithoutIndustryInput[]
-  createMany?: Prisma.ProjectCreateManyIndustryInputEnvelope
-  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutIndustryInput | Prisma.ProjectUpdateWithWhereUniqueWithoutIndustryInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutIndustryInput | Prisma.ProjectUpdateManyWithWhereWithoutIndustryInput[]
-  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
-}
-
-export type ProjectCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput> | Prisma.ProjectCreateWithoutFeaturedImageInput[] | Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput | Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ProjectCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-}
-
-export type ProjectUncheckedCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput> | Prisma.ProjectCreateWithoutFeaturedImageInput[] | Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput | Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ProjectCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-}
-
-export type ProjectUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput> | Prisma.ProjectCreateWithoutFeaturedImageInput[] | Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput | Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ProjectUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ProjectCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ProjectUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ProjectUpdateManyWithWhereWithoutFeaturedImageInput[]
-  deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
-}
-
-export type ProjectUncheckedUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput> | Prisma.ProjectCreateWithoutFeaturedImageInput[] | Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput | Prisma.ProjectCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ProjectUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ProjectCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ProjectUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ProjectUpdateManyWithWhereWithoutFeaturedImageInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ProjectUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutCategoryInput | Prisma.ProjectUpdateManyWithWhereWithoutCategoryInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
@@ -927,16 +1066,89 @@ export type ProjectUncheckedUpdateManyWithoutClientNestedInput = {
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type ProjectCreatehiddenSectionsInput = {
+  set: string[]
+}
+
+export type EnumProjectDetailModeFieldUpdateOperationsInput = {
+  set?: $Enums.ProjectDetailMode
 }
 
 export type EnumProjectStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProjectStatus
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type EnumPublishStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PublishStatus
+}
+
+export type ProjectUpdatehiddenSectionsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ProjectCreateNestedOneWithoutIndustriesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustriesInput, Prisma.ProjectUncheckedCreateWithoutIndustriesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustriesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutIndustriesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIndustriesInput, Prisma.ProjectUncheckedCreateWithoutIndustriesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIndustriesInput
+  upsert?: Prisma.ProjectUpsertWithoutIndustriesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutIndustriesInput, Prisma.ProjectUpdateWithoutIndustriesInput>, Prisma.ProjectUncheckedUpdateWithoutIndustriesInput>
+}
+
+export type ProjectCreateNestedOneWithoutLocationsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationsInput, Prisma.ProjectUncheckedCreateWithoutLocationsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutLocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutLocationsInput, Prisma.ProjectUncheckedCreateWithoutLocationsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLocationsInput
+  upsert?: Prisma.ProjectUpsertWithoutLocationsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutLocationsInput, Prisma.ProjectUpdateWithoutLocationsInput>, Prisma.ProjectUncheckedUpdateWithoutLocationsInput>
+}
+
+export type ProjectCreateNestedOneWithoutWorkInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutWorkInput, Prisma.ProjectUncheckedCreateWithoutWorkInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutWorkInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutWorkNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutWorkInput, Prisma.ProjectUncheckedCreateWithoutWorkInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutWorkInput
+  upsert?: Prisma.ProjectUpsertWithoutWorkInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutWorkInput, Prisma.ProjectUpdateWithoutWorkInput>, Prisma.ProjectUncheckedUpdateWithoutWorkInput>
+}
+
+export type ProjectCreateNestedOneWithoutTagsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutTagsInput, Prisma.ProjectUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutTagsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutTagsInput, Prisma.ProjectUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutTagsInput
+  upsert?: Prisma.ProjectUpsertWithoutTagsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutTagsInput, Prisma.ProjectUpdateWithoutTagsInput>, Prisma.ProjectUncheckedUpdateWithoutTagsInput>
 }
 
 export type ProjectCreateNestedOneWithoutStakeholdersInput = {
@@ -967,18 +1179,60 @@ export type ProjectUpdateOneRequiredWithoutTeamMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutTeamMembersInput, Prisma.ProjectUpdateWithoutTeamMembersInput>, Prisma.ProjectUncheckedUpdateWithoutTeamMembersInput>
 }
 
-export type ProjectCreateNestedOneWithoutTagsInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutTagsInput, Prisma.ProjectUncheckedCreateWithoutTagsInput>
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutTagsInput
+export type ProjectCreateNestedOneWithoutMetricsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutMetricsInput, Prisma.ProjectUncheckedCreateWithoutMetricsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutMetricsInput
   connect?: Prisma.ProjectWhereUniqueInput
 }
 
-export type ProjectUpdateOneRequiredWithoutTagsNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutTagsInput, Prisma.ProjectUncheckedCreateWithoutTagsInput>
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutTagsInput
-  upsert?: Prisma.ProjectUpsertWithoutTagsInput
+export type ProjectUpdateOneRequiredWithoutMetricsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutMetricsInput, Prisma.ProjectUncheckedCreateWithoutMetricsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutMetricsInput
+  upsert?: Prisma.ProjectUpsertWithoutMetricsInput
   connect?: Prisma.ProjectWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutTagsInput, Prisma.ProjectUpdateWithoutTagsInput>, Prisma.ProjectUncheckedUpdateWithoutTagsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutMetricsInput, Prisma.ProjectUpdateWithoutMetricsInput>, Prisma.ProjectUncheckedUpdateWithoutMetricsInput>
+}
+
+export type ProjectCreateNestedOneWithoutFeaturesInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturesInput, Prisma.ProjectUncheckedCreateWithoutFeaturesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutFeaturesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturesInput, Prisma.ProjectUncheckedCreateWithoutFeaturesInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutFeaturesInput
+  upsert?: Prisma.ProjectUpsertWithoutFeaturesInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutFeaturesInput, Prisma.ProjectUpdateWithoutFeaturesInput>, Prisma.ProjectUncheckedUpdateWithoutFeaturesInput>
+}
+
+export type ProjectCreateNestedOneWithoutShowcaseInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutShowcaseInput, Prisma.ProjectUncheckedCreateWithoutShowcaseInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutShowcaseInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutShowcaseNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutShowcaseInput, Prisma.ProjectUncheckedCreateWithoutShowcaseInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutShowcaseInput
+  upsert?: Prisma.ProjectUpsertWithoutShowcaseInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutShowcaseInput, Prisma.ProjectUpdateWithoutShowcaseInput>, Prisma.ProjectUncheckedUpdateWithoutShowcaseInput>
+}
+
+export type ProjectCreateNestedOneWithoutPartnersInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPartnersInput, Prisma.ProjectUncheckedCreateWithoutPartnersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPartnersInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutPartnersNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPartnersInput, Prisma.ProjectUncheckedCreateWithoutPartnersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPartnersInput
+  upsert?: Prisma.ProjectUpsertWithoutPartnersInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutPartnersInput, Prisma.ProjectUpdateWithoutPartnersInput>, Prisma.ProjectUncheckedUpdateWithoutPartnersInput>
 }
 
 export type ProjectCreateNestedOneWithoutImagesInput = {
@@ -1009,82 +1263,112 @@ export type ProjectUpdateOneRequiredWithoutNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutNotesInput, Prisma.ProjectUpdateWithoutNotesInput>, Prisma.ProjectUncheckedUpdateWithoutNotesInput>
 }
 
-export type ProjectCreateWithoutLocationInput = {
+export type ProjectCreateWithoutCategoryInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectUncheckedCreateWithoutLocationInput = {
+export type ProjectUncheckedCreateWithoutCategoryInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectCreateOrConnectWithoutLocationInput = {
+export type ProjectCreateOrConnectWithoutCategoryInput = {
   where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput>
 }
 
-export type ProjectCreateManyLocationInputEnvelope = {
-  data: Prisma.ProjectCreateManyLocationInput | Prisma.ProjectCreateManyLocationInput[]
+export type ProjectCreateManyCategoryInputEnvelope = {
+  data: Prisma.ProjectCreateManyCategoryInput | Prisma.ProjectCreateManyCategoryInput[]
   skipDuplicates?: boolean
 }
 
-export type ProjectUpsertWithWhereUniqueWithoutLocationInput = {
+export type ProjectUpsertWithWhereUniqueWithoutCategoryInput = {
   where: Prisma.ProjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutLocationInput, Prisma.ProjectUncheckedUpdateWithoutLocationInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutLocationInput, Prisma.ProjectUncheckedCreateWithoutLocationInput>
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutCategoryInput, Prisma.ProjectUncheckedUpdateWithoutCategoryInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCategoryInput, Prisma.ProjectUncheckedCreateWithoutCategoryInput>
 }
 
-export type ProjectUpdateWithWhereUniqueWithoutLocationInput = {
+export type ProjectUpdateWithWhereUniqueWithoutCategoryInput = {
   where: Prisma.ProjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutLocationInput, Prisma.ProjectUncheckedUpdateWithoutLocationInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutCategoryInput, Prisma.ProjectUncheckedUpdateWithoutCategoryInput>
 }
 
-export type ProjectUpdateManyWithWhereWithoutLocationInput = {
+export type ProjectUpdateManyWithWhereWithoutCategoryInput = {
   where: Prisma.ProjectScalarWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutLocationInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutCategoryInput>
 }
 
 export type ProjectScalarWhereInput = {
@@ -1095,177 +1379,29 @@ export type ProjectScalarWhereInput = {
   code?: Prisma.StringFilter<"Project"> | string
   slug?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
-  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
-  description?: Prisma.StringNullableFilter<"Project"> | string | null
-  clientId?: Prisma.StringFilter<"Project"> | string
-  industryId?: Prisma.StringFilter<"Project"> | string
-  startDate?: Prisma.DateTimeFilter<"Project"> | Date | string
-  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
-  story?: Prisma.StringFilter<"Project"> | string
-  locationId?: Prisma.StringFilter<"Project"> | string
-  projectLeadId?: Prisma.StringFilter<"Project"> | string
-  budget?: Prisma.FloatFilter<"Project"> | number
+  heroDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageUrl?: Prisma.StringNullableFilter<"Project"> | string | null
+  heroImageAlt?: Prisma.StringNullableFilter<"Project"> | string | null
+  categoryId?: Prisma.StringNullableFilter<"Project"> | string | null
+  introLead?: Prisma.StringNullableFilter<"Project"> | string | null
+  introBody?: Prisma.StringNullableFilter<"Project"> | string | null
+  story?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientContext?: Prisma.StringNullableFilter<"Project"> | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFilter<"Project"> | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFilter<"Project"> | string
-  serviceSummary?: Prisma.StringFilter<"Project"> | string
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  projectLeadId?: Prisma.StringNullableFilter<"Project"> | string | null
+  budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFilter<"Project"> | string
+  publishStatus?: Prisma.EnumPublishStatusFilter<"Project"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  hiddenSections?: Prisma.StringNullableListFilter<"Project">
+  seoTitle?: Prisma.StringNullableFilter<"Project"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Project"> | string | null
+  clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
-}
-
-export type ProjectCreateWithoutIndustryInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
-  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
-  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
-  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
-  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
-}
-
-export type ProjectUncheckedCreateWithoutIndustryInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
-  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
-  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
-  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
-}
-
-export type ProjectCreateOrConnectWithoutIndustryInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput>
-}
-
-export type ProjectCreateManyIndustryInputEnvelope = {
-  data: Prisma.ProjectCreateManyIndustryInput | Prisma.ProjectCreateManyIndustryInput[]
-  skipDuplicates?: boolean
-}
-
-export type ProjectUpsertWithWhereUniqueWithoutIndustryInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutIndustryInput, Prisma.ProjectUncheckedUpdateWithoutIndustryInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutIndustryInput, Prisma.ProjectUncheckedCreateWithoutIndustryInput>
-}
-
-export type ProjectUpdateWithWhereUniqueWithoutIndustryInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutIndustryInput, Prisma.ProjectUncheckedUpdateWithoutIndustryInput>
-}
-
-export type ProjectUpdateManyWithWhereWithoutIndustryInput = {
-  where: Prisma.ProjectScalarWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutIndustryInput>
-}
-
-export type ProjectCreateWithoutFeaturedImageInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
-  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
-  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
-  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
-}
-
-export type ProjectUncheckedCreateWithoutFeaturedImageInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
-  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
-  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
-  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
-}
-
-export type ProjectCreateOrConnectWithoutFeaturedImageInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput>
-}
-
-export type ProjectCreateManyFeaturedImageInputEnvelope = {
-  data: Prisma.ProjectCreateManyFeaturedImageInput | Prisma.ProjectCreateManyFeaturedImageInput[]
-  skipDuplicates?: boolean
-}
-
-export type ProjectUpsertWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutFeaturedImageInput, Prisma.ProjectUncheckedUpdateWithoutFeaturedImageInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturedImageInput, Prisma.ProjectUncheckedCreateWithoutFeaturedImageInput>
-}
-
-export type ProjectUpdateWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ProjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutFeaturedImageInput, Prisma.ProjectUncheckedUpdateWithoutFeaturedImageInput>
-}
-
-export type ProjectUpdateManyWithWhereWithoutFeaturedImageInput = {
-  where: Prisma.ProjectScalarWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutFeaturedImageInput>
 }
 
 export type ProjectCreateWithoutProjectLeadInput = {
@@ -1273,23 +1409,38 @@ export type ProjectCreateWithoutProjectLeadInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
@@ -1299,23 +1450,38 @@ export type ProjectUncheckedCreateWithoutProjectLeadInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
@@ -1351,23 +1517,38 @@ export type ProjectCreateWithoutClientInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
@@ -1377,23 +1558,38 @@ export type ProjectUncheckedCreateWithoutClientInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
@@ -1424,242 +1620,542 @@ export type ProjectUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutClientInput>
 }
 
-export type ProjectCreateWithoutStakeholdersInput = {
+export type ProjectCreateWithoutIndustriesInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
-  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectUncheckedCreateWithoutStakeholdersInput = {
+export type ProjectUncheckedCreateWithoutIndustriesInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectCreateOrConnectWithoutStakeholdersInput = {
+export type ProjectCreateOrConnectWithoutIndustriesInput = {
   where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutStakeholdersInput, Prisma.ProjectUncheckedCreateWithoutStakeholdersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutIndustriesInput, Prisma.ProjectUncheckedCreateWithoutIndustriesInput>
 }
 
-export type ProjectUpsertWithoutStakeholdersInput = {
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutStakeholdersInput, Prisma.ProjectUncheckedUpdateWithoutStakeholdersInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutStakeholdersInput, Prisma.ProjectUncheckedCreateWithoutStakeholdersInput>
+export type ProjectUpsertWithoutIndustriesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutIndustriesInput, Prisma.ProjectUncheckedUpdateWithoutIndustriesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutIndustriesInput, Prisma.ProjectUncheckedCreateWithoutIndustriesInput>
   where?: Prisma.ProjectWhereInput
 }
 
-export type ProjectUpdateToOneWithWhereWithoutStakeholdersInput = {
+export type ProjectUpdateToOneWithWhereWithoutIndustriesInput = {
   where?: Prisma.ProjectWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutStakeholdersInput, Prisma.ProjectUncheckedUpdateWithoutStakeholdersInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutIndustriesInput, Prisma.ProjectUncheckedUpdateWithoutIndustriesInput>
 }
 
-export type ProjectUpdateWithoutStakeholdersInput = {
+export type ProjectUpdateWithoutIndustriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
-  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateWithoutStakeholdersInput = {
+export type ProjectUncheckedUpdateWithoutIndustriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectCreateWithoutTeamMembersInput = {
+export type ProjectCreateWithoutLocationsInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
-  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectUncheckedCreateWithoutTeamMembersInput = {
+export type ProjectUncheckedCreateWithoutLocationsInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectCreateOrConnectWithoutTeamMembersInput = {
+export type ProjectCreateOrConnectWithoutLocationsInput = {
   where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutTeamMembersInput, Prisma.ProjectUncheckedCreateWithoutTeamMembersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutLocationsInput, Prisma.ProjectUncheckedCreateWithoutLocationsInput>
 }
 
-export type ProjectUpsertWithoutTeamMembersInput = {
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutTeamMembersInput, Prisma.ProjectUncheckedUpdateWithoutTeamMembersInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutTeamMembersInput, Prisma.ProjectUncheckedCreateWithoutTeamMembersInput>
+export type ProjectUpsertWithoutLocationsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutLocationsInput, Prisma.ProjectUncheckedUpdateWithoutLocationsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutLocationsInput, Prisma.ProjectUncheckedCreateWithoutLocationsInput>
   where?: Prisma.ProjectWhereInput
 }
 
-export type ProjectUpdateToOneWithWhereWithoutTeamMembersInput = {
+export type ProjectUpdateToOneWithWhereWithoutLocationsInput = {
   where?: Prisma.ProjectWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutTeamMembersInput, Prisma.ProjectUncheckedUpdateWithoutTeamMembersInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutLocationsInput, Prisma.ProjectUncheckedUpdateWithoutLocationsInput>
 }
 
-export type ProjectUpdateWithoutTeamMembersInput = {
+export type ProjectUpdateWithoutLocationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
-  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateWithoutTeamMembersInput = {
+export type ProjectUncheckedUpdateWithoutLocationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutWorkInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutWorkInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutWorkInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutWorkInput, Prisma.ProjectUncheckedCreateWithoutWorkInput>
+}
+
+export type ProjectUpsertWithoutWorkInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutWorkInput, Prisma.ProjectUncheckedUpdateWithoutWorkInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutWorkInput, Prisma.ProjectUncheckedCreateWithoutWorkInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutWorkInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutWorkInput, Prisma.ProjectUncheckedUpdateWithoutWorkInput>
+}
+
+export type ProjectUpdateWithoutWorkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutWorkInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -1669,23 +2165,38 @@ export type ProjectCreateWithoutTagsInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
@@ -1695,23 +2206,38 @@ export type ProjectUncheckedCreateWithoutTagsInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
@@ -1737,23 +2263,38 @@ export type ProjectUpdateWithoutTagsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
@@ -1763,23 +2304,1118 @@ export type ProjectUncheckedUpdateWithoutTagsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutStakeholdersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutStakeholdersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutStakeholdersInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutStakeholdersInput, Prisma.ProjectUncheckedCreateWithoutStakeholdersInput>
+}
+
+export type ProjectUpsertWithoutStakeholdersInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutStakeholdersInput, Prisma.ProjectUncheckedUpdateWithoutStakeholdersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutStakeholdersInput, Prisma.ProjectUncheckedCreateWithoutStakeholdersInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutStakeholdersInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutStakeholdersInput, Prisma.ProjectUncheckedUpdateWithoutStakeholdersInput>
+}
+
+export type ProjectUpdateWithoutStakeholdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutStakeholdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutTeamMembersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutTeamMembersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutTeamMembersInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutTeamMembersInput, Prisma.ProjectUncheckedCreateWithoutTeamMembersInput>
+}
+
+export type ProjectUpsertWithoutTeamMembersInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutTeamMembersInput, Prisma.ProjectUncheckedUpdateWithoutTeamMembersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutTeamMembersInput, Prisma.ProjectUncheckedCreateWithoutTeamMembersInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutTeamMembersInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutTeamMembersInput, Prisma.ProjectUncheckedUpdateWithoutTeamMembersInput>
+}
+
+export type ProjectUpdateWithoutTeamMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutTeamMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutMetricsInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutMetricsInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutMetricsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutMetricsInput, Prisma.ProjectUncheckedCreateWithoutMetricsInput>
+}
+
+export type ProjectUpsertWithoutMetricsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutMetricsInput, Prisma.ProjectUncheckedUpdateWithoutMetricsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutMetricsInput, Prisma.ProjectUncheckedCreateWithoutMetricsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutMetricsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutMetricsInput, Prisma.ProjectUncheckedUpdateWithoutMetricsInput>
+}
+
+export type ProjectUpdateWithoutMetricsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutMetricsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutFeaturesInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutFeaturesInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutFeaturesInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturesInput, Prisma.ProjectUncheckedCreateWithoutFeaturesInput>
+}
+
+export type ProjectUpsertWithoutFeaturesInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutFeaturesInput, Prisma.ProjectUncheckedUpdateWithoutFeaturesInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutFeaturesInput, Prisma.ProjectUncheckedCreateWithoutFeaturesInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutFeaturesInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutFeaturesInput, Prisma.ProjectUncheckedUpdateWithoutFeaturesInput>
+}
+
+export type ProjectUpdateWithoutFeaturesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutFeaturesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutShowcaseInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutShowcaseInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutShowcaseInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutShowcaseInput, Prisma.ProjectUncheckedCreateWithoutShowcaseInput>
+}
+
+export type ProjectUpsertWithoutShowcaseInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutShowcaseInput, Prisma.ProjectUncheckedUpdateWithoutShowcaseInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutShowcaseInput, Prisma.ProjectUncheckedCreateWithoutShowcaseInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutShowcaseInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutShowcaseInput, Prisma.ProjectUncheckedUpdateWithoutShowcaseInput>
+}
+
+export type ProjectUpdateWithoutShowcaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutShowcaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutPartnersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutPartnersInput = {
+  id?: string
+  code: string
+  slug: string
+  title: string
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
+  notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutPartnersInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPartnersInput, Prisma.ProjectUncheckedCreateWithoutPartnersInput>
+}
+
+export type ProjectUpsertWithoutPartnersInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPartnersInput, Prisma.ProjectUncheckedUpdateWithoutPartnersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPartnersInput, Prisma.ProjectUncheckedCreateWithoutPartnersInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutPartnersInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPartnersInput, Prisma.ProjectUncheckedUpdateWithoutPartnersInput>
+}
+
+export type ProjectUpdateWithoutPartnersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
+  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutPartnersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
+  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -1789,24 +3425,39 @@ export type ProjectCreateWithoutImagesInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteCreateNestedManyWithoutProjectInput
 }
 
@@ -1815,24 +3466,39 @@ export type ProjectUncheckedCreateWithoutImagesInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   notes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -1857,24 +3523,39 @@ export type ProjectUpdateWithoutImagesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
 
@@ -1883,24 +3564,39 @@ export type ProjectUncheckedUpdateWithoutImagesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -1909,24 +3605,39 @@ export type ProjectCreateWithoutNotesInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
-  industry: Prisma.IndustryCreateNestedOneWithoutProjectsInput
-  location: Prisma.LocationCreateNestedOneWithoutProjectsInput
-  projectLead: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
-  featuredImage: Prisma.MediaCreateNestedOneWithoutProjectsInput
+  category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
+  projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
+  industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageCreateNestedManyWithoutProjectInput
 }
 
@@ -1935,24 +3646,39 @@ export type ProjectUncheckedCreateWithoutNotesInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
+  locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
+  work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
+  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutProjectInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedCreateNestedManyWithoutProjectInput
-  tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
+  metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
+  features?: Prisma.ProjectFeatureUncheckedCreateNestedManyWithoutProjectInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedCreateNestedManyWithoutProjectInput
+  partners?: Prisma.ProjectPartnerUncheckedCreateNestedManyWithoutProjectInput
   images?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -1977,24 +3703,39 @@ export type ProjectUpdateWithoutNotesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
 }
 
@@ -2003,305 +3744,178 @@ export type ProjectUncheckedUpdateWithoutNotesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectCreateManyLocationInput = {
+export type ProjectCreateManyCategoryInput = {
   id?: string
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ProjectUpdateWithoutLocationInput = {
+export type ProjectUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateWithoutLocationInput = {
+export type ProjectUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateManyWithoutLocationInput = {
+export type ProjectUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ProjectCreateManyIndustryInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ProjectUpdateWithoutIndustryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
-  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
-  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
-  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
-  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
-}
-
-export type ProjectUncheckedUpdateWithoutIndustryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
-  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
-  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
-  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
-}
-
-export type ProjectUncheckedUpdateManyWithoutIndustryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ProjectCreateManyFeaturedImageInput = {
-  id?: string
-  code: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
-  status?: $Enums.ProjectStatus
-  serviceSummary: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ProjectUpdateWithoutFeaturedImageInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
-  stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
-  images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
-  notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
-}
-
-export type ProjectUncheckedUpdateWithoutFeaturedImageInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
-  stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
-  images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
-  notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
-}
-
-export type ProjectUncheckedUpdateManyWithoutFeaturedImageInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
-  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2311,18 +3925,26 @@ export type ProjectCreateManyProjectLeadInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  clientId: string
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
+  clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2332,23 +3954,38 @@ export type ProjectUpdateWithoutProjectLeadInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
@@ -2358,23 +3995,38 @@ export type ProjectUncheckedUpdateWithoutProjectLeadInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -2384,18 +4036,26 @@ export type ProjectUncheckedUpdateManyWithoutProjectLeadInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clientId?: Prisma.StringFieldUpdateOperationsInput | string
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2405,18 +4065,26 @@ export type ProjectCreateManyClientInput = {
   code: string
   slug: string
   title: string
-  subtitle?: string | null
-  description?: string | null
-  industryId: string
-  startDate: Date | string
-  endDate?: Date | string | null
-  story: string
-  locationId: string
-  projectLeadId: string
-  budget: number
+  heroDescription?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  categoryId?: string | null
+  introLead?: string | null
+  introBody?: string | null
+  story?: string | null
+  clientContext?: string | null
+  detailMode?: $Enums.ProjectDetailMode
   status?: $Enums.ProjectStatus
-  featuredImageId: string
-  serviceSummary: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  projectLeadId?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: string
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  hiddenSections?: Prisma.ProjectCreatehiddenSectionsInput | string[]
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2426,23 +4094,38 @@ export type ProjectUpdateWithoutClientInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  industry?: Prisma.IndustryUpdateOneRequiredWithoutProjectsNestedInput
-  location?: Prisma.LocationUpdateOneRequiredWithoutProjectsNestedInput
-  projectLead?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectsNestedInput
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutProjectsNestedInput
+  category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
+  projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
+  industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUpdateManyWithoutProjectNestedInput
 }
@@ -2452,23 +4135,38 @@ export type ProjectUncheckedUpdateWithoutClientInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
+  locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
+  work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
+  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
   teamMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput
   stakeholders?: Prisma.ProjectStakeholderUncheckedUpdateManyWithoutProjectNestedInput
-  tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
+  metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
+  features?: Prisma.ProjectFeatureUncheckedUpdateManyWithoutProjectNestedInput
+  showcase?: Prisma.ProjectShowcaseBlockUncheckedUpdateManyWithoutProjectNestedInput
+  partners?: Prisma.ProjectPartnerUncheckedUpdateManyWithoutProjectNestedInput
   images?: Prisma.ProjectImageUncheckedUpdateManyWithoutProjectNestedInput
   notes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -2478,18 +4176,26 @@ export type ProjectUncheckedUpdateManyWithoutClientInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  story?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectLeadId?: Prisma.StringFieldUpdateOperationsInput | string
-  budget?: Prisma.FloatFieldUpdateOperationsInput | number
+  heroDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introLead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  introBody?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  story?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailMode?: Prisma.EnumProjectDetailModeFieldUpdateOperationsInput | $Enums.ProjectDetailMode
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
-  serviceSummary?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  budgetCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hiddenSections?: Prisma.ProjectUpdatehiddenSectionsInput | string[]
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2500,17 +4206,31 @@ export type ProjectUncheckedUpdateManyWithoutClientInput = {
  */
 
 export type ProjectCountOutputType = {
+  industries: number
+  locations: number
+  work: number
+  tags: number
   teamMembers: number
   stakeholders: number
-  tags: number
+  metrics: number
+  features: number
+  showcase: number
+  partners: number
   images: number
   notes: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  industries?: boolean | ProjectCountOutputTypeCountIndustriesArgs
+  locations?: boolean | ProjectCountOutputTypeCountLocationsArgs
+  work?: boolean | ProjectCountOutputTypeCountWorkArgs
+  tags?: boolean | ProjectCountOutputTypeCountTagsArgs
   teamMembers?: boolean | ProjectCountOutputTypeCountTeamMembersArgs
   stakeholders?: boolean | ProjectCountOutputTypeCountStakeholdersArgs
-  tags?: boolean | ProjectCountOutputTypeCountTagsArgs
+  metrics?: boolean | ProjectCountOutputTypeCountMetricsArgs
+  features?: boolean | ProjectCountOutputTypeCountFeaturesArgs
+  showcase?: boolean | ProjectCountOutputTypeCountShowcaseArgs
+  partners?: boolean | ProjectCountOutputTypeCountPartnersArgs
   images?: boolean | ProjectCountOutputTypeCountImagesArgs
   notes?: boolean | ProjectCountOutputTypeCountNotesArgs
 }
@@ -2523,6 +4243,34 @@ export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the ProjectCountOutputType
    */
   select?: Prisma.ProjectCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountIndustriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectIndustryWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountLocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectLocationWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountWorkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectWorkWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectTagWhereInput
 }
 
 /**
@@ -2542,8 +4290,29 @@ export type ProjectCountOutputTypeCountStakeholdersArgs<ExtArgs extends runtime.
 /**
  * ProjectCountOutputType without action
  */
-export type ProjectCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ProjectTagWhereInput
+export type ProjectCountOutputTypeCountMetricsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectMetricWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountFeaturesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectFeatureWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountShowcaseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectShowcaseBlockWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountPartnersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectPartnerWhereInput
 }
 
 /**
@@ -2566,29 +4335,42 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   code?: boolean
   slug?: boolean
   title?: boolean
-  subtitle?: boolean
-  description?: boolean
-  clientId?: boolean
-  industryId?: boolean
+  heroDescription?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  categoryId?: boolean
+  introLead?: boolean
+  introBody?: boolean
+  story?: boolean
+  clientContext?: boolean
+  detailMode?: boolean
+  status?: boolean
   startDate?: boolean
   endDate?: boolean
-  story?: boolean
-  locationId?: boolean
   projectLeadId?: boolean
   budget?: boolean
-  status?: boolean
-  featuredImageId?: boolean
-  serviceSummary?: boolean
+  budgetCurrency?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  hiddenSections?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
+  industries?: boolean | Prisma.Project$industriesArgs<ExtArgs>
+  locations?: boolean | Prisma.Project$locationsArgs<ExtArgs>
+  work?: boolean | Prisma.Project$workArgs<ExtArgs>
+  tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
   teamMembers?: boolean | Prisma.Project$teamMembersArgs<ExtArgs>
   stakeholders?: boolean | Prisma.Project$stakeholdersArgs<ExtArgs>
-  tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
+  metrics?: boolean | Prisma.Project$metricsArgs<ExtArgs>
+  features?: boolean | Prisma.Project$featuresArgs<ExtArgs>
+  showcase?: boolean | Prisma.Project$showcaseArgs<ExtArgs>
+  partners?: boolean | Prisma.Project$partnersArgs<ExtArgs>
   images?: boolean | Prisma.Project$imagesArgs<ExtArgs>
   notes?: boolean | Prisma.Project$notesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -2599,26 +4381,32 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   code?: boolean
   slug?: boolean
   title?: boolean
-  subtitle?: boolean
-  description?: boolean
-  clientId?: boolean
-  industryId?: boolean
+  heroDescription?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  categoryId?: boolean
+  introLead?: boolean
+  introBody?: boolean
+  story?: boolean
+  clientContext?: boolean
+  detailMode?: boolean
+  status?: boolean
   startDate?: boolean
   endDate?: boolean
-  story?: boolean
-  locationId?: boolean
   projectLeadId?: boolean
   budget?: boolean
-  status?: boolean
-  featuredImageId?: boolean
-  serviceSummary?: boolean
+  budgetCurrency?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  hiddenSections?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2626,26 +4414,32 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   code?: boolean
   slug?: boolean
   title?: boolean
-  subtitle?: boolean
-  description?: boolean
-  clientId?: boolean
-  industryId?: boolean
+  heroDescription?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  categoryId?: boolean
+  introLead?: boolean
+  introBody?: boolean
+  story?: boolean
+  clientContext?: boolean
+  detailMode?: boolean
+  status?: boolean
   startDate?: boolean
   endDate?: boolean
-  story?: boolean
-  locationId?: boolean
   projectLeadId?: boolean
   budget?: boolean
-  status?: boolean
-  featuredImageId?: boolean
-  serviceSummary?: boolean
+  budgetCurrency?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  hiddenSections?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectScalar = {
@@ -2653,63 +4447,77 @@ export type ProjectSelectScalar = {
   code?: boolean
   slug?: boolean
   title?: boolean
-  subtitle?: boolean
-  description?: boolean
-  clientId?: boolean
-  industryId?: boolean
+  heroDescription?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  categoryId?: boolean
+  introLead?: boolean
+  introBody?: boolean
+  story?: boolean
+  clientContext?: boolean
+  detailMode?: boolean
+  status?: boolean
   startDate?: boolean
   endDate?: boolean
-  story?: boolean
-  locationId?: boolean
   projectLeadId?: boolean
   budget?: boolean
-  status?: boolean
-  featuredImageId?: boolean
-  serviceSummary?: boolean
+  budgetCurrency?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  hiddenSections?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "slug" | "title" | "subtitle" | "description" | "clientId" | "industryId" | "startDate" | "endDate" | "story" | "locationId" | "projectLeadId" | "budget" | "status" | "featuredImageId" | "serviceSummary" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "slug" | "title" | "heroDescription" | "heroImageUrl" | "heroImageAlt" | "categoryId" | "introLead" | "introBody" | "story" | "clientContext" | "detailMode" | "status" | "startDate" | "endDate" | "projectLeadId" | "budget" | "budgetCurrency" | "publishStatus" | "publishedAt" | "hiddenSections" | "seoTitle" | "seoDescription" | "clientId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
+  industries?: boolean | Prisma.Project$industriesArgs<ExtArgs>
+  locations?: boolean | Prisma.Project$locationsArgs<ExtArgs>
+  work?: boolean | Prisma.Project$workArgs<ExtArgs>
+  tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
   teamMembers?: boolean | Prisma.Project$teamMembersArgs<ExtArgs>
   stakeholders?: boolean | Prisma.Project$stakeholdersArgs<ExtArgs>
-  tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
+  metrics?: boolean | Prisma.Project$metricsArgs<ExtArgs>
+  features?: boolean | Prisma.Project$featuresArgs<ExtArgs>
+  showcase?: boolean | Prisma.Project$showcaseArgs<ExtArgs>
+  partners?: boolean | Prisma.Project$partnersArgs<ExtArgs>
   images?: boolean | Prisma.Project$imagesArgs<ExtArgs>
   notes?: boolean | Prisma.Project$notesArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
 }
 export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
-  industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  projectLead?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
+  projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
 }
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
   objects: {
     client: Prisma.$ClientPayload<ExtArgs>
-    industry: Prisma.$IndustryPayload<ExtArgs>
-    location: Prisma.$LocationPayload<ExtArgs>
-    projectLead: Prisma.$TeamMemberPayload<ExtArgs>
-    featuredImage: Prisma.$MediaPayload<ExtArgs>
+    category: Prisma.$WorkCategoryPayload<ExtArgs> | null
+    projectLead: Prisma.$TeamMemberPayload<ExtArgs> | null
+    industries: Prisma.$ProjectIndustryPayload<ExtArgs>[]
+    locations: Prisma.$ProjectLocationPayload<ExtArgs>[]
+    work: Prisma.$ProjectWorkPayload<ExtArgs>[]
+    tags: Prisma.$ProjectTagPayload<ExtArgs>[]
     teamMembers: Prisma.$ProjectTeamMemberPayload<ExtArgs>[]
     stakeholders: Prisma.$ProjectStakeholderPayload<ExtArgs>[]
-    tags: Prisma.$ProjectTagPayload<ExtArgs>[]
+    metrics: Prisma.$ProjectMetricPayload<ExtArgs>[]
+    features: Prisma.$ProjectFeaturePayload<ExtArgs>[]
+    showcase: Prisma.$ProjectShowcaseBlockPayload<ExtArgs>[]
+    partners: Prisma.$ProjectPartnerPayload<ExtArgs>[]
     images: Prisma.$ProjectImagePayload<ExtArgs>[]
     notes: Prisma.$ProjectNotePayload<ExtArgs>[]
   }
@@ -2718,19 +4526,27 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     code: string
     slug: string
     title: string
-    subtitle: string | null
-    description: string | null
-    clientId: string
-    industryId: string
-    startDate: Date
-    endDate: Date | null
-    story: string
-    locationId: string
-    projectLeadId: string
-    budget: number
+    heroDescription: string | null
+    heroImageUrl: string | null
+    heroImageAlt: string | null
+    categoryId: string | null
+    introLead: string | null
+    introBody: string | null
+    story: string | null
+    clientContext: string | null
+    detailMode: $Enums.ProjectDetailMode
     status: $Enums.ProjectStatus
-    featuredImageId: string
-    serviceSummary: string
+    startDate: Date | null
+    endDate: Date | null
+    projectLeadId: string | null
+    budget: runtime.Decimal | null
+    budgetCurrency: string
+    publishStatus: $Enums.PublishStatus
+    publishedAt: Date | null
+    hiddenSections: string[]
+    seoTitle: string | null
+    seoDescription: string | null
+    clientId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -3128,13 +4944,18 @@ readonly fields: ProjectFieldRefs;
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  industry<T extends Prisma.IndustryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IndustryDefaultArgs<ExtArgs>>): Prisma.Prisma__IndustryClient<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  projectLead<T extends Prisma.TeamMemberDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamMemberDefaultArgs<ExtArgs>>): Prisma.Prisma__TeamMemberClient<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  featuredImage<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  category<T extends Prisma.Project$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$categoryArgs<ExtArgs>>): Prisma.Prisma__WorkCategoryClient<runtime.Types.Result.GetResult<Prisma.$WorkCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  projectLead<T extends Prisma.Project$projectLeadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$projectLeadArgs<ExtArgs>>): Prisma.Prisma__TeamMemberClient<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  industries<T extends Prisma.Project$industriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$industriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectIndustryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  locations<T extends Prisma.Project$locationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$locationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  work<T extends Prisma.Project$workArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$workArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectWorkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tags<T extends Prisma.Project$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teamMembers<T extends Prisma.Project$teamMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$teamMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stakeholders<T extends Prisma.Project$stakeholdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$stakeholdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectStakeholderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  tags<T extends Prisma.Project$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  metrics<T extends Prisma.Project$metricsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$metricsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectMetricPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  features<T extends Prisma.Project$featuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$featuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectFeaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  showcase<T extends Prisma.Project$showcaseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$showcaseArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectShowcaseBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  partners<T extends Prisma.Project$partnersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$partnersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPartnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.Project$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.Project$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -3170,19 +4991,27 @@ export interface ProjectFieldRefs {
   readonly code: Prisma.FieldRef<"Project", 'String'>
   readonly slug: Prisma.FieldRef<"Project", 'String'>
   readonly title: Prisma.FieldRef<"Project", 'String'>
-  readonly subtitle: Prisma.FieldRef<"Project", 'String'>
-  readonly description: Prisma.FieldRef<"Project", 'String'>
-  readonly clientId: Prisma.FieldRef<"Project", 'String'>
-  readonly industryId: Prisma.FieldRef<"Project", 'String'>
+  readonly heroDescription: Prisma.FieldRef<"Project", 'String'>
+  readonly heroImageUrl: Prisma.FieldRef<"Project", 'String'>
+  readonly heroImageAlt: Prisma.FieldRef<"Project", 'String'>
+  readonly categoryId: Prisma.FieldRef<"Project", 'String'>
+  readonly introLead: Prisma.FieldRef<"Project", 'String'>
+  readonly introBody: Prisma.FieldRef<"Project", 'String'>
+  readonly story: Prisma.FieldRef<"Project", 'String'>
+  readonly clientContext: Prisma.FieldRef<"Project", 'String'>
+  readonly detailMode: Prisma.FieldRef<"Project", 'ProjectDetailMode'>
+  readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
   readonly startDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Project", 'DateTime'>
-  readonly story: Prisma.FieldRef<"Project", 'String'>
-  readonly locationId: Prisma.FieldRef<"Project", 'String'>
   readonly projectLeadId: Prisma.FieldRef<"Project", 'String'>
-  readonly budget: Prisma.FieldRef<"Project", 'Float'>
-  readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
-  readonly featuredImageId: Prisma.FieldRef<"Project", 'String'>
-  readonly serviceSummary: Prisma.FieldRef<"Project", 'String'>
+  readonly budget: Prisma.FieldRef<"Project", 'Decimal'>
+  readonly budgetCurrency: Prisma.FieldRef<"Project", 'String'>
+  readonly publishStatus: Prisma.FieldRef<"Project", 'PublishStatus'>
+  readonly publishedAt: Prisma.FieldRef<"Project", 'DateTime'>
+  readonly hiddenSections: Prisma.FieldRef<"Project", 'String[]'>
+  readonly seoTitle: Prisma.FieldRef<"Project", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"Project", 'String'>
+  readonly clientId: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }
@@ -3586,6 +5415,140 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Project.category
+ */
+export type Project$categoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkCategory
+   */
+  select?: Prisma.WorkCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkCategory
+   */
+  omit?: Prisma.WorkCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkCategoryInclude<ExtArgs> | null
+  where?: Prisma.WorkCategoryWhereInput
+}
+
+/**
+ * Project.projectLead
+ */
+export type Project$projectLeadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamMember
+   */
+  select?: Prisma.TeamMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamMember
+   */
+  omit?: Prisma.TeamMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamMemberInclude<ExtArgs> | null
+  where?: Prisma.TeamMemberWhereInput
+}
+
+/**
+ * Project.industries
+ */
+export type Project$industriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectIndustry
+   */
+  select?: Prisma.ProjectIndustrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectIndustry
+   */
+  omit?: Prisma.ProjectIndustryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectIndustryInclude<ExtArgs> | null
+  where?: Prisma.ProjectIndustryWhereInput
+  orderBy?: Prisma.ProjectIndustryOrderByWithRelationInput | Prisma.ProjectIndustryOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectIndustryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectIndustryScalarFieldEnum | Prisma.ProjectIndustryScalarFieldEnum[]
+}
+
+/**
+ * Project.locations
+ */
+export type Project$locationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectLocation
+   */
+  select?: Prisma.ProjectLocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectLocation
+   */
+  omit?: Prisma.ProjectLocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectLocationInclude<ExtArgs> | null
+  where?: Prisma.ProjectLocationWhereInput
+  orderBy?: Prisma.ProjectLocationOrderByWithRelationInput | Prisma.ProjectLocationOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectLocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectLocationScalarFieldEnum | Prisma.ProjectLocationScalarFieldEnum[]
+}
+
+/**
+ * Project.work
+ */
+export type Project$workArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectWork
+   */
+  select?: Prisma.ProjectWorkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectWork
+   */
+  omit?: Prisma.ProjectWorkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectWorkInclude<ExtArgs> | null
+  where?: Prisma.ProjectWorkWhereInput
+  orderBy?: Prisma.ProjectWorkOrderByWithRelationInput | Prisma.ProjectWorkOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectWorkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectWorkScalarFieldEnum | Prisma.ProjectWorkScalarFieldEnum[]
+}
+
+/**
+ * Project.tags
+ */
+export type Project$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectTag
+   */
+  select?: Prisma.ProjectTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectTag
+   */
+  omit?: Prisma.ProjectTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectTagInclude<ExtArgs> | null
+  where?: Prisma.ProjectTagWhereInput
+  orderBy?: Prisma.ProjectTagOrderByWithRelationInput | Prisma.ProjectTagOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectTagScalarFieldEnum | Prisma.ProjectTagScalarFieldEnum[]
+}
+
+/**
  * Project.teamMembers
  */
 export type Project$teamMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3634,27 +5597,99 @@ export type Project$stakeholdersArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Project.tags
+ * Project.metrics
  */
-export type Project$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Project$metricsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ProjectTag
+   * Select specific fields to fetch from the ProjectMetric
    */
-  select?: Prisma.ProjectTagSelect<ExtArgs> | null
+  select?: Prisma.ProjectMetricSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ProjectTag
+   * Omit specific fields from the ProjectMetric
    */
-  omit?: Prisma.ProjectTagOmit<ExtArgs> | null
+  omit?: Prisma.ProjectMetricOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ProjectTagInclude<ExtArgs> | null
-  where?: Prisma.ProjectTagWhereInput
-  orderBy?: Prisma.ProjectTagOrderByWithRelationInput | Prisma.ProjectTagOrderByWithRelationInput[]
-  cursor?: Prisma.ProjectTagWhereUniqueInput
+  include?: Prisma.ProjectMetricInclude<ExtArgs> | null
+  where?: Prisma.ProjectMetricWhereInput
+  orderBy?: Prisma.ProjectMetricOrderByWithRelationInput | Prisma.ProjectMetricOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectMetricWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ProjectTagScalarFieldEnum | Prisma.ProjectTagScalarFieldEnum[]
+  distinct?: Prisma.ProjectMetricScalarFieldEnum | Prisma.ProjectMetricScalarFieldEnum[]
+}
+
+/**
+ * Project.features
+ */
+export type Project$featuresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectFeature
+   */
+  select?: Prisma.ProjectFeatureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectFeature
+   */
+  omit?: Prisma.ProjectFeatureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectFeatureInclude<ExtArgs> | null
+  where?: Prisma.ProjectFeatureWhereInput
+  orderBy?: Prisma.ProjectFeatureOrderByWithRelationInput | Prisma.ProjectFeatureOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectFeatureWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectFeatureScalarFieldEnum | Prisma.ProjectFeatureScalarFieldEnum[]
+}
+
+/**
+ * Project.showcase
+ */
+export type Project$showcaseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectShowcaseBlock
+   */
+  select?: Prisma.ProjectShowcaseBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectShowcaseBlock
+   */
+  omit?: Prisma.ProjectShowcaseBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectShowcaseBlockInclude<ExtArgs> | null
+  where?: Prisma.ProjectShowcaseBlockWhereInput
+  orderBy?: Prisma.ProjectShowcaseBlockOrderByWithRelationInput | Prisma.ProjectShowcaseBlockOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectShowcaseBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectShowcaseBlockScalarFieldEnum | Prisma.ProjectShowcaseBlockScalarFieldEnum[]
+}
+
+/**
+ * Project.partners
+ */
+export type Project$partnersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectPartner
+   */
+  select?: Prisma.ProjectPartnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectPartner
+   */
+  omit?: Prisma.ProjectPartnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectPartnerInclude<ExtArgs> | null
+  where?: Prisma.ProjectPartnerWhereInput
+  orderBy?: Prisma.ProjectPartnerOrderByWithRelationInput | Prisma.ProjectPartnerOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectPartnerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectPartnerScalarFieldEnum | Prisma.ProjectPartnerScalarFieldEnum[]
 }
 
 /**

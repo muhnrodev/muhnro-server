@@ -52,6 +52,17 @@ export class CreateProjectDto {
   serviceSummary: string;
 }
 
+export class ProjectCreateDto {
+  @IsString()
+  title: string;
+
+  @IsString()
+  clientId: string;
+
+  @IsString()
+  code: string;
+}
+
 export class UpdateProjectDto extends CreateProjectDto {
   @IsString()
   id: string;

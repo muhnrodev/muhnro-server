@@ -23,22 +23,6 @@ export class ClientService {
           contacts: true,
           address: true,
           industry: true,
-          logo: {
-            select: {
-              id: true,
-              filename: true,
-              originalName: true,
-              url: true,
-              mimeType: true,
-              extension: true,
-              size: true,
-              duration: true,
-              width: true,
-              height: true,
-              altText: true,
-              caption: true,
-            },
-          },
         },
       });
       return clients;
@@ -56,22 +40,6 @@ export class ClientService {
           contacts: true,
           address: true,
           industry: true,
-          logo: {
-            select: {
-              id: true,
-              filename: true,
-              originalName: true,
-              url: true,
-              mimeType: true,
-              extension: true,
-              size: true,
-              duration: true,
-              width: true,
-              height: true,
-              altText: true,
-              caption: true,
-            },
-          },
         },
       });
 
@@ -96,7 +64,7 @@ export class ClientService {
           industryId: data.industryId,
           email: data.email,
           phone: data.phone,
-          logoId: data.logoId,
+          logo: data.logo || '',
         },
       });
 
@@ -144,7 +112,7 @@ export class ClientService {
           name: data.name,
           description: data.description,
           industryId: data.industryId,
-          logoId: data.logoId,
+          logo: data.logo,
           email: data.email,
           phone: data.phone,
         },

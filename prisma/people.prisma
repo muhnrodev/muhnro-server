@@ -40,7 +40,8 @@ model Client {
     industryId              String
     addressId               String?
     notes                   String?
-    logoId                  String?
+    website                 String?
+    logo                    String?
     stakeholderId           String?
     email                   String?
     phone                   String?
@@ -50,7 +51,6 @@ model Client {
     updatedAt               DateTime        @updatedAt
     deletedAt               DateTime?
 
-    logo                    Media?          @relation(fields: [logoId], references: [id])
     stakeholder             Stakeholder?    @relation(fields: [stakeholderId], references: [stakeholderId])
     address                 ClientAddress?  @relation(fields: [addressId], references: [id], onDelete: Cascade)
     industry                Industry        @relation(fields: [industryId], references: [industryId])

@@ -60,6 +60,40 @@ enum ContentStatus {
     ARCHIVED
 }
 
+enum PublishStatus {
+  DRAFT
+  IN_REVIEW 
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProjectDetailMode {
+  SERVICES
+  FEATURES
+}
+
+enum MetricStatus {
+  PENDING
+  VERIFIED
+}
+
+enum ShowcaseLayout {
+  PORTRAIT 
+  LANDSCAPE
+}
+
+enum TextPosition {
+  LEFT
+  RIGHT
+  TOP
+  BOTTOM
+}
+
+enum ProjectImageSlot {
+  OVERVIEW
+  GALLERY
+}
+
 enum ProjectStatus {
     ACTIVE
     INACTIVE

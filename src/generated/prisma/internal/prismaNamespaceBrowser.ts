@@ -77,6 +77,8 @@ export const ModelName = {
   UserCredential: 'UserCredential',
   CaseStudy: 'CaseStudy',
   Service: 'Service',
+  WorkCategory: 'WorkCategory',
+  Work: 'Work',
   Website: 'Website',
   Webpage: 'Webpage',
   PageComponent: 'PageComponent',
@@ -105,9 +107,16 @@ export const ModelName = {
   ReportAuthor: 'ReportAuthor',
   Stakeholder: 'Stakeholder',
   Project: 'Project',
+  ProjectIndustry: 'ProjectIndustry',
+  ProjectLocation: 'ProjectLocation',
+  ProjectWork: 'ProjectWork',
+  ProjectTag: 'ProjectTag',
   ProjectStakeholder: 'ProjectStakeholder',
   ProjectTeamMember: 'ProjectTeamMember',
-  ProjectTag: 'ProjectTag',
+  ProjectMetric: 'ProjectMetric',
+  ProjectFeature: 'ProjectFeature',
+  ProjectShowcaseBlock: 'ProjectShowcaseBlock',
+  ProjectPartner: 'ProjectPartner',
   ProjectImage: 'ProjectImage',
   ProjectNote: 'ProjectNote',
   Report: 'Report',
@@ -491,6 +500,35 @@ export const ServiceScalarFieldEnum = {
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
 
 
+export const WorkCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkCategoryScalarFieldEnum = (typeof WorkCategoryScalarFieldEnum)[keyof typeof WorkCategoryScalarFieldEnum]
+
+
+export const WorkScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  categoryId: 'categoryId',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkScalarFieldEnum = (typeof WorkScalarFieldEnum)[keyof typeof WorkScalarFieldEnum]
+
+
 export const WebsiteScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -797,7 +835,8 @@ export const ClientScalarFieldEnum = {
   industryId: 'industryId',
   addressId: 'addressId',
   notes: 'notes',
-  logoId: 'logoId',
+  website: 'website',
+  logo: 'logo',
   stakeholderId: 'stakeholderId',
   email: 'email',
   phone: 'phone',
@@ -908,19 +947,27 @@ export const ProjectScalarFieldEnum = {
   code: 'code',
   slug: 'slug',
   title: 'title',
-  subtitle: 'subtitle',
-  description: 'description',
-  clientId: 'clientId',
-  industryId: 'industryId',
+  heroDescription: 'heroDescription',
+  heroImageUrl: 'heroImageUrl',
+  heroImageAlt: 'heroImageAlt',
+  categoryId: 'categoryId',
+  introLead: 'introLead',
+  introBody: 'introBody',
+  story: 'story',
+  clientContext: 'clientContext',
+  detailMode: 'detailMode',
+  status: 'status',
   startDate: 'startDate',
   endDate: 'endDate',
-  story: 'story',
-  locationId: 'locationId',
   projectLeadId: 'projectLeadId',
   budget: 'budget',
-  status: 'status',
-  featuredImageId: 'featuredImageId',
-  serviceSummary: 'serviceSummary',
+  budgetCurrency: 'budgetCurrency',
+  publishStatus: 'publishStatus',
+  publishedAt: 'publishedAt',
+  hiddenSections: 'hiddenSections',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  clientId: 'clientId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -928,10 +975,47 @@ export const ProjectScalarFieldEnum = {
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
+export const ProjectIndustryScalarFieldEnum = {
+  projectId: 'projectId',
+  industryId: 'industryId',
+  order: 'order'
+} as const
+
+export type ProjectIndustryScalarFieldEnum = (typeof ProjectIndustryScalarFieldEnum)[keyof typeof ProjectIndustryScalarFieldEnum]
+
+
+export const ProjectLocationScalarFieldEnum = {
+  projectId: 'projectId',
+  locationId: 'locationId',
+  order: 'order'
+} as const
+
+export type ProjectLocationScalarFieldEnum = (typeof ProjectLocationScalarFieldEnum)[keyof typeof ProjectLocationScalarFieldEnum]
+
+
+export const ProjectWorkScalarFieldEnum = {
+  projectId: 'projectId',
+  workId: 'workId',
+  order: 'order'
+} as const
+
+export type ProjectWorkScalarFieldEnum = (typeof ProjectWorkScalarFieldEnum)[keyof typeof ProjectWorkScalarFieldEnum]
+
+
+export const ProjectTagScalarFieldEnum = {
+  projectId: 'projectId',
+  tagId: 'tagId'
+} as const
+
+export type ProjectTagScalarFieldEnum = (typeof ProjectTagScalarFieldEnum)[keyof typeof ProjectTagScalarFieldEnum]
+
+
 export const ProjectStakeholderScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
   stakeholderId: 'stakeholderId',
+  roleTitle: 'roleTitle',
+  order: 'order',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -955,19 +1039,71 @@ export const ProjectTeamMemberScalarFieldEnum = {
 export type ProjectTeamMemberScalarFieldEnum = (typeof ProjectTeamMemberScalarFieldEnum)[keyof typeof ProjectTeamMemberScalarFieldEnum]
 
 
-export const ProjectTagScalarFieldEnum = {
+export const ProjectMetricScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tagId: 'tagId'
+  label: 'label',
+  value: 'value',
+  description: 'description',
+  reportingPeriod: 'reportingPeriod',
+  baseline: 'baseline',
+  status: 'status',
+  order: 'order'
 } as const
 
-export type ProjectTagScalarFieldEnum = (typeof ProjectTagScalarFieldEnum)[keyof typeof ProjectTagScalarFieldEnum]
+export type ProjectMetricScalarFieldEnum = (typeof ProjectMetricScalarFieldEnum)[keyof typeof ProjectMetricScalarFieldEnum]
+
+
+export const ProjectFeatureScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  title: 'title',
+  description: 'description',
+  image: 'image',
+  imageAlt: 'imageAlt',
+  order: 'order'
+} as const
+
+export type ProjectFeatureScalarFieldEnum = (typeof ProjectFeatureScalarFieldEnum)[keyof typeof ProjectFeatureScalarFieldEnum]
+
+
+export const ProjectShowcaseBlockScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  heading: 'heading',
+  body: 'body',
+  image: 'image',
+  imageAlt: 'imageAlt',
+  layout: 'layout',
+  textPosition: 'textPosition',
+  order: 'order'
+} as const
+
+export type ProjectShowcaseBlockScalarFieldEnum = (typeof ProjectShowcaseBlockScalarFieldEnum)[keyof typeof ProjectShowcaseBlockScalarFieldEnum]
+
+
+export const ProjectPartnerScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  logo: 'logo',
+  logoAlt: 'logoAlt',
+  url: 'url',
+  published: 'published',
+  order: 'order'
+} as const
+
+export type ProjectPartnerScalarFieldEnum = (typeof ProjectPartnerScalarFieldEnum)[keyof typeof ProjectPartnerScalarFieldEnum]
 
 
 export const ProjectImageScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  mediaId: 'mediaId'
+  mediaId: 'mediaId',
+  slot: 'slot',
+  altText: 'altText',
+  caption: 'caption',
+  order: 'order'
 } as const
 
 export type ProjectImageScalarFieldEnum = (typeof ProjectImageScalarFieldEnum)[keyof typeof ProjectImageScalarFieldEnum]

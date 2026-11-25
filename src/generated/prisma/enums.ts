@@ -80,6 +80,58 @@ export const ContentStatus = {
 export type ContentStatus = (typeof ContentStatus)[keyof typeof ContentStatus]
 
 
+export const PublishStatus = {
+  DRAFT: 'DRAFT',
+  IN_REVIEW: 'IN_REVIEW',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type PublishStatus = (typeof PublishStatus)[keyof typeof PublishStatus]
+
+
+export const ProjectDetailMode = {
+  SERVICES: 'SERVICES',
+  FEATURES: 'FEATURES'
+} as const
+
+export type ProjectDetailMode = (typeof ProjectDetailMode)[keyof typeof ProjectDetailMode]
+
+
+export const MetricStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED'
+} as const
+
+export type MetricStatus = (typeof MetricStatus)[keyof typeof MetricStatus]
+
+
+export const ShowcaseLayout = {
+  PORTRAIT: 'PORTRAIT',
+  LANDSCAPE: 'LANDSCAPE'
+} as const
+
+export type ShowcaseLayout = (typeof ShowcaseLayout)[keyof typeof ShowcaseLayout]
+
+
+export const TextPosition = {
+  LEFT: 'LEFT',
+  RIGHT: 'RIGHT',
+  TOP: 'TOP',
+  BOTTOM: 'BOTTOM'
+} as const
+
+export type TextPosition = (typeof TextPosition)[keyof typeof TextPosition]
+
+
+export const ProjectImageSlot = {
+  OVERVIEW: 'OVERVIEW',
+  GALLERY: 'GALLERY'
+} as const
+
+export type ProjectImageSlot = (typeof ProjectImageSlot)[keyof typeof ProjectImageSlot]
+
+
 export const ProjectStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
