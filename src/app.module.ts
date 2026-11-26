@@ -8,7 +8,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { GeneratorModule } from './common/generator/generator.module.js';
 import { UserModule } from './modules/user/user.module.js';
 import { NotificationModule } from './modules/notification/notification.module.js';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, RouterModule } from '@nestjs/core';
 import { RolesGuard } from './modules/auth/guards/roles.guard.js';
 import { WebsiteModule } from './modules/website/website.module.js';
 import { ComponentModule } from './modules/component/component.module.js';
@@ -20,6 +20,7 @@ import { AdminModule } from './modules/admin/admin.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { MediaModule } from './modules/media/media.module';
 import { AwsModule } from './infrastructure/aws.module.js';
+import { WorkModule } from './modules/admin/work/work.module.js';
 
 @Module({
   imports: [
@@ -52,6 +53,14 @@ import { AwsModule } from './infrastructure/aws.module.js';
     AdminModule,
     ContentModule,
     MediaModule,
+
+    RouterModule.register([
+      {
+        path: 'admin',
+        module: AdminModule,
+        children: [WorkModule],
+      },
+    ]),
   ],
   controllers: [AppController],
   providers: [
