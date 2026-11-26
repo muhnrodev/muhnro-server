@@ -126,7 +126,9 @@ model ProjectMetric {
   id              String       @id @default(dbgenerated("gen_random_uuid()"))
   projectId       String
   label           String 
-  value           String?
+  prefix           String?
+  value           Float?
+  suffix           String?
   description     String?      @db.Text
   reportingPeriod String?
   baseline        String?

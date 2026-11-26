@@ -27,10 +27,12 @@ export type AggregateProjectMetric = {
 }
 
 export type ProjectMetricAvgAggregateOutputType = {
+  value: number | null
   order: number | null
 }
 
 export type ProjectMetricSumAggregateOutputType = {
+  value: number | null
   order: number | null
 }
 
@@ -38,7 +40,9 @@ export type ProjectMetricMinAggregateOutputType = {
   id: string | null
   projectId: string | null
   label: string | null
-  value: string | null
+  prefix: string | null
+  value: number | null
+  suffix: string | null
   description: string | null
   reportingPeriod: string | null
   baseline: string | null
@@ -50,7 +54,9 @@ export type ProjectMetricMaxAggregateOutputType = {
   id: string | null
   projectId: string | null
   label: string | null
-  value: string | null
+  prefix: string | null
+  value: number | null
+  suffix: string | null
   description: string | null
   reportingPeriod: string | null
   baseline: string | null
@@ -62,7 +68,9 @@ export type ProjectMetricCountAggregateOutputType = {
   id: number
   projectId: number
   label: number
+  prefix: number
   value: number
+  suffix: number
   description: number
   reportingPeriod: number
   baseline: number
@@ -73,10 +81,12 @@ export type ProjectMetricCountAggregateOutputType = {
 
 
 export type ProjectMetricAvgAggregateInputType = {
+  value?: true
   order?: true
 }
 
 export type ProjectMetricSumAggregateInputType = {
+  value?: true
   order?: true
 }
 
@@ -84,7 +94,9 @@ export type ProjectMetricMinAggregateInputType = {
   id?: true
   projectId?: true
   label?: true
+  prefix?: true
   value?: true
+  suffix?: true
   description?: true
   reportingPeriod?: true
   baseline?: true
@@ -96,7 +108,9 @@ export type ProjectMetricMaxAggregateInputType = {
   id?: true
   projectId?: true
   label?: true
+  prefix?: true
   value?: true
+  suffix?: true
   description?: true
   reportingPeriod?: true
   baseline?: true
@@ -108,7 +122,9 @@ export type ProjectMetricCountAggregateInputType = {
   id?: true
   projectId?: true
   label?: true
+  prefix?: true
   value?: true
+  suffix?: true
   description?: true
   reportingPeriod?: true
   baseline?: true
@@ -207,7 +223,9 @@ export type ProjectMetricGroupByOutputType = {
   id: string
   projectId: string
   label: string
-  value: string | null
+  prefix: string | null
+  value: number | null
+  suffix: string | null
   description: string | null
   reportingPeriod: string | null
   baseline: string | null
@@ -242,7 +260,9 @@ export type ProjectMetricWhereInput = {
   id?: Prisma.StringFilter<"ProjectMetric"> | string
   projectId?: Prisma.StringFilter<"ProjectMetric"> | string
   label?: Prisma.StringFilter<"ProjectMetric"> | string
-  value?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  prefix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  value?: Prisma.FloatNullableFilter<"ProjectMetric"> | number | null
+  suffix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   description?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   reportingPeriod?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   baseline?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
@@ -255,7 +275,9 @@ export type ProjectMetricOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  prefix?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
+  suffix?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   reportingPeriod?: Prisma.SortOrderInput | Prisma.SortOrder
   baseline?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -271,7 +293,9 @@ export type ProjectMetricWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProjectMetricWhereInput | Prisma.ProjectMetricWhereInput[]
   projectId?: Prisma.StringFilter<"ProjectMetric"> | string
   label?: Prisma.StringFilter<"ProjectMetric"> | string
-  value?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  prefix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  value?: Prisma.FloatNullableFilter<"ProjectMetric"> | number | null
+  suffix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   description?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   reportingPeriod?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   baseline?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
@@ -284,7 +308,9 @@ export type ProjectMetricOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  prefix?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
+  suffix?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   reportingPeriod?: Prisma.SortOrderInput | Prisma.SortOrder
   baseline?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,7 +330,9 @@ export type ProjectMetricScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ProjectMetric"> | string
   projectId?: Prisma.StringWithAggregatesFilter<"ProjectMetric"> | string
   label?: Prisma.StringWithAggregatesFilter<"ProjectMetric"> | string
-  value?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
+  prefix?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
+  value?: Prisma.FloatNullableWithAggregatesFilter<"ProjectMetric"> | number | null
+  suffix?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
   reportingPeriod?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
   baseline?: Prisma.StringNullableWithAggregatesFilter<"ProjectMetric"> | string | null
@@ -315,7 +343,9 @@ export type ProjectMetricScalarWhereWithAggregatesInput = {
 export type ProjectMetricCreateInput = {
   id?: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -328,7 +358,9 @@ export type ProjectMetricUncheckedCreateInput = {
   id?: string
   projectId: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -339,7 +371,9 @@ export type ProjectMetricUncheckedCreateInput = {
 export type ProjectMetricUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,7 +386,9 @@ export type ProjectMetricUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -364,7 +400,9 @@ export type ProjectMetricCreateManyInput = {
   id?: string
   projectId: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -375,7 +413,9 @@ export type ProjectMetricCreateManyInput = {
 export type ProjectMetricUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -387,7 +427,9 @@ export type ProjectMetricUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -409,7 +451,9 @@ export type ProjectMetricCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  prefix?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  suffix?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reportingPeriod?: Prisma.SortOrder
   baseline?: Prisma.SortOrder
@@ -418,6 +462,7 @@ export type ProjectMetricCountOrderByAggregateInput = {
 }
 
 export type ProjectMetricAvgOrderByAggregateInput = {
+  value?: Prisma.SortOrder
   order?: Prisma.SortOrder
 }
 
@@ -425,7 +470,9 @@ export type ProjectMetricMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  prefix?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  suffix?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reportingPeriod?: Prisma.SortOrder
   baseline?: Prisma.SortOrder
@@ -437,7 +484,9 @@ export type ProjectMetricMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  prefix?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  suffix?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reportingPeriod?: Prisma.SortOrder
   baseline?: Prisma.SortOrder
@@ -446,6 +495,7 @@ export type ProjectMetricMinOrderByAggregateInput = {
 }
 
 export type ProjectMetricSumOrderByAggregateInput = {
+  value?: Prisma.SortOrder
   order?: Prisma.SortOrder
 }
 
@@ -498,7 +548,9 @@ export type EnumMetricStatusFieldUpdateOperationsInput = {
 export type ProjectMetricCreateWithoutProjectInput = {
   id?: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -509,7 +561,9 @@ export type ProjectMetricCreateWithoutProjectInput = {
 export type ProjectMetricUncheckedCreateWithoutProjectInput = {
   id?: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -550,7 +604,9 @@ export type ProjectMetricScalarWhereInput = {
   id?: Prisma.StringFilter<"ProjectMetric"> | string
   projectId?: Prisma.StringFilter<"ProjectMetric"> | string
   label?: Prisma.StringFilter<"ProjectMetric"> | string
-  value?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  prefix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
+  value?: Prisma.FloatNullableFilter<"ProjectMetric"> | number | null
+  suffix?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   description?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   reportingPeriod?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
   baseline?: Prisma.StringNullableFilter<"ProjectMetric"> | string | null
@@ -561,7 +617,9 @@ export type ProjectMetricScalarWhereInput = {
 export type ProjectMetricCreateManyProjectInput = {
   id?: string
   label: string
-  value?: string | null
+  prefix?: string | null
+  value?: number | null
+  suffix?: string | null
   description?: string | null
   reportingPeriod?: string | null
   baseline?: string | null
@@ -572,7 +630,9 @@ export type ProjectMetricCreateManyProjectInput = {
 export type ProjectMetricUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -583,7 +643,9 @@ export type ProjectMetricUpdateWithoutProjectInput = {
 export type ProjectMetricUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -594,7 +656,9 @@ export type ProjectMetricUncheckedUpdateWithoutProjectInput = {
 export type ProjectMetricUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
-  value?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  suffix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportingPeriod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   baseline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -608,7 +672,9 @@ export type ProjectMetricSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   projectId?: boolean
   label?: boolean
+  prefix?: boolean
   value?: boolean
+  suffix?: boolean
   description?: boolean
   reportingPeriod?: boolean
   baseline?: boolean
@@ -621,7 +687,9 @@ export type ProjectMetricSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   projectId?: boolean
   label?: boolean
+  prefix?: boolean
   value?: boolean
+  suffix?: boolean
   description?: boolean
   reportingPeriod?: boolean
   baseline?: boolean
@@ -634,7 +702,9 @@ export type ProjectMetricSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   projectId?: boolean
   label?: boolean
+  prefix?: boolean
   value?: boolean
+  suffix?: boolean
   description?: boolean
   reportingPeriod?: boolean
   baseline?: boolean
@@ -647,7 +717,9 @@ export type ProjectMetricSelectScalar = {
   id?: boolean
   projectId?: boolean
   label?: boolean
+  prefix?: boolean
   value?: boolean
+  suffix?: boolean
   description?: boolean
   reportingPeriod?: boolean
   baseline?: boolean
@@ -655,7 +727,7 @@ export type ProjectMetricSelectScalar = {
   order?: boolean
 }
 
-export type ProjectMetricOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "label" | "value" | "description" | "reportingPeriod" | "baseline" | "status" | "order", ExtArgs["result"]["projectMetric"]>
+export type ProjectMetricOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "label" | "prefix" | "value" | "suffix" | "description" | "reportingPeriod" | "baseline" | "status" | "order", ExtArgs["result"]["projectMetric"]>
 export type ProjectMetricInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
@@ -675,7 +747,9 @@ export type $ProjectMetricPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     projectId: string
     label: string
-    value: string | null
+    prefix: string | null
+    value: number | null
+    suffix: string | null
     description: string | null
     reportingPeriod: string | null
     baseline: string | null
@@ -1108,7 +1182,9 @@ export interface ProjectMetricFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectMetric", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectMetric", 'String'>
   readonly label: Prisma.FieldRef<"ProjectMetric", 'String'>
-  readonly value: Prisma.FieldRef<"ProjectMetric", 'String'>
+  readonly prefix: Prisma.FieldRef<"ProjectMetric", 'String'>
+  readonly value: Prisma.FieldRef<"ProjectMetric", 'Float'>
+  readonly suffix: Prisma.FieldRef<"ProjectMetric", 'String'>
   readonly description: Prisma.FieldRef<"ProjectMetric", 'String'>
   readonly reportingPeriod: Prisma.FieldRef<"ProjectMetric", 'String'>
   readonly baseline: Prisma.FieldRef<"ProjectMetric", 'String'>
