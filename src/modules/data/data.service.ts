@@ -10,6 +10,7 @@ import { ClientService } from '../admin/client/client.service.js';
 import { StakeholdersService } from '../admin/stakeholder/stakeholder.service.js';
 import { LocationService } from '../admin/location/location.service.js';
 import { TeamMemberService } from '../admin/team-member/team-member.service.js';
+import { WorkService } from '../admin/work/work.service.js';
 
 @Injectable()
 export class DataService {
@@ -27,6 +28,7 @@ export class DataService {
     private readonly stakeholderService: StakeholdersService,
     private readonly locationService: LocationService,
     private readonly teamMemberService: TeamMemberService,
+    private readonly workService: WorkService,
   ) {}
 
   async getAllData() {
@@ -42,6 +44,8 @@ export class DataService {
         stakeholders,
         locations,
         teamMembers,
+        work,
+        workCategories,
       ] = await Promise.all([
         this.webpageService.getAllWebpages(),
         this.websiteService.getAllWebsites(),
@@ -53,6 +57,8 @@ export class DataService {
         this.stakeholderService.getAllStakeholders(),
         this.locationService.getLocations(),
         this.teamMemberService.getTeamMembers(),
+        this.workService.getAllWork(),
+        this.workService.getWorkCategories(),
       ]);
       return {
         webpages,
@@ -65,6 +71,8 @@ export class DataService {
         stakeholders,
         locations,
         teamMembers,
+        work,
+        workCategories,
       };
     } catch (error) {
       this.logger.error('Error fetching data', error);

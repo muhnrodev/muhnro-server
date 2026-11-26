@@ -11,6 +11,7 @@ import { ClientService } from '../admin/client/client.service.js';
 import { StakeholdersService } from '../admin/stakeholder/stakeholder.service.js';
 import { LocationService } from '../admin/location/location.service.js';
 import { TeamMemberService } from '../admin/team-member/team-member.service.js';
+import { WorkService } from '../admin/work/work.service.js';
 
 @Module({
   controllers: [DataController],
@@ -26,6 +27,7 @@ import { TeamMemberService } from '../admin/team-member/team-member.service.js';
     StakeholdersService,
     LocationService,
     TeamMemberService,
+    WorkService,
   ],
 })
 export class DataModule {}

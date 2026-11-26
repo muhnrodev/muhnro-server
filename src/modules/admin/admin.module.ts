@@ -7,10 +7,19 @@ import { ClientModule } from './client/client.module';
 import { StakeholdersModule } from './stakeholder/stakeholder.module.js';
 import { LocationModule } from './location/location.module';
 import { TeamMemberModule } from './team-member/team-member.module';
+import { WorkModule } from './work/work.module';
 
 @Module({
   controllers: [AdminController],
   providers: [AdminService],
-  imports: [TagModule, IndustryModule, ClientModule, StakeholdersModule, LocationModule, TeamMemberModule],
+  imports: [
+    TagModule,
+    IndustryModule,
+    ClientModule,
+    StakeholdersModule,
+    LocationModule,
+    TeamMemberModule,
+    WorkModule,
+  ],
 })
 export class AdminModule {}
