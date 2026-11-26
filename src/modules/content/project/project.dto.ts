@@ -1,4 +1,11 @@
-import { IsArray, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  IsArray,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
+import { MetricStatus } from 'src/generated/prisma/enums';
 
 export class CreateProjectDto {
   @IsString()
@@ -66,4 +73,47 @@ export class ProjectCreateDto {
 export class UpdateProjectDto extends CreateProjectDto {
   @IsString()
   id: string;
+}
+
+export class CreateProjectMetricDto {
+  @IsString()
+  label: string;
+
+  @IsEnum(MetricStatus)
+  status: MetricStatus;
+
+  @IsString()
+  projectId: string;
+
+  @IsString()
+  @IsOptional()
+  prefix?: string;
+
+  @IsNumber()
+  @IsOptional()
+  value?: number;
+
+  @IsString()
+  @IsOptional()
+  suffix?: string;
+
+  @IsString()
+  @IsOptional()
+  reportingPeriod?: string;
+
+  @IsString()
+  @IsOptional()
+  description?: string;
+
+  @IsString()
+  @IsOptional()
+  baseline?: string;
+}
+
+export class AddWorkToProjectDto {
+  @IsString()
+  projectId: string;
+
+  @IsArray()
+  selectedWork: string[];
 }

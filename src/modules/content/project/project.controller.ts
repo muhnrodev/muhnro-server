@@ -10,7 +10,8 @@ import {
 } from '@nestjs/common';
 import { ProjectService } from './project.service';
 import {
-  CreateProjectDto,
+  AddWorkToProjectDto,
+  CreateProjectMetricDto,
   ProjectCreateDto,
   UpdateProjectDto,
 } from './project.dto';
@@ -24,6 +25,17 @@ export class ProjectController {
   @UseGuards(JwtAuthGuard)
   async getAllProjects() {
     return this.projectService.getAllProjects();
+  }
+
+  @Get('id/:id')
+  async getProjectById(@Param('id') projectId: string) {
+    const project = await this.projectService.getProjectById(projectId);
+  }
+
+  @Get('code/:code')
+  async getProjectByCode(@Param('code') code: string) {
+    const project = await this.projectService.getProjectByCode(code);
+    return project;
   }
 
   @Get('client')
@@ -47,5 +59,15 @@ export class ProjectController {
   @UseGuards(JwtAuthGuard)
   async deleteProject(@Param('id') projectId: string) {
     return this.projectService.deleteProject(projectId);
+  }
+
+  @Post('/metric')
+  async createMetric(@Body() data: CreateProjectMetricDto) {
+    return this.projectService.createProjectMetric(data);
+  }
+
+  @Post('/work')
+  async addWorkToProject(@Body() data: AddWorkToProjectDto) {
+    return this.projectService.addWorkToProject(data);
   }
 }
