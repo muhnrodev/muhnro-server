@@ -44,9 +44,13 @@ FROM base AS production-deps
 COPY package*.json ./
 
 RUN --mount=type=secret,id=npm_token \
-    printf '@muhnrodev:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/npm_token)" > .npmrc \
+    test -s /run/secrets/npm_token \
+    && printf '%s\n' \
+       '@muhnrodev:registry=https://npm.pkg.github.com' \
+       "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" \
+       > .npmrc \
     && npm ci --omit=dev \
-    && rm .npmrc
+    && rm -f .npmrc
 
 # --------------------------------------------------
 # Runtime

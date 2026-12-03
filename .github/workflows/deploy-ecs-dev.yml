@@ -24,7 +24,6 @@ env:
   ECS_SUBNET_2: subnet-0f5df33552892f526
   ECS_SECURITY_GROUP: sg-009c238cefb6f6de2
   HEALTH_URL: https://dev.api.muhnro.com/api/v1/health
-  GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
 concurrency:
   group: muhnro-shared-deployment
@@ -52,7 +51,7 @@ jobs:
       - name: Build and push runtime and migration images
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -66,7 +65,6 @@ jobs:
             --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
             --target runtime \
-            --secret id=npm_token,env=NPM_TOKEN \
             -t "$RUNTIME_IMAGE" \
             .
 
@@ -75,7 +73,6 @@ jobs:
             --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
             --target migration \
-            --secret id=npm_token,env=NPM_TOKEN \
             -t "$MIGRATION_IMAGE" \
             .
 
@@ -87,7 +84,6 @@ jobs:
 
           echo "RUNTIME_IMAGE=$RUNTIME_IMAGE" >> "$GITHUB_ENV"
           echo "MIGRATION_IMAGE=$MIGRATION_IMAGE" >> "$GITHUB_ENV"
-
       - name: Prepare updated migration task definition
         run: |
           set -euo pipefail
