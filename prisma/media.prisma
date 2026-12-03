@@ -47,7 +47,6 @@ model Media {
     articles                        Article[]
     caseStudies                     CaseStudy[]
     projectImages                   ProjectImage[]
-    services                        Service[]
 
 
     @@index([createdAt])

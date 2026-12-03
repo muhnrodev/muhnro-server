@@ -148,6 +148,16 @@ export type CaseStudy = Prisma.CaseStudyModel
  */
 export type Service = Prisma.ServiceModel
 /**
+ * Model ServicePillar
+ * 
+ */
+export type ServicePillar = Prisma.ServicePillarModel
+/**
+ * Model ServiceOffering
+ * 
+ */
+export type ServiceOffering = Prisma.ServiceOfferingModel
+/**
  * Model WorkCategory
  * 
  */
@@ -167,6 +177,11 @@ export type Website = Prisma.WebsiteModel
  * 
  */
 export type Webpage = Prisma.WebpageModel
+/**
+ * Model PageBlock
+ * 
+ */
+export type PageBlock = Prisma.PageBlockModel
 /**
  * Model PageComponent
  * 

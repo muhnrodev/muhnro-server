@@ -51,6 +51,7 @@ jobs:
       - name: Build and push runtime and migration images
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -63,6 +64,7 @@ jobs:
           docker build \
             --platform linux/amd64 \
             --target runtime \
+            --secret id=npm_token,env=NPM_TOKEN \
             -t "$RUNTIME_IMAGE" \
             .
 
@@ -70,6 +72,7 @@ jobs:
           docker build \
             --platform linux/amd64 \
             --target migration \
+            --secret id=npm_token,env=NPM_TOKEN \
             -t "$MIGRATION_IMAGE" \
             .
 

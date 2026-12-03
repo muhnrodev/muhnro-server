@@ -30,6 +30,7 @@ export type TeamMemberMinAggregateOutputType = {
   lastName: string | null
   email: string | null
   phone: string | null
+  position: string | null
   department: string | null
   employmentType: $Enums.EmploymentType | null
   createdAt: Date | null
@@ -44,6 +45,7 @@ export type TeamMemberMaxAggregateOutputType = {
   lastName: string | null
   email: string | null
   phone: string | null
+  position: string | null
   department: string | null
   employmentType: $Enums.EmploymentType | null
   createdAt: Date | null
@@ -58,6 +60,7 @@ export type TeamMemberCountAggregateOutputType = {
   lastName: number
   email: number
   phone: number
+  position: number
   department: number
   employmentType: number
   createdAt: number
@@ -74,6 +77,7 @@ export type TeamMemberMinAggregateInputType = {
   lastName?: true
   email?: true
   phone?: true
+  position?: true
   department?: true
   employmentType?: true
   createdAt?: true
@@ -88,6 +92,7 @@ export type TeamMemberMaxAggregateInputType = {
   lastName?: true
   email?: true
   phone?: true
+  position?: true
   department?: true
   employmentType?: true
   createdAt?: true
@@ -102,6 +107,7 @@ export type TeamMemberCountAggregateInputType = {
   lastName?: true
   email?: true
   phone?: true
+  position?: true
   department?: true
   employmentType?: true
   createdAt?: true
@@ -189,6 +195,7 @@ export type TeamMemberGroupByOutputType = {
   lastName: string
   email: string
   phone: string | null
+  position: string | null
   department: string | null
   employmentType: $Enums.EmploymentType
   createdAt: Date
@@ -224,6 +231,7 @@ export type TeamMemberWhereInput = {
   lastName?: Prisma.StringFilter<"TeamMember"> | string
   email?: Prisma.StringFilter<"TeamMember"> | string
   phone?: Prisma.StringNullableFilter<"TeamMember"> | string | null
+  position?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   department?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   employmentType?: Prisma.EnumEmploymentTypeFilter<"TeamMember"> | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFilter<"TeamMember"> | Date | string
@@ -241,6 +249,7 @@ export type TeamMemberOrderByWithRelationInput = {
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
   employmentType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -261,6 +270,7 @@ export type TeamMemberWhereUniqueInput = Prisma.AtLeast<{
   firstName?: Prisma.StringFilter<"TeamMember"> | string
   lastName?: Prisma.StringFilter<"TeamMember"> | string
   phone?: Prisma.StringNullableFilter<"TeamMember"> | string | null
+  position?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   department?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   employmentType?: Prisma.EnumEmploymentTypeFilter<"TeamMember"> | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFilter<"TeamMember"> | Date | string
@@ -278,6 +288,7 @@ export type TeamMemberOrderByWithAggregationInput = {
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
   employmentType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -298,6 +309,7 @@ export type TeamMemberScalarWhereWithAggregatesInput = {
   lastName?: Prisma.StringWithAggregatesFilter<"TeamMember"> | string
   email?: Prisma.StringWithAggregatesFilter<"TeamMember"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
+  position?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
   department?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
   employmentType?: Prisma.EnumEmploymentTypeWithAggregatesFilter<"TeamMember"> | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TeamMember"> | Date | string
@@ -312,6 +324,7 @@ export type TeamMemberCreateInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -329,6 +342,7 @@ export type TeamMemberUncheckedCreateInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -346,6 +360,7 @@ export type TeamMemberUpdateInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,6 +378,7 @@ export type TeamMemberUncheckedUpdateInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -380,6 +396,7 @@ export type TeamMemberCreateManyInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -394,6 +411,7 @@ export type TeamMemberUpdateManyMutationInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -408,6 +426,7 @@ export type TeamMemberUncheckedUpdateManyInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,6 +441,7 @@ export type TeamMemberCountOrderByAggregateInput = {
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   department?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -436,6 +456,7 @@ export type TeamMemberMaxOrderByAggregateInput = {
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   department?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -450,6 +471,7 @@ export type TeamMemberMinOrderByAggregateInput = {
   lastName?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   department?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -522,6 +544,7 @@ export type TeamMemberCreateWithoutProjectsInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -538,6 +561,7 @@ export type TeamMemberUncheckedCreateWithoutProjectsInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -570,6 +594,7 @@ export type TeamMemberUpdateWithoutProjectsInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -586,6 +611,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectsInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -602,6 +628,7 @@ export type TeamMemberCreateWithoutProjectMembersInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -618,6 +645,7 @@ export type TeamMemberUncheckedCreateWithoutProjectMembersInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -650,6 +678,7 @@ export type TeamMemberUpdateWithoutProjectMembersInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -666,6 +695,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectMembersInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -682,6 +712,7 @@ export type TeamMemberCreateWithoutProjectNotesInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -698,6 +729,7 @@ export type TeamMemberUncheckedCreateWithoutProjectNotesInput = {
   lastName: string
   email: string
   phone?: string | null
+  position?: string | null
   department?: string | null
   employmentType: $Enums.EmploymentType
   createdAt?: Date | string
@@ -730,6 +762,7 @@ export type TeamMemberUpdateWithoutProjectNotesInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -746,6 +779,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectNotesInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -811,6 +845,7 @@ export type TeamMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   lastName?: boolean
   email?: boolean
   phone?: boolean
+  position?: boolean
   department?: boolean
   employmentType?: boolean
   createdAt?: boolean
@@ -829,6 +864,7 @@ export type TeamMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   lastName?: boolean
   email?: boolean
   phone?: boolean
+  position?: boolean
   department?: boolean
   employmentType?: boolean
   createdAt?: boolean
@@ -843,6 +879,7 @@ export type TeamMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   lastName?: boolean
   email?: boolean
   phone?: boolean
+  position?: boolean
   department?: boolean
   employmentType?: boolean
   createdAt?: boolean
@@ -857,6 +894,7 @@ export type TeamMemberSelectScalar = {
   lastName?: boolean
   email?: boolean
   phone?: boolean
+  position?: boolean
   department?: boolean
   employmentType?: boolean
   createdAt?: boolean
@@ -865,7 +903,7 @@ export type TeamMemberSelectScalar = {
   deletedAt?: boolean
 }
 
-export type TeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"teamMemberId" | "firstName" | "lastName" | "email" | "phone" | "department" | "employmentType" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["teamMember"]>
+export type TeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"teamMemberId" | "firstName" | "lastName" | "email" | "phone" | "position" | "department" | "employmentType" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["teamMember"]>
 export type TeamMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.TeamMember$projectsArgs<ExtArgs>
   projectMembers?: boolean | Prisma.TeamMember$projectMembersArgs<ExtArgs>
@@ -888,6 +926,7 @@ export type $TeamMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     lastName: string
     email: string
     phone: string | null
+    position: string | null
     department: string | null
     employmentType: $Enums.EmploymentType
     createdAt: Date
@@ -1325,6 +1364,7 @@ export interface TeamMemberFieldRefs {
   readonly lastName: Prisma.FieldRef<"TeamMember", 'String'>
   readonly email: Prisma.FieldRef<"TeamMember", 'String'>
   readonly phone: Prisma.FieldRef<"TeamMember", 'String'>
+  readonly position: Prisma.FieldRef<"TeamMember", 'String'>
   readonly department: Prisma.FieldRef<"TeamMember", 'String'>
   readonly employmentType: Prisma.FieldRef<"TeamMember", 'EmploymentType'>
   readonly createdAt: Prisma.FieldRef<"TeamMember", 'DateTime'>

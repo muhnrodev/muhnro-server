@@ -10,7 +10,10 @@ export class StakeholdersService {
 
   async getAllStakeholders() {
     try {
-      const stakeholders = await this.prisma.stakeholder.findMany();
+      const stakeholders = await this.prisma.stakeholder.findMany({
+        where: { isDeleted: false },
+        orderBy: [{ organization: 'asc' }, { name: 'asc' }],
+      });
       return stakeholders;
     } catch (error) {
       this.logger.error('Error fetching stakeholders', error);
@@ -40,10 +43,11 @@ export class StakeholdersService {
     try {
       const stakeholder = await this.prisma.stakeholder.create({
         data: {
-          name: data.name,
-          organization: data.organization,
-          email: data.email,
-          phone: data.phone,
+          name: data.name.trim(),
+          organization: data.organization.trim(),
+          position: data.position?.trim() || null,
+          email: data.email?.trim().toLowerCase() || null,
+          phone: data.phone || null,
           type: data.type,
         },
       });
@@ -75,10 +79,11 @@ export class StakeholdersService {
       const stakeholder = await this.prisma.stakeholder.update({
         where: { stakeholderId: data.stakeholderId },
         data: {
-          name: data.name,
-          organization: data.organization,
-          email: data.email,
-          phone: data.phone,
+          name: data.name.trim(),
+          organization: data.organization.trim(),
+          position: data.position?.trim() || null,
+          email: data.email?.trim().toLowerCase() || null,
+          phone: data.phone || null,
           type: data.type,
         },
       });
@@ -103,8 +108,9 @@ export class StakeholdersService {
         throw new NotFoundException('Stakeholder not found');
       }
 
-      await this.prisma.stakeholder.delete({
+      await this.prisma.stakeholder.update({
         where: { stakeholderId },
+        data: { isDeleted: true, deletedAt: new Date() },
       });
 
       return {

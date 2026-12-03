@@ -1,4 +1,10 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
+import { Prisma } from 'src/generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateTeamMemberDto, UpdateTeamMemberDto } from './team-member.dto';
 
@@ -12,6 +18,7 @@ export class TeamMemberService {
     try {
       const teamMembers = await this.prisma.teamMember.findMany({
         where: { isDeleted: false },
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
       });
       return teamMembers;
     } catch (error) {
@@ -36,21 +43,41 @@ export class TeamMemberService {
   }
 
   async createTeamMember(data: CreateTeamMemberDto) {
+    const email = data.email.trim().toLowerCase();
+    const fields = {
+      firstName: data.firstName.trim(),
+      lastName: data.lastName.trim(),
+      email,
+      phone: data.phone || null,
+      position: data.position?.trim() || null,
+      department: data.department?.trim() || null,
+      employmentType: data.employmentType,
+    };
+
     try {
-      const teamMember = await this.prisma.teamMember.create({
-        data: {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          phone: data.phone,
-          department: data.department,
-          employmentType: data.employmentType,
-          isDeleted: false,
-        },
+      const existing = await this.prisma.teamMember.findUnique({
+        where: { email },
       });
 
+      if (existing && !existing.isDeleted) {
+        throw new ConflictException(
+          'A team member with this email already exists',
+        );
+      }
+
+      const teamMember = existing
+        ? await this.prisma.teamMember.update({
+            where: { teamMemberId: existing.teamMemberId },
+            data: { ...fields, isDeleted: false, deletedAt: null },
+          })
+        : await this.prisma.teamMember.create({
+            data: { ...fields, isDeleted: false },
+          });
+
       return {
-        message: 'Team member created successfully',
+        message: existing
+          ? 'Team member restored'
+          : 'Team member created successfully',
         teamMember,
         teamMembers: await this.getTeamMembers(),
       };
@@ -74,11 +101,12 @@ export class TeamMemberService {
       const updatedTeamMember = await this.prisma.teamMember.update({
         where: { teamMemberId: data.teamMemberId },
         data: {
-          firstName: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          phone: data.phone,
-          department: data.department,
+          firstName: data.firstName.trim(),
+          lastName: data.lastName.trim(),
+          email: data.email.trim().toLowerCase(),
+          phone: data.phone || null,
+          position: data.position?.trim() || null,
+          department: data.department?.trim() || null,
           employmentType: data.employmentType,
         },
       });
@@ -89,6 +117,14 @@ export class TeamMemberService {
         teamMembers: await this.getTeamMembers(),
       };
     } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Another team member already uses this email',
+        );
+      }
       this.logger.error('Error updating team member', error);
       throw error;
     }

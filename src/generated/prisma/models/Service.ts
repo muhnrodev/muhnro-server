@@ -20,70 +20,154 @@ export type ServiceModel = runtime.Types.Result.DefaultSelection<Prisma.$Service
 
 export type AggregateService = {
   _count: ServiceCountAggregateOutputType | null
+  _avg: ServiceAvgAggregateOutputType | null
+  _sum: ServiceSumAggregateOutputType | null
   _min: ServiceMinAggregateOutputType | null
   _max: ServiceMaxAggregateOutputType | null
 }
 
+export type ServiceAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ServiceSumAggregateOutputType = {
+  order: number | null
+}
+
 export type ServiceMinAggregateOutputType = {
   id: string | null
+  slug: string | null
   name: string | null
+  tagline: string | null
+  summary: string | null
   description: string | null
-  featuredImageId: string | null
+  audience: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  publishStatus: $Enums.PublishStatus | null
+  publishedAt: Date | null
+  order: number | null
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date | null
   updatedAt: Date | null
   isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ServiceMaxAggregateOutputType = {
   id: string | null
+  slug: string | null
   name: string | null
+  tagline: string | null
+  summary: string | null
   description: string | null
-  featuredImageId: string | null
+  audience: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  publishStatus: $Enums.PublishStatus | null
+  publishedAt: Date | null
+  order: number | null
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date | null
   updatedAt: Date | null
   isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ServiceCountAggregateOutputType = {
   id: number
+  slug: number
   name: number
+  tagline: number
+  summary: number
   description: number
-  featuredImageId: number
+  audience: number
+  heroImageUrl: number
+  heroImageAlt: number
+  publishStatus: number
+  publishedAt: number
+  order: number
+  seoTitle: number
+  seoDescription: number
   createdAt: number
   updatedAt: number
   isDeleted: number
+  deletedAt: number
   _all: number
 }
 
 
+export type ServiceAvgAggregateInputType = {
+  order?: true
+}
+
+export type ServiceSumAggregateInputType = {
+  order?: true
+}
+
 export type ServiceMinAggregateInputType = {
   id?: true
+  slug?: true
   name?: true
+  tagline?: true
+  summary?: true
   description?: true
-  featuredImageId?: true
+  audience?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  publishStatus?: true
+  publishedAt?: true
+  order?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   updatedAt?: true
   isDeleted?: true
+  deletedAt?: true
 }
 
 export type ServiceMaxAggregateInputType = {
   id?: true
+  slug?: true
   name?: true
+  tagline?: true
+  summary?: true
   description?: true
-  featuredImageId?: true
+  audience?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  publishStatus?: true
+  publishedAt?: true
+  order?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   updatedAt?: true
   isDeleted?: true
+  deletedAt?: true
 }
 
 export type ServiceCountAggregateInputType = {
   id?: true
+  slug?: true
   name?: true
+  tagline?: true
+  summary?: true
   description?: true
-  featuredImageId?: true
+  audience?: true
+  heroImageUrl?: true
+  heroImageAlt?: true
+  publishStatus?: true
+  publishedAt?: true
+  order?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   updatedAt?: true
   isDeleted?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -125,6 +209,18 @@ export type ServiceAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ServiceAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ServiceSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ServiceMinAggregateInputType
@@ -155,19 +251,34 @@ export type ServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: ServiceCountAggregateInputType | true
+  _avg?: ServiceAvgAggregateInputType
+  _sum?: ServiceSumAggregateInputType
   _min?: ServiceMinAggregateInputType
   _max?: ServiceMaxAggregateInputType
 }
 
 export type ServiceGroupByOutputType = {
   id: string
+  slug: string
   name: string
+  tagline: string | null
+  summary: string | null
   description: string | null
-  featuredImageId: string
+  audience: string | null
+  heroImageUrl: string | null
+  heroImageAlt: string | null
+  publishStatus: $Enums.PublishStatus
+  publishedAt: Date | null
+  order: number
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date
   updatedAt: Date
   isDeleted: boolean
+  deletedAt: Date | null
   _count: ServiceCountAggregateOutputType | null
+  _avg: ServiceAvgAggregateOutputType | null
+  _sum: ServiceSumAggregateOutputType | null
   _min: ServiceMinAggregateOutputType | null
   _max: ServiceMaxAggregateOutputType | null
 }
@@ -192,51 +303,100 @@ export type ServiceWhereInput = {
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   id?: Prisma.StringFilter<"Service"> | string
+  slug?: Prisma.StringFilter<"Service"> | string
   name?: Prisma.StringFilter<"Service"> | string
+  tagline?: Prisma.StringNullableFilter<"Service"> | string | null
+  summary?: Prisma.StringNullableFilter<"Service"> | string | null
   description?: Prisma.StringNullableFilter<"Service"> | string | null
-  featuredImageId?: Prisma.StringFilter<"Service"> | string
+  audience?: Prisma.StringNullableFilter<"Service"> | string | null
+  heroImageUrl?: Prisma.StringNullableFilter<"Service"> | string | null
+  heroImageAlt?: Prisma.StringNullableFilter<"Service"> | string | null
+  publishStatus?: Prisma.EnumPublishStatusFilter<"Service"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
+  order?: Prisma.IntFilter<"Service"> | number
+  seoTitle?: Prisma.StringNullableFilter<"Service"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Service"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   isDeleted?: Prisma.BoolFilter<"Service"> | boolean
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  deletedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
+  pillars?: Prisma.ServicePillarListRelationFilter
+  offerings?: Prisma.ServiceOfferingListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  tagline?: Prisma.SortOrderInput | Prisma.SortOrder
+  summary?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  audience?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
-  featuredImage?: Prisma.MediaOrderByWithRelationInput
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pillars?: Prisma.ServicePillarOrderByRelationAggregateInput
+  offerings?: Prisma.ServiceOfferingOrderByRelationAggregateInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  featuredImageId?: string
+  slug?: string
   AND?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   name?: Prisma.StringFilter<"Service"> | string
+  tagline?: Prisma.StringNullableFilter<"Service"> | string | null
+  summary?: Prisma.StringNullableFilter<"Service"> | string | null
   description?: Prisma.StringNullableFilter<"Service"> | string | null
+  audience?: Prisma.StringNullableFilter<"Service"> | string | null
+  heroImageUrl?: Prisma.StringNullableFilter<"Service"> | string | null
+  heroImageAlt?: Prisma.StringNullableFilter<"Service"> | string | null
+  publishStatus?: Prisma.EnumPublishStatusFilter<"Service"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
+  order?: Prisma.IntFilter<"Service"> | number
+  seoTitle?: Prisma.StringNullableFilter<"Service"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Service"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   isDeleted?: Prisma.BoolFilter<"Service"> | boolean
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
-}, "id" | "featuredImageId">
+  deletedAt?: Prisma.DateTimeNullableFilter<"Service"> | Date | string | null
+  pillars?: Prisma.ServicePillarListRelationFilter
+  offerings?: Prisma.ServiceOfferingListRelationFilter
+}, "id" | "slug">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  tagline?: Prisma.SortOrderInput | Prisma.SortOrder
+  summary?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  audience?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
+  _avg?: Prisma.ServiceAvgOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
   _min?: Prisma.ServiceMinOrderByAggregateInput
+  _sum?: Prisma.ServiceSumOrderByAggregateInput
 }
 
 export type ServiceScalarWhereWithAggregatesInput = {
@@ -244,327 +404,657 @@ export type ServiceScalarWhereWithAggregatesInput = {
   OR?: Prisma.ServiceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ServiceScalarWhereWithAggregatesInput | Prisma.ServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Service"> | string
+  slug?: Prisma.StringWithAggregatesFilter<"Service"> | string
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
+  tagline?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  summary?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
-  featuredImageId?: Prisma.StringWithAggregatesFilter<"Service"> | string
+  audience?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  heroImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  heroImageAlt?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  publishStatus?: Prisma.EnumPublishStatusWithAggregatesFilter<"Service"> | $Enums.PublishStatus
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Service"> | Date | string | null
+  order?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
   isDeleted?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Service"> | Date | string | null
 }
 
 export type ServiceCreateInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
-  featuredImage: Prisma.MediaCreateNestedOneWithoutServicesInput
+  deletedAt?: Date | string | null
+  pillars?: Prisma.ServicePillarCreateNestedManyWithoutServiceInput
+  offerings?: Prisma.ServiceOfferingCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
-  featuredImageId: string
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
+  deletedAt?: Date | string | null
+  pillars?: Prisma.ServicePillarUncheckedCreateNestedManyWithoutServiceInput
+  offerings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutServicesNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pillars?: Prisma.ServicePillarUpdateManyWithoutServiceNestedInput
+  offerings?: Prisma.ServiceOfferingUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pillars?: Prisma.ServicePillarUncheckedUpdateManyWithoutServiceNestedInput
+  offerings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
-  featuredImageId: string
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  tagline?: Prisma.SortOrder
+  summary?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type ServiceAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  tagline?: Prisma.SortOrder
+  summary?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  tagline?: Prisma.SortOrder
+  summary?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
+  heroImageUrl?: Prisma.SortOrder
+  heroImageAlt?: Prisma.SortOrder
+  publishStatus?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
-export type ServiceListRelationFilter = {
-  every?: Prisma.ServiceWhereInput
-  some?: Prisma.ServiceWhereInput
-  none?: Prisma.ServiceWhereInput
+export type ServiceSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
-export type ServiceOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type ServiceScalarRelationFilter = {
+  is?: Prisma.ServiceWhereInput
+  isNot?: Prisma.ServiceWhereInput
 }
 
-export type ServiceCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput> | Prisma.ServiceCreateWithoutFeaturedImageInput[] | Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput | Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ServiceCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+export type EnumPublishStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PublishStatus
 }
 
-export type ServiceUncheckedCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput> | Prisma.ServiceCreateWithoutFeaturedImageInput[] | Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput | Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ServiceCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+export type ServiceCreateNestedOneWithoutPillarsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutPillarsInput, Prisma.ServiceUncheckedCreateWithoutPillarsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutPillarsInput
+  connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput> | Prisma.ServiceCreateWithoutFeaturedImageInput[] | Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput | Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ServiceUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ServiceCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ServiceUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ServiceUpdateManyWithWhereWithoutFeaturedImageInput[]
-  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+export type ServiceUpdateOneRequiredWithoutPillarsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutPillarsInput, Prisma.ServiceUncheckedCreateWithoutPillarsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutPillarsInput
+  upsert?: Prisma.ServiceUpsertWithoutPillarsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutPillarsInput, Prisma.ServiceUpdateWithoutPillarsInput>, Prisma.ServiceUncheckedUpdateWithoutPillarsInput>
 }
 
-export type ServiceUncheckedUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput> | Prisma.ServiceCreateWithoutFeaturedImageInput[] | Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput | Prisma.ServiceCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ServiceUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ServiceCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
-  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ServiceUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ServiceUpdateManyWithWhereWithoutFeaturedImageInput[]
-  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
+export type ServiceCreateNestedOneWithoutOfferingsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOfferingsInput, Prisma.ServiceUncheckedCreateWithoutOfferingsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOfferingsInput
+  connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceCreateWithoutFeaturedImageInput = {
+export type ServiceUpdateOneRequiredWithoutOfferingsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOfferingsInput, Prisma.ServiceUncheckedCreateWithoutOfferingsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOfferingsInput
+  upsert?: Prisma.ServiceUpsertWithoutOfferingsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutOfferingsInput, Prisma.ServiceUpdateWithoutOfferingsInput>, Prisma.ServiceUncheckedUpdateWithoutOfferingsInput>
+}
+
+export type ServiceCreateWithoutPillarsInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
+  deletedAt?: Date | string | null
+  offerings?: Prisma.ServiceOfferingCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceUncheckedCreateWithoutFeaturedImageInput = {
+export type ServiceUncheckedCreateWithoutPillarsInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
+  deletedAt?: Date | string | null
+  offerings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceCreateOrConnectWithoutFeaturedImageInput = {
+export type ServiceCreateOrConnectWithoutPillarsInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutPillarsInput, Prisma.ServiceUncheckedCreateWithoutPillarsInput>
 }
 
-export type ServiceCreateManyFeaturedImageInputEnvelope = {
-  data: Prisma.ServiceCreateManyFeaturedImageInput | Prisma.ServiceCreateManyFeaturedImageInput[]
-  skipDuplicates?: boolean
+export type ServiceUpsertWithoutPillarsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutPillarsInput, Prisma.ServiceUncheckedUpdateWithoutPillarsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutPillarsInput, Prisma.ServiceUncheckedCreateWithoutPillarsInput>
+  where?: Prisma.ServiceWhereInput
 }
 
-export type ServiceUpsertWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ServiceWhereUniqueInput
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutFeaturedImageInput, Prisma.ServiceUncheckedUpdateWithoutFeaturedImageInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutFeaturedImageInput, Prisma.ServiceUncheckedCreateWithoutFeaturedImageInput>
+export type ServiceUpdateToOneWithWhereWithoutPillarsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutPillarsInput, Prisma.ServiceUncheckedUpdateWithoutPillarsInput>
 }
 
-export type ServiceUpdateWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ServiceWhereUniqueInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutFeaturedImageInput, Prisma.ServiceUncheckedUpdateWithoutFeaturedImageInput>
+export type ServiceUpdateWithoutPillarsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerings?: Prisma.ServiceOfferingUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceUpdateManyWithWhereWithoutFeaturedImageInput = {
-  where: Prisma.ServiceScalarWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutFeaturedImageInput>
+export type ServiceUncheckedUpdateWithoutPillarsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offerings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceScalarWhereInput = {
-  AND?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
-  OR?: Prisma.ServiceScalarWhereInput[]
-  NOT?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
-  id?: Prisma.StringFilter<"Service"> | string
-  name?: Prisma.StringFilter<"Service"> | string
-  description?: Prisma.StringNullableFilter<"Service"> | string | null
-  featuredImageId?: Prisma.StringFilter<"Service"> | string
-  createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
-  isDeleted?: Prisma.BoolFilter<"Service"> | boolean
-}
-
-export type ServiceCreateManyFeaturedImageInput = {
+export type ServiceCreateWithoutOfferingsInput = {
   id?: string
+  slug: string
   name: string
+  tagline?: string | null
+  summary?: string | null
   description?: string | null
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   isDeleted?: boolean
+  deletedAt?: Date | string | null
+  pillars?: Prisma.ServicePillarCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceUpdateWithoutFeaturedImageInput = {
+export type ServiceUncheckedCreateWithoutOfferingsInput = {
+  id?: string
+  slug: string
+  name: string
+  tagline?: string | null
+  summary?: string | null
+  description?: string | null
+  audience?: string | null
+  heroImageUrl?: string | null
+  heroImageAlt?: string | null
+  publishStatus?: $Enums.PublishStatus
+  publishedAt?: Date | string | null
+  order?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  pillars?: Prisma.ServicePillarUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutOfferingsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOfferingsInput, Prisma.ServiceUncheckedCreateWithoutOfferingsInput>
+}
+
+export type ServiceUpsertWithoutOfferingsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOfferingsInput, Prisma.ServiceUncheckedUpdateWithoutOfferingsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOfferingsInput, Prisma.ServiceUncheckedCreateWithoutOfferingsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutOfferingsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOfferingsInput, Prisma.ServiceUncheckedUpdateWithoutOfferingsInput>
+}
+
+export type ServiceUpdateWithoutOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pillars?: Prisma.ServicePillarUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceUncheckedUpdateWithoutFeaturedImageInput = {
+export type ServiceUncheckedUpdateWithoutOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  tagline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  audience?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  heroImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishStatus?: Prisma.EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pillars?: Prisma.ServicePillarUncheckedUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceUncheckedUpdateManyWithoutFeaturedImageInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+
+/**
+ * Count Type ServiceCountOutputType
+ */
+
+export type ServiceCountOutputType = {
+  pillars: number
+  offerings: number
 }
 
+export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pillars?: boolean | ServiceCountOutputTypeCountPillarsArgs
+  offerings?: boolean | ServiceCountOutputTypeCountOfferingsArgs
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceCountOutputType
+   */
+  select?: Prisma.ServiceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeCountPillarsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServicePillarWhereInput
+}
+
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeCountOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceOfferingWhereInput
+}
 
 
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  slug?: boolean
   name?: boolean
+  tagline?: boolean
+  summary?: boolean
   description?: boolean
-  featuredImageId?: boolean
+  audience?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  order?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isDeleted?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  deletedAt?: boolean
+  pillars?: boolean | Prisma.Service$pillarsArgs<ExtArgs>
+  offerings?: boolean | Prisma.Service$offeringsArgs<ExtArgs>
+  _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  slug?: boolean
   name?: boolean
+  tagline?: boolean
+  summary?: boolean
   description?: boolean
-  featuredImageId?: boolean
+  audience?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  order?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isDeleted?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  deletedAt?: boolean
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  slug?: boolean
   name?: boolean
+  tagline?: boolean
+  summary?: boolean
   description?: boolean
-  featuredImageId?: boolean
+  audience?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  order?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isDeleted?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  deletedAt?: boolean
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectScalar = {
   id?: boolean
+  slug?: boolean
   name?: boolean
+  tagline?: boolean
+  summary?: boolean
   description?: boolean
-  featuredImageId?: boolean
+  audience?: boolean
+  heroImageUrl?: boolean
+  heroImageAlt?: boolean
+  publishStatus?: boolean
+  publishedAt?: boolean
+  order?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   isDeleted?: boolean
+  deletedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "featuredImageId" | "createdAt" | "updatedAt" | "isDeleted", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "tagline" | "summary" | "description" | "audience" | "heroImageUrl" | "heroImageAlt" | "publishStatus" | "publishedAt" | "order" | "seoTitle" | "seoDescription" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  pillars?: boolean | Prisma.Service$pillarsArgs<ExtArgs>
+  offerings?: boolean | Prisma.Service$offeringsArgs<ExtArgs>
+  _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
-export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
+export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
   objects: {
-    featuredImage: Prisma.$MediaPayload<ExtArgs>
+    pillars: Prisma.$ServicePillarPayload<ExtArgs>[]
+    offerings: Prisma.$ServiceOfferingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    slug: string
     name: string
+    tagline: string | null
+    summary: string | null
     description: string | null
-    featuredImageId: string
+    audience: string | null
+    heroImageUrl: string | null
+    heroImageAlt: string | null
+    publishStatus: $Enums.PublishStatus
+    publishedAt: Date | null
+    order: number
+    seoTitle: string | null
+    seoDescription: string | null
     createdAt: Date
     updatedAt: Date
     isDeleted: boolean
+    deletedAt: Date | null
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -959,7 +1449,8 @@ readonly fields: ServiceFieldRefs;
  */
 export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  featuredImage<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  pillars<T extends Prisma.Service$pillarsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$pillarsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePillarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offerings<T extends Prisma.Service$offeringsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$offeringsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -990,12 +1481,23 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'String'>
+  readonly slug: Prisma.FieldRef<"Service", 'String'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
+  readonly tagline: Prisma.FieldRef<"Service", 'String'>
+  readonly summary: Prisma.FieldRef<"Service", 'String'>
   readonly description: Prisma.FieldRef<"Service", 'String'>
-  readonly featuredImageId: Prisma.FieldRef<"Service", 'String'>
+  readonly audience: Prisma.FieldRef<"Service", 'String'>
+  readonly heroImageUrl: Prisma.FieldRef<"Service", 'String'>
+  readonly heroImageAlt: Prisma.FieldRef<"Service", 'String'>
+  readonly publishStatus: Prisma.FieldRef<"Service", 'PublishStatus'>
+  readonly publishedAt: Prisma.FieldRef<"Service", 'DateTime'>
+  readonly order: Prisma.FieldRef<"Service", 'Int'>
+  readonly seoTitle: Prisma.FieldRef<"Service", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"Service", 'String'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Service", 'DateTime'>
   readonly isDeleted: Prisma.FieldRef<"Service", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"Service", 'DateTime'>
 }
     
 
@@ -1250,10 +1752,6 @@ export type ServiceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.ServiceCreateManyInput | Prisma.ServiceCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ServiceIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1324,10 +1822,6 @@ export type ServiceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Services to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ServiceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1394,6 +1888,54 @@ export type ServiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Services to delete.
    */
   limit?: number
+}
+
+/**
+ * Service.pillars
+ */
+export type Service$pillarsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServicePillar
+   */
+  select?: Prisma.ServicePillarSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServicePillar
+   */
+  omit?: Prisma.ServicePillarOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServicePillarInclude<ExtArgs> | null
+  where?: Prisma.ServicePillarWhereInput
+  orderBy?: Prisma.ServicePillarOrderByWithRelationInput | Prisma.ServicePillarOrderByWithRelationInput[]
+  cursor?: Prisma.ServicePillarWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServicePillarScalarFieldEnum | Prisma.ServicePillarScalarFieldEnum[]
+}
+
+/**
+ * Service.offerings
+ */
+export type Service$offeringsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOffering
+   */
+  select?: Prisma.ServiceOfferingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOffering
+   */
+  omit?: Prisma.ServiceOfferingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOfferingInclude<ExtArgs> | null
+  where?: Prisma.ServiceOfferingWhereInput
+  orderBy?: Prisma.ServiceOfferingOrderByWithRelationInput | Prisma.ServiceOfferingOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceOfferingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceOfferingScalarFieldEnum | Prisma.ServiceOfferingScalarFieldEnum[]
 }
 
 /**

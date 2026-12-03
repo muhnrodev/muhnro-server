@@ -1,6 +1,40 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { CreateWebsiteDto } from './dto/create-website.dto.js';
+import {
+  CreateWebsiteDto,
+  UpdateWebsiteDto,
+} from './dto/create-website.dto.js';
+
+const normaliseDomain = (input: string) => {
+  const raw = input.trim();
+  const withProtocol = /^https?:\/\//i.test(raw)
+    ? raw
+    : `${/^(localhost|127\.0\.0\.1)(:|$)/i.test(raw) ? 'http' : 'https'}://${raw}`;
+
+  let url: URL;
+  try {
+    url = new URL(withProtocol);
+  } catch {
+    throw new BadRequestException('Enter a domain like muhnro.com');
+  }
+
+  if (!url.hostname.includes('.') && url.hostname !== 'localhost') {
+    throw new BadRequestException('Enter a domain like muhnro.com');
+  }
+  if (url.pathname !== '/' || url.search || url.hash) {
+    throw new BadRequestException(
+      'Enter just the domain, without a page path',
+    );
+  }
+
+  return url.origin;
+};
 
 @Injectable()
 export class WebsiteService {
@@ -14,6 +48,7 @@ export class WebsiteService {
         include: {
           pages: true,
         },
+        orderBy: { name: 'asc' },
       });
       return websites;
     } catch (error) {
@@ -27,7 +62,10 @@ export class WebsiteService {
       const website = await this.prisma.website.findUnique({
         where: { id },
         include: {
-          pages: true,
+          pages: {
+            orderBy: { name: 'asc' },
+            include: { _count: { select: { blocks: true, components: true } } },
+          },
         },
       });
 
@@ -45,11 +83,17 @@ export class WebsiteService {
 
   async createWebsite(data: CreateWebsiteDto, createdBy: string) {
     try {
-      await this.prisma.website.create({
+      const domain = normaliseDomain(data.domain);
+      const taken = await this.prisma.website.findFirst({ where: { domain } });
+      if (taken) {
+        throw new ConflictException(`${taken.name} already uses ${domain}`);
+      }
+
+      const website = await this.prisma.website.create({
         data: {
-          name: data.name,
-          description: data.description,
-          domain: data.domain,
+          name: data.name.trim(),
+          description: data.description?.trim() ?? '',
+          domain,
           createdBy,
           updatedBy: createdBy,
         },
@@ -57,7 +101,7 @@ export class WebsiteService {
 
       const websites = await this.getAllWebsites();
 
-      return { message: 'Website created successfully', websites };
+      return { message: 'Website created', website, websites };
     } catch (error) {
       this.logger.error('Error creating website', error);
       throw error;
@@ -147,5 +191,72 @@ export class WebsiteService {
       );
       throw error;
     }
+  }
+
+  async getPublishedPages(websiteId: string) {
+    return this.prisma.webpage.findMany({
+      where: { websiteId, slug: { not: null } },
+      select: { slug: true, name: true, updatedAt: true },
+      orderBy: { name: 'asc' },
+    });
+  }
+
+  async getPublishedPage(websiteId: string, slug: string) {
+    const page = await this.prisma.webpage.findFirst({
+      where: { websiteId, slug },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        seoTitle: true,
+        seoDescription: true,
+        updatedAt: true,
+        blocks: {
+          where: { hidden: false },
+          orderBy: { order: 'asc' },
+          select: { id: true, type: true, props: true },
+        },
+      },
+    });
+
+    if (!page) {
+      throw new NotFoundException('Page not found');
+    }
+
+    return page;
+  }
+
+  async updateWebsite(data: UpdateWebsiteDto, updatedBy: string) {
+    const existing = await this.prisma.website.findUnique({
+      where: { id: data.id },
+    });
+    if (!existing) {
+      throw new NotFoundException('Website not found');
+    }
+
+    const domain = normaliseDomain(data.domain);
+    const taken = await this.prisma.website.findFirst({
+      where: { domain, id: { not: data.id } },
+    });
+    if (taken) {
+      throw new ConflictException(`${taken.name} already uses ${domain}`);
+    }
+
+    await this.prisma.website.update({
+      where: { id: data.id },
+      data: {
+        name: data.name.trim(),
+        description: data.description?.trim() ?? '',
+        domain,
+        updatedBy,
+        version: { increment: 1 },
+      },
+    });
+
+    const website = await this.getWebsiteById(data.id);
+
+    const websites = await this.getAllWebsites();
+
+    return { message: 'Website updated', website, websites };
   }
 }

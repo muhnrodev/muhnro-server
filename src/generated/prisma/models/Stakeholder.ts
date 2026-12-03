@@ -28,6 +28,7 @@ export type StakeholderMinAggregateOutputType = {
   stakeholderId: string | null
   name: string | null
   organization: string | null
+  position: string | null
   email: string | null
   phone: string | null
   type: $Enums.StakeholderType | null
@@ -41,6 +42,7 @@ export type StakeholderMaxAggregateOutputType = {
   stakeholderId: string | null
   name: string | null
   organization: string | null
+  position: string | null
   email: string | null
   phone: string | null
   type: $Enums.StakeholderType | null
@@ -54,6 +56,7 @@ export type StakeholderCountAggregateOutputType = {
   stakeholderId: number
   name: number
   organization: number
+  position: number
   email: number
   phone: number
   type: number
@@ -69,6 +72,7 @@ export type StakeholderMinAggregateInputType = {
   stakeholderId?: true
   name?: true
   organization?: true
+  position?: true
   email?: true
   phone?: true
   type?: true
@@ -82,6 +86,7 @@ export type StakeholderMaxAggregateInputType = {
   stakeholderId?: true
   name?: true
   organization?: true
+  position?: true
   email?: true
   phone?: true
   type?: true
@@ -95,6 +100,7 @@ export type StakeholderCountAggregateInputType = {
   stakeholderId?: true
   name?: true
   organization?: true
+  position?: true
   email?: true
   phone?: true
   type?: true
@@ -181,6 +187,7 @@ export type StakeholderGroupByOutputType = {
   stakeholderId: string
   name: string
   organization: string
+  position: string | null
   email: string | null
   phone: string | null
   type: $Enums.StakeholderType
@@ -215,6 +222,7 @@ export type StakeholderWhereInput = {
   stakeholderId?: Prisma.StringFilter<"Stakeholder"> | string
   name?: Prisma.StringFilter<"Stakeholder"> | string
   organization?: Prisma.StringFilter<"Stakeholder"> | string
+  position?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   email?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   phone?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   type?: Prisma.EnumStakeholderTypeFilter<"Stakeholder"> | $Enums.StakeholderType
@@ -231,6 +239,7 @@ export type StakeholderOrderByWithRelationInput = {
   stakeholderId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   organization?: Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -250,6 +259,7 @@ export type StakeholderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StakeholderWhereInput | Prisma.StakeholderWhereInput[]
   name?: Prisma.StringFilter<"Stakeholder"> | string
   organization?: Prisma.StringFilter<"Stakeholder"> | string
+  position?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   email?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   phone?: Prisma.StringNullableFilter<"Stakeholder"> | string | null
   type?: Prisma.EnumStakeholderTypeFilter<"Stakeholder"> | $Enums.StakeholderType
@@ -266,6 +276,7 @@ export type StakeholderOrderByWithAggregationInput = {
   stakeholderId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   organization?: Prisma.SortOrder
+  position?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -285,6 +296,7 @@ export type StakeholderScalarWhereWithAggregatesInput = {
   stakeholderId?: Prisma.StringWithAggregatesFilter<"Stakeholder"> | string
   name?: Prisma.StringWithAggregatesFilter<"Stakeholder"> | string
   organization?: Prisma.StringWithAggregatesFilter<"Stakeholder"> | string
+  position?: Prisma.StringNullableWithAggregatesFilter<"Stakeholder"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Stakeholder"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Stakeholder"> | string | null
   type?: Prisma.EnumStakeholderTypeWithAggregatesFilter<"Stakeholder"> | $Enums.StakeholderType
@@ -298,6 +310,7 @@ export type StakeholderCreateInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -314,6 +327,7 @@ export type StakeholderUncheckedCreateInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -330,6 +344,7 @@ export type StakeholderUpdateInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -346,6 +361,7 @@ export type StakeholderUncheckedUpdateInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -362,6 +378,7 @@ export type StakeholderCreateManyInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -375,6 +392,7 @@ export type StakeholderUpdateManyMutationInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -388,6 +406,7 @@ export type StakeholderUncheckedUpdateManyInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -406,6 +425,7 @@ export type StakeholderCountOrderByAggregateInput = {
   stakeholderId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   organization?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -419,6 +439,7 @@ export type StakeholderMaxOrderByAggregateInput = {
   stakeholderId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   organization?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -432,6 +453,7 @@ export type StakeholderMinOrderByAggregateInput = {
   stakeholderId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   organization?: Prisma.SortOrder
+  position?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -500,6 +522,7 @@ export type StakeholderCreateWithoutClientsInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -515,6 +538,7 @@ export type StakeholderUncheckedCreateWithoutClientsInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -546,6 +570,7 @@ export type StakeholderUpdateWithoutClientsInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -561,6 +586,7 @@ export type StakeholderUncheckedUpdateWithoutClientsInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -576,6 +602,7 @@ export type StakeholderCreateWithoutClientContactsInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -591,6 +618,7 @@ export type StakeholderUncheckedCreateWithoutClientContactsInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -622,6 +650,7 @@ export type StakeholderUpdateWithoutClientContactsInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -637,6 +666,7 @@ export type StakeholderUncheckedUpdateWithoutClientContactsInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -652,6 +682,7 @@ export type StakeholderCreateWithoutProjectStakeholdersInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -667,6 +698,7 @@ export type StakeholderUncheckedCreateWithoutProjectStakeholdersInput = {
   stakeholderId?: string
   name: string
   organization: string
+  position?: string | null
   email?: string | null
   phone?: string | null
   type: $Enums.StakeholderType
@@ -698,6 +730,7 @@ export type StakeholderUpdateWithoutProjectStakeholdersInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -713,6 +746,7 @@ export type StakeholderUncheckedUpdateWithoutProjectStakeholdersInput = {
   stakeholderId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumStakeholderTypeFieldUpdateOperationsInput | $Enums.StakeholderType
@@ -777,6 +811,7 @@ export type StakeholderSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   stakeholderId?: boolean
   name?: boolean
   organization?: boolean
+  position?: boolean
   email?: boolean
   phone?: boolean
   type?: boolean
@@ -794,6 +829,7 @@ export type StakeholderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   stakeholderId?: boolean
   name?: boolean
   organization?: boolean
+  position?: boolean
   email?: boolean
   phone?: boolean
   type?: boolean
@@ -807,6 +843,7 @@ export type StakeholderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   stakeholderId?: boolean
   name?: boolean
   organization?: boolean
+  position?: boolean
   email?: boolean
   phone?: boolean
   type?: boolean
@@ -820,6 +857,7 @@ export type StakeholderSelectScalar = {
   stakeholderId?: boolean
   name?: boolean
   organization?: boolean
+  position?: boolean
   email?: boolean
   phone?: boolean
   type?: boolean
@@ -829,7 +867,7 @@ export type StakeholderSelectScalar = {
   deletedAt?: boolean
 }
 
-export type StakeholderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"stakeholderId" | "name" | "organization" | "email" | "phone" | "type" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["stakeholder"]>
+export type StakeholderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"stakeholderId" | "name" | "organization" | "position" | "email" | "phone" | "type" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["stakeholder"]>
 export type StakeholderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projectStakeholders?: boolean | Prisma.Stakeholder$projectStakeholdersArgs<ExtArgs>
   clients?: boolean | Prisma.Stakeholder$clientsArgs<ExtArgs>
@@ -850,6 +888,7 @@ export type $StakeholderPayload<ExtArgs extends runtime.Types.Extensions.Interna
     stakeholderId: string
     name: string
     organization: string
+    position: string | null
     email: string | null
     phone: string | null
     type: $Enums.StakeholderType
@@ -1286,6 +1325,7 @@ export interface StakeholderFieldRefs {
   readonly stakeholderId: Prisma.FieldRef<"Stakeholder", 'String'>
   readonly name: Prisma.FieldRef<"Stakeholder", 'String'>
   readonly organization: Prisma.FieldRef<"Stakeholder", 'String'>
+  readonly position: Prisma.FieldRef<"Stakeholder", 'String'>
   readonly email: Prisma.FieldRef<"Stakeholder", 'String'>
   readonly phone: Prisma.FieldRef<"Stakeholder", 'String'>
   readonly type: Prisma.FieldRef<"Stakeholder", 'StakeholderType'>

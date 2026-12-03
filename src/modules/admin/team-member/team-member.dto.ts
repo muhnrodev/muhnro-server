@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
 import { EmploymentType } from 'src/generated/prisma/enums';
 
 export class CreateTeamMemberDto {
@@ -8,12 +8,16 @@ export class CreateTeamMemberDto {
   @IsString()
   lastName: string;
 
-  @IsString()
+  @IsEmail()
   email: string;
 
   @IsString()
   @IsOptional()
   phone?: string;
+
+  @IsString()
+  @IsOptional()
+  position?: string;
 
   @IsString()
   @IsOptional()

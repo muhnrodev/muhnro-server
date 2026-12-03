@@ -13,6 +13,11 @@ export class CreateWorkDto {
   description?: string;
 }
 
+export class UpdateWorkDto extends CreateWorkDto {
+  @IsString()
+  id: string;
+}
+
 export class CreateWorkCategoryDto {
   @IsString()
   name: string;
@@ -20,4 +25,9 @@ export class CreateWorkCategoryDto {
   @IsString()
   @IsOptional()
   description?: string;
+}
+
+export class UpdateWorkCategoryDto extends CreateWorkCategoryDto {
+  @IsString()
+  id: string;
 }

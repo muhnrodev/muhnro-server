@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # --------------------------------------------------
 # Base
 # --------------------------------------------------
@@ -17,7 +18,10 @@ FROM base AS build
 
 COPY package*.json ./
 
-RUN npm ci
+RUN --mount=type=secret,id=npm_token \
+    printf '@muhnrodev:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/npm_token)" > .npmrc \
+    && npm ci \
+    && rm .npmrc
 
 COPY . .
 
@@ -36,7 +40,10 @@ FROM base AS production-deps
 
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+RUN --mount=type=secret,id=npm_token \
+    printf '@muhnrodev:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/npm_token)" > .npmrc \
+    && npm ci --omit=dev \
+    && rm .npmrc
 
 # --------------------------------------------------
 # Runtime

@@ -1,4 +1,4 @@
-import { IsEnum, IsString } from 'class-validator';
+import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
 import { StakeholderType } from 'src/generated/prisma/enums';
 
 export class CreateStakeholderDto {
@@ -9,10 +9,16 @@ export class CreateStakeholderDto {
   organization: string;
 
   @IsString()
-  email: string;
+  @IsOptional()
+  position?: string;
+
+  @IsEmail()
+  @IsOptional()
+  email?: string;
 
   @IsString()
-  phone: string;
+  @IsOptional()
+  phone?: string;
 
   @IsEnum(StakeholderType)
   type: StakeholderType;

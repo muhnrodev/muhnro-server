@@ -77,10 +77,13 @@ export const ModelName = {
   UserCredential: 'UserCredential',
   CaseStudy: 'CaseStudy',
   Service: 'Service',
+  ServicePillar: 'ServicePillar',
+  ServiceOffering: 'ServiceOffering',
   WorkCategory: 'WorkCategory',
   Work: 'Work',
   Website: 'Website',
   Webpage: 'Webpage',
+  PageBlock: 'PageBlock',
   PageComponent: 'PageComponent',
   Component: 'Component',
   ComponentField: 'ComponentField',
@@ -489,15 +492,51 @@ export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof t
 
 export const ServiceScalarFieldEnum = {
   id: 'id',
+  slug: 'slug',
   name: 'name',
+  tagline: 'tagline',
+  summary: 'summary',
   description: 'description',
-  featuredImageId: 'featuredImageId',
+  audience: 'audience',
+  heroImageUrl: 'heroImageUrl',
+  heroImageAlt: 'heroImageAlt',
+  publishStatus: 'publishStatus',
+  publishedAt: 'publishedAt',
+  order: 'order',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  isDeleted: 'isDeleted'
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
+
+
+export const ServicePillarScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  title: 'title',
+  description: 'description',
+  order: 'order'
+} as const
+
+export type ServicePillarScalarFieldEnum = (typeof ServicePillarScalarFieldEnum)[keyof typeof ServicePillarScalarFieldEnum]
+
+
+export const ServiceOfferingScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  group: 'group',
+  name: 'name',
+  summary: 'summary',
+  description: 'description',
+  activities: 'activities',
+  order: 'order'
+} as const
+
+export type ServiceOfferingScalarFieldEnum = (typeof ServiceOfferingScalarFieldEnum)[keyof typeof ServiceOfferingScalarFieldEnum]
 
 
 export const WorkCategoryScalarFieldEnum = {
@@ -549,6 +588,8 @@ export const WebpageScalarFieldEnum = {
   websiteId: 'websiteId',
   name: 'name',
   slug: 'slug',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   createdAt: 'createdAt',
   createdBy: 'createdBy',
   updatedAt: 'updatedAt',
@@ -556,6 +597,22 @@ export const WebpageScalarFieldEnum = {
 } as const
 
 export type WebpageScalarFieldEnum = (typeof WebpageScalarFieldEnum)[keyof typeof WebpageScalarFieldEnum]
+
+
+export const PageBlockScalarFieldEnum = {
+  id: 'id',
+  webpageId: 'webpageId',
+  type: 'type',
+  props: 'props',
+  order: 'order',
+  hidden: 'hidden',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
+} as const
+
+export type PageBlockScalarFieldEnum = (typeof PageBlockScalarFieldEnum)[keyof typeof PageBlockScalarFieldEnum]
 
 
 export const PageComponentScalarFieldEnum = {
@@ -806,6 +863,7 @@ export const TeamMemberScalarFieldEnum = {
   lastName: 'lastName',
   email: 'email',
   phone: 'phone',
+  position: 'position',
   department: 'department',
   employmentType: 'employmentType',
   createdAt: 'createdAt',
@@ -930,6 +988,7 @@ export const StakeholderScalarFieldEnum = {
   stakeholderId: 'stakeholderId',
   name: 'name',
   organization: 'organization',
+  position: 'position',
   email: 'email',
   phone: 'phone',
   type: 'type',

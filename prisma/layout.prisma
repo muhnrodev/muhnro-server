@@ -17,6 +17,8 @@ model Webpage {
     websiteId           String
     name                String
     slug                String?
+    seoTitle            String?
+    seoDescription      String?
     
     createdAt           DateTime @default(now())
     createdBy           String?
@@ -25,8 +27,27 @@ model Webpage {
 
     website             Website @relation(fields: [websiteId], references: [id], onDelete: Cascade)
     components          PageComponent[]
+    blocks              PageBlock[]
 
     @@unique([websiteId, slug])
+}
+
+model PageBlock {
+    id                  String   @id @default(dbgenerated("gen_random_uuid()"))
+    webpageId           String
+    type                String
+    props               Json     @default("{}")
+    order               Int      @default(0)
+    hidden              Boolean  @default(false)
+
+    createdAt           DateTime @default(now())
+    createdBy           String?
+    updatedAt           DateTime @updatedAt
+    updatedBy           String?
+
+    webpage             Webpage  @relation(fields: [webpageId], references: [id], onDelete: Cascade)
+
+    @@index([webpageId, order])
 }
 
 model PageComponent {

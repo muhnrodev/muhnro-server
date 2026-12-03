@@ -1,8 +1,19 @@
-import { Body, Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
+import { JwtAuthGuard } from 'src/modules/auth/guards/jwt-auth.guard';
 import { TeamMemberService } from './team-member.service';
 import { CreateTeamMemberDto, UpdateTeamMemberDto } from './team-member.dto';
 
 @Controller('team-members')
+@UseGuards(JwtAuthGuard)
 export class TeamMemberController {
   constructor(private readonly teamMemberService: TeamMemberService) {}
 
@@ -22,7 +33,7 @@ export class TeamMemberController {
   }
 
   @Delete(':teamMemberId')
-  async deleteTeamMember(@Body('teamMemberId') teamMemberId: string) {
+  async deleteTeamMember(@Param('teamMemberId') teamMemberId: string) {
     return this.teamMemberService.deleteTeamMember(teamMemberId);
   }
 }
