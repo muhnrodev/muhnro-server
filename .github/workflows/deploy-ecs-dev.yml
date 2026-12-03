@@ -35,19 +35,47 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # --------------------------------------------------
+      # Checkout
+      # --------------------------------------------------
       - name: Checkout source
         uses: actions/checkout@v4
 
+      # --------------------------------------------------
+      # AWS Authentication
+      # --------------------------------------------------
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN_DEV }}
           aws-region: ${{ env.AWS_REGION }}
 
+      # --------------------------------------------------
+      # ECR Authentication
+      # --------------------------------------------------
       - name: Log in to Amazon ECR
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      # --------------------------------------------------
+      # Verify GitHub Packages Token
+      # --------------------------------------------------
+      - name: Verify GitHub Packages token
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GH_PACKAGES_TOKEN" ]; then
+            echo "::error::GH_PACKAGES_TOKEN is empty or unavailable."
+            exit 1
+          fi
+
+          echo "GitHub Packages token is available."
+
+      # --------------------------------------------------
+      # Build and Push Docker Images
+      # --------------------------------------------------
       - name: Build and push runtime and migration images
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
@@ -61,6 +89,7 @@ jobs:
           MIGRATION_IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG-migration"
 
           echo "Building runtime image..."
+
           docker build \
             --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
@@ -69,6 +98,7 @@ jobs:
             .
 
           echo "Building migration image..."
+
           docker build \
             --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
@@ -77,13 +107,19 @@ jobs:
             .
 
           echo "Pushing runtime image..."
+
           docker push "$RUNTIME_IMAGE"
 
           echo "Pushing migration image..."
+
           docker push "$MIGRATION_IMAGE"
 
           echo "RUNTIME_IMAGE=$RUNTIME_IMAGE" >> "$GITHUB_ENV"
           echo "MIGRATION_IMAGE=$MIGRATION_IMAGE" >> "$GITHUB_ENV"
+
+      # --------------------------------------------------
+      # Prepare Migration Task Definition
+      # --------------------------------------------------
       - name: Prepare updated migration task definition
         run: |
           set -euo pipefail
@@ -114,6 +150,9 @@ jobs:
             '.containerDefinitions | any(.name == $container)' \
             migration-task-definition.json
 
+      # --------------------------------------------------
+      # Register Migration Task Definition
+      # --------------------------------------------------
       - name: Register migration task definition
         run: |
           set -euo pipefail
@@ -125,6 +164,9 @@ jobs:
 
           echo "MIGRATION_TASK_DEFINITION_ARN=$MIGRATION_TASK_DEFINITION_ARN" >> "$GITHUB_ENV"
 
+      # --------------------------------------------------
+      # Run Database Migrations
+      # --------------------------------------------------
       - name: Run database migrations
         run: |
           set -euo pipefail
@@ -180,6 +222,9 @@ jobs:
 
           echo "Database migrations completed successfully."
 
+      # --------------------------------------------------
+      # Prepare API Task Definition
+      # --------------------------------------------------
       - name: Prepare updated API task definition
         run: |
           set -euo pipefail
@@ -210,6 +255,9 @@ jobs:
             '.containerDefinitions | any(.name == $container)' \
             task-definition.json
 
+      # --------------------------------------------------
+      # Register API Task Definition
+      # --------------------------------------------------
       - name: Register new API task definition
         run: |
           set -euo pipefail
@@ -221,6 +269,9 @@ jobs:
 
           echo "TASK_DEFINITION_ARN=$TASK_DEFINITION_ARN" >> "$GITHUB_ENV"
 
+      # --------------------------------------------------
+      # Deploy API
+      # --------------------------------------------------
       - name: Deploy API to ECS
         run: |
           set -euo pipefail
@@ -230,12 +281,18 @@ jobs:
             --service "$ECS_SERVICE" \
             --task-definition "$TASK_DEFINITION_ARN"
 
+      # --------------------------------------------------
+      # Wait for Deployment
+      # --------------------------------------------------
       - name: Wait for deployment to stabilize
         run: |
           aws ecs wait services-stable \
             --cluster "$ECS_CLUSTER" \
             --services "$ECS_SERVICE"
 
+      # --------------------------------------------------
+      # Verify ECS
+      # --------------------------------------------------
       - name: Verify ECS service health
         run: |
           aws ecs describe-services \
@@ -244,6 +301,9 @@ jobs:
             --query 'services[0].{Status:status,Running:runningCount,Desired:desiredCount,Pending:pendingCount,TaskDefinition:taskDefinition}' \
             --output table
 
+      # --------------------------------------------------
+      # Verify Public API
+      # --------------------------------------------------
       - name: Verify public API health
         run: |
           set -euo pipefail
@@ -264,6 +324,9 @@ jobs:
           echo ""
           echo "Development API health check passed."
 
+  # --------------------------------------------------
+  # Discord Notifications
+  # --------------------------------------------------
   notify:
     name: Notify Discord
     needs: [deploy-dev]

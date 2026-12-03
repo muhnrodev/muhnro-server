@@ -1,4 +1,6 @@
+
 # syntax=docker/dockerfile:1
+
 # --------------------------------------------------
 # Base
 # --------------------------------------------------
@@ -19,12 +21,15 @@ FROM base AS build
 COPY package*.json ./
 
 RUN --mount=type=secret,id=npm_token \
+    set -eu; \
+    TOKEN="$(cat /run/secrets/npm_token)"; \
+    test -n "$TOKEN"; \
     printf '%s\n' \
       '@muhnrodev:registry=https://npm.pkg.github.com' \
-      "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" \
-    > .npmrc \
-    && npm ci \
-    && rm .npmrc
+      "//npm.pkg.github.com/:_authToken=${TOKEN}" \
+      > .npmrc; \
+    npm ci; \
+    rm -f .npmrc
 
 COPY . .
 
@@ -44,13 +49,15 @@ FROM base AS production-deps
 COPY package*.json ./
 
 RUN --mount=type=secret,id=npm_token \
-    test -s /run/secrets/npm_token \
-    && printf '%s\n' \
-       '@muhnrodev:registry=https://npm.pkg.github.com' \
-       "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" \
-       > .npmrc \
-    && npm ci --omit=dev \
-    && rm -f .npmrc
+    set -eu; \
+    TOKEN="$(cat /run/secrets/npm_token)"; \
+    test -n "$TOKEN"; \
+    printf '%s\n' \
+      '@muhnrodev:registry=https://npm.pkg.github.com' \
+      "//npm.pkg.github.com/:_authToken=${TOKEN}" \
+      > .npmrc; \
+    npm ci --omit=dev; \
+    rm -f .npmrc
 
 # --------------------------------------------------
 # Runtime
