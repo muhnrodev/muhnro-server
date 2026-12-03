@@ -1,10 +1,24 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  getBlockDefinition,
+  validateBlockProps,
+} from '@muhnrodev/muhnro-ui/schema';
+import { Prisma } from 'src/generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import {
   CreateWebpageComponentDto,
   CreateWebpageDto,
+  SavePageBlocksDto,
   UpdateWebpageDto,
 } from './webpage.dto.js';
+
+const MAX_PAGE_BYTES = 256 * 1024;
 import { WebsiteService } from '../website/website.service.js';
 import { GeneratorService } from '../../common/generator/generator.service.js';
 
@@ -48,6 +62,7 @@ export class WebpageService {
               values: true,
             },
           },
+          blocks: { orderBy: { order: 'asc' } },
         },
       });
 
@@ -70,6 +85,8 @@ export class WebpageService {
           name: data.name,
           slug: data.slug,
           websiteId: data.websiteId,
+          seoTitle: data.seoTitle || null,
+          seoDescription: data.seoDescription || null,
           createdBy,
           updatedBy: createdBy,
         },
@@ -79,9 +96,10 @@ export class WebpageService {
 
       const website = await this.websiteService.getWebsiteById(data.websiteId);
 
-      return { message: 'Webpage created successfully', webpage, website };
+      return { message: 'Page created', webpage, website };
     } catch (error) {
       this.logger.error('Error creating webpage', error);
+      this.rethrowSlugConflict(error);
       throw error;
     }
   }
@@ -94,6 +112,8 @@ export class WebpageService {
           name: data.name,
           slug: data.slug,
           websiteId: data.websiteId,
+          seoTitle: data.seoTitle || null,
+          seoDescription: data.seoDescription || null,
           updatedBy,
         },
       });
@@ -102,20 +122,26 @@ export class WebpageService {
 
       const website = await this.websiteService.getWebsiteById(data.websiteId);
 
-      return { message: 'Webpage updated successfully', webpage, website };
+      return { message: 'Page updated', webpage, website };
     } catch (error) {
       this.logger.error('Error updating webpage', error);
+      this.rethrowSlugConflict(error);
       throw error;
     }
   }
 
   async deleteWebpage(id: string) {
     try {
-      await this.prisma.webpage.delete({
+      const webpage = await this.prisma.webpage.delete({
         where: { id },
       });
 
-      return { message: 'Webpage deleted successfully' };
+      await this.websiteService.incrementWebsiteVersion(webpage.websiteId);
+      const website = await this.websiteService.getWebsiteById(
+        webpage.websiteId,
+      );
+
+      return { message: 'Page deleted', website };
     } catch (error) {
       this.logger.error(`Error deleting webpage with ID ${id}`, error);
       throw error;
@@ -185,5 +211,119 @@ export class WebpageService {
       this.logger.error('Error creating webpage component', error);
       throw error;
     }
+  }
+
+  private rethrowSlugConflict(error: unknown) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2002'
+    ) {
+      throw new ConflictException('Another page on this website uses that URL');
+    }
+  }
+
+  async getBlocks(webpageId: string) {
+    const webpage = await this.prisma.webpage.findUnique({
+      where: { id: webpageId },
+      select: { id: true },
+    });
+
+    if (!webpage) {
+      throw new NotFoundException('Page not found');
+    }
+
+    return this.prisma.pageBlock.findMany({
+      where: { webpageId },
+      orderBy: { order: 'asc' },
+    });
+  }
+
+  async saveBlocks(webpageId: string, data: SavePageBlocksDto, userId: string) {
+    const webpage = await this.prisma.webpage.findUnique({
+      where: { id: webpageId },
+      select: { id: true, websiteId: true },
+    });
+
+    if (!webpage) {
+      throw new NotFoundException('Page not found');
+    }
+
+    const errors: {
+      index: number;
+      type: string;
+      issues: { path: string; message: string }[];
+    }[] = [];
+
+    const cleaned = data.blocks.map((block, index) => {
+      const definition = getBlockDefinition(block.type);
+
+      if (!definition) {
+        errors.push({
+          index,
+          type: block.type,
+          issues: [{ path: '', message: `Unknown block type "${block.type}"` }],
+        });
+        return null;
+      }
+
+      const result = validateBlockProps(definition, block.props);
+
+      if (!result.valid) {
+        errors.push({ index, type: block.type, issues: result.issues });
+      }
+
+      return {
+        ...(block.id ? { id: block.id } : {}),
+        webpageId,
+        type: block.type,
+        props: result.value as Prisma.InputJsonValue,
+        order: index,
+        hidden: block.hidden ?? false,
+        createdBy: userId,
+        updatedBy: userId,
+      };
+    });
+
+    if (errors.length) {
+      throw new BadRequestException({
+        message:
+          errors.length === 1
+            ? '1 block needs attention before the page can be saved'
+            : `${errors.length} blocks need attention before the page can be saved`,
+        errors,
+      });
+    }
+
+    const rows = cleaned.filter((row) => row !== null);
+
+    if (Buffer.byteLength(JSON.stringify(rows)) > MAX_PAGE_BYTES) {
+      throw new BadRequestException(
+        'This page has too much content. Split it into more pages.',
+      );
+    }
+
+    const ids = rows.map((row) => row.id).filter(Boolean);
+    if (new Set(ids).size !== ids.length) {
+      throw new BadRequestException('Two blocks share the same id');
+    }
+
+    const blocks = await this.prisma.$transaction(async (tx) => {
+      await tx.pageBlock.deleteMany({ where: { webpageId } });
+      if (rows.length) {
+        await tx.pageBlock.createMany({ data: rows });
+      }
+      await tx.webpage.update({
+        where: { id: webpageId },
+        data: { updatedBy: userId },
+      });
+      return tx.pageBlock.findMany({
+        where: { webpageId },
+        orderBy: { order: 'asc' },
+      });
+    });
+
+    await this.websiteService.incrementWebsiteVersion(webpage.websiteId);
+
+    return { message: 'Page saved', blocks };
   }
 }

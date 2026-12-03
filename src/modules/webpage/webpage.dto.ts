@@ -1,4 +1,16 @@
-import { IsArray, IsNotEmpty, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
+  IsNotEmpty,
+  IsObject,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateNested,
+} from 'class-validator';
 
 export class CreateWebpageDto {
   @IsString()
@@ -9,6 +21,16 @@ export class CreateWebpageDto {
 
   @IsString()
   websiteId: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(70)
+  seoTitle?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(170)
+  seoDescription?: string;
 }
 
 export class UpdateWebpageDto extends CreateWebpageDto {
@@ -34,4 +56,29 @@ export class CreateWebpageComponentDto {
   @IsArray()
   @IsNotEmpty()
   fields: WebPageComponentValueDto[];
+}
+
+export class PageBlockInputDto {
+  @IsOptional()
+  @IsUUID()
+  id?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  type: string;
+
+  @IsObject()
+  props: Record<string, unknown>;
+
+  @IsOptional()
+  @IsBoolean()
+  hidden?: boolean;
+}
+
+export class SavePageBlocksDto {
+  @IsArray()
+  @ArrayMaxSize(40)
+  @ValidateNested({ each: true })
+  @Type(() => PageBlockInputDto)
+  blocks: PageBlockInputDto[];
 }

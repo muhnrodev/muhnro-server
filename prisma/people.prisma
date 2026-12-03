@@ -4,6 +4,7 @@ model TeamMember {
     lastName                String
     email                   String   @unique
     phone                   String?
+    position                String?
     department              String?
     employmentType          EmploymentType
 
@@ -149,6 +150,7 @@ model Stakeholder {
     stakeholderId                   String   @id @default(dbgenerated("gen_random_uuid()"))
     name                            String
     organization                    String
+    position                        String?
     email                           String?
     phone                           String?
     type                            StakeholderType

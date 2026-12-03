@@ -83,9 +83,12 @@ export class ProjectService {
       return await this.prisma.project.findMany({
         where: { isDeleted: false },
         include: {
-          metrics: true,
-          work: { include: { work: true } },
+          client: { select: { id: true, name: true } },
+          category: { select: { id: true, name: true } },
+          metrics: { select: { status: true } },
+          work: { select: { workId: true } },
         },
+        orderBy: { updatedAt: 'desc' },
       });
     } catch (error) {
       this.logger.error('Error fetching projects', error);
@@ -133,9 +136,16 @@ export class ProjectService {
       return {
         message: 'Project created successfully',
         project,
+        projects: await this.getAllProjects(),
       };
     } catch (error) {
-      this.logger.error('Error creating project');
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('A project with this code already exists');
+      }
+      this.logger.error('Error creating project', error);
       throw error;
     }
   }

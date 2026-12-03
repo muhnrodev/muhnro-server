@@ -29,6 +29,8 @@ export type WebpageMinAggregateOutputType = {
   websiteId: string | null
   name: string | null
   slug: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date | null
   createdBy: string | null
   updatedAt: Date | null
@@ -40,6 +42,8 @@ export type WebpageMaxAggregateOutputType = {
   websiteId: string | null
   name: string | null
   slug: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date | null
   createdBy: string | null
   updatedAt: Date | null
@@ -51,6 +55,8 @@ export type WebpageCountAggregateOutputType = {
   websiteId: number
   name: number
   slug: number
+  seoTitle: number
+  seoDescription: number
   createdAt: number
   createdBy: number
   updatedAt: number
@@ -64,6 +70,8 @@ export type WebpageMinAggregateInputType = {
   websiteId?: true
   name?: true
   slug?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   createdBy?: true
   updatedAt?: true
@@ -75,6 +83,8 @@ export type WebpageMaxAggregateInputType = {
   websiteId?: true
   name?: true
   slug?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   createdBy?: true
   updatedAt?: true
@@ -86,6 +96,8 @@ export type WebpageCountAggregateInputType = {
   websiteId?: true
   name?: true
   slug?: true
+  seoTitle?: true
+  seoDescription?: true
   createdAt?: true
   createdBy?: true
   updatedAt?: true
@@ -170,6 +182,8 @@ export type WebpageGroupByOutputType = {
   websiteId: string
   name: string
   slug: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   createdAt: Date
   createdBy: string | null
   updatedAt: Date
@@ -202,12 +216,15 @@ export type WebpageWhereInput = {
   websiteId?: Prisma.StringFilter<"Webpage"> | string
   name?: Prisma.StringFilter<"Webpage"> | string
   slug?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Webpage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   createdBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   updatedBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
   website?: Prisma.XOR<Prisma.WebsiteScalarRelationFilter, Prisma.WebsiteWhereInput>
   components?: Prisma.PageComponentListRelationFilter
+  blocks?: Prisma.PageBlockListRelationFilter
 }
 
 export type WebpageOrderByWithRelationInput = {
@@ -215,12 +232,15 @@ export type WebpageOrderByWithRelationInput = {
   websiteId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   updatedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.WebsiteOrderByWithRelationInput
   components?: Prisma.PageComponentOrderByRelationAggregateInput
+  blocks?: Prisma.PageBlockOrderByRelationAggregateInput
 }
 
 export type WebpageWhereUniqueInput = Prisma.AtLeast<{
@@ -232,12 +252,15 @@ export type WebpageWhereUniqueInput = Prisma.AtLeast<{
   websiteId?: Prisma.StringFilter<"Webpage"> | string
   name?: Prisma.StringFilter<"Webpage"> | string
   slug?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Webpage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   createdBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   updatedBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
   website?: Prisma.XOR<Prisma.WebsiteScalarRelationFilter, Prisma.WebsiteWhereInput>
   components?: Prisma.PageComponentListRelationFilter
+  blocks?: Prisma.PageBlockListRelationFilter
 }, "id" | "websiteId_slug">
 
 export type WebpageOrderByWithAggregationInput = {
@@ -245,6 +268,8 @@ export type WebpageOrderByWithAggregationInput = {
   websiteId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -262,6 +287,8 @@ export type WebpageScalarWhereWithAggregatesInput = {
   websiteId?: Prisma.StringWithAggregatesFilter<"Webpage"> | string
   name?: Prisma.StringWithAggregatesFilter<"Webpage"> | string
   slug?: Prisma.StringNullableWithAggregatesFilter<"Webpage"> | string | null
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Webpage"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Webpage"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Webpage"> | Date | string
   createdBy?: Prisma.StringNullableWithAggregatesFilter<"Webpage"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Webpage"> | Date | string
@@ -272,12 +299,15 @@ export type WebpageCreateInput = {
   id?: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
   website: Prisma.WebsiteCreateNestedOneWithoutPagesInput
   components?: Prisma.PageComponentCreateNestedManyWithoutWebpageInput
+  blocks?: Prisma.PageBlockCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageUncheckedCreateInput = {
@@ -285,23 +315,29 @@ export type WebpageUncheckedCreateInput = {
   websiteId: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
   components?: Prisma.PageComponentUncheckedCreateNestedManyWithoutWebpageInput
+  blocks?: Prisma.PageBlockUncheckedCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.WebsiteUpdateOneRequiredWithoutPagesNestedInput
   components?: Prisma.PageComponentUpdateManyWithoutWebpageNestedInput
+  blocks?: Prisma.PageBlockUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageUncheckedUpdateInput = {
@@ -309,11 +345,14 @@ export type WebpageUncheckedUpdateInput = {
   websiteId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   components?: Prisma.PageComponentUncheckedUpdateManyWithoutWebpageNestedInput
+  blocks?: Prisma.PageBlockUncheckedUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageCreateManyInput = {
@@ -321,6 +360,8 @@ export type WebpageCreateManyInput = {
   websiteId: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
@@ -331,6 +372,8 @@ export type WebpageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -342,6 +385,8 @@ export type WebpageUncheckedUpdateManyInput = {
   websiteId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -368,6 +413,8 @@ export type WebpageCountOrderByAggregateInput = {
   websiteId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,6 +426,8 @@ export type WebpageMaxOrderByAggregateInput = {
   websiteId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -390,6 +439,8 @@ export type WebpageMinOrderByAggregateInput = {
   websiteId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -443,6 +494,20 @@ export type WebpageUncheckedUpdateManyWithoutWebsiteNestedInput = {
   deleteMany?: Prisma.WebpageScalarWhereInput | Prisma.WebpageScalarWhereInput[]
 }
 
+export type WebpageCreateNestedOneWithoutBlocksInput = {
+  create?: Prisma.XOR<Prisma.WebpageCreateWithoutBlocksInput, Prisma.WebpageUncheckedCreateWithoutBlocksInput>
+  connectOrCreate?: Prisma.WebpageCreateOrConnectWithoutBlocksInput
+  connect?: Prisma.WebpageWhereUniqueInput
+}
+
+export type WebpageUpdateOneRequiredWithoutBlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.WebpageCreateWithoutBlocksInput, Prisma.WebpageUncheckedCreateWithoutBlocksInput>
+  connectOrCreate?: Prisma.WebpageCreateOrConnectWithoutBlocksInput
+  upsert?: Prisma.WebpageUpsertWithoutBlocksInput
+  connect?: Prisma.WebpageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WebpageUpdateToOneWithWhereWithoutBlocksInput, Prisma.WebpageUpdateWithoutBlocksInput>, Prisma.WebpageUncheckedUpdateWithoutBlocksInput>
+}
+
 export type WebpageCreateNestedOneWithoutComponentsInput = {
   create?: Prisma.XOR<Prisma.WebpageCreateWithoutComponentsInput, Prisma.WebpageUncheckedCreateWithoutComponentsInput>
   connectOrCreate?: Prisma.WebpageCreateOrConnectWithoutComponentsInput
@@ -461,22 +526,28 @@ export type WebpageCreateWithoutWebsiteInput = {
   id?: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
   components?: Prisma.PageComponentCreateNestedManyWithoutWebpageInput
+  blocks?: Prisma.PageBlockCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageUncheckedCreateWithoutWebsiteInput = {
   id?: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
   components?: Prisma.PageComponentUncheckedCreateNestedManyWithoutWebpageInput
+  blocks?: Prisma.PageBlockUncheckedCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageCreateOrConnectWithoutWebsiteInput = {
@@ -513,21 +584,98 @@ export type WebpageScalarWhereInput = {
   websiteId?: Prisma.StringFilter<"Webpage"> | string
   name?: Prisma.StringFilter<"Webpage"> | string
   slug?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Webpage"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Webpage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   createdBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Webpage"> | Date | string
   updatedBy?: Prisma.StringNullableFilter<"Webpage"> | string | null
 }
 
-export type WebpageCreateWithoutComponentsInput = {
+export type WebpageCreateWithoutBlocksInput = {
   id?: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
   website: Prisma.WebsiteCreateNestedOneWithoutPagesInput
+  components?: Prisma.PageComponentCreateNestedManyWithoutWebpageInput
+}
+
+export type WebpageUncheckedCreateWithoutBlocksInput = {
+  id?: string
+  websiteId: string
+  name: string
+  slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  updatedAt?: Date | string
+  updatedBy?: string | null
+  components?: Prisma.PageComponentUncheckedCreateNestedManyWithoutWebpageInput
+}
+
+export type WebpageCreateOrConnectWithoutBlocksInput = {
+  where: Prisma.WebpageWhereUniqueInput
+  create: Prisma.XOR<Prisma.WebpageCreateWithoutBlocksInput, Prisma.WebpageUncheckedCreateWithoutBlocksInput>
+}
+
+export type WebpageUpsertWithoutBlocksInput = {
+  update: Prisma.XOR<Prisma.WebpageUpdateWithoutBlocksInput, Prisma.WebpageUncheckedUpdateWithoutBlocksInput>
+  create: Prisma.XOR<Prisma.WebpageCreateWithoutBlocksInput, Prisma.WebpageUncheckedCreateWithoutBlocksInput>
+  where?: Prisma.WebpageWhereInput
+}
+
+export type WebpageUpdateToOneWithWhereWithoutBlocksInput = {
+  where?: Prisma.WebpageWhereInput
+  data: Prisma.XOR<Prisma.WebpageUpdateWithoutBlocksInput, Prisma.WebpageUncheckedUpdateWithoutBlocksInput>
+}
+
+export type WebpageUpdateWithoutBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.WebsiteUpdateOneRequiredWithoutPagesNestedInput
+  components?: Prisma.PageComponentUpdateManyWithoutWebpageNestedInput
+}
+
+export type WebpageUncheckedUpdateWithoutBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  websiteId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  components?: Prisma.PageComponentUncheckedUpdateManyWithoutWebpageNestedInput
+}
+
+export type WebpageCreateWithoutComponentsInput = {
+  id?: string
+  name: string
+  slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  createdBy?: string | null
+  updatedAt?: Date | string
+  updatedBy?: string | null
+  website: Prisma.WebsiteCreateNestedOneWithoutPagesInput
+  blocks?: Prisma.PageBlockCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageUncheckedCreateWithoutComponentsInput = {
@@ -535,10 +683,13 @@ export type WebpageUncheckedCreateWithoutComponentsInput = {
   websiteId: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
   updatedBy?: string | null
+  blocks?: Prisma.PageBlockUncheckedCreateNestedManyWithoutWebpageInput
 }
 
 export type WebpageCreateOrConnectWithoutComponentsInput = {
@@ -561,11 +712,14 @@ export type WebpageUpdateWithoutComponentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.WebsiteUpdateOneRequiredWithoutPagesNestedInput
+  blocks?: Prisma.PageBlockUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageUncheckedUpdateWithoutComponentsInput = {
@@ -573,16 +727,21 @@ export type WebpageUncheckedUpdateWithoutComponentsInput = {
   websiteId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blocks?: Prisma.PageBlockUncheckedUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageCreateManyWebsiteInput = {
   id?: string
   name: string
   slug?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   createdBy?: string | null
   updatedAt?: Date | string
@@ -593,28 +752,36 @@ export type WebpageUpdateWithoutWebsiteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   components?: Prisma.PageComponentUpdateManyWithoutWebpageNestedInput
+  blocks?: Prisma.PageBlockUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageUncheckedUpdateWithoutWebsiteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   components?: Prisma.PageComponentUncheckedUpdateManyWithoutWebpageNestedInput
+  blocks?: Prisma.PageBlockUncheckedUpdateManyWithoutWebpageNestedInput
 }
 
 export type WebpageUncheckedUpdateManyWithoutWebsiteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -628,10 +795,12 @@ export type WebpageUncheckedUpdateManyWithoutWebsiteInput = {
 
 export type WebpageCountOutputType = {
   components: number
+  blocks: number
 }
 
 export type WebpageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   components?: boolean | WebpageCountOutputTypeCountComponentsArgs
+  blocks?: boolean | WebpageCountOutputTypeCountBlocksArgs
 }
 
 /**
@@ -651,18 +820,28 @@ export type WebpageCountOutputTypeCountComponentsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.PageComponentWhereInput
 }
 
+/**
+ * WebpageCountOutputType without action
+ */
+export type WebpageCountOutputTypeCountBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PageBlockWhereInput
+}
+
 
 export type WebpageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   websiteId?: boolean
   name?: boolean
   slug?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   createdBy?: boolean
   updatedAt?: boolean
   updatedBy?: boolean
   website?: boolean | Prisma.WebsiteDefaultArgs<ExtArgs>
   components?: boolean | Prisma.Webpage$componentsArgs<ExtArgs>
+  blocks?: boolean | Prisma.Webpage$blocksArgs<ExtArgs>
   _count?: boolean | Prisma.WebpageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["webpage"]>
 
@@ -671,6 +850,8 @@ export type WebpageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   websiteId?: boolean
   name?: boolean
   slug?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   createdBy?: boolean
   updatedAt?: boolean
@@ -683,6 +864,8 @@ export type WebpageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   websiteId?: boolean
   name?: boolean
   slug?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   createdBy?: boolean
   updatedAt?: boolean
@@ -695,16 +878,19 @@ export type WebpageSelectScalar = {
   websiteId?: boolean
   name?: boolean
   slug?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   createdAt?: boolean
   createdBy?: boolean
   updatedAt?: boolean
   updatedBy?: boolean
 }
 
-export type WebpageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "websiteId" | "name" | "slug" | "createdAt" | "createdBy" | "updatedAt" | "updatedBy", ExtArgs["result"]["webpage"]>
+export type WebpageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "websiteId" | "name" | "slug" | "seoTitle" | "seoDescription" | "createdAt" | "createdBy" | "updatedAt" | "updatedBy", ExtArgs["result"]["webpage"]>
 export type WebpageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   website?: boolean | Prisma.WebsiteDefaultArgs<ExtArgs>
   components?: boolean | Prisma.Webpage$componentsArgs<ExtArgs>
+  blocks?: boolean | Prisma.Webpage$blocksArgs<ExtArgs>
   _count?: boolean | Prisma.WebpageCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WebpageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -719,12 +905,15 @@ export type $WebpagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     website: Prisma.$WebsitePayload<ExtArgs>
     components: Prisma.$PageComponentPayload<ExtArgs>[]
+    blocks: Prisma.$PageBlockPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     websiteId: string
     name: string
     slug: string | null
+    seoTitle: string | null
+    seoDescription: string | null
     createdAt: Date
     createdBy: string | null
     updatedAt: Date
@@ -1125,6 +1314,7 @@ export interface Prisma__WebpageClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   website<T extends Prisma.WebsiteDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebsiteDefaultArgs<ExtArgs>>): Prisma.Prisma__WebsiteClient<runtime.Types.Result.GetResult<Prisma.$WebsitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   components<T extends Prisma.Webpage$componentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Webpage$componentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PageComponentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blocks<T extends Prisma.Webpage$blocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Webpage$blocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PageBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1158,6 +1348,8 @@ export interface WebpageFieldRefs {
   readonly websiteId: Prisma.FieldRef<"Webpage", 'String'>
   readonly name: Prisma.FieldRef<"Webpage", 'String'>
   readonly slug: Prisma.FieldRef<"Webpage", 'String'>
+  readonly seoTitle: Prisma.FieldRef<"Webpage", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"Webpage", 'String'>
   readonly createdAt: Prisma.FieldRef<"Webpage", 'DateTime'>
   readonly createdBy: Prisma.FieldRef<"Webpage", 'String'>
   readonly updatedAt: Prisma.FieldRef<"Webpage", 'DateTime'>
@@ -1584,6 +1776,30 @@ export type Webpage$componentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.PageComponentScalarFieldEnum | Prisma.PageComponentScalarFieldEnum[]
+}
+
+/**
+ * Webpage.blocks
+ */
+export type Webpage$blocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PageBlock
+   */
+  select?: Prisma.PageBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PageBlock
+   */
+  omit?: Prisma.PageBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PageBlockInclude<ExtArgs> | null
+  where?: Prisma.PageBlockWhereInput
+  orderBy?: Prisma.PageBlockOrderByWithRelationInput | Prisma.PageBlockOrderByWithRelationInput[]
+  cursor?: Prisma.PageBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PageBlockScalarFieldEnum | Prisma.PageBlockScalarFieldEnum[]
 }
 
 /**

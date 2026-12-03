@@ -1,14 +1,49 @@
 model Service {
-  id                        String   @id @default(cuid())
-  name                      String
-  description               String?
-  featuredImageId           String
+  id             String        @id @default(dbgenerated("gen_random_uuid()"))
+  slug           String        @unique
+  name           String
+  tagline        String?
+  summary        String?       @db.Text
+  description    String?       @db.Text
+  audience       String?       @db.Text
+  heroImageUrl   String?
+  heroImageAlt   String?
+  publishStatus  PublishStatus @default(DRAFT)
+  publishedAt    DateTime?
+  order          Int           @default(0)
+  seoTitle       String?
+  seoDescription String?
 
-  createdAt                 DateTime @default(now())
-  updatedAt                 DateTime @updatedAt
-  isDeleted                 Boolean  @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  isDeleted Boolean   @default(false)
+  deletedAt DateTime?
 
-  featuredImage             Media    @relation(fields: [featuredImageId], references: [id])
+  pillars   ServicePillar[]
+  offerings ServiceOffering[]
 
-  @@unique([featuredImageId])
+  @@index([publishStatus, isDeleted])
+}
+
+model ServicePillar {
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  serviceId   String
+  title       String
+  description String? @db.Text
+  order       Int     @default(0)
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+}
+
+model ServiceOffering {
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
+  serviceId   String
+  group       String?
+  name        String
+  summary     String?  @db.Text
+  description String?  @db.Text
+  activities  String[] @default([])
+  order       Int      @default(0)
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 }

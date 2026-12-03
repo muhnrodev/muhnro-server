@@ -423,10 +423,13 @@ export const ModelName = {
   UserCredential: 'UserCredential',
   CaseStudy: 'CaseStudy',
   Service: 'Service',
+  ServicePillar: 'ServicePillar',
+  ServiceOffering: 'ServiceOffering',
   WorkCategory: 'WorkCategory',
   Work: 'Work',
   Website: 'Website',
   Webpage: 'Webpage',
+  PageBlock: 'PageBlock',
   PageComponent: 'PageComponent',
   Component: 'Component',
   ComponentField: 'ComponentField',
@@ -484,7 +487,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "service" | "workCategory" | "work" | "website" | "webpage" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "avatarImage" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
+    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "avatarImage" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2412,6 +2415,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ServicePillar: {
+      payload: Prisma.$ServicePillarPayload<ExtArgs>
+      fields: Prisma.ServicePillarFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServicePillarFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServicePillarFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        findFirst: {
+          args: Prisma.ServicePillarFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServicePillarFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        findMany: {
+          args: Prisma.ServicePillarFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>[]
+        }
+        create: {
+          args: Prisma.ServicePillarCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        createMany: {
+          args: Prisma.ServicePillarCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServicePillarCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>[]
+        }
+        delete: {
+          args: Prisma.ServicePillarDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        update: {
+          args: Prisma.ServicePillarUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServicePillarDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServicePillarUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServicePillarUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServicePillarUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePillarPayload>
+        }
+        aggregate: {
+          args: Prisma.ServicePillarAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServicePillar>
+        }
+        groupBy: {
+          args: Prisma.ServicePillarGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePillarGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServicePillarCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePillarCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServiceOffering: {
+      payload: Prisma.$ServiceOfferingPayload<ExtArgs>
+      fields: Prisma.ServiceOfferingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServiceOfferingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServiceOfferingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        findFirst: {
+          args: Prisma.ServiceOfferingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServiceOfferingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        findMany: {
+          args: Prisma.ServiceOfferingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>[]
+        }
+        create: {
+          args: Prisma.ServiceOfferingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        createMany: {
+          args: Prisma.ServiceOfferingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServiceOfferingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>[]
+        }
+        delete: {
+          args: Prisma.ServiceOfferingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        update: {
+          args: Prisma.ServiceOfferingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServiceOfferingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServiceOfferingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServiceOfferingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServiceOfferingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceOfferingPayload>
+        }
+        aggregate: {
+          args: Prisma.ServiceOfferingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServiceOffering>
+        }
+        groupBy: {
+          args: Prisma.ServiceOfferingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceOfferingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServiceOfferingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceOfferingCountAggregateOutputType> | number
+        }
+      }
+    }
     WorkCategory: {
       payload: Prisma.$WorkCategoryPayload<ExtArgs>
       fields: Prisma.WorkCategoryFieldRefs
@@ -2705,6 +2856,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WebpageCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WebpageCountAggregateOutputType> | number
+        }
+      }
+    }
+    PageBlock: {
+      payload: Prisma.$PageBlockPayload<ExtArgs>
+      fields: Prisma.PageBlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PageBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PageBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        findFirst: {
+          args: Prisma.PageBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PageBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        findMany: {
+          args: Prisma.PageBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>[]
+        }
+        create: {
+          args: Prisma.PageBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        createMany: {
+          args: Prisma.PageBlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PageBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>[]
+        }
+        delete: {
+          args: Prisma.PageBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        update: {
+          args: Prisma.PageBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.PageBlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PageBlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PageBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.PageBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PageBlockPayload>
+        }
+        aggregate: {
+          args: Prisma.PageBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePageBlock>
+        }
+        groupBy: {
+          args: Prisma.PageBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageBlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PageBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PageBlockCountAggregateOutputType> | number
         }
       }
     }
@@ -6203,15 +6428,51 @@ export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof t
 
 export const ServiceScalarFieldEnum = {
   id: 'id',
+  slug: 'slug',
   name: 'name',
+  tagline: 'tagline',
+  summary: 'summary',
   description: 'description',
-  featuredImageId: 'featuredImageId',
+  audience: 'audience',
+  heroImageUrl: 'heroImageUrl',
+  heroImageAlt: 'heroImageAlt',
+  publishStatus: 'publishStatus',
+  publishedAt: 'publishedAt',
+  order: 'order',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  isDeleted: 'isDeleted'
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
+
+
+export const ServicePillarScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  title: 'title',
+  description: 'description',
+  order: 'order'
+} as const
+
+export type ServicePillarScalarFieldEnum = (typeof ServicePillarScalarFieldEnum)[keyof typeof ServicePillarScalarFieldEnum]
+
+
+export const ServiceOfferingScalarFieldEnum = {
+  id: 'id',
+  serviceId: 'serviceId',
+  group: 'group',
+  name: 'name',
+  summary: 'summary',
+  description: 'description',
+  activities: 'activities',
+  order: 'order'
+} as const
+
+export type ServiceOfferingScalarFieldEnum = (typeof ServiceOfferingScalarFieldEnum)[keyof typeof ServiceOfferingScalarFieldEnum]
 
 
 export const WorkCategoryScalarFieldEnum = {
@@ -6263,6 +6524,8 @@ export const WebpageScalarFieldEnum = {
   websiteId: 'websiteId',
   name: 'name',
   slug: 'slug',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   createdAt: 'createdAt',
   createdBy: 'createdBy',
   updatedAt: 'updatedAt',
@@ -6270,6 +6533,22 @@ export const WebpageScalarFieldEnum = {
 } as const
 
 export type WebpageScalarFieldEnum = (typeof WebpageScalarFieldEnum)[keyof typeof WebpageScalarFieldEnum]
+
+
+export const PageBlockScalarFieldEnum = {
+  id: 'id',
+  webpageId: 'webpageId',
+  type: 'type',
+  props: 'props',
+  order: 'order',
+  hidden: 'hidden',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
+} as const
+
+export type PageBlockScalarFieldEnum = (typeof PageBlockScalarFieldEnum)[keyof typeof PageBlockScalarFieldEnum]
 
 
 export const PageComponentScalarFieldEnum = {
@@ -6520,6 +6799,7 @@ export const TeamMemberScalarFieldEnum = {
   lastName: 'lastName',
   email: 'email',
   phone: 'phone',
+  position: 'position',
   department: 'department',
   employmentType: 'employmentType',
   createdAt: 'createdAt',
@@ -6644,6 +6924,7 @@ export const StakeholderScalarFieldEnum = {
   stakeholderId: 'stakeholderId',
   name: 'name',
   organization: 'organization',
+  position: 'position',
   email: 'email',
   phone: 'phone',
   type: 'type',
@@ -7098,6 +7379,20 @@ export type ListEnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'PublishStatus'
+ */
+export type EnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PublishStatus[]'
+ */
+export type ListEnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'FieldType'
  */
 export type EnumFieldTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FieldType'>
@@ -7192,20 +7487,6 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-/**
- * Reference to a field of type 'PublishStatus'
- */
-export type EnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus'>
-    
-
-
-/**
- * Reference to a field of type 'PublishStatus[]'
- */
-export type ListEnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus[]'>
     
 
 
@@ -7469,10 +7750,13 @@ export type GlobalOmitConfig = {
   userCredential?: Prisma.UserCredentialOmit
   caseStudy?: Prisma.CaseStudyOmit
   service?: Prisma.ServiceOmit
+  servicePillar?: Prisma.ServicePillarOmit
+  serviceOffering?: Prisma.ServiceOfferingOmit
   workCategory?: Prisma.WorkCategoryOmit
   work?: Prisma.WorkOmit
   website?: Prisma.WebsiteOmit
   webpage?: Prisma.WebpageOmit
+  pageBlock?: Prisma.PageBlockOmit
   pageComponent?: Prisma.PageComponentOmit
   component?: Prisma.ComponentOmit
   componentField?: Prisma.ComponentFieldOmit
