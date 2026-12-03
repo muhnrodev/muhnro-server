@@ -61,3 +61,4 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 muhnro-dev-s3-policy.json
 ecs-task-muhnro-dev.json
 ecs-migration-muhnro-dev.json
+.npmrc

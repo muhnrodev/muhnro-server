@@ -24,6 +24,7 @@ env:
   ECS_SUBNET_2: subnet-0f5df33552892f526
   ECS_SECURITY_GROUP: sg-009c238cefb6f6de2
   HEALTH_URL: https://dev.api.muhnro.com/api/v1/health
+  GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
 concurrency:
   group: muhnro-shared-deployment
@@ -62,6 +63,7 @@ jobs:
 
           echo "Building runtime image..."
           docker build \
+            --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
             --target runtime \
             --secret id=npm_token,env=NPM_TOKEN \
@@ -70,6 +72,7 @@ jobs:
 
           echo "Building migration image..."
           docker build \
+            --secret id=npm_token,env=GH_PACKAGES_TOKEN \
             --platform linux/amd64 \
             --target migration \
             --secret id=npm_token,env=NPM_TOKEN \
