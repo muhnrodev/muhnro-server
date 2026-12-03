@@ -969,7 +969,9 @@ export const ProjectScalarFieldEnum = {
   seoDescription: 'seoDescription',
   clientId: 'clientId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
@@ -1032,6 +1034,7 @@ export const ProjectTeamMemberScalarFieldEnum = {
   unassignedDate: 'unassignedDate',
   allocationPercent: 'allocationPercent',
   notes: 'notes',
+  order: 'order',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

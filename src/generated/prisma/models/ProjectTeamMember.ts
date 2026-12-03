@@ -28,10 +28,12 @@ export type AggregateProjectTeamMember = {
 
 export type ProjectTeamMemberAvgAggregateOutputType = {
   allocationPercent: number | null
+  order: number | null
 }
 
 export type ProjectTeamMemberSumAggregateOutputType = {
   allocationPercent: number | null
+  order: number | null
 }
 
 export type ProjectTeamMemberMinAggregateOutputType = {
@@ -43,6 +45,7 @@ export type ProjectTeamMemberMinAggregateOutputType = {
   unassignedDate: Date | null
   allocationPercent: number | null
   notes: string | null
+  order: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +59,7 @@ export type ProjectTeamMemberMaxAggregateOutputType = {
   unassignedDate: Date | null
   allocationPercent: number | null
   notes: string | null
+  order: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -69,6 +73,7 @@ export type ProjectTeamMemberCountAggregateOutputType = {
   unassignedDate: number
   allocationPercent: number
   notes: number
+  order: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -77,10 +82,12 @@ export type ProjectTeamMemberCountAggregateOutputType = {
 
 export type ProjectTeamMemberAvgAggregateInputType = {
   allocationPercent?: true
+  order?: true
 }
 
 export type ProjectTeamMemberSumAggregateInputType = {
   allocationPercent?: true
+  order?: true
 }
 
 export type ProjectTeamMemberMinAggregateInputType = {
@@ -92,6 +99,7 @@ export type ProjectTeamMemberMinAggregateInputType = {
   unassignedDate?: true
   allocationPercent?: true
   notes?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -105,6 +113,7 @@ export type ProjectTeamMemberMaxAggregateInputType = {
   unassignedDate?: true
   allocationPercent?: true
   notes?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +127,7 @@ export type ProjectTeamMemberCountAggregateInputType = {
   unassignedDate?: true
   allocationPercent?: true
   notes?: true
+  order?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -216,8 +226,9 @@ export type ProjectTeamMemberGroupByOutputType = {
   roleId: string
   assignedDate: Date
   unassignedDate: Date | null
-  allocationPercent: number
+  allocationPercent: number | null
   notes: string | null
+  order: number
   createdAt: Date
   updatedAt: Date
   _count: ProjectTeamMemberCountAggregateOutputType | null
@@ -252,8 +263,9 @@ export type ProjectTeamMemberWhereInput = {
   roleId?: Prisma.StringFilter<"ProjectTeamMember"> | string
   assignedDate?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   unassignedDate?: Prisma.DateTimeNullableFilter<"ProjectTeamMember"> | Date | string | null
-  allocationPercent?: Prisma.FloatFilter<"ProjectTeamMember"> | number
+  allocationPercent?: Prisma.FloatNullableFilter<"ProjectTeamMember"> | number | null
   notes?: Prisma.StringNullableFilter<"ProjectTeamMember"> | string | null
+  order?: Prisma.IntFilter<"ProjectTeamMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
@@ -268,8 +280,9 @@ export type ProjectTeamMemberOrderByWithRelationInput = {
   roleId?: Prisma.SortOrder
   assignedDate?: Prisma.SortOrder
   unassignedDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  allocationPercent?: Prisma.SortOrder
+  allocationPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   project?: Prisma.ProjectOrderByWithRelationInput
@@ -279,6 +292,7 @@ export type ProjectTeamMemberOrderByWithRelationInput = {
 
 export type ProjectTeamMemberWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  projectId_memberId?: Prisma.ProjectTeamMemberProjectIdMemberIdCompoundUniqueInput
   AND?: Prisma.ProjectTeamMemberWhereInput | Prisma.ProjectTeamMemberWhereInput[]
   OR?: Prisma.ProjectTeamMemberWhereInput[]
   NOT?: Prisma.ProjectTeamMemberWhereInput | Prisma.ProjectTeamMemberWhereInput[]
@@ -287,14 +301,15 @@ export type ProjectTeamMemberWhereUniqueInput = Prisma.AtLeast<{
   roleId?: Prisma.StringFilter<"ProjectTeamMember"> | string
   assignedDate?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   unassignedDate?: Prisma.DateTimeNullableFilter<"ProjectTeamMember"> | Date | string | null
-  allocationPercent?: Prisma.FloatFilter<"ProjectTeamMember"> | number
+  allocationPercent?: Prisma.FloatNullableFilter<"ProjectTeamMember"> | number | null
   notes?: Prisma.StringNullableFilter<"ProjectTeamMember"> | string | null
+  order?: Prisma.IntFilter<"ProjectTeamMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
   teamMember?: Prisma.XOR<Prisma.TeamMemberScalarRelationFilter, Prisma.TeamMemberWhereInput>
   teamRole?: Prisma.XOR<Prisma.TeamRoleScalarRelationFilter, Prisma.TeamRoleWhereInput>
-}, "id">
+}, "id" | "projectId_memberId">
 
 export type ProjectTeamMemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -303,8 +318,9 @@ export type ProjectTeamMemberOrderByWithAggregationInput = {
   roleId?: Prisma.SortOrder
   assignedDate?: Prisma.SortOrder
   unassignedDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  allocationPercent?: Prisma.SortOrder
+  allocationPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectTeamMemberCountOrderByAggregateInput
@@ -324,8 +340,9 @@ export type ProjectTeamMemberScalarWhereWithAggregatesInput = {
   roleId?: Prisma.StringWithAggregatesFilter<"ProjectTeamMember"> | string
   assignedDate?: Prisma.DateTimeWithAggregatesFilter<"ProjectTeamMember"> | Date | string
   unassignedDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ProjectTeamMember"> | Date | string | null
-  allocationPercent?: Prisma.FloatWithAggregatesFilter<"ProjectTeamMember"> | number
+  allocationPercent?: Prisma.FloatNullableWithAggregatesFilter<"ProjectTeamMember"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"ProjectTeamMember"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ProjectTeamMember"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectTeamMember"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectTeamMember"> | Date | string
 }
@@ -334,8 +351,9 @@ export type ProjectTeamMemberCreateInput = {
   id?: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutTeamMembersInput
@@ -350,8 +368,9 @@ export type ProjectTeamMemberUncheckedCreateInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -360,8 +379,9 @@ export type ProjectTeamMemberUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTeamMembersNestedInput
@@ -376,8 +396,9 @@ export type ProjectTeamMemberUncheckedUpdateInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -389,8 +410,9 @@ export type ProjectTeamMemberCreateManyInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -399,8 +421,9 @@ export type ProjectTeamMemberUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -412,8 +435,9 @@ export type ProjectTeamMemberUncheckedUpdateManyInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -428,6 +452,11 @@ export type ProjectTeamMemberOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ProjectTeamMemberProjectIdMemberIdCompoundUniqueInput = {
+  projectId: string
+  memberId: string
+}
+
 export type ProjectTeamMemberCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
@@ -437,12 +466,14 @@ export type ProjectTeamMemberCountOrderByAggregateInput = {
   unassignedDate?: Prisma.SortOrder
   allocationPercent?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ProjectTeamMemberAvgOrderByAggregateInput = {
   allocationPercent?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ProjectTeamMemberMaxOrderByAggregateInput = {
@@ -454,6 +485,7 @@ export type ProjectTeamMemberMaxOrderByAggregateInput = {
   unassignedDate?: Prisma.SortOrder
   allocationPercent?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -467,12 +499,14 @@ export type ProjectTeamMemberMinOrderByAggregateInput = {
   unassignedDate?: Prisma.SortOrder
   allocationPercent?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ProjectTeamMemberSumOrderByAggregateInput = {
   allocationPercent?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ProjectTeamMemberCreateNestedManyWithoutTeamMemberInput = {
@@ -601,20 +635,13 @@ export type ProjectTeamMemberUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.ProjectTeamMemberScalarWhereInput | Prisma.ProjectTeamMemberScalarWhereInput[]
 }
 
-export type FloatFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ProjectTeamMemberCreateWithoutTeamMemberInput = {
   id?: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutTeamMembersInput
@@ -627,8 +654,9 @@ export type ProjectTeamMemberUncheckedCreateWithoutTeamMemberInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -669,8 +697,9 @@ export type ProjectTeamMemberScalarWhereInput = {
   roleId?: Prisma.StringFilter<"ProjectTeamMember"> | string
   assignedDate?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   unassignedDate?: Prisma.DateTimeNullableFilter<"ProjectTeamMember"> | Date | string | null
-  allocationPercent?: Prisma.FloatFilter<"ProjectTeamMember"> | number
+  allocationPercent?: Prisma.FloatNullableFilter<"ProjectTeamMember"> | number | null
   notes?: Prisma.StringNullableFilter<"ProjectTeamMember"> | string | null
+  order?: Prisma.IntFilter<"ProjectTeamMember"> | number
   createdAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectTeamMember"> | Date | string
 }
@@ -679,8 +708,9 @@ export type ProjectTeamMemberCreateWithoutTeamRoleInput = {
   id?: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   project: Prisma.ProjectCreateNestedOneWithoutTeamMembersInput
@@ -693,8 +723,9 @@ export type ProjectTeamMemberUncheckedCreateWithoutTeamRoleInput = {
   memberId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -729,8 +760,9 @@ export type ProjectTeamMemberCreateWithoutProjectInput = {
   id?: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   teamMember: Prisma.TeamMemberCreateNestedOneWithoutProjectMembersInput
@@ -743,8 +775,9 @@ export type ProjectTeamMemberUncheckedCreateWithoutProjectInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -781,8 +814,9 @@ export type ProjectTeamMemberCreateManyTeamMemberInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -791,8 +825,9 @@ export type ProjectTeamMemberUpdateWithoutTeamMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTeamMembersNestedInput
@@ -805,8 +840,9 @@ export type ProjectTeamMemberUncheckedUpdateWithoutTeamMemberInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -817,8 +853,9 @@ export type ProjectTeamMemberUncheckedUpdateManyWithoutTeamMemberInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -829,8 +866,9 @@ export type ProjectTeamMemberCreateManyTeamRoleInput = {
   memberId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -839,8 +877,9 @@ export type ProjectTeamMemberUpdateWithoutTeamRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneRequiredWithoutTeamMembersNestedInput
@@ -853,8 +892,9 @@ export type ProjectTeamMemberUncheckedUpdateWithoutTeamRoleInput = {
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -865,8 +905,9 @@ export type ProjectTeamMemberUncheckedUpdateManyWithoutTeamRoleInput = {
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -877,8 +918,9 @@ export type ProjectTeamMemberCreateManyProjectInput = {
   roleId: string
   assignedDate?: Date | string
   unassignedDate?: Date | string | null
-  allocationPercent: number
+  allocationPercent?: number | null
   notes?: string | null
+  order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -887,8 +929,9 @@ export type ProjectTeamMemberUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teamMember?: Prisma.TeamMemberUpdateOneRequiredWithoutProjectMembersNestedInput
@@ -901,8 +944,9 @@ export type ProjectTeamMemberUncheckedUpdateWithoutProjectInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -913,8 +957,9 @@ export type ProjectTeamMemberUncheckedUpdateManyWithoutProjectInput = {
   roleId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unassignedDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  allocationPercent?: Prisma.FloatFieldUpdateOperationsInput | number
+  allocationPercent?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -930,6 +975,7 @@ export type ProjectTeamMemberSelect<ExtArgs extends runtime.Types.Extensions.Int
   unassignedDate?: boolean
   allocationPercent?: boolean
   notes?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -946,6 +992,7 @@ export type ProjectTeamMemberSelectCreateManyAndReturn<ExtArgs extends runtime.T
   unassignedDate?: boolean
   allocationPercent?: boolean
   notes?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -962,6 +1009,7 @@ export type ProjectTeamMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   unassignedDate?: boolean
   allocationPercent?: boolean
   notes?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -978,11 +1026,12 @@ export type ProjectTeamMemberSelectScalar = {
   unassignedDate?: boolean
   allocationPercent?: boolean
   notes?: boolean
+  order?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectTeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "memberId" | "roleId" | "assignedDate" | "unassignedDate" | "allocationPercent" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["projectTeamMember"]>
+export type ProjectTeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "memberId" | "roleId" | "assignedDate" | "unassignedDate" | "allocationPercent" | "notes" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["projectTeamMember"]>
 export type ProjectTeamMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   teamMember?: boolean | Prisma.TeamMemberDefaultArgs<ExtArgs>
@@ -1013,8 +1062,9 @@ export type $ProjectTeamMemberPayload<ExtArgs extends runtime.Types.Extensions.I
     roleId: string
     assignedDate: Date
     unassignedDate: Date | null
-    allocationPercent: number
+    allocationPercent: number | null
     notes: string | null
+    order: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["projectTeamMember"]>
@@ -1451,6 +1501,7 @@ export interface ProjectTeamMemberFieldRefs {
   readonly unassignedDate: Prisma.FieldRef<"ProjectTeamMember", 'DateTime'>
   readonly allocationPercent: Prisma.FieldRef<"ProjectTeamMember", 'Float'>
   readonly notes: Prisma.FieldRef<"ProjectTeamMember", 'String'>
+  readonly order: Prisma.FieldRef<"ProjectTeamMember", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ProjectTeamMember", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProjectTeamMember", 'DateTime'>
 }

@@ -61,6 +61,8 @@ export type ProjectMinAggregateOutputType = {
   clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ProjectMaxAggregateOutputType = {
@@ -90,6 +92,8 @@ export type ProjectMaxAggregateOutputType = {
   clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ProjectCountAggregateOutputType = {
@@ -120,6 +124,8 @@ export type ProjectCountAggregateOutputType = {
   clientId: number
   createdAt: number
   updatedAt: number
+  isDeleted: number
+  deletedAt: number
   _all: number
 }
 
@@ -159,6 +165,8 @@ export type ProjectMinAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ProjectMaxAggregateInputType = {
@@ -188,6 +196,8 @@ export type ProjectMaxAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ProjectCountAggregateInputType = {
@@ -218,6 +228,8 @@ export type ProjectCountAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -335,6 +347,8 @@ export type ProjectGroupByOutputType = {
   clientId: string
   createdAt: Date
   updatedAt: Date
+  isDeleted: boolean
+  deletedAt: Date | null
   _count: ProjectCountAggregateOutputType | null
   _avg: ProjectAvgAggregateOutputType | null
   _sum: ProjectSumAggregateOutputType | null
@@ -388,6 +402,8 @@ export type ProjectWhereInput = {
   clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Project"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   category?: Prisma.XOR<Prisma.WorkCategoryNullableScalarRelationFilter, Prisma.WorkCategoryWhereInput> | null
   projectLead?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
@@ -433,6 +449,8 @@ export type ProjectOrderByWithRelationInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   category?: Prisma.WorkCategoryOrderByWithRelationInput
   projectLead?: Prisma.TeamMemberOrderByWithRelationInput
@@ -481,6 +499,8 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Project"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   category?: Prisma.XOR<Prisma.WorkCategoryNullableScalarRelationFilter, Prisma.WorkCategoryWhereInput> | null
   projectLead?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
@@ -526,6 +546,8 @@ export type ProjectOrderByWithAggregationInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
   _avg?: Prisma.ProjectAvgOrderByAggregateInput
   _max?: Prisma.ProjectMaxOrderByAggregateInput
@@ -564,6 +586,8 @@ export type ProjectScalarWhereWithAggregatesInput = {
   clientId?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
 }
 
 export type ProjectCreateInput = {
@@ -591,6 +615,8 @@ export type ProjectCreateInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -636,6 +662,8 @@ export type ProjectUncheckedCreateInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -675,6 +703,8 @@ export type ProjectUpdateInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -720,6 +750,8 @@ export type ProjectUncheckedUpdateInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -762,6 +794,8 @@ export type ProjectCreateManyInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ProjectUpdateManyMutationInput = {
@@ -789,6 +823,8 @@ export type ProjectUpdateManyMutationInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProjectUncheckedUpdateManyInput = {
@@ -819,6 +855,8 @@ export type ProjectUncheckedUpdateManyInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProjectListRelationFilter = {
@@ -867,6 +905,8 @@ export type ProjectCountOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ProjectAvgOrderByAggregateInput = {
@@ -900,6 +940,8 @@ export type ProjectMaxOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ProjectMinOrderByAggregateInput = {
@@ -929,6 +971,8 @@ export type ProjectMinOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ProjectSumOrderByAggregateInput = {
@@ -1288,6 +1332,8 @@ export type ProjectCreateWithoutCategoryInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
   industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
@@ -1331,6 +1377,8 @@ export type ProjectUncheckedCreateWithoutCategoryInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -1402,6 +1450,8 @@ export type ProjectScalarWhereInput = {
   clientId?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Project"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
 }
 
 export type ProjectCreateWithoutProjectLeadInput = {
@@ -1429,6 +1479,8 @@ export type ProjectCreateWithoutProjectLeadInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
@@ -1472,6 +1524,8 @@ export type ProjectUncheckedCreateWithoutProjectLeadInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -1537,6 +1591,8 @@ export type ProjectCreateWithoutClientInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
   industries?: Prisma.ProjectIndustryCreateNestedManyWithoutProjectInput
@@ -1580,6 +1636,8 @@ export type ProjectUncheckedCreateWithoutClientInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -1645,6 +1703,8 @@ export type ProjectCreateWithoutIndustriesInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -1689,6 +1749,8 @@ export type ProjectUncheckedCreateWithoutIndustriesInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
@@ -1743,6 +1805,8 @@ export type ProjectUpdateWithoutIndustriesInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -1787,6 +1851,8 @@ export type ProjectUncheckedUpdateWithoutIndustriesInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
@@ -1825,6 +1891,8 @@ export type ProjectCreateWithoutLocationsInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -1869,6 +1937,8 @@ export type ProjectUncheckedCreateWithoutLocationsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
@@ -1923,6 +1993,8 @@ export type ProjectUpdateWithoutLocationsInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -1967,6 +2039,8 @@ export type ProjectUncheckedUpdateWithoutLocationsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
@@ -2005,6 +2079,8 @@ export type ProjectCreateWithoutWorkInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2049,6 +2125,8 @@ export type ProjectUncheckedCreateWithoutWorkInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   tags?: Prisma.ProjectTagUncheckedCreateNestedManyWithoutProjectInput
@@ -2103,6 +2181,8 @@ export type ProjectUpdateWithoutWorkInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -2147,6 +2227,8 @@ export type ProjectUncheckedUpdateWithoutWorkInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   tags?: Prisma.ProjectTagUncheckedUpdateManyWithoutProjectNestedInput
@@ -2185,6 +2267,8 @@ export type ProjectCreateWithoutTagsInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2229,6 +2313,8 @@ export type ProjectUncheckedCreateWithoutTagsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -2283,6 +2369,8 @@ export type ProjectUpdateWithoutTagsInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -2327,6 +2415,8 @@ export type ProjectUncheckedUpdateWithoutTagsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -2365,6 +2455,8 @@ export type ProjectCreateWithoutStakeholdersInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2409,6 +2501,8 @@ export type ProjectUncheckedCreateWithoutStakeholdersInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -2463,6 +2557,8 @@ export type ProjectUpdateWithoutStakeholdersInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -2507,6 +2603,8 @@ export type ProjectUncheckedUpdateWithoutStakeholdersInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -2545,6 +2643,8 @@ export type ProjectCreateWithoutTeamMembersInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2589,6 +2689,8 @@ export type ProjectUncheckedCreateWithoutTeamMembersInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -2643,6 +2745,8 @@ export type ProjectUpdateWithoutTeamMembersInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -2687,6 +2791,8 @@ export type ProjectUncheckedUpdateWithoutTeamMembersInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -2725,6 +2831,8 @@ export type ProjectCreateWithoutMetricsInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2769,6 +2877,8 @@ export type ProjectUncheckedCreateWithoutMetricsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -2823,6 +2933,8 @@ export type ProjectUpdateWithoutMetricsInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -2867,6 +2979,8 @@ export type ProjectUncheckedUpdateWithoutMetricsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -2905,6 +3019,8 @@ export type ProjectCreateWithoutFeaturesInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -2949,6 +3065,8 @@ export type ProjectUncheckedCreateWithoutFeaturesInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -3003,6 +3121,8 @@ export type ProjectUpdateWithoutFeaturesInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -3047,6 +3167,8 @@ export type ProjectUncheckedUpdateWithoutFeaturesInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3085,6 +3207,8 @@ export type ProjectCreateWithoutShowcaseInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -3129,6 +3253,8 @@ export type ProjectUncheckedCreateWithoutShowcaseInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -3183,6 +3309,8 @@ export type ProjectUpdateWithoutShowcaseInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -3227,6 +3355,8 @@ export type ProjectUncheckedUpdateWithoutShowcaseInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3265,6 +3395,8 @@ export type ProjectCreateWithoutPartnersInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -3309,6 +3441,8 @@ export type ProjectUncheckedCreateWithoutPartnersInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -3363,6 +3497,8 @@ export type ProjectUpdateWithoutPartnersInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -3407,6 +3543,8 @@ export type ProjectUncheckedUpdateWithoutPartnersInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3445,6 +3583,8 @@ export type ProjectCreateWithoutImagesInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -3489,6 +3629,8 @@ export type ProjectUncheckedCreateWithoutImagesInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -3543,6 +3685,8 @@ export type ProjectUpdateWithoutImagesInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -3587,6 +3731,8 @@ export type ProjectUncheckedUpdateWithoutImagesInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3625,6 +3771,8 @@ export type ProjectCreateWithoutNotesInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
   category?: Prisma.WorkCategoryCreateNestedOneWithoutProjectsInput
   projectLead?: Prisma.TeamMemberCreateNestedOneWithoutProjectsInput
@@ -3669,6 +3817,8 @@ export type ProjectUncheckedCreateWithoutNotesInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutProjectInput
   locations?: Prisma.ProjectLocationUncheckedCreateNestedManyWithoutProjectInput
   work?: Prisma.ProjectWorkUncheckedCreateNestedManyWithoutProjectInput
@@ -3723,6 +3873,8 @@ export type ProjectUpdateWithoutNotesInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
@@ -3767,6 +3919,8 @@ export type ProjectUncheckedUpdateWithoutNotesInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3807,6 +3961,8 @@ export type ProjectCreateManyCategoryInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ProjectUpdateWithoutCategoryInput = {
@@ -3834,6 +3990,8 @@ export type ProjectUpdateWithoutCategoryInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
   industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
@@ -3877,6 +4035,8 @@ export type ProjectUncheckedUpdateWithoutCategoryInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -3918,6 +4078,8 @@ export type ProjectUncheckedUpdateManyWithoutCategoryInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProjectCreateManyProjectLeadInput = {
@@ -3947,6 +4109,8 @@ export type ProjectCreateManyProjectLeadInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ProjectUpdateWithoutProjectLeadInput = {
@@ -3974,6 +4138,8 @@ export type ProjectUpdateWithoutProjectLeadInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
@@ -4017,6 +4183,8 @@ export type ProjectUncheckedUpdateWithoutProjectLeadInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -4058,6 +4226,8 @@ export type ProjectUncheckedUpdateManyWithoutProjectLeadInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProjectCreateManyClientInput = {
@@ -4087,6 +4257,8 @@ export type ProjectCreateManyClientInput = {
   seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ProjectUpdateWithoutClientInput = {
@@ -4114,6 +4286,8 @@ export type ProjectUpdateWithoutClientInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   category?: Prisma.WorkCategoryUpdateOneWithoutProjectsNestedInput
   projectLead?: Prisma.TeamMemberUpdateOneWithoutProjectsNestedInput
   industries?: Prisma.ProjectIndustryUpdateManyWithoutProjectNestedInput
@@ -4157,6 +4331,8 @@ export type ProjectUncheckedUpdateWithoutClientInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutProjectNestedInput
   locations?: Prisma.ProjectLocationUncheckedUpdateManyWithoutProjectNestedInput
   work?: Prisma.ProjectWorkUncheckedUpdateManyWithoutProjectNestedInput
@@ -4198,6 +4374,8 @@ export type ProjectUncheckedUpdateManyWithoutClientInput = {
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -4358,6 +4536,8 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
   projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
@@ -4404,6 +4584,8 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
   projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
@@ -4437,6 +4619,8 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
   projectLead?: boolean | Prisma.Project$projectLeadArgs<ExtArgs>
@@ -4470,9 +4654,11 @@ export type ProjectSelectScalar = {
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "slug" | "title" | "heroDescription" | "heroImageUrl" | "heroImageAlt" | "categoryId" | "introLead" | "introBody" | "story" | "clientContext" | "detailMode" | "status" | "startDate" | "endDate" | "projectLeadId" | "budget" | "budgetCurrency" | "publishStatus" | "publishedAt" | "hiddenSections" | "seoTitle" | "seoDescription" | "clientId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "slug" | "title" | "heroDescription" | "heroImageUrl" | "heroImageAlt" | "categoryId" | "introLead" | "introBody" | "story" | "clientContext" | "detailMode" | "status" | "startDate" | "endDate" | "projectLeadId" | "budget" | "budgetCurrency" | "publishStatus" | "publishedAt" | "hiddenSections" | "seoTitle" | "seoDescription" | "clientId" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Project$categoryArgs<ExtArgs>
@@ -4549,6 +4735,8 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     clientId: string
     createdAt: Date
     updatedAt: Date
+    isDeleted: boolean
+    deletedAt: Date | null
   }, ExtArgs["result"]["project"]>
   composites: {}
 }
@@ -5014,6 +5202,8 @@ export interface ProjectFieldRefs {
   readonly clientId: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
+  readonly isDeleted: Prisma.FieldRef<"Project", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }
     
 

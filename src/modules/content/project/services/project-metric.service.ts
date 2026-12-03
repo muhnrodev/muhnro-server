@@ -1,5 +1,5 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { CreateProjectMetricDto } from '../project.dto';
+import { CreateProjectMetricDto, UpdateProjectMetricDto } from '../project.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
@@ -12,6 +12,7 @@ export class ProjectMetricService {
     try {
       return await this.prisma.projectMetric.findMany({
         where: { projectId },
+        orderBy: { order: 'asc' },
       });
     } catch (error) {
       this.logger.error('Error fetching project metrics', error);
@@ -30,17 +31,22 @@ export class ProjectMetricService {
         throw new NotFoundException('Existing project not found');
       }
 
+      const order = await this.prisma.projectMetric.count({
+        where: { projectId: data.projectId },
+      });
+
       const createdMetric = await this.prisma.projectMetric.create({
         data: {
           label: data.label,
           status: data.status,
           projectId: data.projectId,
           prefix: data.prefix,
-          value: data.value,
+          value: data.value ?? null,
           suffix: data.suffix,
           reportingPeriod: data.reportingPeriod,
           description: data.description,
           baseline: data.baseline,
+          order,
         },
       });
 
@@ -51,6 +57,59 @@ export class ProjectMetricService {
       };
     } catch (error) {
       this.logger.error('Error creating project metric', error);
+      throw error;
+    }
+  }
+
+  async updateMetric(data: UpdateProjectMetricDto) {
+    try {
+      const existing = await this.prisma.projectMetric.findUnique({
+        where: { id: data.id },
+      });
+
+      if (!existing) throw new NotFoundException('Metric not found');
+
+      const metric = await this.prisma.projectMetric.update({
+        where: { id: data.id },
+        data: {
+          label: data.label,
+          status: data.status,
+          prefix: data.prefix,
+          value: data.value ?? null,
+          suffix: data.suffix,
+          reportingPeriod: data.reportingPeriod,
+          description: data.description,
+          baseline: data.baseline,
+        },
+      });
+
+      return {
+        message: 'Project metric updated successfully',
+        metric,
+        metrics: await this.getProjectMetrics(existing.projectId),
+      };
+    } catch (error) {
+      this.logger.error('Error updating project metric', error);
+      throw error;
+    }
+  }
+
+  async deleteMetric(id: string) {
+    try {
+      const existing = await this.prisma.projectMetric.findUnique({
+        where: { id },
+      });
+
+      if (!existing) throw new NotFoundException('Metric not found');
+
+      await this.prisma.projectMetric.delete({ where: { id } });
+
+      return {
+        message: 'Project metric deleted successfully',
+        metrics: await this.getProjectMetrics(existing.projectId),
+      };
+    } catch (error) {
+      this.logger.error('Error deleting project metric', error);
       throw error;
     }
   }

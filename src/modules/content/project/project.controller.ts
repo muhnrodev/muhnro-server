@@ -6,14 +6,17 @@ import {
   Param,
   Post,
   Put,
+  Request,
   UseGuards,
 } from '@nestjs/common';
 import { ProjectService } from './project.service';
 import {
   AddWorkToProjectDto,
   CreateProjectMetricDto,
+  CreateProjectNoteDto,
   ProjectCreateDto,
   UpdateProjectDto,
+  UpdateProjectMetricDto,
 } from './project.dto';
 import { JwtAuthGuard } from 'src/modules/auth/guards/jwt-auth.guard';
 
@@ -28,11 +31,13 @@ export class ProjectController {
   }
 
   @Get('id/:id')
+  @UseGuards(JwtAuthGuard)
   async getProjectById(@Param('id') projectId: string) {
-    const project = await this.projectService.getProjectById(projectId);
+    return this.projectService.getProjectById(projectId);
   }
 
   @Get('code/:code')
+  @UseGuards(JwtAuthGuard)
   async getProjectByCode(@Param('code') code: string) {
     const project = await this.projectService.getProjectByCode(code);
     return project;
@@ -61,13 +66,48 @@ export class ProjectController {
     return this.projectService.deleteProject(projectId);
   }
 
-  @Post('/metric')
+  @Post('metric')
+  @UseGuards(JwtAuthGuard)
   async createMetric(@Body() data: CreateProjectMetricDto) {
     return this.projectService.createProjectMetric(data);
   }
 
-  @Post('/work')
+  @Put('metric')
+  @UseGuards(JwtAuthGuard)
+  async updateMetric(@Body() data: UpdateProjectMetricDto) {
+    return this.projectService.updateProjectMetric(data);
+  }
+
+  @Delete('metric/:id')
+  @UseGuards(JwtAuthGuard)
+  async deleteMetric(@Param('id') id: string) {
+    return this.projectService.deleteProjectMetric(id);
+  }
+
+  @Post('work')
+  @UseGuards(JwtAuthGuard)
   async addWorkToProject(@Body() data: AddWorkToProjectDto) {
     return this.projectService.addWorkToProject(data);
+  }
+
+  @Delete(':projectId/work/:workId')
+  @UseGuards(JwtAuthGuard)
+  async removeWorkFromProject(
+    @Param('projectId') projectId: string,
+    @Param('workId') workId: string,
+  ) {
+    return this.projectService.removeWorkFromProject(projectId, workId);
+  }
+
+  @Post('note')
+  @UseGuards(JwtAuthGuard)
+  async createNote(@Body() data: CreateProjectNoteDto, @Request() req) {
+    return this.projectService.createProjectNote(data, req.user.id);
+  }
+
+  @Delete('note/:id')
+  @UseGuards(JwtAuthGuard)
+  async deleteNote(@Param('id') id: string) {
+    return this.projectService.deleteProjectNote(id);
   }
 }

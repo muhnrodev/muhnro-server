@@ -26,6 +26,8 @@ model Project {
     clientId                           String
     createdAt                          DateTime         @default(now())
     updatedAt                          DateTime         @updatedAt
+    isDeleted                          Boolean          @default(false)
+    deletedAt                          DateTime?
     client                             Client           @relation(fields: [clientId], references: [id])
     category                           WorkCategory?    @relation(fields: [categoryId], references: [id])
     projectLead                        TeamMember?      @relation(fields: [projectLeadId], references: [teamMemberId])
@@ -112,14 +114,17 @@ model ProjectTeamMember {
     roleId                  String
     assignedDate            DateTime @default(now())
     unassignedDate          DateTime?
-    allocationPercent       Float
+    allocationPercent       Float?
     notes                   String?
+    order                   Int      @default(0)
     createdAt               DateTime @default(now())
     updatedAt               DateTime @updatedAt
 
-    project                 Project      @relation(fields: [projectId], references: [id])
+    project                 Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
     teamMember              TeamMember   @relation(fields: [memberId], references: [teamMemberId])
     teamRole                TeamRole     @relation(fields: [roleId], references: [id])
+
+    @@unique([projectId, memberId])
 }
 
 model ProjectMetric {

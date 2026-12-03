@@ -46,6 +46,7 @@ export class DataService {
         teamMembers,
         work,
         workCategories,
+        teamRoles,
       ] = await Promise.all([
         this.webpageService.getAllWebpages(),
         this.websiteService.getAllWebsites(),
@@ -59,6 +60,7 @@ export class DataService {
         this.teamMemberService.getTeamMembers(),
         this.workService.getAllWork(),
         this.workService.getWorkCategories(),
+        this.prisma.teamRole.findMany({ orderBy: { role: 'asc' } }),
       ]);
       return {
         webpages,
@@ -73,6 +75,7 @@ export class DataService {
         teamMembers,
         work,
         workCategories,
+        teamRoles,
       };
     } catch (error) {
       this.logger.error('Error fetching data', error);
