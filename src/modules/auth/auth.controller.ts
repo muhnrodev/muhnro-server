@@ -13,6 +13,7 @@ import { GoogleAuthGuard } from './guards/google-auth.guard.js';
 import { LocalAuthGuard } from './guards/local-auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { RefreshAuthGuard } from './guards/refresh-auth.guard.js';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 
 @Controller('auth')
 export class AuthController {
@@ -44,6 +45,26 @@ export class AuthController {
     });
 
     return { id, accessToken, refreshToken, user, success: true };
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('logout')
+  @UseGuards(JwtAuthGuard)
+  async logout(@Request() req, @Res({ passthrough: true }) res: Response) {
+    await this.authService.logout(req.user.id, req.user.sessionId);
+
+    const isProd = process.env.NODE_ENV === 'production';
+    const options = {
+      domain: isProd ? '.muhnro.com' : undefined,
+      httpOnly: true,
+      secure: isProd,
+      sameSite: 'lax' as const,
+      path: '/',
+    };
+    res.clearCookie('access_token', options);
+    res.clearCookie('refresh_token', options);
+
+    return { success: true };
   }
 
   @UseGuards(RefreshAuthGuard)

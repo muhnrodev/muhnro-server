@@ -13,7 +13,6 @@ import refreshJwtConfig from './config/refresh-jwt.config.js';
 import * as config from '@nestjs/config';
 import { AuthEventType, UserRole } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { AuthJwtPayload } from './types/auth-jwtPayload.js';
 import { EventService } from './services/event.service.js';
 import { SessionService } from './services/session.service.js';
 
@@ -65,6 +64,16 @@ export class AuthService {
         userCredential.passwordHash,
       );
 
+      if (isPasswordValid && (user.deletedAt || !user.isActive)) {
+        this.logger.warn(`Login attempt on deactivated account: ${user.id}`);
+        throw new UnauthorizedException('This account has been deactivated');
+      }
+
+      if (isPasswordValid && user.isLocked) {
+        this.logger.warn(`Login attempt on locked account: ${user.id}`);
+        throw new UnauthorizedException('This account is locked');
+      }
+
       if (!isPasswordValid) {
         await this.eventService.createAuthEvent(
           user.id,
@@ -103,6 +112,11 @@ export class AuthService {
         user.role,
       );
 
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { lastLoginAt: new Date() },
+      });
+
       return {
         id: userId,
         accessToken: session.accessToken,
@@ -114,6 +128,15 @@ export class AuthService {
       this.logger.error('Failed to login user', error);
       throw error;
     }
+  }
+
+  async logout(userId: string, sessionId?: string) {
+    if (sessionId) {
+      await this.prisma.session.deleteMany({
+        where: { id: sessionId, userId },
+      });
+    }
+    await this.eventService.createAuthEvent(userId, AuthEventType.LOGOUT);
   }
 
   async refreshToken(userId: string, role: UserRole, sessionId: string) {

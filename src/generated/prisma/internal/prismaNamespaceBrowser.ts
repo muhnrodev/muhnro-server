@@ -460,7 +460,8 @@ export const UserCredentialScalarFieldEnum = {
   passwordHash: 'passwordHash',
   passwordAlgo: 'passwordAlgo',
   passwordUpdatedAt: 'passwordUpdatedAt',
-  passwordVersion: 'passwordVersion'
+  passwordVersion: 'passwordVersion',
+  mustChangePassword: 'mustChangePassword'
 } as const
 
 export type UserCredentialScalarFieldEnum = (typeof UserCredentialScalarFieldEnum)[keyof typeof UserCredentialScalarFieldEnum]

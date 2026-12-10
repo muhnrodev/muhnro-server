@@ -11,6 +11,8 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
+import { UserRole } from '../../generated/prisma/enums.js';
 
 @Controller('user')
 export class UserController {
@@ -18,7 +20,21 @@ export class UserController {
 
   @Post()
   async registerUser(@Body() createUserDto: CreateUserDto) {
-    return this.userService.createUser(createUserDto);
+    return this.userService.createUser({
+      ...createUserDto,
+      role: UserRole.USER,
+    });
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('password')
+  async changePassword(@Request() req, @Body() body: ChangePasswordDto) {
+    return this.userService.changePassword(
+      req.user.id,
+      req.user.sessionId,
+      body.currentPassword,
+      body.newPassword,
+    );
   }
 
   @UseGuards(JwtAuthGuard)
