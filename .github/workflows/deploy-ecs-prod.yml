@@ -1,0 +1,358 @@
+name: Deploy Muhnro Production to ECS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ACCOUNT_ID: '691299369231'
+  ECR_REPOSITORY: muhnro-server
+  ECS_CLUSTER: muhnro
+  ECS_SERVICE: muhnro-prod
+  TASK_FAMILY: muhnro-prod
+  MIGRATION_TASK_FAMILY: muhnro-prod-migration
+  CONTAINER_NAME: muhnro-server
+  MIGRATION_CONTAINER_NAME: muhnro-migration
+  ECS_SUBNET_1: subnet-0d5209da7cc929d7d
+  ECS_SUBNET_2: subnet-0f5df33552892f526
+  ECS_SECURITY_GROUP: sg-009c238cefb6f6de2
+  HEALTH_URL: https://api.muhnro.com/api/v1/health
+
+concurrency:
+  group: muhnro-shared-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy-prod:
+    name: Build and deploy production to ECS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify deployment branch
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Production deployment must run from main."
+            exit 1
+          fi
+
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN_PROD }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Verify GitHub Packages token
+        env:
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_PACKAGES_TOKEN" ]; then
+            echo "::error::GH_PACKAGES_TOKEN is empty or unavailable."
+            exit 1
+          fi
+          echo "GitHub Packages token is available."
+
+      - name: Build and push runtime and migration images
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          IMAGE_TAG="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-amd64"
+          RUNTIME_IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          MIGRATION_IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG-migration"
+
+          docker build \
+            --secret id=npm_token,env=GH_PACKAGES_TOKEN \
+            --platform linux/amd64 \
+            --target runtime \
+            -t "$RUNTIME_IMAGE" .
+
+          docker build \
+            --secret id=npm_token,env=GH_PACKAGES_TOKEN \
+            --platform linux/amd64 \
+            --target migration \
+            -t "$MIGRATION_IMAGE" .
+
+          docker push "$RUNTIME_IMAGE"
+          docker push "$MIGRATION_IMAGE"
+
+          echo "RUNTIME_IMAGE=$RUNTIME_IMAGE" >> "$GITHUB_ENV"
+          echo "MIGRATION_IMAGE=$MIGRATION_IMAGE" >> "$GITHUB_ENV"
+
+      - name: Verify pushed images
+        run: |
+          set -euo pipefail
+
+          aws ecr describe-images \
+            --repository-name "$ECR_REPOSITORY" \
+            --image-ids imageTag="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-amd64" \
+            --region "$AWS_REGION" \
+            --query 'imageDetails[0].imageDigest' \
+            --output text
+
+          aws ecr describe-images \
+            --repository-name "$ECR_REPOSITORY" \
+            --image-ids imageTag="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-amd64-migration" \
+            --region "$AWS_REGION" \
+            --query 'imageDetails[0].imageDigest' \
+            --output text
+
+      - name: Prepare updated migration task definition
+        run: |
+          set -euo pipefail
+
+          aws ecs describe-task-definition \
+            --task-definition "$MIGRATION_TASK_FAMILY" \
+            --query taskDefinition \
+            --output json > migration-task-source.json
+
+          jq --arg image "$MIGRATION_IMAGE" \
+             --arg container "$MIGRATION_CONTAINER_NAME" '
+            del(
+              .taskDefinitionArn,
+              .revision,
+              .status,
+              .requiresAttributes,
+              .compatibilities,
+              .registeredAt,
+              .registeredBy,
+              .deregisteredAt
+            )
+            | .containerDefinitions |= map(
+                if .name == $container then .image = $image else . end
+              )
+          ' migration-task-source.json > migration-task-definition.json
+
+          jq -e --arg container "$MIGRATION_CONTAINER_NAME" \
+            '.containerDefinitions | any(.name == $container)' \
+            migration-task-definition.json
+
+      - name: Register migration task definition
+        run: |
+          set -euo pipefail
+
+          MIGRATION_TASK_DEFINITION_ARN=$(aws ecs register-task-definition \
+            --cli-input-json file://migration-task-definition.json \
+            --query 'taskDefinition.taskDefinitionArn' \
+            --output text)
+
+          echo "MIGRATION_TASK_DEFINITION_ARN=$MIGRATION_TASK_DEFINITION_ARN" >> "$GITHUB_ENV"
+
+      - name: Run production database migrations
+        run: |
+          set -euo pipefail
+
+          echo "Starting Muhnro production database migrations..."
+
+          RUN_TASK_RESPONSE=$(aws ecs run-task \
+            --cluster "$ECS_CLUSTER" \
+            --launch-type FARGATE \
+            --task-definition "$MIGRATION_TASK_DEFINITION_ARN" \
+            --count 1 \
+            --network-configuration "awsvpcConfiguration={subnets=[$ECS_SUBNET_1,$ECS_SUBNET_2],securityGroups=[$ECS_SECURITY_GROUP],assignPublicIp=DISABLED}" \
+            --output json)
+
+          echo "$RUN_TASK_RESPONSE" | jq .
+
+          FAILURE_COUNT=$(echo "$RUN_TASK_RESPONSE" | jq '.failures | length')
+          if [ "$FAILURE_COUNT" -gt 0 ]; then
+            echo "::error::ECS could not start the production migration task."
+            exit 1
+          fi
+
+          MIGRATION_TASK_ARN=$(echo "$RUN_TASK_RESPONSE" | jq -r '.tasks[0].taskArn // empty')
+          if [ -z "$MIGRATION_TASK_ARN" ]; then
+            echo "::error::No migration task ARN was returned."
+            exit 1
+          fi
+
+          echo "Migration task: $MIGRATION_TASK_ARN"
+
+          aws ecs wait tasks-stopped \
+            --cluster "$ECS_CLUSTER" \
+            --tasks "$MIGRATION_TASK_ARN"
+
+          aws ecs describe-tasks \
+            --cluster "$ECS_CLUSTER" \
+            --tasks "$MIGRATION_TASK_ARN" \
+            --query 'tasks[0].{LastStatus:lastStatus,StoppedReason:stoppedReason,Containers:containers[].{Name:name,ExitCode:exitCode,Reason:reason}}' \
+            --output json
+
+          EXIT_CODE=$(aws ecs describe-tasks \
+            --cluster "$ECS_CLUSTER" \
+            --tasks "$MIGRATION_TASK_ARN" \
+            --query "tasks[0].containers[?name=='$MIGRATION_CONTAINER_NAME'].exitCode | [0]" \
+            --output text)
+
+          if [ "$EXIT_CODE" != "0" ]; then
+            echo "::error::Production database migration failed. Exit code: $EXIT_CODE"
+            exit 1
+          fi
+
+          echo "Production database migrations completed successfully."
+
+      - name: Prepare updated API task definition
+        run: |
+          set -euo pipefail
+
+          aws ecs describe-task-definition \
+            --task-definition "$TASK_FAMILY" \
+            --query taskDefinition \
+            --output json > task-definition-source.json
+
+          jq --arg image "$RUNTIME_IMAGE" \
+             --arg container "$CONTAINER_NAME" '
+            del(
+              .taskDefinitionArn,
+              .revision,
+              .status,
+              .requiresAttributes,
+              .compatibilities,
+              .registeredAt,
+              .registeredBy,
+              .deregisteredAt
+            )
+            | .containerDefinitions |= map(
+                if .name == $container then .image = $image else . end
+              )
+          ' task-definition-source.json > task-definition.json
+
+          jq -e --arg container "$CONTAINER_NAME" \
+            '.containerDefinitions | any(.name == $container)' \
+            task-definition.json
+
+      - name: Register new API task definition
+        run: |
+          set -euo pipefail
+
+          TASK_DEFINITION_ARN=$(aws ecs register-task-definition \
+            --cli-input-json file://task-definition.json \
+            --query 'taskDefinition.taskDefinitionArn' \
+            --output text)
+
+          echo "TASK_DEFINITION_ARN=$TASK_DEFINITION_ARN" >> "$GITHUB_ENV"
+
+      - name: Deploy API to ECS
+        run: |
+          set -euo pipefail
+
+          aws ecs update-service \
+            --cluster "$ECS_CLUSTER" \
+            --service "$ECS_SERVICE" \
+            --task-definition "$TASK_DEFINITION_ARN"
+
+      - name: Wait for deployment to stabilize
+        run: |
+          aws ecs wait services-stable \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE"
+
+      - name: Verify ECS service health
+        run: |
+          aws ecs describe-services \
+            --cluster "$ECS_CLUSTER" \
+            --services "$ECS_SERVICE" \
+            --query 'services[0].{Status:status,Running:runningCount,Desired:desiredCount,Pending:pendingCount,TaskDefinition:taskDefinition}' \
+            --output table
+
+      - name: Verify public API health
+        run: |
+          set -euo pipefail
+
+          echo "Checking $HEALTH_URL"
+
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --retry 18 \
+            --retry-delay 10 \
+            --retry-connrefused \
+            --retry-all-errors \
+            --max-time 20 \
+            "$HEALTH_URL"
+
+          echo ""
+          echo "Production API health check passed."
+
+  notify:
+    name: Notify Discord
+    needs: [deploy-prod]
+    if: always() && needs.deploy-prod.result != 'skipped'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DEPLOY_RESULT: ${{ needs.deploy-prod.result }}
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || 'Manual ECS deployment' }}
+        run: |
+          set -euo pipefail
+
+          if [ "$DEPLOY_RESULT" = "success" ]; then
+            STATUS="SUCCESS"
+            COLOR=3066993
+          else
+            STATUS="FAILURE"
+            COLOR=15158332
+          fi
+
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "::warning::DISCORD_WEBHOOK is not configured"
+            exit 0
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg status "$STATUS" \
+            --arg branch "$BRANCH" \
+            --arg actor "$ACTOR" \
+            --arg commit "$COMMIT_SHA" \
+            --arg message "$COMMIT_MESSAGE" \
+            --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --argjson color "$COLOR" \
+            '{
+              username: "Deploy Bot",
+              embeds: [{
+                title: "ECS Production Deployment",
+                color: $color,
+                fields: [
+                  {name: "App", value: "Muhnro Server", inline: true},
+                  {name: "Status", value: $status, inline: true},
+                  {name: "Environment", value: "PRODUCTION (ECS)", inline: true},
+                  {name: "Branch", value: $branch, inline: true},
+                  {name: "Author", value: $actor, inline: true},
+                  {name: "Commit", value: $commit, inline: false},
+                  {name: "Message", value: $message, inline: false}
+                ],
+                timestamp: $timestamp
+              }]
+            }')
+
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -X POST \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK"
+
+          echo "Discord notification sent."
