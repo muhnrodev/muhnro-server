@@ -28,6 +28,7 @@ model UserCredential {
     passwordAlgo        String
     passwordUpdatedAt   DateTime @default(now())
     passwordVersion     Int      @default(1)
+    mustChangePassword  Boolean  @default(false)
 
     user                User     @relation(fields: [userId], references: [id])
 }

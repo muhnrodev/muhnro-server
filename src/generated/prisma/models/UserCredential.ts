@@ -41,6 +41,7 @@ export type UserCredentialMinAggregateOutputType = {
   passwordAlgo: string | null
   passwordUpdatedAt: Date | null
   passwordVersion: number | null
+  mustChangePassword: boolean | null
 }
 
 export type UserCredentialMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type UserCredentialMaxAggregateOutputType = {
   passwordAlgo: string | null
   passwordUpdatedAt: Date | null
   passwordVersion: number | null
+  mustChangePassword: boolean | null
 }
 
 export type UserCredentialCountAggregateOutputType = {
@@ -59,6 +61,7 @@ export type UserCredentialCountAggregateOutputType = {
   passwordAlgo: number
   passwordUpdatedAt: number
   passwordVersion: number
+  mustChangePassword: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type UserCredentialMinAggregateInputType = {
   passwordAlgo?: true
   passwordUpdatedAt?: true
   passwordVersion?: true
+  mustChangePassword?: true
 }
 
 export type UserCredentialMaxAggregateInputType = {
@@ -87,6 +91,7 @@ export type UserCredentialMaxAggregateInputType = {
   passwordAlgo?: true
   passwordUpdatedAt?: true
   passwordVersion?: true
+  mustChangePassword?: true
 }
 
 export type UserCredentialCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type UserCredentialCountAggregateInputType = {
   passwordAlgo?: true
   passwordUpdatedAt?: true
   passwordVersion?: true
+  mustChangePassword?: true
   _all?: true
 }
 
@@ -192,6 +198,7 @@ export type UserCredentialGroupByOutputType = {
   passwordAlgo: string
   passwordUpdatedAt: Date
   passwordVersion: number
+  mustChangePassword: boolean
   _count: UserCredentialCountAggregateOutputType | null
   _avg: UserCredentialAvgAggregateOutputType | null
   _sum: UserCredentialSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type UserCredentialWhereInput = {
   passwordAlgo?: Prisma.StringFilter<"UserCredential"> | string
   passwordUpdatedAt?: Prisma.DateTimeFilter<"UserCredential"> | Date | string
   passwordVersion?: Prisma.IntFilter<"UserCredential"> | number
+  mustChangePassword?: Prisma.BoolFilter<"UserCredential"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -234,6 +242,7 @@ export type UserCredentialOrderByWithRelationInput = {
   passwordAlgo?: Prisma.SortOrder
   passwordUpdatedAt?: Prisma.SortOrder
   passwordVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -247,6 +256,7 @@ export type UserCredentialWhereUniqueInput = Prisma.AtLeast<{
   passwordAlgo?: Prisma.StringFilter<"UserCredential"> | string
   passwordUpdatedAt?: Prisma.DateTimeFilter<"UserCredential"> | Date | string
   passwordVersion?: Prisma.IntFilter<"UserCredential"> | number
+  mustChangePassword?: Prisma.BoolFilter<"UserCredential"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
 
@@ -257,6 +267,7 @@ export type UserCredentialOrderByWithAggregationInput = {
   passwordAlgo?: Prisma.SortOrder
   passwordUpdatedAt?: Prisma.SortOrder
   passwordVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
   _count?: Prisma.UserCredentialCountOrderByAggregateInput
   _avg?: Prisma.UserCredentialAvgOrderByAggregateInput
   _max?: Prisma.UserCredentialMaxOrderByAggregateInput
@@ -274,6 +285,7 @@ export type UserCredentialScalarWhereWithAggregatesInput = {
   passwordAlgo?: Prisma.StringWithAggregatesFilter<"UserCredential"> | string
   passwordUpdatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserCredential"> | Date | string
   passwordVersion?: Prisma.IntWithAggregatesFilter<"UserCredential"> | number
+  mustChangePassword?: Prisma.BoolWithAggregatesFilter<"UserCredential"> | boolean
 }
 
 export type UserCredentialCreateInput = {
@@ -282,6 +294,7 @@ export type UserCredentialCreateInput = {
   passwordAlgo: string
   passwordUpdatedAt?: Date | string
   passwordVersion?: number
+  mustChangePassword?: boolean
   user: Prisma.UserCreateNestedOneWithoutCredentialInput
 }
 
@@ -292,6 +305,7 @@ export type UserCredentialUncheckedCreateInput = {
   passwordAlgo: string
   passwordUpdatedAt?: Date | string
   passwordVersion?: number
+  mustChangePassword?: boolean
 }
 
 export type UserCredentialUpdateInput = {
@@ -300,6 +314,7 @@ export type UserCredentialUpdateInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutCredentialNestedInput
 }
 
@@ -310,6 +325,7 @@ export type UserCredentialUncheckedUpdateInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserCredentialCreateManyInput = {
@@ -319,6 +335,7 @@ export type UserCredentialCreateManyInput = {
   passwordAlgo: string
   passwordUpdatedAt?: Date | string
   passwordVersion?: number
+  mustChangePassword?: boolean
 }
 
 export type UserCredentialUpdateManyMutationInput = {
@@ -327,6 +344,7 @@ export type UserCredentialUpdateManyMutationInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserCredentialUncheckedUpdateManyInput = {
@@ -336,6 +354,7 @@ export type UserCredentialUncheckedUpdateManyInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserCredentialNullableScalarRelationFilter = {
@@ -350,6 +369,7 @@ export type UserCredentialCountOrderByAggregateInput = {
   passwordAlgo?: Prisma.SortOrder
   passwordUpdatedAt?: Prisma.SortOrder
   passwordVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
 }
 
 export type UserCredentialAvgOrderByAggregateInput = {
@@ -363,6 +383,7 @@ export type UserCredentialMaxOrderByAggregateInput = {
   passwordAlgo?: Prisma.SortOrder
   passwordUpdatedAt?: Prisma.SortOrder
   passwordVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
 }
 
 export type UserCredentialMinOrderByAggregateInput = {
@@ -372,6 +393,7 @@ export type UserCredentialMinOrderByAggregateInput = {
   passwordAlgo?: Prisma.SortOrder
   passwordUpdatedAt?: Prisma.SortOrder
   passwordVersion?: Prisma.SortOrder
+  mustChangePassword?: Prisma.SortOrder
 }
 
 export type UserCredentialSumOrderByAggregateInput = {
@@ -416,6 +438,7 @@ export type UserCredentialCreateWithoutUserInput = {
   passwordAlgo: string
   passwordUpdatedAt?: Date | string
   passwordVersion?: number
+  mustChangePassword?: boolean
 }
 
 export type UserCredentialUncheckedCreateWithoutUserInput = {
@@ -424,6 +447,7 @@ export type UserCredentialUncheckedCreateWithoutUserInput = {
   passwordAlgo: string
   passwordUpdatedAt?: Date | string
   passwordVersion?: number
+  mustChangePassword?: boolean
 }
 
 export type UserCredentialCreateOrConnectWithoutUserInput = {
@@ -448,6 +472,7 @@ export type UserCredentialUpdateWithoutUserInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UserCredentialUncheckedUpdateWithoutUserInput = {
@@ -456,6 +481,7 @@ export type UserCredentialUncheckedUpdateWithoutUserInput = {
   passwordAlgo?: Prisma.StringFieldUpdateOperationsInput | string
   passwordUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passwordVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -467,6 +493,7 @@ export type UserCredentialSelect<ExtArgs extends runtime.Types.Extensions.Intern
   passwordAlgo?: boolean
   passwordUpdatedAt?: boolean
   passwordVersion?: boolean
+  mustChangePassword?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredential"]>
 
@@ -477,6 +504,7 @@ export type UserCredentialSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   passwordAlgo?: boolean
   passwordUpdatedAt?: boolean
   passwordVersion?: boolean
+  mustChangePassword?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredential"]>
 
@@ -487,6 +515,7 @@ export type UserCredentialSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   passwordAlgo?: boolean
   passwordUpdatedAt?: boolean
   passwordVersion?: boolean
+  mustChangePassword?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredential"]>
 
@@ -497,9 +526,10 @@ export type UserCredentialSelectScalar = {
   passwordAlgo?: boolean
   passwordUpdatedAt?: boolean
   passwordVersion?: boolean
+  mustChangePassword?: boolean
 }
 
-export type UserCredentialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "passwordHash" | "passwordAlgo" | "passwordUpdatedAt" | "passwordVersion", ExtArgs["result"]["userCredential"]>
+export type UserCredentialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "passwordHash" | "passwordAlgo" | "passwordUpdatedAt" | "passwordVersion" | "mustChangePassword", ExtArgs["result"]["userCredential"]>
 export type UserCredentialInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -522,6 +552,7 @@ export type $UserCredentialPayload<ExtArgs extends runtime.Types.Extensions.Inte
     passwordAlgo: string
     passwordUpdatedAt: Date
     passwordVersion: number
+    mustChangePassword: boolean
   }, ExtArgs["result"]["userCredential"]>
   composites: {}
 }
@@ -952,6 +983,7 @@ export interface UserCredentialFieldRefs {
   readonly passwordAlgo: Prisma.FieldRef<"UserCredential", 'String'>
   readonly passwordUpdatedAt: Prisma.FieldRef<"UserCredential", 'DateTime'>
   readonly passwordVersion: Prisma.FieldRef<"UserCredential", 'Int'>
+  readonly mustChangePassword: Prisma.FieldRef<"UserCredential", 'Boolean'>
 }
     
 

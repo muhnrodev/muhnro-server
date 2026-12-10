@@ -1,4 +1,11 @@
-import { ConflictException, Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  Logger,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { AuthEventType, UserRole } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { GeneratorService } from '../../common/generator/generator.service.js';
@@ -25,6 +32,7 @@ export class UserService {
         privacy: true,
         promotionalNotification: true,
         insightsNotification: true,
+        credential: { select: { mustChangePassword: true } },
       },
     });
   }
@@ -62,7 +70,7 @@ export class UserService {
           email: data.email,
           displayName: `${data.firstName} ${data.lastName}`,
           username,
-          role: data.role,
+          role: data.role ?? UserRole.USER,
         },
       });
 
@@ -166,6 +174,49 @@ export class UserService {
     } catch (error) {
       throw new Error('Failed to update privacy settings');
     }
+  }
+
+  async changePassword(
+    userId: string,
+    currentSessionId: string | undefined,
+    currentPassword: string,
+    newPassword: string,
+  ) {
+    const credential = await this.getUserCredentials(userId);
+    if (
+      !credential ||
+      !(await bcrypt.compare(currentPassword, credential.passwordHash))
+    ) {
+      throw new UnauthorizedException('Your current password is incorrect');
+    }
+    if (await bcrypt.compare(newPassword, credential.passwordHash)) {
+      throw new BadRequestException(
+        'Choose a password different from your current one',
+      );
+    }
+
+    await this.prisma.userCredential.update({
+      where: { userId },
+      data: {
+        passwordHash: await this.hashPassword(newPassword),
+        passwordAlgo: 'bcrypt',
+        passwordUpdatedAt: new Date(),
+        passwordVersion: { increment: 1 },
+        mustChangePassword: false,
+      },
+    });
+    await this.prisma.session.deleteMany({
+      where: {
+        userId,
+        ...(currentSessionId ? { id: { not: currentSessionId } } : {}),
+      },
+    });
+    await this.eventService.createAuthEvent(
+      userId,
+      AuthEventType.PASSWORD_CHANGED,
+    );
+
+    return { message: 'Password changed' };
   }
 
   async createUserCredentials(userId: string, password: string) {
