@@ -90,7 +90,6 @@ export const ModelName = {
   ObjectSchema: 'ObjectSchema',
   ObjectSchemaField: 'ObjectSchemaField',
   ComponentFieldValue: 'ComponentFieldValue',
-  AvatarImage: 'AvatarImage',
   Media: 'Media',
   HeroImage: 'HeroImage',
   CoverImage: 'CoverImage',
@@ -348,18 +347,24 @@ export const ArticleScalarFieldEnum = {
   subtitle: 'subtitle',
   summary: 'summary',
   content: 'content',
+  referenceStyle: 'referenceStyle',
   status: 'status',
   scheduledPublish: 'scheduledPublish',
   publishedAt: 'publishedAt',
   unpublishedAt: 'unpublishedAt',
   readingTime: 'readingTime',
   wordCount: 'wordCount',
-  featuredImageId: 'featuredImageId',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   projectId: 'projectId',
   industryId: 'industryId',
   createdById: 'createdById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
@@ -395,11 +400,15 @@ export type ArticleTagScalarFieldEnum = (typeof ArticleTagScalarFieldEnum)[keyof
 export const ArticleReferenceScalarFieldEnum = {
   referenceId: 'referenceId',
   articleId: 'articleId',
+  key: 'key',
   title: 'title',
-  url: 'url',
   publisher: 'publisher',
+  annotation: 'annotation',
+  url: 'url',
+  locator: 'locator',
   publishedAt: 'publishedAt',
-  accessedAt: 'accessedAt'
+  accessedAt: 'accessedAt',
+  order: 'order'
 } as const
 
 export type ArticleReferenceScalarFieldEnum = (typeof ArticleReferenceScalarFieldEnum)[keyof typeof ArticleReferenceScalarFieldEnum]
@@ -715,21 +724,6 @@ export const ComponentFieldValueScalarFieldEnum = {
 export type ComponentFieldValueScalarFieldEnum = (typeof ComponentFieldValueScalarFieldEnum)[keyof typeof ComponentFieldValueScalarFieldEnum]
 
 
-export const AvatarImageScalarFieldEnum = {
-  imageId: 'imageId',
-  url: 'url',
-  path: 'path',
-  size: 'size',
-  mimeType: 'mimeType',
-  caption: 'caption',
-  altText: 'altText',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AvatarImageScalarFieldEnum = (typeof AvatarImageScalarFieldEnum)[keyof typeof AvatarImageScalarFieldEnum]
-
-
 export const MediaScalarFieldEnum = {
   id: 'id',
   filename: 'filename',
@@ -944,9 +938,11 @@ export const AuthorScalarFieldEnum = {
   authorId: 'authorId',
   fullName: 'fullName',
   email: 'email',
+  jobTitle: 'jobTitle',
   bio: 'bio',
   organizationId: 'organizationId',
-  avatarImageId: 'avatarImageId',
+  avatarImage: 'avatarImage',
+  teamMemberId: 'teamMemberId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -969,7 +965,8 @@ export const ArticleAuthorScalarFieldEnum = {
   id: 'id',
   articleId: 'articleId',
   authorId: 'authorId',
-  role: 'role'
+  role: 'role',
+  order: 'order'
 } as const
 
 export type ArticleAuthorScalarFieldEnum = (typeof ArticleAuthorScalarFieldEnum)[keyof typeof ArticleAuthorScalarFieldEnum]

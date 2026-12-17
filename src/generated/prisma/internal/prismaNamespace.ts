@@ -436,7 +436,6 @@ export const ModelName = {
   ObjectSchema: 'ObjectSchema',
   ObjectSchemaField: 'ObjectSchemaField',
   ComponentFieldValue: 'ComponentFieldValue',
-  AvatarImage: 'AvatarImage',
   Media: 'Media',
   HeroImage: 'HeroImage',
   CoverImage: 'CoverImage',
@@ -487,7 +486,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "avatarImage" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
+    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3377,80 +3376,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    AvatarImage: {
-      payload: Prisma.$AvatarImagePayload<ExtArgs>
-      fields: Prisma.AvatarImageFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.AvatarImageFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.AvatarImageFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        findFirst: {
-          args: Prisma.AvatarImageFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.AvatarImageFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        findMany: {
-          args: Prisma.AvatarImageFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>[]
-        }
-        create: {
-          args: Prisma.AvatarImageCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        createMany: {
-          args: Prisma.AvatarImageCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.AvatarImageCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>[]
-        }
-        delete: {
-          args: Prisma.AvatarImageDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        update: {
-          args: Prisma.AvatarImageUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        deleteMany: {
-          args: Prisma.AvatarImageDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.AvatarImageUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AvatarImageUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>[]
-        }
-        upsert: {
-          args: Prisma.AvatarImageUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AvatarImagePayload>
-        }
-        aggregate: {
-          args: Prisma.AvatarImageAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAvatarImage>
-        }
-        groupBy: {
-          args: Prisma.AvatarImageGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AvatarImageGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.AvatarImageCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AvatarImageCountAggregateOutputType> | number
-        }
-      }
-    }
     Media: {
       payload: Prisma.$MediaPayload<ExtArgs>
       fields: Prisma.MediaFieldRefs
@@ -6284,18 +6209,24 @@ export const ArticleScalarFieldEnum = {
   subtitle: 'subtitle',
   summary: 'summary',
   content: 'content',
+  referenceStyle: 'referenceStyle',
   status: 'status',
   scheduledPublish: 'scheduledPublish',
   publishedAt: 'publishedAt',
   unpublishedAt: 'unpublishedAt',
   readingTime: 'readingTime',
   wordCount: 'wordCount',
-  featuredImageId: 'featuredImageId',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
   projectId: 'projectId',
   industryId: 'industryId',
   createdById: 'createdById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
 } as const
 
 export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
@@ -6331,11 +6262,15 @@ export type ArticleTagScalarFieldEnum = (typeof ArticleTagScalarFieldEnum)[keyof
 export const ArticleReferenceScalarFieldEnum = {
   referenceId: 'referenceId',
   articleId: 'articleId',
+  key: 'key',
   title: 'title',
-  url: 'url',
   publisher: 'publisher',
+  annotation: 'annotation',
+  url: 'url',
+  locator: 'locator',
   publishedAt: 'publishedAt',
-  accessedAt: 'accessedAt'
+  accessedAt: 'accessedAt',
+  order: 'order'
 } as const
 
 export type ArticleReferenceScalarFieldEnum = (typeof ArticleReferenceScalarFieldEnum)[keyof typeof ArticleReferenceScalarFieldEnum]
@@ -6651,21 +6586,6 @@ export const ComponentFieldValueScalarFieldEnum = {
 export type ComponentFieldValueScalarFieldEnum = (typeof ComponentFieldValueScalarFieldEnum)[keyof typeof ComponentFieldValueScalarFieldEnum]
 
 
-export const AvatarImageScalarFieldEnum = {
-  imageId: 'imageId',
-  url: 'url',
-  path: 'path',
-  size: 'size',
-  mimeType: 'mimeType',
-  caption: 'caption',
-  altText: 'altText',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AvatarImageScalarFieldEnum = (typeof AvatarImageScalarFieldEnum)[keyof typeof AvatarImageScalarFieldEnum]
-
-
 export const MediaScalarFieldEnum = {
   id: 'id',
   filename: 'filename',
@@ -6880,9 +6800,11 @@ export const AuthorScalarFieldEnum = {
   authorId: 'authorId',
   fullName: 'fullName',
   email: 'email',
+  jobTitle: 'jobTitle',
   bio: 'bio',
   organizationId: 'organizationId',
-  avatarImageId: 'avatarImageId',
+  avatarImage: 'avatarImage',
+  teamMemberId: 'teamMemberId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -6905,7 +6827,8 @@ export const ArticleAuthorScalarFieldEnum = {
   id: 'id',
   articleId: 'articleId',
   authorId: 'authorId',
-  role: 'role'
+  role: 'role',
+  order: 'order'
 } as const
 
 export type ArticleAuthorScalarFieldEnum = (typeof ArticleAuthorScalarFieldEnum)[keyof typeof ArticleAuthorScalarFieldEnum]
@@ -7352,6 +7275,20 @@ export type ListEnumIdentityProviderCodeFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'ArticleReferenceStyle'
+ */
+export type EnumArticleReferenceStyleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArticleReferenceStyle'>
+    
+
+
+/**
+ * Reference to a field of type 'ArticleReferenceStyle[]'
+ */
+export type ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArticleReferenceStyle[]'>
+    
+
+
+/**
  * Reference to a field of type 'ContentStatus'
  */
 export type EnumContentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContentStatus'>
@@ -7764,7 +7701,6 @@ export type GlobalOmitConfig = {
   objectSchema?: Prisma.ObjectSchemaOmit
   objectSchemaField?: Prisma.ObjectSchemaFieldOmit
   componentFieldValue?: Prisma.ComponentFieldValueOmit
-  avatarImage?: Prisma.AvatarImageOmit
   media?: Prisma.MediaOmit
   heroImage?: Prisma.HeroImageOmit
   coverImage?: Prisma.CoverImageOmit

@@ -9,6 +9,24 @@
 * 🟢 You can import this file directly.
 */
 
+export const ArticleReferenceStyle = {
+  NONE: 'NONE',
+  REFERENCES: 'REFERENCES',
+  ENDNOTES: 'ENDNOTES'
+} as const
+
+export type ArticleReferenceStyle = (typeof ArticleReferenceStyle)[keyof typeof ArticleReferenceStyle]
+
+
+export const ArticleStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
+
+
 export const MFAMethod = {
   SMS: 'SMS',
   EMAIL: 'EMAIL',
@@ -139,15 +157,6 @@ export const ProjectStatus = {
 } as const
 
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
-
-
-export const ArticleStatus = {
-  DRAFT: 'DRAFT',
-  PUBLISHED: 'PUBLISHED',
-  ARCHIVED: 'ARCHIVED'
-} as const
-
-export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
 
 
 export const EmploymentType = {

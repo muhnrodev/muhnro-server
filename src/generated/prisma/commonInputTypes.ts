@@ -345,6 +345,13 @@ export type JsonFilterBase<$PrismaModel = never> = {
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
 }
 
+export type EnumArticleReferenceStyleFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleReferenceStyle | Prisma.EnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel> | $Enums.ArticleReferenceStyle
+}
+
 export type EnumContentStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ContentStatus | Prisma.EnumContentStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ContentStatus[] | Prisma.ListEnumContentStatusFieldRefInput<$PrismaModel>
@@ -377,6 +384,16 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedJsonFilter<$PrismaModel>
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
+}
+
+export type EnumArticleReferenceStyleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleReferenceStyle | Prisma.EnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleReferenceStyleWithAggregatesFilter<$PrismaModel> | $Enums.ArticleReferenceStyle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel>
 }
 
 export type EnumContentStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -991,6 +1008,13 @@ export type NestedEnumIdentityProviderCodeWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumIdentityProviderCodeFilter<$PrismaModel>
 }
 
+export type NestedEnumArticleReferenceStyleFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleReferenceStyle | Prisma.EnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel> | $Enums.ArticleReferenceStyle
+}
+
 export type NestedEnumContentStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ContentStatus | Prisma.EnumContentStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ContentStatus[] | Prisma.ListEnumContentStatusFieldRefInput<$PrismaModel>
@@ -1020,6 +1044,16 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumArticleReferenceStyleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArticleReferenceStyle | Prisma.EnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArticleReferenceStyle[] | Prisma.ListEnumArticleReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArticleReferenceStyleWithAggregatesFilter<$PrismaModel> | $Enums.ArticleReferenceStyle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArticleReferenceStyleFilter<$PrismaModel>
 }
 
 export type NestedEnumContentStatusWithAggregatesFilter<$PrismaModel = never> = {

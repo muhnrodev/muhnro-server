@@ -42,18 +42,24 @@ export type ArticleMinAggregateOutputType = {
   title: string | null
   subtitle: string | null
   summary: string | null
+  referenceStyle: $Enums.ArticleReferenceStyle | null
   status: $Enums.ContentStatus | null
   scheduledPublish: Date | null
   publishedAt: Date | null
   unpublishedAt: Date | null
   readingTime: number | null
   wordCount: number | null
-  featuredImageId: string | null
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   projectId: string | null
   industryId: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ArticleMaxAggregateOutputType = {
@@ -62,18 +68,24 @@ export type ArticleMaxAggregateOutputType = {
   title: string | null
   subtitle: string | null
   summary: string | null
+  referenceStyle: $Enums.ArticleReferenceStyle | null
   status: $Enums.ContentStatus | null
   scheduledPublish: Date | null
   publishedAt: Date | null
   unpublishedAt: Date | null
   readingTime: number | null
   wordCount: number | null
-  featuredImageId: string | null
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   projectId: string | null
   industryId: string | null
   createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ArticleCountAggregateOutputType = {
@@ -83,18 +95,24 @@ export type ArticleCountAggregateOutputType = {
   subtitle: number
   summary: number
   content: number
+  referenceStyle: number
   status: number
   scheduledPublish: number
   publishedAt: number
   unpublishedAt: number
   readingTime: number
   wordCount: number
-  featuredImageId: number
+  featuredImage: number
+  featuredImageAlt: number
+  seoTitle: number
+  seoDescription: number
   projectId: number
   industryId: number
   createdById: number
   createdAt: number
   updatedAt: number
+  isDeleted: number
+  deletedAt: number
   _all: number
 }
 
@@ -115,18 +133,24 @@ export type ArticleMinAggregateInputType = {
   title?: true
   subtitle?: true
   summary?: true
+  referenceStyle?: true
   status?: true
   scheduledPublish?: true
   publishedAt?: true
   unpublishedAt?: true
   readingTime?: true
   wordCount?: true
-  featuredImageId?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  seoTitle?: true
+  seoDescription?: true
   projectId?: true
   industryId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ArticleMaxAggregateInputType = {
@@ -135,18 +159,24 @@ export type ArticleMaxAggregateInputType = {
   title?: true
   subtitle?: true
   summary?: true
+  referenceStyle?: true
   status?: true
   scheduledPublish?: true
   publishedAt?: true
   unpublishedAt?: true
   readingTime?: true
   wordCount?: true
-  featuredImageId?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  seoTitle?: true
+  seoDescription?: true
   projectId?: true
   industryId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ArticleCountAggregateInputType = {
@@ -156,18 +186,24 @@ export type ArticleCountAggregateInputType = {
   subtitle?: true
   summary?: true
   content?: true
+  referenceStyle?: true
   status?: true
   scheduledPublish?: true
   publishedAt?: true
   unpublishedAt?: true
   readingTime?: true
   wordCount?: true
-  featuredImageId?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  seoTitle?: true
+  seoDescription?: true
   projectId?: true
   industryId?: true
   createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -264,18 +300,24 @@ export type ArticleGroupByOutputType = {
   subtitle: string | null
   summary: string | null
   content: runtime.JsonValue
+  referenceStyle: $Enums.ArticleReferenceStyle
   status: $Enums.ContentStatus
   scheduledPublish: Date | null
   publishedAt: Date | null
   unpublishedAt: Date | null
   readingTime: number
   wordCount: number
-  featuredImageId: string
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  seoTitle: string | null
+  seoDescription: string | null
   projectId: string | null
   industryId: string | null
   createdById: string
   createdAt: Date
   updatedAt: Date
+  isDeleted: boolean
+  deletedAt: Date | null
   _count: ArticleCountAggregateOutputType | null
   _avg: ArticleAvgAggregateOutputType | null
   _sum: ArticleSumAggregateOutputType | null
@@ -308,19 +350,24 @@ export type ArticleWhereInput = {
   subtitle?: Prisma.StringNullableFilter<"Article"> | string | null
   summary?: Prisma.StringNullableFilter<"Article"> | string | null
   content?: Prisma.JsonFilter<"Article">
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFilter<"Article"> | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFilter<"Article"> | $Enums.ContentStatus
   scheduledPublish?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   unpublishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   readingTime?: Prisma.IntFilter<"Article"> | number
   wordCount?: Prisma.IntFilter<"Article"> | number
-  featuredImageId?: Prisma.StringFilter<"Article"> | string
+  featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
   industryId?: Prisma.StringNullableFilter<"Article"> | string | null
   createdById?: Prisma.StringFilter<"Article"> | string
   createdAt?: Prisma.DateTimeFilter<"Article"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Article"> | Date | string
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  isDeleted?: Prisma.BoolFilter<"Article"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   industry?: Prisma.XOR<Prisma.IndustryNullableScalarRelationFilter, Prisma.IndustryWhereInput> | null
   topics?: Prisma.ArticleTopicListRelationFilter
@@ -340,19 +387,24 @@ export type ArticleOrderByWithRelationInput = {
   subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
   content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
   scheduledPublish?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unpublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   industryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  featuredImage?: Prisma.MediaOrderByWithRelationInput
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.UserOrderByWithRelationInput
   industry?: Prisma.IndustryOrderByWithRelationInput
   topics?: Prisma.ArticleTopicOrderByRelationAggregateInput
@@ -375,19 +427,24 @@ export type ArticleWhereUniqueInput = Prisma.AtLeast<{
   subtitle?: Prisma.StringNullableFilter<"Article"> | string | null
   summary?: Prisma.StringNullableFilter<"Article"> | string | null
   content?: Prisma.JsonFilter<"Article">
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFilter<"Article"> | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFilter<"Article"> | $Enums.ContentStatus
   scheduledPublish?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   unpublishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   readingTime?: Prisma.IntFilter<"Article"> | number
   wordCount?: Prisma.IntFilter<"Article"> | number
-  featuredImageId?: Prisma.StringFilter<"Article"> | string
+  featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
   industryId?: Prisma.StringNullableFilter<"Article"> | string | null
   createdById?: Prisma.StringFilter<"Article"> | string
   createdAt?: Prisma.DateTimeFilter<"Article"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Article"> | Date | string
-  featuredImage?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  isDeleted?: Prisma.BoolFilter<"Article"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   industry?: Prisma.XOR<Prisma.IndustryNullableScalarRelationFilter, Prisma.IndustryWhereInput> | null
   topics?: Prisma.ArticleTopicListRelationFilter
@@ -407,18 +464,24 @@ export type ArticleOrderByWithAggregationInput = {
   subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
   content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
   scheduledPublish?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unpublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   industryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ArticleCountOrderByAggregateInput
   _avg?: Prisma.ArticleAvgOrderByAggregateInput
   _max?: Prisma.ArticleMaxOrderByAggregateInput
@@ -436,18 +499,24 @@ export type ArticleScalarWhereWithAggregatesInput = {
   subtitle?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   summary?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   content?: Prisma.JsonWithAggregatesFilter<"Article">
+  referenceStyle?: Prisma.EnumArticleReferenceStyleWithAggregatesFilter<"Article"> | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusWithAggregatesFilter<"Article"> | $Enums.ContentStatus
   scheduledPublish?: Prisma.DateTimeNullableWithAggregatesFilter<"Article"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Article"> | Date | string | null
   unpublishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Article"> | Date | string | null
   readingTime?: Prisma.IntWithAggregatesFilter<"Article"> | number
   wordCount?: Prisma.IntWithAggregatesFilter<"Article"> | number
-  featuredImageId?: Prisma.StringWithAggregatesFilter<"Article"> | string
+  featuredImage?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  featuredImageAlt?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   industryId?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   createdById?: Prisma.StringWithAggregatesFilter<"Article"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Article"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Article"> | Date | string
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Article"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Article"> | Date | string | null
 }
 
 export type ArticleCreateInput = {
@@ -457,16 +526,22 @@ export type ArticleCreateInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -486,18 +561,24 @@ export type ArticleUncheckedCreateInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -515,16 +596,22 @@ export type ArticleUpdateInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -544,18 +631,24 @@ export type ArticleUncheckedUpdateInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -573,18 +666,24 @@ export type ArticleCreateManyInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ArticleUpdateManyMutationInput = {
@@ -594,15 +693,22 @@ export type ArticleUpdateManyMutationInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ArticleUncheckedUpdateManyInput = {
@@ -612,18 +718,24 @@ export type ArticleUncheckedUpdateManyInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ArticleListRelationFilter = {
@@ -643,18 +755,24 @@ export type ArticleCountOrderByAggregateInput = {
   subtitle?: Prisma.SortOrder
   summary?: Prisma.SortOrder
   content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
   scheduledPublish?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   unpublishedAt?: Prisma.SortOrder
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ArticleAvgOrderByAggregateInput = {
@@ -668,18 +786,24 @@ export type ArticleMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   subtitle?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
   scheduledPublish?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   unpublishedAt?: Prisma.SortOrder
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ArticleMinOrderByAggregateInput = {
@@ -688,18 +812,24 @@ export type ArticleMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   subtitle?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
   scheduledPublish?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   unpublishedAt?: Prisma.SortOrder
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
-  featuredImageId?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type ArticleSumOrderByAggregateInput = {
@@ -796,6 +926,10 @@ export type ArticleUncheckedUpdateManyWithoutIndustryNestedInput = {
   deleteMany?: Prisma.ArticleScalarWhereInput | Prisma.ArticleScalarWhereInput[]
 }
 
+export type EnumArticleReferenceStyleFieldUpdateOperationsInput = {
+  set?: $Enums.ArticleReferenceStyle
+}
+
 export type EnumContentStatusFieldUpdateOperationsInput = {
   set?: $Enums.ContentStatus
 }
@@ -884,48 +1018,6 @@ export type ArticleUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ArticleUpdateToOneWithWhereWithoutCommentsInput, Prisma.ArticleUpdateWithoutCommentsInput>, Prisma.ArticleUncheckedUpdateWithoutCommentsInput>
 }
 
-export type ArticleCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput> | Prisma.ArticleCreateWithoutFeaturedImageInput[] | Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput | Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ArticleCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-}
-
-export type ArticleUncheckedCreateNestedManyWithoutFeaturedImageInput = {
-  create?: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput> | Prisma.ArticleCreateWithoutFeaturedImageInput[] | Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput | Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput[]
-  createMany?: Prisma.ArticleCreateManyFeaturedImageInputEnvelope
-  connect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-}
-
-export type ArticleUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput> | Prisma.ArticleCreateWithoutFeaturedImageInput[] | Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput | Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ArticleUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ArticleUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ArticleCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  disconnect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  delete?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  connect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  update?: Prisma.ArticleUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ArticleUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ArticleUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ArticleUpdateManyWithWhereWithoutFeaturedImageInput[]
-  deleteMany?: Prisma.ArticleScalarWhereInput | Prisma.ArticleScalarWhereInput[]
-}
-
-export type ArticleUncheckedUpdateManyWithoutFeaturedImageNestedInput = {
-  create?: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput> | Prisma.ArticleCreateWithoutFeaturedImageInput[] | Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput[]
-  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput | Prisma.ArticleCreateOrConnectWithoutFeaturedImageInput[]
-  upsert?: Prisma.ArticleUpsertWithWhereUniqueWithoutFeaturedImageInput | Prisma.ArticleUpsertWithWhereUniqueWithoutFeaturedImageInput[]
-  createMany?: Prisma.ArticleCreateManyFeaturedImageInputEnvelope
-  set?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  disconnect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  delete?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  connect?: Prisma.ArticleWhereUniqueInput | Prisma.ArticleWhereUniqueInput[]
-  update?: Prisma.ArticleUpdateWithWhereUniqueWithoutFeaturedImageInput | Prisma.ArticleUpdateWithWhereUniqueWithoutFeaturedImageInput[]
-  updateMany?: Prisma.ArticleUpdateManyWithWhereWithoutFeaturedImageInput | Prisma.ArticleUpdateManyWithWhereWithoutFeaturedImageInput[]
-  deleteMany?: Prisma.ArticleScalarWhereInput | Prisma.ArticleScalarWhereInput[]
-}
-
 export type ArticleCreateNestedOneWithoutImagesInput = {
   create?: Prisma.XOR<Prisma.ArticleCreateWithoutImagesInput, Prisma.ArticleUncheckedCreateWithoutImagesInput>
   connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutImagesInput
@@ -961,16 +1053,22 @@ export type ArticleCreateWithoutCreatedByInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
@@ -989,17 +1087,23 @@ export type ArticleUncheckedCreateWithoutCreatedByInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -1046,18 +1150,24 @@ export type ArticleScalarWhereInput = {
   subtitle?: Prisma.StringNullableFilter<"Article"> | string | null
   summary?: Prisma.StringNullableFilter<"Article"> | string | null
   content?: Prisma.JsonFilter<"Article">
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFilter<"Article"> | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFilter<"Article"> | $Enums.ContentStatus
   scheduledPublish?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   unpublishedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
   readingTime?: Prisma.IntFilter<"Article"> | number
   wordCount?: Prisma.IntFilter<"Article"> | number
-  featuredImageId?: Prisma.StringFilter<"Article"> | string
+  featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
   industryId?: Prisma.StringNullableFilter<"Article"> | string | null
   createdById?: Prisma.StringFilter<"Article"> | string
   createdAt?: Prisma.DateTimeFilter<"Article"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Article"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Article"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Article"> | Date | string | null
 }
 
 export type ArticleCreateWithoutIndustryInput = {
@@ -1067,16 +1177,22 @@ export type ArticleCreateWithoutIndustryInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
@@ -1095,17 +1211,23 @@ export type ArticleUncheckedCreateWithoutIndustryInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -1149,16 +1271,22 @@ export type ArticleCreateWithoutTopicsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
@@ -1177,18 +1305,24 @@ export type ArticleUncheckedCreateWithoutTopicsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
@@ -1221,16 +1355,22 @@ export type ArticleUpdateWithoutTopicsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
@@ -1249,18 +1389,24 @@ export type ArticleUncheckedUpdateWithoutTopicsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
@@ -1277,16 +1423,22 @@ export type ArticleCreateWithoutServiceActivitiesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -1305,18 +1457,24 @@ export type ArticleUncheckedCreateWithoutServiceActivitiesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
@@ -1349,16 +1507,22 @@ export type ArticleUpdateWithoutServiceActivitiesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -1377,18 +1541,24 @@ export type ArticleUncheckedUpdateWithoutServiceActivitiesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
@@ -1405,16 +1575,22 @@ export type ArticleCreateWithoutTagsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -1433,18 +1609,24 @@ export type ArticleUncheckedCreateWithoutTagsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
@@ -1477,16 +1659,22 @@ export type ArticleUpdateWithoutTagsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -1505,18 +1693,24 @@ export type ArticleUncheckedUpdateWithoutTagsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
@@ -1533,16 +1727,22 @@ export type ArticleCreateWithoutReferencesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -1561,18 +1761,24 @@ export type ArticleUncheckedCreateWithoutReferencesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -1605,16 +1811,22 @@ export type ArticleUpdateWithoutReferencesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -1633,18 +1845,24 @@ export type ArticleUncheckedUpdateWithoutReferencesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -1661,16 +1879,22 @@ export type ArticleCreateWithoutVersionsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -1689,18 +1913,24 @@ export type ArticleUncheckedCreateWithoutVersionsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -1733,16 +1963,22 @@ export type ArticleUpdateWithoutVersionsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -1761,18 +1997,24 @@ export type ArticleUncheckedUpdateWithoutVersionsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -1789,16 +2031,22 @@ export type ArticleCreateWithoutCommentsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -1817,18 +2065,24 @@ export type ArticleUncheckedCreateWithoutCommentsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -1861,16 +2115,22 @@ export type ArticleUpdateWithoutCommentsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -1889,18 +2149,24 @@ export type ArticleUncheckedUpdateWithoutCommentsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -1910,88 +2176,6 @@ export type ArticleUncheckedUpdateWithoutCommentsInput = {
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
 }
 
-export type ArticleCreateWithoutFeaturedImageInput = {
-  articleId?: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  summary?: string | null
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: $Enums.ContentStatus
-  scheduledPublish?: Date | string | null
-  publishedAt?: Date | string | null
-  unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  projectId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
-  industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
-  topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
-  serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
-  tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
-  authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
-  images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
-  references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
-  versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
-  comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
-}
-
-export type ArticleUncheckedCreateWithoutFeaturedImageInput = {
-  articleId?: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  summary?: string | null
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: $Enums.ContentStatus
-  scheduledPublish?: Date | string | null
-  publishedAt?: Date | string | null
-  unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  projectId?: string | null
-  industryId?: string | null
-  createdById: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
-  serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
-  tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
-  authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
-  images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
-  references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
-  versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
-  comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
-}
-
-export type ArticleCreateOrConnectWithoutFeaturedImageInput = {
-  where: Prisma.ArticleWhereUniqueInput
-  create: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput>
-}
-
-export type ArticleCreateManyFeaturedImageInputEnvelope = {
-  data: Prisma.ArticleCreateManyFeaturedImageInput | Prisma.ArticleCreateManyFeaturedImageInput[]
-  skipDuplicates?: boolean
-}
-
-export type ArticleUpsertWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ArticleWhereUniqueInput
-  update: Prisma.XOR<Prisma.ArticleUpdateWithoutFeaturedImageInput, Prisma.ArticleUncheckedUpdateWithoutFeaturedImageInput>
-  create: Prisma.XOR<Prisma.ArticleCreateWithoutFeaturedImageInput, Prisma.ArticleUncheckedCreateWithoutFeaturedImageInput>
-}
-
-export type ArticleUpdateWithWhereUniqueWithoutFeaturedImageInput = {
-  where: Prisma.ArticleWhereUniqueInput
-  data: Prisma.XOR<Prisma.ArticleUpdateWithoutFeaturedImageInput, Prisma.ArticleUncheckedUpdateWithoutFeaturedImageInput>
-}
-
-export type ArticleUpdateManyWithWhereWithoutFeaturedImageInput = {
-  where: Prisma.ArticleScalarWhereInput
-  data: Prisma.XOR<Prisma.ArticleUpdateManyMutationInput, Prisma.ArticleUncheckedUpdateManyWithoutFeaturedImageInput>
-}
-
 export type ArticleCreateWithoutImagesInput = {
   articleId?: string
   slug: string
@@ -1999,16 +2183,22 @@ export type ArticleCreateWithoutImagesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -2027,18 +2217,24 @@ export type ArticleUncheckedCreateWithoutImagesInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -2071,16 +2267,22 @@ export type ArticleUpdateWithoutImagesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -2099,18 +2301,24 @@ export type ArticleUncheckedUpdateWithoutImagesInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -2127,16 +2335,22 @@ export type ArticleCreateWithoutAuthorsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  featuredImage: Prisma.MediaCreateNestedOneWithoutArticlesInput
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
   industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
   topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
@@ -2155,18 +2369,24 @@ export type ArticleUncheckedCreateWithoutAuthorsInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
   topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
@@ -2199,16 +2419,22 @@ export type ArticleUpdateWithoutAuthorsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
@@ -2227,18 +2453,24 @@ export type ArticleUncheckedUpdateWithoutAuthorsInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -2255,17 +2487,23 @@ export type ArticleCreateManyCreatedByInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   industryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ArticleUpdateWithoutCreatedByInput = {
@@ -2275,16 +2513,22 @@ export type ArticleUpdateWithoutCreatedByInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
@@ -2303,17 +2547,23 @@ export type ArticleUncheckedUpdateWithoutCreatedByInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -2331,17 +2581,23 @@ export type ArticleUncheckedUpdateManyWithoutCreatedByInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ArticleCreateManyIndustryInput = {
@@ -2351,17 +2607,23 @@ export type ArticleCreateManyIndustryInput = {
   subtitle?: string | null
   summary?: string | null
   content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
   status?: $Enums.ContentStatus
   scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
   unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  featuredImageId: string
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
   projectId?: string | null
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ArticleUpdateWithoutIndustryInput = {
@@ -2371,16 +2633,22 @@ export type ArticleUpdateWithoutIndustryInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  featuredImage?: Prisma.MediaUpdateOneRequiredWithoutArticlesNestedInput
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
   topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
@@ -2399,17 +2667,23 @@ export type ArticleUncheckedUpdateWithoutIndustryInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
@@ -2427,113 +2701,23 @@ export type ArticleUncheckedUpdateManyWithoutIndustryInput = {
   subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
   status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
   scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   readingTime?: Prisma.IntFieldUpdateOperationsInput | number
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  featuredImageId?: Prisma.StringFieldUpdateOperationsInput | string
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ArticleCreateManyFeaturedImageInput = {
-  articleId?: string
-  slug: string
-  title: string
-  subtitle?: string | null
-  summary?: string | null
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: $Enums.ContentStatus
-  scheduledPublish?: Date | string | null
-  publishedAt?: Date | string | null
-  unpublishedAt?: Date | string | null
-  readingTime: number
-  wordCount: number
-  projectId?: string | null
-  industryId?: string | null
-  createdById: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ArticleUpdateWithoutFeaturedImageInput = {
-  articleId?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
-  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
-  industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
-  topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
-  serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
-  tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
-  authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
-  images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
-  references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
-  versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
-  comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
-}
-
-export type ArticleUncheckedUpdateWithoutFeaturedImageInput = {
-  articleId?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
-  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
-  serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
-  tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
-  authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
-  images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
-  references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
-  versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
-  comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
-}
-
-export type ArticleUncheckedUpdateManyWithoutFeaturedImageInput = {
-  articleId?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
-  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
-  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -2637,19 +2821,24 @@ export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   subtitle?: boolean
   summary?: boolean
   content?: boolean
+  referenceStyle?: boolean
   status?: boolean
   scheduledPublish?: boolean
   publishedAt?: boolean
   unpublishedAt?: boolean
   readingTime?: boolean
   wordCount?: boolean
-  featuredImageId?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   projectId?: boolean
   industryId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  isDeleted?: boolean
+  deletedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
   topics?: boolean | Prisma.Article$topicsArgs<ExtArgs>
@@ -2670,19 +2859,24 @@ export type ArticleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subtitle?: boolean
   summary?: boolean
   content?: boolean
+  referenceStyle?: boolean
   status?: boolean
   scheduledPublish?: boolean
   publishedAt?: boolean
   unpublishedAt?: boolean
   readingTime?: boolean
   wordCount?: boolean
-  featuredImageId?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   projectId?: boolean
   industryId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  isDeleted?: boolean
+  deletedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
 }, ExtArgs["result"]["article"]>
@@ -2694,19 +2888,24 @@ export type ArticleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subtitle?: boolean
   summary?: boolean
   content?: boolean
+  referenceStyle?: boolean
   status?: boolean
   scheduledPublish?: boolean
   publishedAt?: boolean
   unpublishedAt?: boolean
   readingTime?: boolean
   wordCount?: boolean
-  featuredImageId?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   projectId?: boolean
   industryId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  isDeleted?: boolean
+  deletedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
 }, ExtArgs["result"]["article"]>
@@ -2718,23 +2917,28 @@ export type ArticleSelectScalar = {
   subtitle?: boolean
   summary?: boolean
   content?: boolean
+  referenceStyle?: boolean
   status?: boolean
   scheduledPublish?: boolean
   publishedAt?: boolean
   unpublishedAt?: boolean
   readingTime?: boolean
   wordCount?: boolean
-  featuredImageId?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
   projectId?: boolean
   industryId?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
 }
 
-export type ArticleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"articleId" | "slug" | "title" | "subtitle" | "summary" | "content" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImageId" | "projectId" | "industryId" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["article"]>
+export type ArticleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"articleId" | "slug" | "title" | "subtitle" | "summary" | "content" | "referenceStyle" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "seoTitle" | "seoDescription" | "projectId" | "industryId" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["article"]>
 export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
   topics?: boolean | Prisma.Article$topicsArgs<ExtArgs>
@@ -2748,12 +2952,10 @@ export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.ArticleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ArticleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
 }
 export type ArticleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  featuredImage?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
 }
@@ -2761,7 +2963,6 @@ export type ArticleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Article"
   objects: {
-    featuredImage: Prisma.$MediaPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     industry: Prisma.$IndustryPayload<ExtArgs> | null
     topics: Prisma.$ArticleTopicPayload<ExtArgs>[]
@@ -2780,18 +2981,24 @@ export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     subtitle: string | null
     summary: string | null
     content: runtime.JsonValue
+    referenceStyle: $Enums.ArticleReferenceStyle
     status: $Enums.ContentStatus
     scheduledPublish: Date | null
     publishedAt: Date | null
     unpublishedAt: Date | null
     readingTime: number
     wordCount: number
-    featuredImageId: string
+    featuredImage: string | null
+    featuredImageAlt: string | null
+    seoTitle: string | null
+    seoDescription: string | null
     projectId: string | null
     industryId: string | null
     createdById: string
     createdAt: Date
     updatedAt: Date
+    isDeleted: boolean
+    deletedAt: Date | null
   }, ExtArgs["result"]["article"]>
   composites: {}
 }
@@ -3186,7 +3393,6 @@ readonly fields: ArticleFieldRefs;
  */
 export interface Prisma__ArticleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  featuredImage<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   industry<T extends Prisma.Article$industryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$industryArgs<ExtArgs>>): Prisma.Prisma__IndustryClient<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   topics<T extends Prisma.Article$topicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$topicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3232,18 +3438,24 @@ export interface ArticleFieldRefs {
   readonly subtitle: Prisma.FieldRef<"Article", 'String'>
   readonly summary: Prisma.FieldRef<"Article", 'String'>
   readonly content: Prisma.FieldRef<"Article", 'Json'>
+  readonly referenceStyle: Prisma.FieldRef<"Article", 'ArticleReferenceStyle'>
   readonly status: Prisma.FieldRef<"Article", 'ContentStatus'>
   readonly scheduledPublish: Prisma.FieldRef<"Article", 'DateTime'>
   readonly publishedAt: Prisma.FieldRef<"Article", 'DateTime'>
   readonly unpublishedAt: Prisma.FieldRef<"Article", 'DateTime'>
   readonly readingTime: Prisma.FieldRef<"Article", 'Int'>
   readonly wordCount: Prisma.FieldRef<"Article", 'Int'>
-  readonly featuredImageId: Prisma.FieldRef<"Article", 'String'>
+  readonly featuredImage: Prisma.FieldRef<"Article", 'String'>
+  readonly featuredImageAlt: Prisma.FieldRef<"Article", 'String'>
+  readonly seoTitle: Prisma.FieldRef<"Article", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"Article", 'String'>
   readonly projectId: Prisma.FieldRef<"Article", 'String'>
   readonly industryId: Prisma.FieldRef<"Article", 'String'>
   readonly createdById: Prisma.FieldRef<"Article", 'String'>
   readonly createdAt: Prisma.FieldRef<"Article", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Article", 'DateTime'>
+  readonly isDeleted: Prisma.FieldRef<"Article", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"Article", 'DateTime'>
 }
     
 

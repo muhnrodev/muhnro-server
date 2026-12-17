@@ -241,6 +241,7 @@ export type TeamMemberWhereInput = {
   projects?: Prisma.ProjectListRelationFilter
   projectMembers?: Prisma.ProjectTeamMemberListRelationFilter
   projectNotes?: Prisma.ProjectNoteListRelationFilter
+  author?: Prisma.XOR<Prisma.AuthorNullableScalarRelationFilter, Prisma.AuthorWhereInput> | null
 }
 
 export type TeamMemberOrderByWithRelationInput = {
@@ -259,6 +260,7 @@ export type TeamMemberOrderByWithRelationInput = {
   projects?: Prisma.ProjectOrderByRelationAggregateInput
   projectMembers?: Prisma.ProjectTeamMemberOrderByRelationAggregateInput
   projectNotes?: Prisma.ProjectNoteOrderByRelationAggregateInput
+  author?: Prisma.AuthorOrderByWithRelationInput
 }
 
 export type TeamMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -280,6 +282,7 @@ export type TeamMemberWhereUniqueInput = Prisma.AtLeast<{
   projects?: Prisma.ProjectListRelationFilter
   projectMembers?: Prisma.ProjectTeamMemberListRelationFilter
   projectNotes?: Prisma.ProjectNoteListRelationFilter
+  author?: Prisma.XOR<Prisma.AuthorNullableScalarRelationFilter, Prisma.AuthorWhereInput> | null
 }, "teamMemberId" | "email">
 
 export type TeamMemberOrderByWithAggregationInput = {
@@ -334,6 +337,7 @@ export type TeamMemberCreateInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutProjectLeadInput
   projectMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutTeamMemberInput
   projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberUncheckedCreateInput = {
@@ -352,6 +356,7 @@ export type TeamMemberUncheckedCreateInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutProjectLeadInput
   projectMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutTeamMemberInput
   projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorUncheckedCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberUpdateInput = {
@@ -370,6 +375,7 @@ export type TeamMemberUpdateInput = {
   projects?: Prisma.ProjectUpdateManyWithoutProjectLeadNestedInput
   projectMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutTeamMemberNestedInput
   projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberUncheckedUpdateInput = {
@@ -388,6 +394,7 @@ export type TeamMemberUncheckedUpdateInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutProjectLeadNestedInput
   projectMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutTeamMemberNestedInput
   projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUncheckedUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberCreateManyInput = {
@@ -494,6 +501,22 @@ export type EnumEmploymentTypeFieldUpdateOperationsInput = {
   set?: $Enums.EmploymentType
 }
 
+export type TeamMemberCreateNestedOneWithoutAuthorInput = {
+  create?: Prisma.XOR<Prisma.TeamMemberCreateWithoutAuthorInput, Prisma.TeamMemberUncheckedCreateWithoutAuthorInput>
+  connectOrCreate?: Prisma.TeamMemberCreateOrConnectWithoutAuthorInput
+  connect?: Prisma.TeamMemberWhereUniqueInput
+}
+
+export type TeamMemberUpdateOneWithoutAuthorNestedInput = {
+  create?: Prisma.XOR<Prisma.TeamMemberCreateWithoutAuthorInput, Prisma.TeamMemberUncheckedCreateWithoutAuthorInput>
+  connectOrCreate?: Prisma.TeamMemberCreateOrConnectWithoutAuthorInput
+  upsert?: Prisma.TeamMemberUpsertWithoutAuthorInput
+  disconnect?: Prisma.TeamMemberWhereInput | boolean
+  delete?: Prisma.TeamMemberWhereInput | boolean
+  connect?: Prisma.TeamMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeamMemberUpdateToOneWithWhereWithoutAuthorInput, Prisma.TeamMemberUpdateWithoutAuthorInput>, Prisma.TeamMemberUncheckedUpdateWithoutAuthorInput>
+}
+
 export type TeamMemberCreateNestedOneWithoutProjectsInput = {
   create?: Prisma.XOR<Prisma.TeamMemberCreateWithoutProjectsInput, Prisma.TeamMemberUncheckedCreateWithoutProjectsInput>
   connectOrCreate?: Prisma.TeamMemberCreateOrConnectWithoutProjectsInput
@@ -538,6 +561,94 @@ export type TeamMemberUpdateOneRequiredWithoutProjectNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamMemberUpdateToOneWithWhereWithoutProjectNotesInput, Prisma.TeamMemberUpdateWithoutProjectNotesInput>, Prisma.TeamMemberUncheckedUpdateWithoutProjectNotesInput>
 }
 
+export type TeamMemberCreateWithoutAuthorInput = {
+  teamMemberId?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  position?: string | null
+  department?: string | null
+  employmentType: $Enums.EmploymentType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  projects?: Prisma.ProjectCreateNestedManyWithoutProjectLeadInput
+  projectMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutTeamMemberInput
+  projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+}
+
+export type TeamMemberUncheckedCreateWithoutAuthorInput = {
+  teamMemberId?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  position?: string | null
+  department?: string | null
+  employmentType: $Enums.EmploymentType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutProjectLeadInput
+  projectMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutTeamMemberInput
+  projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type TeamMemberCreateOrConnectWithoutAuthorInput = {
+  where: Prisma.TeamMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeamMemberCreateWithoutAuthorInput, Prisma.TeamMemberUncheckedCreateWithoutAuthorInput>
+}
+
+export type TeamMemberUpsertWithoutAuthorInput = {
+  update: Prisma.XOR<Prisma.TeamMemberUpdateWithoutAuthorInput, Prisma.TeamMemberUncheckedUpdateWithoutAuthorInput>
+  create: Prisma.XOR<Prisma.TeamMemberCreateWithoutAuthorInput, Prisma.TeamMemberUncheckedCreateWithoutAuthorInput>
+  where?: Prisma.TeamMemberWhereInput
+}
+
+export type TeamMemberUpdateToOneWithWhereWithoutAuthorInput = {
+  where?: Prisma.TeamMemberWhereInput
+  data: Prisma.XOR<Prisma.TeamMemberUpdateWithoutAuthorInput, Prisma.TeamMemberUncheckedUpdateWithoutAuthorInput>
+}
+
+export type TeamMemberUpdateWithoutAuthorInput = {
+  teamMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projects?: Prisma.ProjectUpdateManyWithoutProjectLeadNestedInput
+  projectMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutTeamMemberNestedInput
+  projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+}
+
+export type TeamMemberUncheckedUpdateWithoutAuthorInput = {
+  teamMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutProjectLeadNestedInput
+  projectMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutTeamMemberNestedInput
+  projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
 export type TeamMemberCreateWithoutProjectsInput = {
   teamMemberId?: string
   firstName: string
@@ -553,6 +664,7 @@ export type TeamMemberCreateWithoutProjectsInput = {
   deletedAt?: Date | string | null
   projectMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutTeamMemberInput
   projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberUncheckedCreateWithoutProjectsInput = {
@@ -570,6 +682,7 @@ export type TeamMemberUncheckedCreateWithoutProjectsInput = {
   deletedAt?: Date | string | null
   projectMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutTeamMemberInput
   projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorUncheckedCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberCreateOrConnectWithoutProjectsInput = {
@@ -603,6 +716,7 @@ export type TeamMemberUpdateWithoutProjectsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutTeamMemberNestedInput
   projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberUncheckedUpdateWithoutProjectsInput = {
@@ -620,6 +734,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutTeamMemberNestedInput
   projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUncheckedUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberCreateWithoutProjectMembersInput = {
@@ -637,6 +752,7 @@ export type TeamMemberCreateWithoutProjectMembersInput = {
   deletedAt?: Date | string | null
   projects?: Prisma.ProjectCreateNestedManyWithoutProjectLeadInput
   projectNotes?: Prisma.ProjectNoteCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberUncheckedCreateWithoutProjectMembersInput = {
@@ -654,6 +770,7 @@ export type TeamMemberUncheckedCreateWithoutProjectMembersInput = {
   deletedAt?: Date | string | null
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutProjectLeadInput
   projectNotes?: Prisma.ProjectNoteUncheckedCreateNestedManyWithoutAuthorInput
+  author?: Prisma.AuthorUncheckedCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberCreateOrConnectWithoutProjectMembersInput = {
@@ -687,6 +804,7 @@ export type TeamMemberUpdateWithoutProjectMembersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projects?: Prisma.ProjectUpdateManyWithoutProjectLeadNestedInput
   projectNotes?: Prisma.ProjectNoteUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberUncheckedUpdateWithoutProjectMembersInput = {
@@ -704,6 +822,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectMembersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutProjectLeadNestedInput
   projectNotes?: Prisma.ProjectNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  author?: Prisma.AuthorUncheckedUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberCreateWithoutProjectNotesInput = {
@@ -721,6 +840,7 @@ export type TeamMemberCreateWithoutProjectNotesInput = {
   deletedAt?: Date | string | null
   projects?: Prisma.ProjectCreateNestedManyWithoutProjectLeadInput
   projectMembers?: Prisma.ProjectTeamMemberCreateNestedManyWithoutTeamMemberInput
+  author?: Prisma.AuthorCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberUncheckedCreateWithoutProjectNotesInput = {
@@ -738,6 +858,7 @@ export type TeamMemberUncheckedCreateWithoutProjectNotesInput = {
   deletedAt?: Date | string | null
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutProjectLeadInput
   projectMembers?: Prisma.ProjectTeamMemberUncheckedCreateNestedManyWithoutTeamMemberInput
+  author?: Prisma.AuthorUncheckedCreateNestedOneWithoutTeamMemberInput
 }
 
 export type TeamMemberCreateOrConnectWithoutProjectNotesInput = {
@@ -771,6 +892,7 @@ export type TeamMemberUpdateWithoutProjectNotesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projects?: Prisma.ProjectUpdateManyWithoutProjectLeadNestedInput
   projectMembers?: Prisma.ProjectTeamMemberUpdateManyWithoutTeamMemberNestedInput
+  author?: Prisma.AuthorUpdateOneWithoutTeamMemberNestedInput
 }
 
 export type TeamMemberUncheckedUpdateWithoutProjectNotesInput = {
@@ -788,6 +910,7 @@ export type TeamMemberUncheckedUpdateWithoutProjectNotesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutProjectLeadNestedInput
   projectMembers?: Prisma.ProjectTeamMemberUncheckedUpdateManyWithoutTeamMemberNestedInput
+  author?: Prisma.AuthorUncheckedUpdateOneWithoutTeamMemberNestedInput
 }
 
 
@@ -855,6 +978,7 @@ export type TeamMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   projects?: boolean | Prisma.TeamMember$projectsArgs<ExtArgs>
   projectMembers?: boolean | Prisma.TeamMember$projectMembersArgs<ExtArgs>
   projectNotes?: boolean | Prisma.TeamMember$projectNotesArgs<ExtArgs>
+  author?: boolean | Prisma.TeamMember$authorArgs<ExtArgs>
   _count?: boolean | Prisma.TeamMemberCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teamMember"]>
 
@@ -908,6 +1032,7 @@ export type TeamMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   projects?: boolean | Prisma.TeamMember$projectsArgs<ExtArgs>
   projectMembers?: boolean | Prisma.TeamMember$projectMembersArgs<ExtArgs>
   projectNotes?: boolean | Prisma.TeamMember$projectNotesArgs<ExtArgs>
+  author?: boolean | Prisma.TeamMember$authorArgs<ExtArgs>
   _count?: boolean | Prisma.TeamMemberCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TeamMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -919,6 +1044,7 @@ export type $TeamMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     projects: Prisma.$ProjectPayload<ExtArgs>[]
     projectMembers: Prisma.$ProjectTeamMemberPayload<ExtArgs>[]
     projectNotes: Prisma.$ProjectNotePayload<ExtArgs>[]
+    author: Prisma.$AuthorPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     teamMemberId: string
@@ -1330,6 +1456,7 @@ export interface Prisma__TeamMemberClient<T, Null = never, ExtArgs extends runti
   projects<T extends Prisma.TeamMember$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamMember$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectMembers<T extends Prisma.TeamMember$projectMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamMember$projectMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectNotes<T extends Prisma.TeamMember$projectNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamMember$projectNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  author<T extends Prisma.TeamMember$authorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeamMember$authorArgs<ExtArgs>>): Prisma.Prisma__AuthorClient<runtime.Types.Result.GetResult<Prisma.$AuthorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1833,6 +1960,25 @@ export type TeamMember$projectNotesArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ProjectNoteScalarFieldEnum | Prisma.ProjectNoteScalarFieldEnum[]
+}
+
+/**
+ * TeamMember.author
+ */
+export type TeamMember$authorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Author
+   */
+  select?: Prisma.AuthorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Author
+   */
+  omit?: Prisma.AuthorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthorInclude<ExtArgs> | null
+  where?: Prisma.AuthorWhereInput
 }
 
 /**

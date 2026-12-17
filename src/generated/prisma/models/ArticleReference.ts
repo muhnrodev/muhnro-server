@@ -20,70 +20,112 @@ export type ArticleReferenceModel = runtime.Types.Result.DefaultSelection<Prisma
 
 export type AggregateArticleReference = {
   _count: ArticleReferenceCountAggregateOutputType | null
+  _avg: ArticleReferenceAvgAggregateOutputType | null
+  _sum: ArticleReferenceSumAggregateOutputType | null
   _min: ArticleReferenceMinAggregateOutputType | null
   _max: ArticleReferenceMaxAggregateOutputType | null
+}
+
+export type ArticleReferenceAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ArticleReferenceSumAggregateOutputType = {
+  order: number | null
 }
 
 export type ArticleReferenceMinAggregateOutputType = {
   referenceId: string | null
   articleId: string | null
+  key: string | null
   title: string | null
-  url: string | null
   publisher: string | null
+  annotation: string | null
+  url: string | null
+  locator: string | null
   publishedAt: Date | null
   accessedAt: Date | null
+  order: number | null
 }
 
 export type ArticleReferenceMaxAggregateOutputType = {
   referenceId: string | null
   articleId: string | null
+  key: string | null
   title: string | null
-  url: string | null
   publisher: string | null
+  annotation: string | null
+  url: string | null
+  locator: string | null
   publishedAt: Date | null
   accessedAt: Date | null
+  order: number | null
 }
 
 export type ArticleReferenceCountAggregateOutputType = {
   referenceId: number
   articleId: number
+  key: number
   title: number
-  url: number
   publisher: number
+  annotation: number
+  url: number
+  locator: number
   publishedAt: number
   accessedAt: number
+  order: number
   _all: number
 }
 
 
+export type ArticleReferenceAvgAggregateInputType = {
+  order?: true
+}
+
+export type ArticleReferenceSumAggregateInputType = {
+  order?: true
+}
+
 export type ArticleReferenceMinAggregateInputType = {
   referenceId?: true
   articleId?: true
+  key?: true
   title?: true
-  url?: true
   publisher?: true
+  annotation?: true
+  url?: true
+  locator?: true
   publishedAt?: true
   accessedAt?: true
+  order?: true
 }
 
 export type ArticleReferenceMaxAggregateInputType = {
   referenceId?: true
   articleId?: true
+  key?: true
   title?: true
-  url?: true
   publisher?: true
+  annotation?: true
+  url?: true
+  locator?: true
   publishedAt?: true
   accessedAt?: true
+  order?: true
 }
 
 export type ArticleReferenceCountAggregateInputType = {
   referenceId?: true
   articleId?: true
+  key?: true
   title?: true
-  url?: true
   publisher?: true
+  annotation?: true
+  url?: true
+  locator?: true
   publishedAt?: true
   accessedAt?: true
+  order?: true
   _all?: true
 }
 
@@ -125,6 +167,18 @@ export type ArticleReferenceAggregateArgs<ExtArgs extends runtime.Types.Extensio
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ArticleReferenceAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ArticleReferenceSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ArticleReferenceMinAggregateInputType
@@ -155,6 +209,8 @@ export type ArticleReferenceGroupByArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   _count?: ArticleReferenceCountAggregateInputType | true
+  _avg?: ArticleReferenceAvgAggregateInputType
+  _sum?: ArticleReferenceSumAggregateInputType
   _min?: ArticleReferenceMinAggregateInputType
   _max?: ArticleReferenceMaxAggregateInputType
 }
@@ -162,12 +218,18 @@ export type ArticleReferenceGroupByArgs<ExtArgs extends runtime.Types.Extensions
 export type ArticleReferenceGroupByOutputType = {
   referenceId: string
   articleId: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher: string | null
+  annotation: string | null
+  url: string | null
+  locator: string | null
   publishedAt: Date | null
   accessedAt: Date | null
+  order: number
   _count: ArticleReferenceCountAggregateOutputType | null
+  _avg: ArticleReferenceAvgAggregateOutputType | null
+  _sum: ArticleReferenceSumAggregateOutputType | null
   _min: ArticleReferenceMinAggregateOutputType | null
   _max: ArticleReferenceMaxAggregateOutputType | null
 }
@@ -193,50 +255,69 @@ export type ArticleReferenceWhereInput = {
   NOT?: Prisma.ArticleReferenceWhereInput | Prisma.ArticleReferenceWhereInput[]
   referenceId?: Prisma.StringFilter<"ArticleReference"> | string
   articleId?: Prisma.StringFilter<"ArticleReference"> | string
+  key?: Prisma.StringFilter<"ArticleReference"> | string
   title?: Prisma.StringFilter<"ArticleReference"> | string
-  url?: Prisma.StringFilter<"ArticleReference"> | string
-  publisher?: Prisma.StringFilter<"ArticleReference"> | string
+  publisher?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  annotation?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  url?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  locator?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
   accessedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
+  order?: Prisma.IntFilter<"ArticleReference"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
 }
 
 export type ArticleReferenceOrderByWithRelationInput = {
   referenceId?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
+  key?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  url?: Prisma.SortOrder
-  publisher?: Prisma.SortOrder
+  publisher?: Prisma.SortOrderInput | Prisma.SortOrder
+  annotation?: Prisma.SortOrderInput | Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
+  locator?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   accessedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   article?: Prisma.ArticleOrderByWithRelationInput
 }
 
 export type ArticleReferenceWhereUniqueInput = Prisma.AtLeast<{
   referenceId?: string
+  articleId_key?: Prisma.ArticleReferenceArticleIdKeyCompoundUniqueInput
   AND?: Prisma.ArticleReferenceWhereInput | Prisma.ArticleReferenceWhereInput[]
   OR?: Prisma.ArticleReferenceWhereInput[]
   NOT?: Prisma.ArticleReferenceWhereInput | Prisma.ArticleReferenceWhereInput[]
   articleId?: Prisma.StringFilter<"ArticleReference"> | string
+  key?: Prisma.StringFilter<"ArticleReference"> | string
   title?: Prisma.StringFilter<"ArticleReference"> | string
-  url?: Prisma.StringFilter<"ArticleReference"> | string
-  publisher?: Prisma.StringFilter<"ArticleReference"> | string
+  publisher?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  annotation?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  url?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  locator?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
   accessedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
+  order?: Prisma.IntFilter<"ArticleReference"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
-}, "referenceId">
+}, "referenceId" | "articleId_key">
 
 export type ArticleReferenceOrderByWithAggregationInput = {
   referenceId?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
+  key?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  url?: Prisma.SortOrder
-  publisher?: Prisma.SortOrder
+  publisher?: Prisma.SortOrderInput | Prisma.SortOrder
+  annotation?: Prisma.SortOrderInput | Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
+  locator?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   accessedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   _count?: Prisma.ArticleReferenceCountOrderByAggregateInput
+  _avg?: Prisma.ArticleReferenceAvgOrderByAggregateInput
   _max?: Prisma.ArticleReferenceMaxOrderByAggregateInput
   _min?: Prisma.ArticleReferenceMinOrderByAggregateInput
+  _sum?: Prisma.ArticleReferenceSumOrderByAggregateInput
 }
 
 export type ArticleReferenceScalarWhereWithAggregatesInput = {
@@ -245,80 +326,112 @@ export type ArticleReferenceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ArticleReferenceScalarWhereWithAggregatesInput | Prisma.ArticleReferenceScalarWhereWithAggregatesInput[]
   referenceId?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
   articleId?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
+  key?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
   title?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
-  url?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
-  publisher?: Prisma.StringWithAggregatesFilter<"ArticleReference"> | string
+  publisher?: Prisma.StringNullableWithAggregatesFilter<"ArticleReference"> | string | null
+  annotation?: Prisma.StringNullableWithAggregatesFilter<"ArticleReference"> | string | null
+  url?: Prisma.StringNullableWithAggregatesFilter<"ArticleReference"> | string | null
+  locator?: Prisma.StringNullableWithAggregatesFilter<"ArticleReference"> | string | null
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ArticleReference"> | Date | string | null
   accessedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ArticleReference"> | Date | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ArticleReference"> | number
 }
 
 export type ArticleReferenceCreateInput = {
   referenceId?: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
   article: Prisma.ArticleCreateNestedOneWithoutReferencesInput
 }
 
 export type ArticleReferenceUncheckedCreateInput = {
   referenceId?: string
   articleId: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
 }
 
 export type ArticleReferenceUpdateInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   article?: Prisma.ArticleUpdateOneRequiredWithoutReferencesNestedInput
 }
 
 export type ArticleReferenceUncheckedUpdateInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleReferenceCreateManyInput = {
   referenceId?: string
   articleId: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
 }
 
 export type ArticleReferenceUpdateManyMutationInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleReferenceUncheckedUpdateManyInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleReferenceListRelationFilter = {
@@ -331,34 +444,59 @@ export type ArticleReferenceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ArticleReferenceArticleIdKeyCompoundUniqueInput = {
+  articleId: string
+  key: string
+}
+
 export type ArticleReferenceCountOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
+  key?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  url?: Prisma.SortOrder
   publisher?: Prisma.SortOrder
+  annotation?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  locator?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   accessedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ArticleReferenceAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ArticleReferenceMaxOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
+  key?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  url?: Prisma.SortOrder
   publisher?: Prisma.SortOrder
+  annotation?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  locator?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   accessedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ArticleReferenceMinOrderByAggregateInput = {
   referenceId?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
+  key?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  url?: Prisma.SortOrder
   publisher?: Prisma.SortOrder
+  annotation?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  locator?: Prisma.SortOrder
   publishedAt?: Prisma.SortOrder
   accessedAt?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ArticleReferenceSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ArticleReferenceCreateNestedManyWithoutArticleInput = {
@@ -405,20 +543,28 @@ export type ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput = {
 
 export type ArticleReferenceCreateWithoutArticleInput = {
   referenceId?: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
 }
 
 export type ArticleReferenceUncheckedCreateWithoutArticleInput = {
   referenceId?: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
 }
 
 export type ArticleReferenceCreateOrConnectWithoutArticleInput = {
@@ -453,47 +599,67 @@ export type ArticleReferenceScalarWhereInput = {
   NOT?: Prisma.ArticleReferenceScalarWhereInput | Prisma.ArticleReferenceScalarWhereInput[]
   referenceId?: Prisma.StringFilter<"ArticleReference"> | string
   articleId?: Prisma.StringFilter<"ArticleReference"> | string
+  key?: Prisma.StringFilter<"ArticleReference"> | string
   title?: Prisma.StringFilter<"ArticleReference"> | string
-  url?: Prisma.StringFilter<"ArticleReference"> | string
-  publisher?: Prisma.StringFilter<"ArticleReference"> | string
+  publisher?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  annotation?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  url?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
+  locator?: Prisma.StringNullableFilter<"ArticleReference"> | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
   accessedAt?: Prisma.DateTimeNullableFilter<"ArticleReference"> | Date | string | null
+  order?: Prisma.IntFilter<"ArticleReference"> | number
 }
 
 export type ArticleReferenceCreateManyArticleInput = {
   referenceId?: string
+  key: string
   title: string
-  url: string
-  publisher: string
+  publisher?: string | null
+  annotation?: string | null
+  url?: string | null
+  locator?: string | null
   publishedAt?: Date | string | null
   accessedAt?: Date | string | null
+  order?: number
 }
 
 export type ArticleReferenceUpdateWithoutArticleInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleReferenceUncheckedUpdateWithoutArticleInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleReferenceUncheckedUpdateManyWithoutArticleInput = {
   referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  key?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  annotation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locator?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   accessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -501,47 +667,63 @@ export type ArticleReferenceUncheckedUpdateManyWithoutArticleInput = {
 export type ArticleReferenceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   referenceId?: boolean
   articleId?: boolean
+  key?: boolean
   title?: boolean
-  url?: boolean
   publisher?: boolean
+  annotation?: boolean
+  url?: boolean
+  locator?: boolean
   publishedAt?: boolean
   accessedAt?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleReference"]>
 
 export type ArticleReferenceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   referenceId?: boolean
   articleId?: boolean
+  key?: boolean
   title?: boolean
-  url?: boolean
   publisher?: boolean
+  annotation?: boolean
+  url?: boolean
+  locator?: boolean
   publishedAt?: boolean
   accessedAt?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleReference"]>
 
 export type ArticleReferenceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   referenceId?: boolean
   articleId?: boolean
+  key?: boolean
   title?: boolean
-  url?: boolean
   publisher?: boolean
+  annotation?: boolean
+  url?: boolean
+  locator?: boolean
   publishedAt?: boolean
   accessedAt?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleReference"]>
 
 export type ArticleReferenceSelectScalar = {
   referenceId?: boolean
   articleId?: boolean
+  key?: boolean
   title?: boolean
-  url?: boolean
   publisher?: boolean
+  annotation?: boolean
+  url?: boolean
+  locator?: boolean
   publishedAt?: boolean
   accessedAt?: boolean
+  order?: boolean
 }
 
-export type ArticleReferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"referenceId" | "articleId" | "title" | "url" | "publisher" | "publishedAt" | "accessedAt", ExtArgs["result"]["articleReference"]>
+export type ArticleReferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"referenceId" | "articleId" | "key" | "title" | "publisher" | "annotation" | "url" | "locator" | "publishedAt" | "accessedAt" | "order", ExtArgs["result"]["articleReference"]>
 export type ArticleReferenceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }
@@ -560,11 +742,15 @@ export type $ArticleReferencePayload<ExtArgs extends runtime.Types.Extensions.In
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     referenceId: string
     articleId: string
+    key: string
     title: string
-    url: string
-    publisher: string
+    publisher: string | null
+    annotation: string | null
+    url: string | null
+    locator: string | null
     publishedAt: Date | null
     accessedAt: Date | null
+    order: number
   }, ExtArgs["result"]["articleReference"]>
   composites: {}
 }
@@ -991,11 +1177,15 @@ export interface Prisma__ArticleReferenceClient<T, Null = never, ExtArgs extends
 export interface ArticleReferenceFieldRefs {
   readonly referenceId: Prisma.FieldRef<"ArticleReference", 'String'>
   readonly articleId: Prisma.FieldRef<"ArticleReference", 'String'>
+  readonly key: Prisma.FieldRef<"ArticleReference", 'String'>
   readonly title: Prisma.FieldRef<"ArticleReference", 'String'>
-  readonly url: Prisma.FieldRef<"ArticleReference", 'String'>
   readonly publisher: Prisma.FieldRef<"ArticleReference", 'String'>
+  readonly annotation: Prisma.FieldRef<"ArticleReference", 'String'>
+  readonly url: Prisma.FieldRef<"ArticleReference", 'String'>
+  readonly locator: Prisma.FieldRef<"ArticleReference", 'String'>
   readonly publishedAt: Prisma.FieldRef<"ArticleReference", 'DateTime'>
   readonly accessedAt: Prisma.FieldRef<"ArticleReference", 'DateTime'>
+  readonly order: Prisma.FieldRef<"ArticleReference", 'Int'>
 }
     
 

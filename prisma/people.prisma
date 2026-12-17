@@ -17,6 +17,7 @@ model TeamMember {
     projects                Project[]
     projectMembers          ProjectTeamMember[]
     projectNotes            ProjectNote[]
+    author                  Author?
 
     @@index([lastName, firstName])
     @@index([department])
@@ -102,15 +103,17 @@ model ClientAddress {
 model Author {
     authorId            String   @id @default(dbgenerated("gen_random_uuid()"))
     fullName            String
-    email               String   @unique
-    bio                 String?
+    email               String?  @unique
+    jobTitle            String?
+    bio                 String?  @db.Text
     organizationId      String?
-    avatarImageId       String?
+    avatarImage         String?
+    teamMemberId        String?  @unique
     createdAt           DateTime @default(now())
     updatedAt           DateTime @updatedAt
 
     organization        Organization? @relation(fields: [organizationId], references: [organizationId])
-    avatarImage         AvatarImage?  @relation(fields: [avatarImageId], references: [imageId])
+    teamMember          TeamMember?   @relation(fields: [teamMemberId], references: [teamMemberId])
 
     articles            ArticleAuthor[]
     reportAuthors       ReportAuthor[]
@@ -130,10 +133,13 @@ model ArticleAuthor {
     id        String   @id @default(dbgenerated("gen_random_uuid()"))
     articleId String
     authorId  String
-    role      String
+    role      String?
+    order     Int      @default(0)
 
-    article   Article @relation(fields: [articleId], references: [articleId])
+    article   Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
     author    Author  @relation(fields: [authorId], references: [authorId])
+
+    @@unique([articleId, authorId])
 }
 
 model ReportAuthor {

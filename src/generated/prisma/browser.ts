@@ -213,11 +213,6 @@ export type ObjectSchemaField = Prisma.ObjectSchemaFieldModel
  */
 export type ComponentFieldValue = Prisma.ComponentFieldValueModel
 /**
- * Model AvatarImage
- * 
- */
-export type AvatarImage = Prisma.AvatarImageModel
-/**
  * Model Media
  * 
  */

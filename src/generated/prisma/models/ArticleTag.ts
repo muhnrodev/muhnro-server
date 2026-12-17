@@ -180,6 +180,7 @@ export type ArticleTagOrderByWithRelationInput = {
 
 export type ArticleTagWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  articleId_tagId?: Prisma.ArticleTagArticleIdTagIdCompoundUniqueInput
   AND?: Prisma.ArticleTagWhereInput | Prisma.ArticleTagWhereInput[]
   OR?: Prisma.ArticleTagWhereInput[]
   NOT?: Prisma.ArticleTagWhereInput | Prisma.ArticleTagWhereInput[]
@@ -187,7 +188,7 @@ export type ArticleTagWhereUniqueInput = Prisma.AtLeast<{
   tagId?: Prisma.StringFilter<"ArticleTag"> | string
   tag?: Prisma.XOR<Prisma.TagScalarRelationFilter, Prisma.TagWhereInput>
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
-}, "id">
+}, "id" | "articleId_tagId">
 
 export type ArticleTagOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -255,6 +256,11 @@ export type ArticleTagListRelationFilter = {
 
 export type ArticleTagOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ArticleTagArticleIdTagIdCompoundUniqueInput = {
+  articleId: string
+  tagId: string
 }
 
 export type ArticleTagCountOrderByAggregateInput = {

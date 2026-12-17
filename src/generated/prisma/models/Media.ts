@@ -365,7 +365,6 @@ export type MediaWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
   permanentlyDeleteAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  articles?: Prisma.ArticleListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
   projectImages?: Prisma.ProjectImageListRelationFilter
 }
@@ -394,7 +393,6 @@ export type MediaOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   permanentlyDeleteAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.UserOrderByWithRelationInput
-  articles?: Prisma.ArticleOrderByRelationAggregateInput
   caseStudies?: Prisma.CaseStudyOrderByRelationAggregateInput
   projectImages?: Prisma.ProjectImageOrderByRelationAggregateInput
 }
@@ -426,7 +424,6 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
   permanentlyDeleteAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  articles?: Prisma.ArticleListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
   projectImages?: Prisma.ProjectImageListRelationFilter
 }, "id">
@@ -512,7 +509,6 @@ export type MediaCreateInput = {
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
   createdBy?: Prisma.UserCreateNestedOneWithoutMediaInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageCreateNestedManyWithoutMediaInput
 }
@@ -540,7 +536,6 @@ export type MediaUncheckedCreateInput = {
   isDeleted?: boolean
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutMediaInput
 }
@@ -568,7 +563,6 @@ export type MediaUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneWithoutMediaNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUpdateManyWithoutMediaNestedInput
 }
@@ -596,7 +590,6 @@ export type MediaUncheckedUpdateInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUncheckedUpdateManyWithoutMediaNestedInput
 }
@@ -821,20 +814,6 @@ export type MediaUncheckedUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaCreateNestedOneWithoutArticlesInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutArticlesInput, Prisma.MediaUncheckedCreateWithoutArticlesInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutArticlesInput
-  connect?: Prisma.MediaWhereUniqueInput
-}
-
-export type MediaUpdateOneRequiredWithoutArticlesNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutArticlesInput, Prisma.MediaUncheckedCreateWithoutArticlesInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutArticlesInput
-  upsert?: Prisma.MediaUpsertWithoutArticlesInput
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutArticlesInput, Prisma.MediaUpdateWithoutArticlesInput>, Prisma.MediaUncheckedUpdateWithoutArticlesInput>
-}
-
 export type MediaCreateNestedOneWithoutCaseStudiesInput = {
   create?: Prisma.XOR<Prisma.MediaCreateWithoutCaseStudiesInput, Prisma.MediaUncheckedCreateWithoutCaseStudiesInput>
   connectOrCreate?: Prisma.MediaCreateOrConnectWithoutCaseStudiesInput
@@ -889,7 +868,6 @@ export type MediaCreateWithoutCreatedByInput = {
   isDeleted?: boolean
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
-  articles?: Prisma.ArticleCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageCreateNestedManyWithoutMediaInput
 }
@@ -916,7 +894,6 @@ export type MediaUncheckedCreateWithoutCreatedByInput = {
   isDeleted?: boolean
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutMediaInput
 }
@@ -975,130 +952,6 @@ export type MediaScalarWhereInput = {
   permanentlyDeleteAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
 }
 
-export type MediaCreateWithoutArticlesInput = {
-  id?: string
-  filename: string
-  originalName: string
-  path: string
-  bucket: string
-  mimeType: string
-  extension: string
-  size: number
-  type: $Enums.MediaType
-  url: string
-  width?: number | null
-  height?: number | null
-  duration?: number | null
-  altText?: string | null
-  caption?: string | null
-  checksum?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  isDeleted?: boolean
-  deletedAt?: Date | string | null
-  permanentlyDeleteAt?: Date | string | null
-  createdBy?: Prisma.UserCreateNestedOneWithoutMediaInput
-  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutFeaturedImageInput
-  projectImages?: Prisma.ProjectImageCreateNestedManyWithoutMediaInput
-}
-
-export type MediaUncheckedCreateWithoutArticlesInput = {
-  id?: string
-  filename: string
-  originalName: string
-  path: string
-  bucket: string
-  mimeType: string
-  extension: string
-  size: number
-  type: $Enums.MediaType
-  url: string
-  width?: number | null
-  height?: number | null
-  duration?: number | null
-  altText?: string | null
-  caption?: string | null
-  checksum?: string | null
-  createById: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  isDeleted?: boolean
-  deletedAt?: Date | string | null
-  permanentlyDeleteAt?: Date | string | null
-  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutFeaturedImageInput
-  projectImages?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutMediaInput
-}
-
-export type MediaCreateOrConnectWithoutArticlesInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutArticlesInput, Prisma.MediaUncheckedCreateWithoutArticlesInput>
-}
-
-export type MediaUpsertWithoutArticlesInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutArticlesInput, Prisma.MediaUncheckedUpdateWithoutArticlesInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutArticlesInput, Prisma.MediaUncheckedCreateWithoutArticlesInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutArticlesInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutArticlesInput, Prisma.MediaUncheckedUpdateWithoutArticlesInput>
-}
-
-export type MediaUpdateWithoutArticlesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  filename?: Prisma.StringFieldUpdateOperationsInput | string
-  originalName?: Prisma.StringFieldUpdateOperationsInput | string
-  path?: Prisma.StringFieldUpdateOperationsInput | string
-  bucket?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  extension?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdBy?: Prisma.UserUpdateOneWithoutMediaNestedInput
-  caseStudies?: Prisma.CaseStudyUpdateManyWithoutFeaturedImageNestedInput
-  projectImages?: Prisma.ProjectImageUpdateManyWithoutMediaNestedInput
-}
-
-export type MediaUncheckedUpdateWithoutArticlesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  filename?: Prisma.StringFieldUpdateOperationsInput | string
-  originalName?: Prisma.StringFieldUpdateOperationsInput | string
-  path?: Prisma.StringFieldUpdateOperationsInput | string
-  bucket?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  extension?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.IntFieldUpdateOperationsInput | number
-  type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  duration?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutFeaturedImageNestedInput
-  projectImages?: Prisma.ProjectImageUncheckedUpdateManyWithoutMediaNestedInput
-}
-
 export type MediaCreateWithoutCaseStudiesInput = {
   id?: string
   filename: string
@@ -1122,7 +975,6 @@ export type MediaCreateWithoutCaseStudiesInput = {
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
   createdBy?: Prisma.UserCreateNestedOneWithoutMediaInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageCreateNestedManyWithoutMediaInput
 }
 
@@ -1149,7 +1001,6 @@ export type MediaUncheckedCreateWithoutCaseStudiesInput = {
   isDeleted?: boolean
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutFeaturedImageInput
   projectImages?: Prisma.ProjectImageUncheckedCreateNestedManyWithoutMediaInput
 }
 
@@ -1192,7 +1043,6 @@ export type MediaUpdateWithoutCaseStudiesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneWithoutMediaNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUpdateManyWithoutMediaNestedInput
 }
 
@@ -1219,7 +1069,6 @@ export type MediaUncheckedUpdateWithoutCaseStudiesInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUncheckedUpdateManyWithoutMediaNestedInput
 }
 
@@ -1246,7 +1095,6 @@ export type MediaCreateWithoutProjectImagesInput = {
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
   createdBy?: Prisma.UserCreateNestedOneWithoutMediaInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutFeaturedImageInput
 }
 
@@ -1273,7 +1121,6 @@ export type MediaUncheckedCreateWithoutProjectImagesInput = {
   isDeleted?: boolean
   deletedAt?: Date | string | null
   permanentlyDeleteAt?: Date | string | null
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutFeaturedImageInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutFeaturedImageInput
 }
 
@@ -1316,7 +1163,6 @@ export type MediaUpdateWithoutProjectImagesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneWithoutMediaNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutFeaturedImageNestedInput
 }
 
@@ -1343,7 +1189,6 @@ export type MediaUncheckedUpdateWithoutProjectImagesInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutFeaturedImageNestedInput
 }
 
@@ -1393,7 +1238,6 @@ export type MediaUpdateWithoutCreatedByInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  articles?: Prisma.ArticleUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUpdateManyWithoutMediaNestedInput
 }
@@ -1420,7 +1264,6 @@ export type MediaUncheckedUpdateWithoutCreatedByInput = {
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permanentlyDeleteAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutFeaturedImageNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutFeaturedImageNestedInput
   projectImages?: Prisma.ProjectImageUncheckedUpdateManyWithoutMediaNestedInput
 }
@@ -1455,13 +1298,11 @@ export type MediaUncheckedUpdateManyWithoutCreatedByInput = {
  */
 
 export type MediaCountOutputType = {
-  articles: number
   caseStudies: number
   projectImages: number
 }
 
 export type MediaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  articles?: boolean | MediaCountOutputTypeCountArticlesArgs
   caseStudies?: boolean | MediaCountOutputTypeCountCaseStudiesArgs
   projectImages?: boolean | MediaCountOutputTypeCountProjectImagesArgs
 }
@@ -1474,13 +1315,6 @@ export type MediaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the MediaCountOutputType
    */
   select?: Prisma.MediaCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * MediaCountOutputType without action
- */
-export type MediaCountOutputTypeCountArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ArticleWhereInput
 }
 
 /**
@@ -1522,7 +1356,6 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   deletedAt?: boolean
   permanentlyDeleteAt?: boolean
   createdBy?: boolean | Prisma.Media$createdByArgs<ExtArgs>
-  articles?: boolean | Prisma.Media$articlesArgs<ExtArgs>
   caseStudies?: boolean | Prisma.Media$caseStudiesArgs<ExtArgs>
   projectImages?: boolean | Prisma.Media$projectImagesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1608,7 +1441,6 @@ export type MediaSelectScalar = {
 export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "filename" | "originalName" | "path" | "bucket" | "mimeType" | "extension" | "size" | "type" | "url" | "width" | "height" | "duration" | "altText" | "caption" | "checksum" | "createById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt" | "permanentlyDeleteAt", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.Media$createdByArgs<ExtArgs>
-  articles?: boolean | Prisma.Media$articlesArgs<ExtArgs>
   caseStudies?: boolean | Prisma.Media$caseStudiesArgs<ExtArgs>
   projectImages?: boolean | Prisma.Media$projectImagesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1624,7 +1456,6 @@ export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Media"
   objects: {
     createdBy: Prisma.$UserPayload<ExtArgs> | null
-    articles: Prisma.$ArticlePayload<ExtArgs>[]
     caseStudies: Prisma.$CaseStudyPayload<ExtArgs>[]
     projectImages: Prisma.$ProjectImagePayload<ExtArgs>[]
   }
@@ -2046,7 +1877,6 @@ readonly fields: MediaFieldRefs;
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   createdBy<T extends Prisma.Media$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  articles<T extends Prisma.Media$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   caseStudies<T extends Prisma.Media$caseStudiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$caseStudiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaseStudyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectImages<T extends Prisma.Media$projectImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$projectImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2517,30 +2347,6 @@ export type Media$createdByArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
-}
-
-/**
- * Media.articles
- */
-export type Media$articlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Article
-   */
-  select?: Prisma.ArticleSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Article
-   */
-  omit?: Prisma.ArticleOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ArticleInclude<ExtArgs> | null
-  where?: Prisma.ArticleWhereInput
-  orderBy?: Prisma.ArticleOrderByWithRelationInput | Prisma.ArticleOrderByWithRelationInput[]
-  cursor?: Prisma.ArticleWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ArticleScalarFieldEnum | Prisma.ArticleScalarFieldEnum[]
 }
 
 /**

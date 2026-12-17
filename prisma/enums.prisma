@@ -100,11 +100,6 @@ enum ProjectStatus {
     ARCHIVED
 }
 
-enum ArticleStatus {
-    DRAFT
-    PUBLISHED
-    ARCHIVED
-}
 
 enum EmploymentType {
     FULL_TIME
