@@ -16,6 +16,7 @@ import {
   CreateWebsiteDto,
   UpdateWebsiteDto,
 } from './dto/create-website.dto.js';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt-auth.guard.js';
 
 @Controller('website')
 export class WebsiteController {
@@ -67,12 +68,14 @@ export class WebsiteController {
   }
 
   @Get(':websiteId/entries/:type/:slug')
+  @UseGuards(OptionalJwtAuthGuard)
   async getEntryPage(
     @Param('websiteId') websiteId: string,
     @Param('type') type: string,
     @Param('slug') slug: string,
+    @Request() req,
   ) {
-    return this.websiteService.getEntryPage(websiteId, type, slug);
+    return this.websiteService.getEntryPage(websiteId, type, slug, req.user);
   }
 
   @Post()

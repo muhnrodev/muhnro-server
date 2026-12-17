@@ -65,6 +65,10 @@ export const ModelName = {
   Topic: 'Topic',
   Tag: 'Tag',
   Industry: 'Industry',
+  Session: 'Session',
+  UserIdentity: 'UserIdentity',
+  UserCredential: 'UserCredential',
+  CaseStudy: 'CaseStudy',
   Article: 'Article',
   ArticleTopic: 'ArticleTopic',
   ArticleServiceActivity: 'ArticleServiceActivity',
@@ -72,10 +76,7 @@ export const ModelName = {
   ArticleReference: 'ArticleReference',
   ArticleVersion: 'ArticleVersion',
   ArticleComment: 'ArticleComment',
-  Session: 'Session',
-  UserIdentity: 'UserIdentity',
-  UserCredential: 'UserCredential',
-  CaseStudy: 'CaseStudy',
+  ArticleResource: 'ArticleResource',
   News: 'News',
   NewsTopic: 'NewsTopic',
   NewsTag: 'NewsTag',
@@ -344,6 +345,67 @@ export const IndustryScalarFieldEnum = {
 export type IndustryScalarFieldEnum = (typeof IndustryScalarFieldEnum)[keyof typeof IndustryScalarFieldEnum]
 
 
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const UserIdentityScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  providerId: 'providerId',
+  providerUserId: 'providerUserId',
+  emailAtProvider: 'emailAtProvider',
+  profileJson: 'profileJson',
+  createdAt: 'createdAt'
+} as const
+
+export type UserIdentityScalarFieldEnum = (typeof UserIdentityScalarFieldEnum)[keyof typeof UserIdentityScalarFieldEnum]
+
+
+export const UserCredentialScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  passwordHash: 'passwordHash',
+  passwordAlgo: 'passwordAlgo',
+  passwordUpdatedAt: 'passwordUpdatedAt',
+  passwordVersion: 'passwordVersion',
+  mustChangePassword: 'mustChangePassword'
+} as const
+
+export type UserCredentialScalarFieldEnum = (typeof UserCredentialScalarFieldEnum)[keyof typeof UserCredentialScalarFieldEnum]
+
+
+export const CaseStudyScalarFieldEnum = {
+  caseStudyId: 'caseStudyId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  summary: 'summary',
+  content: 'content',
+  status: 'status',
+  scheduledPublish: 'scheduledPublish',
+  publishedAt: 'publishedAt',
+  unpublishedAt: 'unpublishedAt',
+  readingTime: 'readingTime',
+  wordCount: 'wordCount',
+  featuredImageId: 'featuredImageId',
+  projectId: 'projectId',
+  industryId: 'industryId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof typeof CaseStudyScalarFieldEnum]
+
+
 export const ArticleScalarFieldEnum = {
   articleId: 'articleId',
   slug: 'slug',
@@ -360,6 +422,14 @@ export const ArticleScalarFieldEnum = {
   wordCount: 'wordCount',
   featuredImage: 'featuredImage',
   featuredImageAlt: 'featuredImageAlt',
+  backgroundColor: 'backgroundColor',
+  accentColor: 'accentColor',
+  access: 'access',
+  includedInMembership: 'includedInMembership',
+  allowOneTimeRead: 'allowOneTimeRead',
+  oneTimePrice: 'oneTimePrice',
+  currency: 'currency',
+  previewParagraphs: 'previewParagraphs',
   seoTitle: 'seoTitle',
   seoDescription: 'seoDescription',
   projectId: 'projectId',
@@ -443,65 +513,20 @@ export const ArticleCommentScalarFieldEnum = {
 export type ArticleCommentScalarFieldEnum = (typeof ArticleCommentScalarFieldEnum)[keyof typeof ArticleCommentScalarFieldEnum]
 
 
-export const SessionScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  tokenHash: 'tokenHash',
-  expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
-} as const
-
-export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
-
-
-export const UserIdentityScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  providerId: 'providerId',
-  providerUserId: 'providerUserId',
-  emailAtProvider: 'emailAtProvider',
-  profileJson: 'profileJson',
-  createdAt: 'createdAt'
-} as const
-
-export type UserIdentityScalarFieldEnum = (typeof UserIdentityScalarFieldEnum)[keyof typeof UserIdentityScalarFieldEnum]
-
-
-export const UserCredentialScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  passwordHash: 'passwordHash',
-  passwordAlgo: 'passwordAlgo',
-  passwordUpdatedAt: 'passwordUpdatedAt',
-  passwordVersion: 'passwordVersion',
-  mustChangePassword: 'mustChangePassword'
-} as const
-
-export type UserCredentialScalarFieldEnum = (typeof UserCredentialScalarFieldEnum)[keyof typeof UserCredentialScalarFieldEnum]
-
-
-export const CaseStudyScalarFieldEnum = {
-  caseStudyId: 'caseStudyId',
-  slug: 'slug',
+export const ArticleResourceScalarFieldEnum = {
+  resourceId: 'resourceId',
+  articleId: 'articleId',
   title: 'title',
-  subtitle: 'subtitle',
-  summary: 'summary',
-  content: 'content',
-  status: 'status',
-  scheduledPublish: 'scheduledPublish',
-  publishedAt: 'publishedAt',
-  unpublishedAt: 'unpublishedAt',
-  readingTime: 'readingTime',
-  wordCount: 'wordCount',
-  featuredImageId: 'featuredImageId',
-  projectId: 'projectId',
-  industryId: 'industryId',
-  createdById: 'createdById',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  fileName: 'fileName',
+  url: 'url',
+  path: 'path',
+  mimeType: 'mimeType',
+  size: 'size',
+  order: 'order',
+  createdAt: 'createdAt'
 } as const
 
-export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof typeof CaseStudyScalarFieldEnum]
+export type ArticleResourceScalarFieldEnum = (typeof ArticleResourceScalarFieldEnum)[keyof typeof ArticleResourceScalarFieldEnum]
 
 
 export const NewsScalarFieldEnum = {
@@ -518,6 +543,7 @@ export const NewsScalarFieldEnum = {
   wordCount: 'wordCount',
   featuredImage: 'featuredImage',
   featuredImageAlt: 'featuredImageAlt',
+  accentColor: 'accentColor',
   seoTitle: 'seoTitle',
   seoDescription: 'seoDescription',
   industryId: 'industryId',
@@ -853,6 +879,7 @@ export const ArticleImageScalarFieldEnum = {
   mimeType: 'mimeType',
   caption: 'caption',
   altText: 'altText',
+  credit: 'credit',
   sequence: 'sequence'
 } as const
 

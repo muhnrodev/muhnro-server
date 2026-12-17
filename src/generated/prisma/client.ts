@@ -110,6 +110,26 @@ export type Tag = Prisma.TagModel
  */
 export type Industry = Prisma.IndustryModel
 /**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model UserIdentity
+ * 
+ */
+export type UserIdentity = Prisma.UserIdentityModel
+/**
+ * Model UserCredential
+ * 
+ */
+export type UserCredential = Prisma.UserCredentialModel
+/**
+ * Model CaseStudy
+ * 
+ */
+export type CaseStudy = Prisma.CaseStudyModel
+/**
  * Model Article
  * 
  */
@@ -145,25 +165,10 @@ export type ArticleVersion = Prisma.ArticleVersionModel
  */
 export type ArticleComment = Prisma.ArticleCommentModel
 /**
- * Model Session
+ * Model ArticleResource
  * 
  */
-export type Session = Prisma.SessionModel
-/**
- * Model UserIdentity
- * 
- */
-export type UserIdentity = Prisma.UserIdentityModel
-/**
- * Model UserCredential
- * 
- */
-export type UserCredential = Prisma.UserCredentialModel
-/**
- * Model CaseStudy
- * 
- */
-export type CaseStudy = Prisma.CaseStudyModel
+export type ArticleResource = Prisma.ArticleResourceModel
 /**
  * Model News
  * 

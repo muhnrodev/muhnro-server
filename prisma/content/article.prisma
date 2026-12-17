@@ -14,6 +14,14 @@ model Article {
     wordCount           Int      @default(0)
     featuredImage       String?
     featuredImageAlt    String?
+    backgroundColor     String?  @db.VarChar(7)
+    accentColor         String?  @db.VarChar(7)
+    access              ArticleAccess @default(OPEN)
+    includedInMembership Boolean @default(true)
+    allowOneTimeRead    Boolean  @default(false)
+    oneTimePrice        Decimal? @db.Decimal(10, 2)
+    currency            String   @default("USD") @db.VarChar(3)
+    previewParagraphs   Int      @default(2)
     seoTitle            String?
     seoDescription      String?
     projectId           String?
@@ -34,6 +42,7 @@ model Article {
     tags                ArticleTag[]
     authors             ArticleAuthor[]
     images              ArticleImage[]
+    resources           ArticleResource[]
     references          ArticleReference[]
     versions            ArticleVersion[]
     comments            ArticleComment[]
@@ -116,6 +125,29 @@ model ArticleComment {
     createdAt       DateTime @default(now())
 
     article         Article @relation(fields: [articleId], references: [articleId])
+}
+
+model ArticleResource {
+    resourceId      String   @id @default(dbgenerated("gen_random_uuid()"))
+    articleId       String
+    title           String
+    fileName         String
+    url             String
+    path            String
+    mimeType        String
+    size            Int
+    order           Int      @default(0)
+    createdAt       DateTime @default(now())
+
+    article         Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
+
+    @@index([articleId, order])
+}
+
+enum ArticleAccess {
+    OPEN
+    LOGIN
+    PAID
 }
 
 enum ArticleReferenceStyle {

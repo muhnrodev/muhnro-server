@@ -735,6 +735,10 @@ export type CaseStudyUncheckedUpdateManyWithoutIndustryNestedInput = {
   deleteMany?: Prisma.CaseStudyScalarWhereInput | Prisma.CaseStudyScalarWhereInput[]
 }
 
+export type EnumContentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ContentStatus
+}
+
 export type CaseStudyCreateNestedManyWithoutFeaturedImageInput = {
   create?: Prisma.XOR<Prisma.CaseStudyCreateWithoutFeaturedImageInput, Prisma.CaseStudyUncheckedCreateWithoutFeaturedImageInput> | Prisma.CaseStudyCreateWithoutFeaturedImageInput[] | Prisma.CaseStudyUncheckedCreateWithoutFeaturedImageInput[]
   connectOrCreate?: Prisma.CaseStudyCreateOrConnectWithoutFeaturedImageInput | Prisma.CaseStudyCreateOrConnectWithoutFeaturedImageInput[]

@@ -29,11 +29,15 @@ export type AggregateArticle = {
 export type ArticleAvgAggregateOutputType = {
   readingTime: number | null
   wordCount: number | null
+  oneTimePrice: runtime.Decimal | null
+  previewParagraphs: number | null
 }
 
 export type ArticleSumAggregateOutputType = {
   readingTime: number | null
   wordCount: number | null
+  oneTimePrice: runtime.Decimal | null
+  previewParagraphs: number | null
 }
 
 export type ArticleMinAggregateOutputType = {
@@ -51,6 +55,14 @@ export type ArticleMinAggregateOutputType = {
   wordCount: number | null
   featuredImage: string | null
   featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ArticleAccess | null
+  includedInMembership: boolean | null
+  allowOneTimeRead: boolean | null
+  oneTimePrice: runtime.Decimal | null
+  currency: string | null
+  previewParagraphs: number | null
   seoTitle: string | null
   seoDescription: string | null
   projectId: string | null
@@ -77,6 +89,14 @@ export type ArticleMaxAggregateOutputType = {
   wordCount: number | null
   featuredImage: string | null
   featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ArticleAccess | null
+  includedInMembership: boolean | null
+  allowOneTimeRead: boolean | null
+  oneTimePrice: runtime.Decimal | null
+  currency: string | null
+  previewParagraphs: number | null
   seoTitle: string | null
   seoDescription: string | null
   projectId: string | null
@@ -104,6 +124,14 @@ export type ArticleCountAggregateOutputType = {
   wordCount: number
   featuredImage: number
   featuredImageAlt: number
+  backgroundColor: number
+  accentColor: number
+  access: number
+  includedInMembership: number
+  allowOneTimeRead: number
+  oneTimePrice: number
+  currency: number
+  previewParagraphs: number
   seoTitle: number
   seoDescription: number
   projectId: number
@@ -120,11 +148,15 @@ export type ArticleCountAggregateOutputType = {
 export type ArticleAvgAggregateInputType = {
   readingTime?: true
   wordCount?: true
+  oneTimePrice?: true
+  previewParagraphs?: true
 }
 
 export type ArticleSumAggregateInputType = {
   readingTime?: true
   wordCount?: true
+  oneTimePrice?: true
+  previewParagraphs?: true
 }
 
 export type ArticleMinAggregateInputType = {
@@ -142,6 +174,14 @@ export type ArticleMinAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
   seoTitle?: true
   seoDescription?: true
   projectId?: true
@@ -168,6 +208,14 @@ export type ArticleMaxAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
   seoTitle?: true
   seoDescription?: true
   projectId?: true
@@ -195,6 +243,14 @@ export type ArticleCountAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
   seoTitle?: true
   seoDescription?: true
   projectId?: true
@@ -309,6 +365,14 @@ export type ArticleGroupByOutputType = {
   wordCount: number
   featuredImage: string | null
   featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ArticleAccess
+  includedInMembership: boolean
+  allowOneTimeRead: boolean
+  oneTimePrice: runtime.Decimal | null
+  currency: string
+  previewParagraphs: number
   seoTitle: string | null
   seoDescription: string | null
   projectId: string | null
@@ -359,6 +423,14 @@ export type ArticleWhereInput = {
   wordCount?: Prisma.IntFilter<"Article"> | number
   featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  access?: Prisma.EnumArticleAccessFilter<"Article"> | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFilter<"Article"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Article"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Article"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Article"> | string
+  previewParagraphs?: Prisma.IntFilter<"Article"> | number
   seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -375,6 +447,7 @@ export type ArticleWhereInput = {
   tags?: Prisma.ArticleTagListRelationFilter
   authors?: Prisma.ArticleAuthorListRelationFilter
   images?: Prisma.ArticleImageListRelationFilter
+  resources?: Prisma.ArticleResourceListRelationFilter
   references?: Prisma.ArticleReferenceListRelationFilter
   versions?: Prisma.ArticleVersionListRelationFilter
   comments?: Prisma.ArticleCommentListRelationFilter
@@ -397,6 +470,14 @@ export type ArticleOrderByWithRelationInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -413,6 +494,7 @@ export type ArticleOrderByWithRelationInput = {
   tags?: Prisma.ArticleTagOrderByRelationAggregateInput
   authors?: Prisma.ArticleAuthorOrderByRelationAggregateInput
   images?: Prisma.ArticleImageOrderByRelationAggregateInput
+  resources?: Prisma.ArticleResourceOrderByRelationAggregateInput
   references?: Prisma.ArticleReferenceOrderByRelationAggregateInput
   versions?: Prisma.ArticleVersionOrderByRelationAggregateInput
   comments?: Prisma.ArticleCommentOrderByRelationAggregateInput
@@ -438,6 +520,14 @@ export type ArticleWhereUniqueInput = Prisma.AtLeast<{
   wordCount?: Prisma.IntFilter<"Article"> | number
   featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  access?: Prisma.EnumArticleAccessFilter<"Article"> | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFilter<"Article"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Article"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Article"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Article"> | string
+  previewParagraphs?: Prisma.IntFilter<"Article"> | number
   seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -454,6 +544,7 @@ export type ArticleWhereUniqueInput = Prisma.AtLeast<{
   tags?: Prisma.ArticleTagListRelationFilter
   authors?: Prisma.ArticleAuthorListRelationFilter
   images?: Prisma.ArticleImageListRelationFilter
+  resources?: Prisma.ArticleResourceListRelationFilter
   references?: Prisma.ArticleReferenceListRelationFilter
   versions?: Prisma.ArticleVersionListRelationFilter
   comments?: Prisma.ArticleCommentListRelationFilter
@@ -476,6 +567,14 @@ export type ArticleOrderByWithAggregationInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -511,6 +610,14 @@ export type ArticleScalarWhereWithAggregatesInput = {
   wordCount?: Prisma.IntWithAggregatesFilter<"Article"> | number
   featuredImage?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   featuredImageAlt?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  backgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  accentColor?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
+  access?: Prisma.EnumArticleAccessWithAggregatesFilter<"Article"> | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolWithAggregatesFilter<"Article"> | boolean
+  allowOneTimeRead?: Prisma.BoolWithAggregatesFilter<"Article"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableWithAggregatesFilter<"Article"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringWithAggregatesFilter<"Article"> | string
+  previewParagraphs?: Prisma.IntWithAggregatesFilter<"Article"> | number
   seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
@@ -538,6 +645,14 @@ export type ArticleCreateInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -552,6 +667,7 @@ export type ArticleCreateInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -574,6 +690,14 @@ export type ArticleUncheckedCreateInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -588,6 +712,7 @@ export type ArticleUncheckedCreateInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -610,6 +735,14 @@ export type ArticleUpdateInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -624,6 +757,7 @@ export type ArticleUpdateInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -646,6 +780,14 @@ export type ArticleUncheckedUpdateInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -660,6 +802,7 @@ export type ArticleUncheckedUpdateInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -682,6 +825,14 @@ export type ArticleCreateManyInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -709,6 +860,14 @@ export type ArticleUpdateManyMutationInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -734,6 +893,14 @@ export type ArticleUncheckedUpdateManyInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -771,6 +938,14 @@ export type ArticleCountOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
@@ -785,6 +960,8 @@ export type ArticleCountOrderByAggregateInput = {
 export type ArticleAvgOrderByAggregateInput = {
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
 }
 
 export type ArticleMaxOrderByAggregateInput = {
@@ -802,6 +979,14 @@ export type ArticleMaxOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
@@ -828,6 +1013,14 @@ export type ArticleMinOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
@@ -842,6 +1035,8 @@ export type ArticleMinOrderByAggregateInput = {
 export type ArticleSumOrderByAggregateInput = {
   readingTime?: Prisma.SortOrder
   wordCount?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
 }
 
 export type ArticleScalarRelationFilter = {
@@ -942,8 +1137,16 @@ export type EnumArticleReferenceStyleFieldUpdateOperationsInput = {
   set?: $Enums.ArticleReferenceStyle
 }
 
-export type EnumContentStatusFieldUpdateOperationsInput = {
-  set?: $Enums.ContentStatus
+export type EnumArticleAccessFieldUpdateOperationsInput = {
+  set?: $Enums.ArticleAccess
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type ArticleCreateNestedOneWithoutTopicsInput = {
@@ -1030,6 +1233,20 @@ export type ArticleUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ArticleUpdateToOneWithWhereWithoutCommentsInput, Prisma.ArticleUpdateWithoutCommentsInput>, Prisma.ArticleUncheckedUpdateWithoutCommentsInput>
 }
 
+export type ArticleCreateNestedOneWithoutResourcesInput = {
+  create?: Prisma.XOR<Prisma.ArticleCreateWithoutResourcesInput, Prisma.ArticleUncheckedCreateWithoutResourcesInput>
+  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutResourcesInput
+  connect?: Prisma.ArticleWhereUniqueInput
+}
+
+export type ArticleUpdateOneRequiredWithoutResourcesNestedInput = {
+  create?: Prisma.XOR<Prisma.ArticleCreateWithoutResourcesInput, Prisma.ArticleUncheckedCreateWithoutResourcesInput>
+  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutResourcesInput
+  upsert?: Prisma.ArticleUpsertWithoutResourcesInput
+  connect?: Prisma.ArticleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ArticleUpdateToOneWithWhereWithoutResourcesInput, Prisma.ArticleUpdateWithoutResourcesInput>, Prisma.ArticleUncheckedUpdateWithoutResourcesInput>
+}
+
 export type ArticleCreateNestedOneWithoutRelatedNewsInput = {
   create?: Prisma.XOR<Prisma.ArticleCreateWithoutRelatedNewsInput, Prisma.ArticleUncheckedCreateWithoutRelatedNewsInput>
   connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutRelatedNewsInput
@@ -1090,6 +1307,14 @@ export type ArticleCreateWithoutCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1103,6 +1328,7 @@ export type ArticleCreateWithoutCreatedByInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -1125,6 +1351,14 @@ export type ArticleUncheckedCreateWithoutCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1138,6 +1372,7 @@ export type ArticleUncheckedCreateWithoutCreatedByInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -1189,6 +1424,14 @@ export type ArticleScalarWhereInput = {
   wordCount?: Prisma.IntFilter<"Article"> | number
   featuredImage?: Prisma.StringNullableFilter<"Article"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"Article"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Article"> | string | null
+  access?: Prisma.EnumArticleAccessFilter<"Article"> | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFilter<"Article"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Article"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Article"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Article"> | string
+  previewParagraphs?: Prisma.IntFilter<"Article"> | number
   seoTitle?: Prisma.StringNullableFilter<"Article"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"Article"> | string | null
   projectId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -1216,6 +1459,14 @@ export type ArticleCreateWithoutIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1229,6 +1480,7 @@ export type ArticleCreateWithoutIndustryInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -1251,6 +1503,14 @@ export type ArticleUncheckedCreateWithoutIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1264,6 +1524,7 @@ export type ArticleUncheckedCreateWithoutIndustryInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -1312,6 +1573,14 @@ export type ArticleCreateWithoutTopicsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1325,6 +1594,7 @@ export type ArticleCreateWithoutTopicsInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -1347,6 +1617,14 @@ export type ArticleUncheckedCreateWithoutTopicsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1360,6 +1638,7 @@ export type ArticleUncheckedCreateWithoutTopicsInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -1398,6 +1677,14 @@ export type ArticleUpdateWithoutTopicsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1411,6 +1698,7 @@ export type ArticleUpdateWithoutTopicsInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -1433,6 +1721,14 @@ export type ArticleUncheckedUpdateWithoutTopicsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1446,6 +1742,7 @@ export type ArticleUncheckedUpdateWithoutTopicsInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -1468,6 +1765,14 @@ export type ArticleCreateWithoutServiceActivitiesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1481,6 +1786,7 @@ export type ArticleCreateWithoutServiceActivitiesInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -1503,6 +1809,14 @@ export type ArticleUncheckedCreateWithoutServiceActivitiesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1516,6 +1830,7 @@ export type ArticleUncheckedCreateWithoutServiceActivitiesInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -1554,6 +1869,14 @@ export type ArticleUpdateWithoutServiceActivitiesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1567,6 +1890,7 @@ export type ArticleUpdateWithoutServiceActivitiesInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -1589,6 +1913,14 @@ export type ArticleUncheckedUpdateWithoutServiceActivitiesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1602,6 +1934,7 @@ export type ArticleUncheckedUpdateWithoutServiceActivitiesInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -1624,6 +1957,14 @@ export type ArticleCreateWithoutTagsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1637,6 +1978,7 @@ export type ArticleCreateWithoutTagsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -1659,6 +2001,14 @@ export type ArticleUncheckedCreateWithoutTagsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1672,6 +2022,7 @@ export type ArticleUncheckedCreateWithoutTagsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -1710,6 +2061,14 @@ export type ArticleUpdateWithoutTagsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1723,6 +2082,7 @@ export type ArticleUpdateWithoutTagsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -1745,6 +2105,14 @@ export type ArticleUncheckedUpdateWithoutTagsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1758,6 +2126,7 @@ export type ArticleUncheckedUpdateWithoutTagsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -1780,6 +2149,14 @@ export type ArticleCreateWithoutReferencesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1794,6 +2171,7 @@ export type ArticleCreateWithoutReferencesInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
@@ -1815,6 +2193,14 @@ export type ArticleUncheckedCreateWithoutReferencesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1829,6 +2215,7 @@ export type ArticleUncheckedCreateWithoutReferencesInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
@@ -1866,6 +2253,14 @@ export type ArticleUpdateWithoutReferencesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1880,6 +2275,7 @@ export type ArticleUpdateWithoutReferencesInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
@@ -1901,6 +2297,14 @@ export type ArticleUncheckedUpdateWithoutReferencesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1915,6 +2319,7 @@ export type ArticleUncheckedUpdateWithoutReferencesInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
@@ -1936,6 +2341,14 @@ export type ArticleCreateWithoutVersionsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1950,6 +2363,7 @@ export type ArticleCreateWithoutVersionsInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
@@ -1971,6 +2385,14 @@ export type ArticleUncheckedCreateWithoutVersionsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -1985,6 +2407,7 @@ export type ArticleUncheckedCreateWithoutVersionsInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
@@ -2022,6 +2445,14 @@ export type ArticleUpdateWithoutVersionsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2036,6 +2467,7 @@ export type ArticleUpdateWithoutVersionsInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
@@ -2057,6 +2489,14 @@ export type ArticleUncheckedUpdateWithoutVersionsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2071,6 +2511,7 @@ export type ArticleUncheckedUpdateWithoutVersionsInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
@@ -2092,6 +2533,14 @@ export type ArticleCreateWithoutCommentsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2106,6 +2555,7 @@ export type ArticleCreateWithoutCommentsInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
@@ -2127,6 +2577,14 @@ export type ArticleUncheckedCreateWithoutCommentsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2141,6 +2599,7 @@ export type ArticleUncheckedCreateWithoutCommentsInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
@@ -2178,6 +2637,14 @@ export type ArticleUpdateWithoutCommentsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2192,6 +2659,7 @@ export type ArticleUpdateWithoutCommentsInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
@@ -2213,6 +2681,206 @@ export type ArticleUncheckedUpdateWithoutCommentsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
+  serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
+  tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
+  authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
+  images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
+  references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
+  versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
+}
+
+export type ArticleCreateWithoutResourcesInput = {
+  articleId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  summary?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  projectId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
+  industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
+  topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
+  serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
+  tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
+  authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
+  images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
+  versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
+  comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
+}
+
+export type ArticleUncheckedCreateWithoutResourcesInput = {
+  articleId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  summary?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  projectId?: string | null
+  industryId?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
+  serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
+  tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
+  authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
+  images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
+  versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
+  comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
+}
+
+export type ArticleCreateOrConnectWithoutResourcesInput = {
+  where: Prisma.ArticleWhereUniqueInput
+  create: Prisma.XOR<Prisma.ArticleCreateWithoutResourcesInput, Prisma.ArticleUncheckedCreateWithoutResourcesInput>
+}
+
+export type ArticleUpsertWithoutResourcesInput = {
+  update: Prisma.XOR<Prisma.ArticleUpdateWithoutResourcesInput, Prisma.ArticleUncheckedUpdateWithoutResourcesInput>
+  create: Prisma.XOR<Prisma.ArticleCreateWithoutResourcesInput, Prisma.ArticleUncheckedCreateWithoutResourcesInput>
+  where?: Prisma.ArticleWhereInput
+}
+
+export type ArticleUpdateToOneWithWhereWithoutResourcesInput = {
+  where?: Prisma.ArticleWhereInput
+  data: Prisma.XOR<Prisma.ArticleUpdateWithoutResourcesInput, Prisma.ArticleUncheckedUpdateWithoutResourcesInput>
+}
+
+export type ArticleUpdateWithoutResourcesInput = {
+  articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
+  industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
+  topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
+  serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
+  tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
+  authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
+  images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
+  versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
+  comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
+}
+
+export type ArticleUncheckedUpdateWithoutResourcesInput = {
+  articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2229,6 +2897,7 @@ export type ArticleUncheckedUpdateWithoutCommentsInput = {
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
+  comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
   relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
@@ -2248,6 +2917,14 @@ export type ArticleCreateWithoutRelatedNewsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2262,6 +2939,7 @@ export type ArticleCreateWithoutRelatedNewsInput = {
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -2283,6 +2961,14 @@ export type ArticleUncheckedCreateWithoutRelatedNewsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2297,6 +2983,7 @@ export type ArticleUncheckedCreateWithoutRelatedNewsInput = {
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -2334,6 +3021,14 @@ export type ArticleUpdateWithoutRelatedNewsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2348,6 +3043,7 @@ export type ArticleUpdateWithoutRelatedNewsInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -2369,6 +3065,14 @@ export type ArticleUncheckedUpdateWithoutRelatedNewsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2383,6 +3087,7 @@ export type ArticleUncheckedUpdateWithoutRelatedNewsInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -2404,6 +3109,14 @@ export type ArticleCreateWithoutImagesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2417,6 +3130,7 @@ export type ArticleCreateWithoutImagesInput = {
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -2439,6 +3153,14 @@ export type ArticleUncheckedCreateWithoutImagesInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2452,6 +3174,7 @@ export type ArticleUncheckedCreateWithoutImagesInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -2490,6 +3213,14 @@ export type ArticleUpdateWithoutImagesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2503,6 +3234,7 @@ export type ArticleUpdateWithoutImagesInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -2525,6 +3257,14 @@ export type ArticleUncheckedUpdateWithoutImagesInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2538,6 +3278,7 @@ export type ArticleUncheckedUpdateWithoutImagesInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -2560,6 +3301,14 @@ export type ArticleCreateWithoutAuthorsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2573,6 +3322,7 @@ export type ArticleCreateWithoutAuthorsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
@@ -2595,6 +3345,14 @@ export type ArticleUncheckedCreateWithoutAuthorsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2608,6 +3366,7 @@ export type ArticleUncheckedCreateWithoutAuthorsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
   tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  resources?: Prisma.ArticleResourceUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
@@ -2646,6 +3405,14 @@ export type ArticleUpdateWithoutAuthorsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2659,6 +3426,7 @@ export type ArticleUpdateWithoutAuthorsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -2681,6 +3449,14 @@ export type ArticleUncheckedUpdateWithoutAuthorsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2694,6 +3470,7 @@ export type ArticleUncheckedUpdateWithoutAuthorsInput = {
   serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -2716,6 +3493,14 @@ export type ArticleCreateManyCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2742,6 +3527,14 @@ export type ArticleUpdateWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2755,6 +3548,7 @@ export type ArticleUpdateWithoutCreatedByInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -2777,6 +3571,14 @@ export type ArticleUncheckedUpdateWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2790,6 +3592,7 @@ export type ArticleUncheckedUpdateWithoutCreatedByInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -2812,6 +3615,14 @@ export type ArticleUncheckedUpdateManyWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2838,6 +3649,14 @@ export type ArticleCreateManyIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ArticleAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
   seoTitle?: string | null
   seoDescription?: string | null
   projectId?: string | null
@@ -2864,6 +3683,14 @@ export type ArticleUpdateWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2877,6 +3704,7 @@ export type ArticleUpdateWithoutIndustryInput = {
   tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
@@ -2899,6 +3727,14 @@ export type ArticleUncheckedUpdateWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2912,6 +3748,7 @@ export type ArticleUncheckedUpdateWithoutIndustryInput = {
   tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
   authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  resources?: Prisma.ArticleResourceUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
@@ -2934,6 +3771,14 @@ export type ArticleUncheckedUpdateManyWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumArticleAccessFieldUpdateOperationsInput | $Enums.ArticleAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2955,6 +3800,7 @@ export type ArticleCountOutputType = {
   tags: number
   authors: number
   images: number
+  resources: number
   references: number
   versions: number
   comments: number
@@ -2967,6 +3813,7 @@ export type ArticleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   tags?: boolean | ArticleCountOutputTypeCountTagsArgs
   authors?: boolean | ArticleCountOutputTypeCountAuthorsArgs
   images?: boolean | ArticleCountOutputTypeCountImagesArgs
+  resources?: boolean | ArticleCountOutputTypeCountResourcesArgs
   references?: boolean | ArticleCountOutputTypeCountReferencesArgs
   versions?: boolean | ArticleCountOutputTypeCountVersionsArgs
   comments?: boolean | ArticleCountOutputTypeCountCommentsArgs
@@ -3021,6 +3868,13 @@ export type ArticleCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.
 /**
  * ArticleCountOutputType without action
  */
+export type ArticleCountOutputTypeCountResourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArticleResourceWhereInput
+}
+
+/**
+ * ArticleCountOutputType without action
+ */
 export type ArticleCountOutputTypeCountReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ArticleReferenceWhereInput
 }
@@ -3063,6 +3917,14 @@ export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   projectId?: boolean
@@ -3079,6 +3941,7 @@ export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   tags?: boolean | Prisma.Article$tagsArgs<ExtArgs>
   authors?: boolean | Prisma.Article$authorsArgs<ExtArgs>
   images?: boolean | Prisma.Article$imagesArgs<ExtArgs>
+  resources?: boolean | Prisma.Article$resourcesArgs<ExtArgs>
   references?: boolean | Prisma.Article$referencesArgs<ExtArgs>
   versions?: boolean | Prisma.Article$versionsArgs<ExtArgs>
   comments?: boolean | Prisma.Article$commentsArgs<ExtArgs>
@@ -3102,6 +3965,14 @@ export type ArticleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   projectId?: boolean
@@ -3131,6 +4002,14 @@ export type ArticleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   projectId?: boolean
@@ -3160,6 +4039,14 @@ export type ArticleSelectScalar = {
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   projectId?: boolean
@@ -3171,7 +4058,7 @@ export type ArticleSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ArticleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"articleId" | "slug" | "title" | "subtitle" | "summary" | "content" | "referenceStyle" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "seoTitle" | "seoDescription" | "projectId" | "industryId" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["article"]>
+export type ArticleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"articleId" | "slug" | "title" | "subtitle" | "summary" | "content" | "referenceStyle" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "backgroundColor" | "accentColor" | "access" | "includedInMembership" | "allowOneTimeRead" | "oneTimePrice" | "currency" | "previewParagraphs" | "seoTitle" | "seoDescription" | "projectId" | "industryId" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["article"]>
 export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.Article$industryArgs<ExtArgs>
@@ -3180,6 +4067,7 @@ export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   tags?: boolean | Prisma.Article$tagsArgs<ExtArgs>
   authors?: boolean | Prisma.Article$authorsArgs<ExtArgs>
   images?: boolean | Prisma.Article$imagesArgs<ExtArgs>
+  resources?: boolean | Prisma.Article$resourcesArgs<ExtArgs>
   references?: boolean | Prisma.Article$referencesArgs<ExtArgs>
   versions?: boolean | Prisma.Article$versionsArgs<ExtArgs>
   comments?: boolean | Prisma.Article$commentsArgs<ExtArgs>
@@ -3205,6 +4093,7 @@ export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     tags: Prisma.$ArticleTagPayload<ExtArgs>[]
     authors: Prisma.$ArticleAuthorPayload<ExtArgs>[]
     images: Prisma.$ArticleImagePayload<ExtArgs>[]
+    resources: Prisma.$ArticleResourcePayload<ExtArgs>[]
     references: Prisma.$ArticleReferencePayload<ExtArgs>[]
     versions: Prisma.$ArticleVersionPayload<ExtArgs>[]
     comments: Prisma.$ArticleCommentPayload<ExtArgs>[]
@@ -3226,6 +4115,14 @@ export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     wordCount: number
     featuredImage: string | null
     featuredImageAlt: string | null
+    backgroundColor: string | null
+    accentColor: string | null
+    access: $Enums.ArticleAccess
+    includedInMembership: boolean
+    allowOneTimeRead: boolean
+    oneTimePrice: runtime.Decimal | null
+    currency: string
+    previewParagraphs: number
     seoTitle: string | null
     seoDescription: string | null
     projectId: string | null
@@ -3636,6 +4533,7 @@ export interface Prisma__ArticleClient<T, Null = never, ExtArgs extends runtime.
   tags<T extends Prisma.Article$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authors<T extends Prisma.Article$authorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$authorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.Article$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resources<T extends Prisma.Article$resourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$resourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   references<T extends Prisma.Article$referencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$referencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   versions<T extends Prisma.Article$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.Article$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3684,6 +4582,14 @@ export interface ArticleFieldRefs {
   readonly wordCount: Prisma.FieldRef<"Article", 'Int'>
   readonly featuredImage: Prisma.FieldRef<"Article", 'String'>
   readonly featuredImageAlt: Prisma.FieldRef<"Article", 'String'>
+  readonly backgroundColor: Prisma.FieldRef<"Article", 'String'>
+  readonly accentColor: Prisma.FieldRef<"Article", 'String'>
+  readonly access: Prisma.FieldRef<"Article", 'ArticleAccess'>
+  readonly includedInMembership: Prisma.FieldRef<"Article", 'Boolean'>
+  readonly allowOneTimeRead: Prisma.FieldRef<"Article", 'Boolean'>
+  readonly oneTimePrice: Prisma.FieldRef<"Article", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Article", 'String'>
+  readonly previewParagraphs: Prisma.FieldRef<"Article", 'Int'>
   readonly seoTitle: Prisma.FieldRef<"Article", 'String'>
   readonly seoDescription: Prisma.FieldRef<"Article", 'String'>
   readonly projectId: Prisma.FieldRef<"Article", 'String'>
@@ -4230,6 +5136,30 @@ export type Article$imagesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ArticleImageScalarFieldEnum | Prisma.ArticleImageScalarFieldEnum[]
+}
+
+/**
+ * Article.resources
+ */
+export type Article$resourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ArticleResource
+   */
+  select?: Prisma.ArticleResourceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ArticleResource
+   */
+  omit?: Prisma.ArticleResourceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ArticleResourceInclude<ExtArgs> | null
+  where?: Prisma.ArticleResourceWhereInput
+  orderBy?: Prisma.ArticleResourceOrderByWithRelationInput | Prisma.ArticleResourceOrderByWithRelationInput[]
+  cursor?: Prisma.ArticleResourceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ArticleResourceScalarFieldEnum | Prisma.ArticleResourceScalarFieldEnum[]
 }
 
 /**

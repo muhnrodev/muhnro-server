@@ -9,6 +9,13 @@ import {
   type FeedSource,
 } from '@muhnrodev/muhnro-ui/schema';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import type { TipTapNode } from '../content/content.util.js';
+import {
+  bodyImageUrls,
+  canReadArticle,
+  previewContent,
+  type ArticleViewer,
+} from '../content/article/article.access.js';
 
 export type PageTemplateValue = 'PROJECT' | 'ARTICLE' | 'NEWS' | 'SERVICE';
 
@@ -261,12 +268,10 @@ export class EntryService {
       tags: { include: { tag: { select: { name: true } } } },
     };
     const [pinned, latest] = await Promise.all([
-      query.pinned.length
-        ? this.prisma.project.findMany({
-            where: { ...base, id: { in: query.pinned } },
-            include,
-          })
-        : Promise.resolve([]),
+      this.prisma.project.findMany({
+        where: { ...base, id: { in: query.pinned } },
+        include,
+      }),
       this.prisma.project.findMany({
         where: { ...base, ...filters, id: { notIn: query.pinned } },
         include,
@@ -311,12 +316,10 @@ export class EntryService {
       },
     };
     const [pinned, latest] = await Promise.all([
-      query.pinned.length
-        ? this.prisma.article.findMany({
-            where: { ...base, articleId: { in: query.pinned } },
-            include,
-          })
-        : Promise.resolve([]),
+      this.prisma.article.findMany({
+        where: { ...base, articleId: { in: query.pinned } },
+        include,
+      }),
       this.prisma.article.findMany({
         where: { ...base, ...filters, articleId: { notIn: query.pinned } },
         include,
@@ -378,13 +381,13 @@ export class EntryService {
   async get(
     type: EntryType,
     slug: string,
-    options: { publishedOnly: boolean },
+    options: { publishedOnly: boolean; viewer?: ArticleViewer },
   ): Promise<EntryData | null> {
     switch (type) {
       case 'project':
         return this.project(slug, options.publishedOnly);
       case 'article':
-        return this.article(slug, options.publishedOnly);
+        return this.article(slug, options.publishedOnly, options.viewer);
       case 'news':
         return this.news(slug, options.publishedOnly);
       case 'service':
@@ -460,6 +463,7 @@ export class EntryService {
   private async article(
     slug: string,
     publishedOnly: boolean,
+    viewer?: ArticleViewer,
   ): Promise<EntryData | null> {
     const row = await this.prisma.article.findFirst({
       where: publishedOnly
@@ -471,12 +475,27 @@ export class EntryService {
         topics: { include: { topic: { select: { name: true } } } },
         authors: {
           orderBy: { order: 'asc' },
-          include: { author: { select: { fullName: true } } },
+          include: {
+            author: {
+              select: { fullName: true, jobTitle: true, avatarImage: true },
+            },
+          },
         },
         images: { orderBy: { sequence: 'asc' } },
+        resources: { orderBy: { order: 'asc' } },
       },
     });
     if (!row) return null;
+
+    const locked = publishedOnly && !canReadArticle(row, viewer);
+    const body = locked
+      ? previewContent(row.content as TipTapNode, row.previewParagraphs)
+      : (row.content as TipTapNode);
+    const shown = bodyImageUrls(body);
+    const images = locked
+      ? row.images.filter((item) => shown.has(item.url))
+      : row.images;
+    const lead = row.authors[0]?.author;
 
     return {
       type: 'article',
@@ -495,18 +514,41 @@ export class EntryService {
         ),
         authors:
           names(row.authors.map((item) => item.author.fullName)) || undefined,
+        author: lead?.fullName,
+        authorRole: lead?.jobTitle ?? undefined,
+        authorImage: image(lead?.avatarImage, lead?.fullName),
+        color: row.backgroundColor ?? undefined,
         publishedAt: iso(row.publishedAt),
         readingTime: minutes(row.readingTime),
         industry: row.industry?.name,
         topics: row.topics.map((item) => item.topic.name),
         tags: row.tags.map((item) => item.tag.name),
-        body: row.content,
+        body,
         url: entryPath('article', row.slug),
-        images: row.images.map((item) => ({
+        images: images.map((item) => ({
           imageUrl: item.url,
           altText: item.altText ?? undefined,
           caption: item.caption ?? undefined,
+          credit: item.credit ?? undefined,
         })),
+        resources: row.resources.map((item) => ({
+          resourceId: item.resourceId,
+          fileName: item.fileName,
+          title: item.title,
+          size: item.size,
+          mimeType: item.mimeType,
+          url: locked ? undefined : item.url,
+        })),
+        backgroundColor: row.backgroundColor ?? undefined,
+        accentColor: row.accentColor ?? undefined,
+        access: row.access,
+        locked,
+        includedInMembership: row.includedInMembership,
+        oneTimePrice:
+          row.allowOneTimeRead && row.oneTimePrice
+            ? Number(row.oneTimePrice)
+            : undefined,
+        currency: row.currency,
       },
     };
   }

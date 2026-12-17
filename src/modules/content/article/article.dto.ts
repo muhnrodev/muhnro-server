@@ -1,19 +1,32 @@
 import { Type } from 'class-transformer';
 import {
   IsArray,
+  IsBoolean,
   IsDateString,
   IsEnum,
+  IsIn,
+  IsInt,
+  IsNumber,
   IsObject,
   IsOptional,
   IsString,
   IsUrl,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import {
+  ArticleAccess,
   ArticleReferenceStyle,
   ContentStatus,
 } from 'src/generated/prisma/enums';
+
+export const ARTICLE_CURRENCIES = ['USD', 'XCD'];
+
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
 export class ArticleReferenceInput {
   @IsString()
@@ -55,6 +68,35 @@ export class ArticleAuthorInput {
   @IsString()
   @IsOptional()
   role?: string;
+}
+
+export class ArticleImageInput {
+  @IsString()
+  url: string;
+
+  @IsString()
+  @MaxLength(250)
+  @IsOptional()
+  altText?: string;
+
+  @IsString()
+  @MaxLength(300)
+  @IsOptional()
+  caption?: string;
+
+  @IsString()
+  @MaxLength(150)
+  @IsOptional()
+  credit?: string;
+}
+
+export class ArticleResourceInput {
+  @IsString()
+  url: string;
+
+  @IsString()
+  @MaxLength(150)
+  title: string;
 }
 
 export class CreateArticleDto {
@@ -110,6 +152,42 @@ export class UpdateArticleDto {
   @IsOptional()
   featuredImageAlt?: string;
 
+  @Matches(HEX_COLOR, { message: 'Use a 6-digit hex background color' })
+  @IsOptional()
+  backgroundColor?: string | null;
+
+  @Matches(HEX_COLOR, { message: 'Use a 6-digit hex accent color' })
+  @IsOptional()
+  accentColor?: string | null;
+
+  @IsEnum(ArticleAccess)
+  @IsOptional()
+  access?: ArticleAccess;
+
+  @IsBoolean()
+  @IsOptional()
+  includedInMembership?: boolean;
+
+  @IsBoolean()
+  @IsOptional()
+  allowOneTimeRead?: boolean;
+
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  @Max(99999)
+  @IsOptional()
+  oneTimePrice?: number | null;
+
+  @IsIn(ARTICLE_CURRENCIES)
+  @IsOptional()
+  currency?: string;
+
+  @IsInt()
+  @Min(0)
+  @Max(10)
+  @IsOptional()
+  previewParagraphs?: number;
+
   @IsString()
   @IsOptional()
   seoTitle?: string;
@@ -143,6 +221,18 @@ export class UpdateArticleDto {
   @Type(() => ArticleReferenceInput)
   @IsOptional()
   references?: ArticleReferenceInput[];
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ArticleImageInput)
+  @IsOptional()
+  images?: ArticleImageInput[];
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ArticleResourceInput)
+  @IsOptional()
+  resources?: ArticleResourceInput[];
 }
 
 export class CreateTopicDto {
@@ -173,4 +263,9 @@ export class CreateAuthorDto {
   @IsString()
   @IsOptional()
   teamMemberId?: string;
+}
+
+export class UpdateAuthorDto extends CreateAuthorDto {
+  @IsString()
+  id: string;
 }

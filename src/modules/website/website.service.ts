@@ -10,6 +10,7 @@ import {
   resolveEntryBindings,
 } from '@muhnrodev/muhnro-ui/schema';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import type { ArticleViewer } from '../content/article/article.access.js';
 import { EntryService, TEMPLATE_BY_TYPE } from '../entry/entry.service.js';
 import {
   CreateWebsiteDto,
@@ -246,7 +247,12 @@ export class WebsiteService {
     return this.entries.publishedSlugs(type);
   }
 
-  async getEntryPage(websiteId: string, typeParam: string, slug: string) {
+  async getEntryPage(
+    websiteId: string,
+    typeParam: string,
+    slug: string,
+    viewer?: ArticleViewer,
+  ) {
     const type = this.entries.parseType(typeParam);
     const label = ENTRY_DEFINITIONS[type].label;
 
@@ -269,7 +275,10 @@ export class WebsiteService {
       );
     }
 
-    const entry = await this.entries.get(type, slug, { publishedOnly: true });
+    const entry = await this.entries.get(type, slug, {
+      publishedOnly: true,
+      viewer,
+    });
     if (!entry) {
       throw new NotFoundException(`${label} not found`);
     }

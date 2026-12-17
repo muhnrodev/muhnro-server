@@ -12,6 +12,7 @@ model News {
     wordCount           Int      @default(0)
     featuredImage       String?
     featuredImageAlt    String?
+    accentColor         String?  @db.VarChar(7)
     seoTitle            String?
     seoDescription      String?
     industryId          String?

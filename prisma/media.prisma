@@ -12,26 +12,20 @@ model Media {
     size                            Int
     type                            MediaType
     url                             String
-
-
     width                           Int?
     height                          Int?
     duration                        Int?
-
     altText                         String?
     caption                         String?
     checksum                        String?
-
     createById                      String
     createdAt                       DateTime        @default(now())
     updatedAt                       DateTime        @updatedAt
-
     isDeleted                       Boolean         @default(false)
     deletedAt                       DateTime?
     permanentlyDeleteAt             DateTime?
 
     createdBy                       User?           @relation(fields: [createById], references: [id])
-
     caseStudies                     CaseStudy[]
     projectImages                   ProjectImage[]
 
@@ -78,6 +72,7 @@ model ArticleImage {
     mimeType     String
     caption      String?
     altText      String?
+    credit       String?
     sequence     Int
 
     article      Article   @relation(fields: [articleId], references: [articleId])

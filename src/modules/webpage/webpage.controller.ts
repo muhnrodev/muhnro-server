@@ -20,6 +20,7 @@ import {
   UpdateWebpageDto,
 } from './webpage.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { Roles } from '../auth/decorator/role.decorator.js';
 import { EntryService } from '../entry/entry.service.js';
 
 @Controller('webpage')
@@ -46,6 +47,7 @@ export class WebpageController {
   }
 
   @Get('entries/:type/:slug')
+  @Roles('EDITOR', 'ADMIN')
   async getEntry(@Param('type') type: string, @Param('slug') slug: string) {
     const entry = await this.entryService.get(
       this.entryService.parseType(type),

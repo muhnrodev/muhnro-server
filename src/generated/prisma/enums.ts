@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const ArticleAccess = {
+  OPEN: 'OPEN',
+  LOGIN: 'LOGIN',
+  PAID: 'PAID'
+} as const
+
+export type ArticleAccess = (typeof ArticleAccess)[keyof typeof ArticleAccess]
+
+
 export const ArticleReferenceStyle = {
   NONE: 'NONE',
   REFERENCES: 'REFERENCES',

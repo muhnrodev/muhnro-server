@@ -49,6 +49,7 @@ export type NewsMinAggregateOutputType = {
   wordCount: number | null
   featuredImage: string | null
   featuredImageAlt: string | null
+  accentColor: string | null
   seoTitle: string | null
   seoDescription: string | null
   industryId: string | null
@@ -73,6 +74,7 @@ export type NewsMaxAggregateOutputType = {
   wordCount: number | null
   featuredImage: string | null
   featuredImageAlt: string | null
+  accentColor: string | null
   seoTitle: string | null
   seoDescription: string | null
   industryId: string | null
@@ -98,6 +100,7 @@ export type NewsCountAggregateOutputType = {
   wordCount: number
   featuredImage: number
   featuredImageAlt: number
+  accentColor: number
   seoTitle: number
   seoDescription: number
   industryId: number
@@ -134,6 +137,7 @@ export type NewsMinAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  accentColor?: true
   seoTitle?: true
   seoDescription?: true
   industryId?: true
@@ -158,6 +162,7 @@ export type NewsMaxAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  accentColor?: true
   seoTitle?: true
   seoDescription?: true
   industryId?: true
@@ -183,6 +188,7 @@ export type NewsCountAggregateInputType = {
   wordCount?: true
   featuredImage?: true
   featuredImageAlt?: true
+  accentColor?: true
   seoTitle?: true
   seoDescription?: true
   industryId?: true
@@ -295,6 +301,7 @@ export type NewsGroupByOutputType = {
   wordCount: number
   featuredImage: string | null
   featuredImageAlt: string | null
+  accentColor: string | null
   seoTitle: string | null
   seoDescription: string | null
   industryId: string | null
@@ -343,6 +350,7 @@ export type NewsWhereInput = {
   wordCount?: Prisma.IntFilter<"News"> | number
   featuredImage?: Prisma.StringNullableFilter<"News"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"News"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"News"> | string | null
   seoTitle?: Prisma.StringNullableFilter<"News"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"News"> | string | null
   industryId?: Prisma.StringNullableFilter<"News"> | string | null
@@ -374,6 +382,7 @@ export type NewsOrderByWithRelationInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
   seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   industryId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -408,6 +417,7 @@ export type NewsWhereUniqueInput = Prisma.AtLeast<{
   wordCount?: Prisma.IntFilter<"News"> | number
   featuredImage?: Prisma.StringNullableFilter<"News"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"News"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"News"> | string | null
   seoTitle?: Prisma.StringNullableFilter<"News"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"News"> | string | null
   industryId?: Prisma.StringNullableFilter<"News"> | string | null
@@ -439,6 +449,7 @@ export type NewsOrderByWithAggregationInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
   seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   industryId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -472,6 +483,7 @@ export type NewsScalarWhereWithAggregatesInput = {
   wordCount?: Prisma.IntWithAggregatesFilter<"News"> | number
   featuredImage?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   featuredImageAlt?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
+  accentColor?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   seoTitle?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   seoDescription?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   industryId?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
@@ -497,6 +509,7 @@ export type NewsCreateInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -525,6 +538,7 @@ export type NewsUncheckedCreateInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -553,6 +567,7 @@ export type NewsUpdateInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +596,7 @@ export type NewsUncheckedUpdateInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -609,6 +625,7 @@ export type NewsCreateManyInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -634,6 +651,7 @@ export type NewsUpdateManyMutationInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -656,6 +674,7 @@ export type NewsUncheckedUpdateManyInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -691,6 +710,7 @@ export type NewsCountOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
@@ -720,6 +740,7 @@ export type NewsMaxOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
@@ -744,6 +765,7 @@ export type NewsMinOrderByAggregateInput = {
   wordCount?: Prisma.SortOrder
   featuredImage?: Prisma.SortOrder
   featuredImageAlt?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   seoTitle?: Prisma.SortOrder
   seoDescription?: Prisma.SortOrder
   industryId?: Prisma.SortOrder
@@ -947,6 +969,7 @@ export type NewsCreateWithoutCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -974,6 +997,7 @@ export type NewsUncheckedCreateWithoutCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1030,6 +1054,7 @@ export type NewsScalarWhereInput = {
   wordCount?: Prisma.IntFilter<"News"> | number
   featuredImage?: Prisma.StringNullableFilter<"News"> | string | null
   featuredImageAlt?: Prisma.StringNullableFilter<"News"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"News"> | string | null
   seoTitle?: Prisma.StringNullableFilter<"News"> | string | null
   seoDescription?: Prisma.StringNullableFilter<"News"> | string | null
   industryId?: Prisma.StringNullableFilter<"News"> | string | null
@@ -1055,6 +1080,7 @@ export type NewsCreateWithoutIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -1082,6 +1108,7 @@ export type NewsUncheckedCreateWithoutIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   relatedArticleId?: string | null
@@ -1135,6 +1162,7 @@ export type NewsCreateWithoutRelatedArticleInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -1162,6 +1190,7 @@ export type NewsUncheckedCreateWithoutRelatedArticleInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1215,6 +1244,7 @@ export type NewsCreateWithoutTopicsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -1242,6 +1272,7 @@ export type NewsUncheckedCreateWithoutTopicsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1285,6 +1316,7 @@ export type NewsUpdateWithoutTopicsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1312,6 +1344,7 @@ export type NewsUncheckedUpdateWithoutTopicsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1339,6 +1372,7 @@ export type NewsCreateWithoutTagsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -1366,6 +1400,7 @@ export type NewsUncheckedCreateWithoutTagsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1409,6 +1444,7 @@ export type NewsUpdateWithoutTagsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1436,6 +1472,7 @@ export type NewsUncheckedUpdateWithoutTagsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1463,6 +1500,7 @@ export type NewsCreateWithoutAuthorsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   createdAt?: Date | string
@@ -1490,6 +1528,7 @@ export type NewsUncheckedCreateWithoutAuthorsInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1533,6 +1572,7 @@ export type NewsUpdateWithoutAuthorsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1560,6 +1600,7 @@ export type NewsUncheckedUpdateWithoutAuthorsInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1587,6 +1628,7 @@ export type NewsCreateManyCreatedByInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1611,6 +1653,7 @@ export type NewsUpdateWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1638,6 +1681,7 @@ export type NewsUncheckedUpdateWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1665,6 +1709,7 @@ export type NewsUncheckedUpdateManyWithoutCreatedByInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1689,6 +1734,7 @@ export type NewsCreateManyIndustryInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   relatedArticleId?: string | null
@@ -1713,6 +1759,7 @@ export type NewsUpdateWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1740,6 +1787,7 @@ export type NewsUncheckedUpdateWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedArticleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1767,6 +1815,7 @@ export type NewsUncheckedUpdateManyWithoutIndustryInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedArticleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1791,6 +1840,7 @@ export type NewsCreateManyRelatedArticleInput = {
   wordCount?: number
   featuredImage?: string | null
   featuredImageAlt?: string | null
+  accentColor?: string | null
   seoTitle?: string | null
   seoDescription?: string | null
   industryId?: string | null
@@ -1815,6 +1865,7 @@ export type NewsUpdateWithoutRelatedArticleInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1842,6 +1893,7 @@ export type NewsUncheckedUpdateWithoutRelatedArticleInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1869,6 +1921,7 @@ export type NewsUncheckedUpdateManyWithoutRelatedArticleInput = {
   wordCount?: Prisma.IntFieldUpdateOperationsInput | number
   featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1942,6 +1995,7 @@ export type NewsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  accentColor?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   industryId?: boolean
@@ -1974,6 +2028,7 @@ export type NewsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  accentColor?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   industryId?: boolean
@@ -2002,6 +2057,7 @@ export type NewsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  accentColor?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   industryId?: boolean
@@ -2030,6 +2086,7 @@ export type NewsSelectScalar = {
   wordCount?: boolean
   featuredImage?: boolean
   featuredImageAlt?: boolean
+  accentColor?: boolean
   seoTitle?: boolean
   seoDescription?: boolean
   industryId?: boolean
@@ -2041,7 +2098,7 @@ export type NewsSelectScalar = {
   deletedAt?: boolean
 }
 
-export type NewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"newsId" | "slug" | "title" | "summary" | "content" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "seoTitle" | "seoDescription" | "industryId" | "relatedArticleId" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["news"]>
+export type NewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"newsId" | "slug" | "title" | "summary" | "content" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "accentColor" | "seoTitle" | "seoDescription" | "industryId" | "relatedArticleId" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["news"]>
 export type NewsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   industry?: boolean | Prisma.News$industryArgs<ExtArgs>
@@ -2086,6 +2143,7 @@ export type $NewsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     wordCount: number
     featuredImage: string | null
     featuredImageAlt: string | null
+    accentColor: string | null
     seoTitle: string | null
     seoDescription: string | null
     industryId: string | null
@@ -2537,6 +2595,7 @@ export interface NewsFieldRefs {
   readonly wordCount: Prisma.FieldRef<"News", 'Int'>
   readonly featuredImage: Prisma.FieldRef<"News", 'String'>
   readonly featuredImageAlt: Prisma.FieldRef<"News", 'String'>
+  readonly accentColor: Prisma.FieldRef<"News", 'String'>
   readonly seoTitle: Prisma.FieldRef<"News", 'String'>
   readonly seoDescription: Prisma.FieldRef<"News", 'String'>
   readonly industryId: Prisma.FieldRef<"News", 'String'>
