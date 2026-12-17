@@ -6817,6 +6817,7 @@ export const WebpageScalarFieldEnum = {
   websiteId: 'websiteId',
   name: 'name',
   slug: 'slug',
+  template: 'template',
   seoTitle: 'seoTitle',
   seoDescription: 'seoDescription',
   createdAt: 'createdAt',
@@ -7684,6 +7685,20 @@ export type EnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PublishStatus[]'
  */
 export type ListEnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PageTemplate'
+ */
+export type EnumPageTemplateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PageTemplate'>
+    
+
+
+/**
+ * Reference to a field of type 'PageTemplate[]'
+ */
+export type ListEnumPageTemplateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PageTemplate[]'>
     
 
 

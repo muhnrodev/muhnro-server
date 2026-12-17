@@ -440,6 +440,23 @@ export type EnumPublishStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumPublishStatusFilter<$PrismaModel>
 }
 
+export type EnumPageTemplateNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PageTemplate | Prisma.EnumPageTemplateFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel> | $Enums.PageTemplate | null
+}
+
+export type EnumPageTemplateNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PageTemplate | Prisma.EnumPageTemplateFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPageTemplateNullableWithAggregatesFilter<$PrismaModel> | $Enums.PageTemplate | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel>
+}
+
 export type EnumFieldTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.FieldType | Prisma.EnumFieldTypeFieldRefInput<$PrismaModel>
   in?: $Enums.FieldType[] | Prisma.ListEnumFieldTypeFieldRefInput<$PrismaModel>
@@ -1098,6 +1115,23 @@ export type NestedEnumPublishStatusWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPublishStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPublishStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPageTemplateNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PageTemplate | Prisma.EnumPageTemplateFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel> | $Enums.PageTemplate | null
+}
+
+export type NestedEnumPageTemplateNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PageTemplate | Prisma.EnumPageTemplateFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PageTemplate[] | Prisma.ListEnumPageTemplateFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPageTemplateNullableWithAggregatesFilter<$PrismaModel> | $Enums.PageTemplate | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPageTemplateNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumFieldTypeFilter<$PrismaModel = never> = {

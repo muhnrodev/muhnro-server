@@ -263,3 +263,13 @@ export const StakeholderType = {
 } as const
 
 export type StakeholderType = (typeof StakeholderType)[keyof typeof StakeholderType]
+
+
+export const PageTemplate = {
+  PROJECT: 'PROJECT',
+  ARTICLE: 'ARTICLE',
+  NEWS: 'NEWS',
+  SERVICE: 'SERVICE'
+} as const
+
+export type PageTemplate = (typeof PageTemplate)[keyof typeof PageTemplate]

@@ -659,6 +659,7 @@ export const WebpageScalarFieldEnum = {
   websiteId: 'websiteId',
   name: 'name',
   slug: 'slug',
+  template: 'template',
   seoTitle: 'seoTitle',
   seoDescription: 'seoDescription',
   createdAt: 'createdAt',
