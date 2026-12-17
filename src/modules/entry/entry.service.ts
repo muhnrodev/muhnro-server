@@ -55,6 +55,34 @@ const minutes = (value: number) =>
 
 const iso = (value?: Date | null) => (value ? value.toISOString() : undefined);
 
+const referenceText = (
+  style: 'NONE' | 'REFERENCES' | 'ENDNOTES',
+  rows: {
+    title: string;
+    publisher: string | null;
+    locator: string | null;
+    annotation: string | null;
+    url: string | null;
+  }[],
+) => {
+  if (style === 'NONE' || !rows.length) return undefined;
+  return rows
+    .map((row, index) => {
+      const text = [
+        row.publisher,
+        row.title,
+        row.locator,
+        row.annotation,
+        row.url,
+      ]
+        .map((part) => part?.trim())
+        .filter(Boolean)
+        .join(', ');
+      return style === 'ENDNOTES' ? `${index + 1}. ${text}` : text;
+    })
+    .join('\n');
+};
+
 export type FeedQuery = {
   source: FeedSource;
   count: number;
@@ -477,12 +505,18 @@ export class EntryService {
           orderBy: { order: 'asc' },
           include: {
             author: {
-              select: { fullName: true, jobTitle: true, avatarImage: true },
+              select: {
+                fullName: true,
+                jobTitle: true,
+                avatarImage: true,
+                bio: true,
+              },
             },
           },
         },
         images: { orderBy: { sequence: 'asc' } },
         resources: { orderBy: { order: 'asc' } },
+        references: { orderBy: { order: 'asc' } },
       },
     });
     if (!row) return null;
@@ -517,6 +551,10 @@ export class EntryService {
         author: lead?.fullName,
         authorRole: lead?.jobTitle ?? undefined,
         authorImage: image(lead?.avatarImage, lead?.fullName),
+        authorBio: lead?.bio ?? undefined,
+        references: locked
+          ? undefined
+          : referenceText(row.referenceStyle, row.references),
         color: row.backgroundColor ?? undefined,
         publishedAt: iso(row.publishedAt),
         readingTime: minutes(row.readingTime),
@@ -531,14 +569,16 @@ export class EntryService {
           caption: item.caption ?? undefined,
           credit: item.credit ?? undefined,
         })),
-        resources: row.resources.map((item) => ({
-          resourceId: item.resourceId,
-          fileName: item.fileName,
-          title: item.title,
-          size: item.size,
-          mimeType: item.mimeType,
-          url: locked ? undefined : item.url,
-        })),
+        resources: locked
+          ? []
+          : row.resources.map((item) => ({
+              resourceId: item.resourceId,
+              fileName: item.fileName,
+              title: item.title,
+              size: item.size,
+              mimeType: item.mimeType,
+              url: item.url,
+            })),
         backgroundColor: row.backgroundColor ?? undefined,
         accentColor: row.accentColor ?? undefined,
         access: row.access,
