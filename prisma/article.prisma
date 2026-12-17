@@ -37,6 +37,7 @@ model Article {
     references          ArticleReference[]
     versions            ArticleVersion[]
     comments            ArticleComment[]
+    relatedNews         News[]
 
     @@index([status, isDeleted])
     @@index([publishedAt])

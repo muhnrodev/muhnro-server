@@ -183,6 +183,7 @@ export type TopicWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Topic"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Topic"> | Date | string
   articles?: Prisma.ArticleTopicListRelationFilter
+  news?: Prisma.NewsTopicListRelationFilter
   reports?: Prisma.ReportTopicListRelationFilter
 }
 
@@ -193,6 +194,7 @@ export type TopicOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   articles?: Prisma.ArticleTopicOrderByRelationAggregateInput
+  news?: Prisma.NewsTopicOrderByRelationAggregateInput
   reports?: Prisma.ReportTopicOrderByRelationAggregateInput
 }
 
@@ -206,6 +208,7 @@ export type TopicWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Topic"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Topic"> | Date | string
   articles?: Prisma.ArticleTopicListRelationFilter
+  news?: Prisma.NewsTopicListRelationFilter
   reports?: Prisma.ReportTopicListRelationFilter
 }, "topicId" | "name">
 
@@ -238,6 +241,7 @@ export type TopicCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleTopicCreateNestedManyWithoutTopicInput
+  news?: Prisma.NewsTopicCreateNestedManyWithoutTopicInput
   reports?: Prisma.ReportTopicCreateNestedManyWithoutTopicInput
 }
 
@@ -248,6 +252,7 @@ export type TopicUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutTopicInput
+  news?: Prisma.NewsTopicUncheckedCreateNestedManyWithoutTopicInput
   reports?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutTopicInput
 }
 
@@ -258,6 +263,7 @@ export type TopicUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleTopicUpdateManyWithoutTopicNestedInput
+  news?: Prisma.NewsTopicUpdateManyWithoutTopicNestedInput
   reports?: Prisma.ReportTopicUpdateManyWithoutTopicNestedInput
 }
 
@@ -268,6 +274,7 @@ export type TopicUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleTopicUncheckedUpdateManyWithoutTopicNestedInput
+  news?: Prisma.NewsTopicUncheckedUpdateManyWithoutTopicNestedInput
   reports?: Prisma.ReportTopicUncheckedUpdateManyWithoutTopicNestedInput
 }
 
@@ -338,6 +345,20 @@ export type TopicUpdateOneRequiredWithoutArticlesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TopicUpdateToOneWithWhereWithoutArticlesInput, Prisma.TopicUpdateWithoutArticlesInput>, Prisma.TopicUncheckedUpdateWithoutArticlesInput>
 }
 
+export type TopicCreateNestedOneWithoutNewsInput = {
+  create?: Prisma.XOR<Prisma.TopicCreateWithoutNewsInput, Prisma.TopicUncheckedCreateWithoutNewsInput>
+  connectOrCreate?: Prisma.TopicCreateOrConnectWithoutNewsInput
+  connect?: Prisma.TopicWhereUniqueInput
+}
+
+export type TopicUpdateOneRequiredWithoutNewsNestedInput = {
+  create?: Prisma.XOR<Prisma.TopicCreateWithoutNewsInput, Prisma.TopicUncheckedCreateWithoutNewsInput>
+  connectOrCreate?: Prisma.TopicCreateOrConnectWithoutNewsInput
+  upsert?: Prisma.TopicUpsertWithoutNewsInput
+  connect?: Prisma.TopicWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TopicUpdateToOneWithWhereWithoutNewsInput, Prisma.TopicUpdateWithoutNewsInput>, Prisma.TopicUncheckedUpdateWithoutNewsInput>
+}
+
 export type TopicCreateNestedOneWithoutReportsInput = {
   create?: Prisma.XOR<Prisma.TopicCreateWithoutReportsInput, Prisma.TopicUncheckedCreateWithoutReportsInput>
   connectOrCreate?: Prisma.TopicCreateOrConnectWithoutReportsInput
@@ -358,6 +379,7 @@ export type TopicCreateWithoutArticlesInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  news?: Prisma.NewsTopicCreateNestedManyWithoutTopicInput
   reports?: Prisma.ReportTopicCreateNestedManyWithoutTopicInput
 }
 
@@ -367,6 +389,7 @@ export type TopicUncheckedCreateWithoutArticlesInput = {
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  news?: Prisma.NewsTopicUncheckedCreateNestedManyWithoutTopicInput
   reports?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutTopicInput
 }
 
@@ -392,6 +415,7 @@ export type TopicUpdateWithoutArticlesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  news?: Prisma.NewsTopicUpdateManyWithoutTopicNestedInput
   reports?: Prisma.ReportTopicUpdateManyWithoutTopicNestedInput
 }
 
@@ -401,6 +425,63 @@ export type TopicUncheckedUpdateWithoutArticlesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  news?: Prisma.NewsTopicUncheckedUpdateManyWithoutTopicNestedInput
+  reports?: Prisma.ReportTopicUncheckedUpdateManyWithoutTopicNestedInput
+}
+
+export type TopicCreateWithoutNewsInput = {
+  topicId?: string
+  name: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  articles?: Prisma.ArticleTopicCreateNestedManyWithoutTopicInput
+  reports?: Prisma.ReportTopicCreateNestedManyWithoutTopicInput
+}
+
+export type TopicUncheckedCreateWithoutNewsInput = {
+  topicId?: string
+  name: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  articles?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutTopicInput
+  reports?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutTopicInput
+}
+
+export type TopicCreateOrConnectWithoutNewsInput = {
+  where: Prisma.TopicWhereUniqueInput
+  create: Prisma.XOR<Prisma.TopicCreateWithoutNewsInput, Prisma.TopicUncheckedCreateWithoutNewsInput>
+}
+
+export type TopicUpsertWithoutNewsInput = {
+  update: Prisma.XOR<Prisma.TopicUpdateWithoutNewsInput, Prisma.TopicUncheckedUpdateWithoutNewsInput>
+  create: Prisma.XOR<Prisma.TopicCreateWithoutNewsInput, Prisma.TopicUncheckedCreateWithoutNewsInput>
+  where?: Prisma.TopicWhereInput
+}
+
+export type TopicUpdateToOneWithWhereWithoutNewsInput = {
+  where?: Prisma.TopicWhereInput
+  data: Prisma.XOR<Prisma.TopicUpdateWithoutNewsInput, Prisma.TopicUncheckedUpdateWithoutNewsInput>
+}
+
+export type TopicUpdateWithoutNewsInput = {
+  topicId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  articles?: Prisma.ArticleTopicUpdateManyWithoutTopicNestedInput
+  reports?: Prisma.ReportTopicUpdateManyWithoutTopicNestedInput
+}
+
+export type TopicUncheckedUpdateWithoutNewsInput = {
+  topicId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  articles?: Prisma.ArticleTopicUncheckedUpdateManyWithoutTopicNestedInput
   reports?: Prisma.ReportTopicUncheckedUpdateManyWithoutTopicNestedInput
 }
 
@@ -411,6 +492,7 @@ export type TopicCreateWithoutReportsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleTopicCreateNestedManyWithoutTopicInput
+  news?: Prisma.NewsTopicCreateNestedManyWithoutTopicInput
 }
 
 export type TopicUncheckedCreateWithoutReportsInput = {
@@ -420,6 +502,7 @@ export type TopicUncheckedCreateWithoutReportsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutTopicInput
+  news?: Prisma.NewsTopicUncheckedCreateNestedManyWithoutTopicInput
 }
 
 export type TopicCreateOrConnectWithoutReportsInput = {
@@ -445,6 +528,7 @@ export type TopicUpdateWithoutReportsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleTopicUpdateManyWithoutTopicNestedInput
+  news?: Prisma.NewsTopicUpdateManyWithoutTopicNestedInput
 }
 
 export type TopicUncheckedUpdateWithoutReportsInput = {
@@ -454,6 +538,7 @@ export type TopicUncheckedUpdateWithoutReportsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleTopicUncheckedUpdateManyWithoutTopicNestedInput
+  news?: Prisma.NewsTopicUncheckedUpdateManyWithoutTopicNestedInput
 }
 
 
@@ -463,11 +548,13 @@ export type TopicUncheckedUpdateWithoutReportsInput = {
 
 export type TopicCountOutputType = {
   articles: number
+  news: number
   reports: number
 }
 
 export type TopicCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   articles?: boolean | TopicCountOutputTypeCountArticlesArgs
+  news?: boolean | TopicCountOutputTypeCountNewsArgs
   reports?: boolean | TopicCountOutputTypeCountReportsArgs
 }
 
@@ -491,6 +578,13 @@ export type TopicCountOutputTypeCountArticlesArgs<ExtArgs extends runtime.Types.
 /**
  * TopicCountOutputType without action
  */
+export type TopicCountOutputTypeCountNewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NewsTopicWhereInput
+}
+
+/**
+ * TopicCountOutputType without action
+ */
 export type TopicCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReportTopicWhereInput
 }
@@ -503,6 +597,7 @@ export type TopicSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   articles?: boolean | Prisma.Topic$articlesArgs<ExtArgs>
+  news?: boolean | Prisma.Topic$newsArgs<ExtArgs>
   reports?: boolean | Prisma.Topic$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.TopicCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["topic"]>
@@ -534,6 +629,7 @@ export type TopicSelectScalar = {
 export type TopicOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"topicId" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["topic"]>
 export type TopicInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   articles?: boolean | Prisma.Topic$articlesArgs<ExtArgs>
+  news?: boolean | Prisma.Topic$newsArgs<ExtArgs>
   reports?: boolean | Prisma.Topic$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.TopicCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -544,6 +640,7 @@ export type $TopicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Topic"
   objects: {
     articles: Prisma.$ArticleTopicPayload<ExtArgs>[]
+    news: Prisma.$NewsTopicPayload<ExtArgs>[]
     reports: Prisma.$ReportTopicPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -947,6 +1044,7 @@ readonly fields: TopicFieldRefs;
 export interface Prisma__TopicClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   articles<T extends Prisma.Topic$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Topic$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  news<T extends Prisma.Topic$newsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Topic$newsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NewsTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reports<T extends Prisma.Topic$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Topic$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1396,6 +1494,30 @@ export type Topic$articlesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ArticleTopicScalarFieldEnum | Prisma.ArticleTopicScalarFieldEnum[]
+}
+
+/**
+ * Topic.news
+ */
+export type Topic$newsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NewsTopic
+   */
+  select?: Prisma.NewsTopicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NewsTopic
+   */
+  omit?: Prisma.NewsTopicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NewsTopicInclude<ExtArgs> | null
+  where?: Prisma.NewsTopicWhereInput
+  orderBy?: Prisma.NewsTopicOrderByWithRelationInput | Prisma.NewsTopicOrderByWithRelationInput[]
+  cursor?: Prisma.NewsTopicWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NewsTopicScalarFieldEnum | Prisma.NewsTopicScalarFieldEnum[]
 }
 
 /**

@@ -57,6 +57,7 @@ model Topic {
     updatedAt   DateTime @updatedAt
 
     articles    ArticleTopic[]
+    news        NewsTopic[]
     reports     ReportTopic[]
 }
 
@@ -70,6 +71,7 @@ model Tag {
     updatedAt           DateTime @updatedAt
          
     articleTags         ArticleTag[]
+    newsTags            NewsTag[]
     projectTags         ProjectTag[]
 }
 
@@ -85,6 +87,7 @@ model Industry {
 
     reports             ReportIndustry[]
     articles            Article[]
+    news                News[]
     caseStudies         CaseStudy[]
     clients Client[]
     projectIndustries ProjectIndustry[]

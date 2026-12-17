@@ -143,6 +143,26 @@ export type UserCredential = Prisma.UserCredentialModel
  */
 export type CaseStudy = Prisma.CaseStudyModel
 /**
+ * Model News
+ * 
+ */
+export type News = Prisma.NewsModel
+/**
+ * Model NewsTopic
+ * 
+ */
+export type NewsTopic = Prisma.NewsTopicModel
+/**
+ * Model NewsTag
+ * 
+ */
+export type NewsTag = Prisma.NewsTagModel
+/**
+ * Model NewsAuthor
+ * 
+ */
+export type NewsAuthor = Prisma.NewsAuthorModel
+/**
  * Model Service
  * 
  */

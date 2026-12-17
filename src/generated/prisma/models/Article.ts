@@ -378,6 +378,7 @@ export type ArticleWhereInput = {
   references?: Prisma.ArticleReferenceListRelationFilter
   versions?: Prisma.ArticleVersionListRelationFilter
   comments?: Prisma.ArticleCommentListRelationFilter
+  relatedNews?: Prisma.NewsListRelationFilter
 }
 
 export type ArticleOrderByWithRelationInput = {
@@ -415,6 +416,7 @@ export type ArticleOrderByWithRelationInput = {
   references?: Prisma.ArticleReferenceOrderByRelationAggregateInput
   versions?: Prisma.ArticleVersionOrderByRelationAggregateInput
   comments?: Prisma.ArticleCommentOrderByRelationAggregateInput
+  relatedNews?: Prisma.NewsOrderByRelationAggregateInput
 }
 
 export type ArticleWhereUniqueInput = Prisma.AtLeast<{
@@ -455,6 +457,7 @@ export type ArticleWhereUniqueInput = Prisma.AtLeast<{
   references?: Prisma.ArticleReferenceListRelationFilter
   versions?: Prisma.ArticleVersionListRelationFilter
   comments?: Prisma.ArticleCommentListRelationFilter
+  relatedNews?: Prisma.NewsListRelationFilter
 }, "articleId" | "slug">
 
 export type ArticleOrderByWithAggregationInput = {
@@ -552,6 +555,7 @@ export type ArticleCreateInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateInput = {
@@ -587,6 +591,7 @@ export type ArticleUncheckedCreateInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUpdateInput = {
@@ -622,6 +627,7 @@ export type ArticleUpdateInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateInput = {
@@ -657,6 +663,7 @@ export type ArticleUncheckedUpdateInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateManyInput = {
@@ -842,6 +849,11 @@ export type ArticleScalarRelationFilter = {
   isNot?: Prisma.ArticleWhereInput
 }
 
+export type ArticleNullableScalarRelationFilter = {
+  is?: Prisma.ArticleWhereInput | null
+  isNot?: Prisma.ArticleWhereInput | null
+}
+
 export type ArticleCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.ArticleCreateWithoutCreatedByInput, Prisma.ArticleUncheckedCreateWithoutCreatedByInput> | Prisma.ArticleCreateWithoutCreatedByInput[] | Prisma.ArticleUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutCreatedByInput | Prisma.ArticleCreateOrConnectWithoutCreatedByInput[]
@@ -1018,6 +1030,22 @@ export type ArticleUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ArticleUpdateToOneWithWhereWithoutCommentsInput, Prisma.ArticleUpdateWithoutCommentsInput>, Prisma.ArticleUncheckedUpdateWithoutCommentsInput>
 }
 
+export type ArticleCreateNestedOneWithoutRelatedNewsInput = {
+  create?: Prisma.XOR<Prisma.ArticleCreateWithoutRelatedNewsInput, Prisma.ArticleUncheckedCreateWithoutRelatedNewsInput>
+  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutRelatedNewsInput
+  connect?: Prisma.ArticleWhereUniqueInput
+}
+
+export type ArticleUpdateOneWithoutRelatedNewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ArticleCreateWithoutRelatedNewsInput, Prisma.ArticleUncheckedCreateWithoutRelatedNewsInput>
+  connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutRelatedNewsInput
+  upsert?: Prisma.ArticleUpsertWithoutRelatedNewsInput
+  disconnect?: Prisma.ArticleWhereInput | boolean
+  delete?: Prisma.ArticleWhereInput | boolean
+  connect?: Prisma.ArticleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ArticleUpdateToOneWithWhereWithoutRelatedNewsInput, Prisma.ArticleUpdateWithoutRelatedNewsInput>, Prisma.ArticleUncheckedUpdateWithoutRelatedNewsInput>
+}
+
 export type ArticleCreateNestedOneWithoutImagesInput = {
   create?: Prisma.XOR<Prisma.ArticleCreateWithoutImagesInput, Prisma.ArticleUncheckedCreateWithoutImagesInput>
   connectOrCreate?: Prisma.ArticleCreateOrConnectWithoutImagesInput
@@ -1078,6 +1106,7 @@ export type ArticleCreateWithoutCreatedByInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutCreatedByInput = {
@@ -1112,6 +1141,7 @@ export type ArticleUncheckedCreateWithoutCreatedByInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutCreatedByInput = {
@@ -1202,6 +1232,7 @@ export type ArticleCreateWithoutIndustryInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutIndustryInput = {
@@ -1236,6 +1267,7 @@ export type ArticleUncheckedCreateWithoutIndustryInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutIndustryInput = {
@@ -1296,6 +1328,7 @@ export type ArticleCreateWithoutTopicsInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutTopicsInput = {
@@ -1330,6 +1363,7 @@ export type ArticleUncheckedCreateWithoutTopicsInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutTopicsInput = {
@@ -1380,6 +1414,7 @@ export type ArticleUpdateWithoutTopicsInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutTopicsInput = {
@@ -1414,6 +1449,7 @@ export type ArticleUncheckedUpdateWithoutTopicsInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutServiceActivitiesInput = {
@@ -1448,6 +1484,7 @@ export type ArticleCreateWithoutServiceActivitiesInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutServiceActivitiesInput = {
@@ -1482,6 +1519,7 @@ export type ArticleUncheckedCreateWithoutServiceActivitiesInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutServiceActivitiesInput = {
@@ -1532,6 +1570,7 @@ export type ArticleUpdateWithoutServiceActivitiesInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutServiceActivitiesInput = {
@@ -1566,6 +1605,7 @@ export type ArticleUncheckedUpdateWithoutServiceActivitiesInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutTagsInput = {
@@ -1600,6 +1640,7 @@ export type ArticleCreateWithoutTagsInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutTagsInput = {
@@ -1634,6 +1675,7 @@ export type ArticleUncheckedCreateWithoutTagsInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutTagsInput = {
@@ -1684,6 +1726,7 @@ export type ArticleUpdateWithoutTagsInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutTagsInput = {
@@ -1718,6 +1761,7 @@ export type ArticleUncheckedUpdateWithoutTagsInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutReferencesInput = {
@@ -1752,6 +1796,7 @@ export type ArticleCreateWithoutReferencesInput = {
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutReferencesInput = {
@@ -1786,6 +1831,7 @@ export type ArticleUncheckedCreateWithoutReferencesInput = {
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutReferencesInput = {
@@ -1836,6 +1882,7 @@ export type ArticleUpdateWithoutReferencesInput = {
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutReferencesInput = {
@@ -1870,6 +1917,7 @@ export type ArticleUncheckedUpdateWithoutReferencesInput = {
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutVersionsInput = {
@@ -1904,6 +1952,7 @@ export type ArticleCreateWithoutVersionsInput = {
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutVersionsInput = {
@@ -1938,6 +1987,7 @@ export type ArticleUncheckedCreateWithoutVersionsInput = {
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutVersionsInput = {
@@ -1988,6 +2038,7 @@ export type ArticleUpdateWithoutVersionsInput = {
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutVersionsInput = {
@@ -2022,6 +2073,7 @@ export type ArticleUncheckedUpdateWithoutVersionsInput = {
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutCommentsInput = {
@@ -2056,6 +2108,7 @@ export type ArticleCreateWithoutCommentsInput = {
   images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutCommentsInput = {
@@ -2090,6 +2143,7 @@ export type ArticleUncheckedCreateWithoutCommentsInput = {
   images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutCommentsInput = {
@@ -2140,6 +2194,7 @@ export type ArticleUpdateWithoutCommentsInput = {
   images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutCommentsInput = {
@@ -2174,6 +2229,163 @@ export type ArticleUncheckedUpdateWithoutCommentsInput = {
   images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
+}
+
+export type ArticleCreateWithoutRelatedNewsInput = {
+  articleId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  summary?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  projectId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutArticlesInput
+  industry?: Prisma.IndustryCreateNestedOneWithoutArticlesInput
+  topics?: Prisma.ArticleTopicCreateNestedManyWithoutArticleInput
+  serviceActivities?: Prisma.ArticleServiceActivityCreateNestedManyWithoutArticleInput
+  tags?: Prisma.ArticleTagCreateNestedManyWithoutArticleInput
+  authors?: Prisma.ArticleAuthorCreateNestedManyWithoutArticleInput
+  images?: Prisma.ArticleImageCreateNestedManyWithoutArticleInput
+  references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
+  versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
+  comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+}
+
+export type ArticleUncheckedCreateWithoutRelatedNewsInput = {
+  articleId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  summary?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ArticleReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  projectId?: string | null
+  industryId?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  topics?: Prisma.ArticleTopicUncheckedCreateNestedManyWithoutArticleInput
+  serviceActivities?: Prisma.ArticleServiceActivityUncheckedCreateNestedManyWithoutArticleInput
+  tags?: Prisma.ArticleTagUncheckedCreateNestedManyWithoutArticleInput
+  authors?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutArticleInput
+  images?: Prisma.ArticleImageUncheckedCreateNestedManyWithoutArticleInput
+  references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
+  versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
+  comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+}
+
+export type ArticleCreateOrConnectWithoutRelatedNewsInput = {
+  where: Prisma.ArticleWhereUniqueInput
+  create: Prisma.XOR<Prisma.ArticleCreateWithoutRelatedNewsInput, Prisma.ArticleUncheckedCreateWithoutRelatedNewsInput>
+}
+
+export type ArticleUpsertWithoutRelatedNewsInput = {
+  update: Prisma.XOR<Prisma.ArticleUpdateWithoutRelatedNewsInput, Prisma.ArticleUncheckedUpdateWithoutRelatedNewsInput>
+  create: Prisma.XOR<Prisma.ArticleCreateWithoutRelatedNewsInput, Prisma.ArticleUncheckedCreateWithoutRelatedNewsInput>
+  where?: Prisma.ArticleWhereInput
+}
+
+export type ArticleUpdateToOneWithWhereWithoutRelatedNewsInput = {
+  where?: Prisma.ArticleWhereInput
+  data: Prisma.XOR<Prisma.ArticleUpdateWithoutRelatedNewsInput, Prisma.ArticleUncheckedUpdateWithoutRelatedNewsInput>
+}
+
+export type ArticleUpdateWithoutRelatedNewsInput = {
+  articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutArticlesNestedInput
+  industry?: Prisma.IndustryUpdateOneWithoutArticlesNestedInput
+  topics?: Prisma.ArticleTopicUpdateManyWithoutArticleNestedInput
+  serviceActivities?: Prisma.ArticleServiceActivityUpdateManyWithoutArticleNestedInput
+  tags?: Prisma.ArticleTagUpdateManyWithoutArticleNestedInput
+  authors?: Prisma.ArticleAuthorUpdateManyWithoutArticleNestedInput
+  images?: Prisma.ArticleImageUpdateManyWithoutArticleNestedInput
+  references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
+  versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
+  comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+}
+
+export type ArticleUncheckedUpdateWithoutRelatedNewsInput = {
+  articleId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumArticleReferenceStyleFieldUpdateOperationsInput | $Enums.ArticleReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topics?: Prisma.ArticleTopicUncheckedUpdateManyWithoutArticleNestedInput
+  serviceActivities?: Prisma.ArticleServiceActivityUncheckedUpdateManyWithoutArticleNestedInput
+  tags?: Prisma.ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
+  authors?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutArticleNestedInput
+  images?: Prisma.ArticleImageUncheckedUpdateManyWithoutArticleNestedInput
+  references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
+  versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
+  comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
 }
 
 export type ArticleCreateWithoutImagesInput = {
@@ -2208,6 +2420,7 @@ export type ArticleCreateWithoutImagesInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutImagesInput = {
@@ -2242,6 +2455,7 @@ export type ArticleUncheckedCreateWithoutImagesInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutImagesInput = {
@@ -2292,6 +2506,7 @@ export type ArticleUpdateWithoutImagesInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutImagesInput = {
@@ -2326,6 +2541,7 @@ export type ArticleUncheckedUpdateWithoutImagesInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateWithoutAuthorsInput = {
@@ -2360,6 +2576,7 @@ export type ArticleCreateWithoutAuthorsInput = {
   references?: Prisma.ArticleReferenceCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleUncheckedCreateWithoutAuthorsInput = {
@@ -2394,6 +2611,7 @@ export type ArticleUncheckedCreateWithoutAuthorsInput = {
   references?: Prisma.ArticleReferenceUncheckedCreateNestedManyWithoutArticleInput
   versions?: Prisma.ArticleVersionUncheckedCreateNestedManyWithoutArticleInput
   comments?: Prisma.ArticleCommentUncheckedCreateNestedManyWithoutArticleInput
+  relatedNews?: Prisma.NewsUncheckedCreateNestedManyWithoutRelatedArticleInput
 }
 
 export type ArticleCreateOrConnectWithoutAuthorsInput = {
@@ -2444,6 +2662,7 @@ export type ArticleUpdateWithoutAuthorsInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutAuthorsInput = {
@@ -2478,6 +2697,7 @@ export type ArticleUncheckedUpdateWithoutAuthorsInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleCreateManyCreatedByInput = {
@@ -2538,6 +2758,7 @@ export type ArticleUpdateWithoutCreatedByInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutCreatedByInput = {
@@ -2572,6 +2793,7 @@ export type ArticleUncheckedUpdateWithoutCreatedByInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2658,6 +2880,7 @@ export type ArticleUpdateWithoutIndustryInput = {
   references?: Prisma.ArticleReferenceUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateWithoutIndustryInput = {
@@ -2692,6 +2915,7 @@ export type ArticleUncheckedUpdateWithoutIndustryInput = {
   references?: Prisma.ArticleReferenceUncheckedUpdateManyWithoutArticleNestedInput
   versions?: Prisma.ArticleVersionUncheckedUpdateManyWithoutArticleNestedInput
   comments?: Prisma.ArticleCommentUncheckedUpdateManyWithoutArticleNestedInput
+  relatedNews?: Prisma.NewsUncheckedUpdateManyWithoutRelatedArticleNestedInput
 }
 
 export type ArticleUncheckedUpdateManyWithoutIndustryInput = {
@@ -2734,6 +2958,7 @@ export type ArticleCountOutputType = {
   references: number
   versions: number
   comments: number
+  relatedNews: number
 }
 
 export type ArticleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2745,6 +2970,7 @@ export type ArticleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   references?: boolean | ArticleCountOutputTypeCountReferencesArgs
   versions?: boolean | ArticleCountOutputTypeCountVersionsArgs
   comments?: boolean | ArticleCountOutputTypeCountCommentsArgs
+  relatedNews?: boolean | ArticleCountOutputTypeCountRelatedNewsArgs
 }
 
 /**
@@ -2813,6 +3039,13 @@ export type ArticleCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ArticleCommentWhereInput
 }
 
+/**
+ * ArticleCountOutputType without action
+ */
+export type ArticleCountOutputTypeCountRelatedNewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NewsWhereInput
+}
+
 
 export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   articleId?: boolean
@@ -2849,6 +3082,7 @@ export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   references?: boolean | Prisma.Article$referencesArgs<ExtArgs>
   versions?: boolean | Prisma.Article$versionsArgs<ExtArgs>
   comments?: boolean | Prisma.Article$commentsArgs<ExtArgs>
+  relatedNews?: boolean | Prisma.Article$relatedNewsArgs<ExtArgs>
   _count?: boolean | Prisma.ArticleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["article"]>
 
@@ -2949,6 +3183,7 @@ export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   references?: boolean | Prisma.Article$referencesArgs<ExtArgs>
   versions?: boolean | Prisma.Article$versionsArgs<ExtArgs>
   comments?: boolean | Prisma.Article$commentsArgs<ExtArgs>
+  relatedNews?: boolean | Prisma.Article$relatedNewsArgs<ExtArgs>
   _count?: boolean | Prisma.ArticleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ArticleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2973,6 +3208,7 @@ export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     references: Prisma.$ArticleReferencePayload<ExtArgs>[]
     versions: Prisma.$ArticleVersionPayload<ExtArgs>[]
     comments: Prisma.$ArticleCommentPayload<ExtArgs>[]
+    relatedNews: Prisma.$NewsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     articleId: string
@@ -3403,6 +3639,7 @@ export interface Prisma__ArticleClient<T, Null = never, ExtArgs extends runtime.
   references<T extends Prisma.Article$referencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$referencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   versions<T extends Prisma.Article$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.Article$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  relatedNews<T extends Prisma.Article$relatedNewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Article$relatedNewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4065,6 +4302,30 @@ export type Article$commentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ArticleCommentScalarFieldEnum | Prisma.ArticleCommentScalarFieldEnum[]
+}
+
+/**
+ * Article.relatedNews
+ */
+export type Article$relatedNewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the News
+   */
+  select?: Prisma.NewsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the News
+   */
+  omit?: Prisma.NewsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NewsInclude<ExtArgs> | null
+  where?: Prisma.NewsWhereInput
+  orderBy?: Prisma.NewsOrderByWithRelationInput | Prisma.NewsOrderByWithRelationInput[]
+  cursor?: Prisma.NewsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NewsScalarFieldEnum | Prisma.NewsScalarFieldEnum[]
 }
 
 /**

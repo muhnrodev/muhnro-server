@@ -116,6 +116,7 @@ model Author {
     teamMember          TeamMember?   @relation(fields: [teamMemberId], references: [teamMemberId])
 
     articles            ArticleAuthor[]
+    news                NewsAuthor[]
     reportAuthors       ReportAuthor[]
 }
 

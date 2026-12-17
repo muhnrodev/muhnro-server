@@ -76,6 +76,10 @@ export const ModelName = {
   UserIdentity: 'UserIdentity',
   UserCredential: 'UserCredential',
   CaseStudy: 'CaseStudy',
+  News: 'News',
+  NewsTopic: 'NewsTopic',
+  NewsTag: 'NewsTag',
+  NewsAuthor: 'NewsAuthor',
   Service: 'Service',
   ServicePillar: 'ServicePillar',
   ServiceOffering: 'ServiceOffering',
@@ -498,6 +502,63 @@ export const CaseStudyScalarFieldEnum = {
 } as const
 
 export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof typeof CaseStudyScalarFieldEnum]
+
+
+export const NewsScalarFieldEnum = {
+  newsId: 'newsId',
+  slug: 'slug',
+  title: 'title',
+  summary: 'summary',
+  content: 'content',
+  status: 'status',
+  scheduledPublish: 'scheduledPublish',
+  publishedAt: 'publishedAt',
+  unpublishedAt: 'unpublishedAt',
+  readingTime: 'readingTime',
+  wordCount: 'wordCount',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  industryId: 'industryId',
+  relatedArticleId: 'relatedArticleId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
+} as const
+
+export type NewsScalarFieldEnum = (typeof NewsScalarFieldEnum)[keyof typeof NewsScalarFieldEnum]
+
+
+export const NewsTopicScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  topicId: 'topicId'
+} as const
+
+export type NewsTopicScalarFieldEnum = (typeof NewsTopicScalarFieldEnum)[keyof typeof NewsTopicScalarFieldEnum]
+
+
+export const NewsTagScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  tagId: 'tagId'
+} as const
+
+export type NewsTagScalarFieldEnum = (typeof NewsTagScalarFieldEnum)[keyof typeof NewsTagScalarFieldEnum]
+
+
+export const NewsAuthorScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  authorId: 'authorId',
+  role: 'role',
+  order: 'order'
+} as const
+
+export type NewsAuthorScalarFieldEnum = (typeof NewsAuthorScalarFieldEnum)[keyof typeof NewsAuthorScalarFieldEnum]
 
 
 export const ServiceScalarFieldEnum = {

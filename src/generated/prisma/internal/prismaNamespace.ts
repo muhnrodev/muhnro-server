@@ -422,6 +422,10 @@ export const ModelName = {
   UserIdentity: 'UserIdentity',
   UserCredential: 'UserCredential',
   CaseStudy: 'CaseStudy',
+  News: 'News',
+  NewsTopic: 'NewsTopic',
+  NewsTag: 'NewsTag',
+  NewsAuthor: 'NewsAuthor',
   Service: 'Service',
   ServicePillar: 'ServicePillar',
   ServiceOffering: 'ServiceOffering',
@@ -486,7 +490,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
+    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "news" | "newsTopic" | "newsTag" | "newsAuthor" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2337,6 +2341,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CaseStudyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CaseStudyCountAggregateOutputType> | number
+        }
+      }
+    }
+    News: {
+      payload: Prisma.$NewsPayload<ExtArgs>
+      fields: Prisma.NewsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        findMany: {
+          args: Prisma.NewsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>[]
+        }
+        create: {
+          args: Prisma.NewsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        createMany: {
+          args: Prisma.NewsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        update: {
+          args: Prisma.NewsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNews>
+        }
+        groupBy: {
+          args: Prisma.NewsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsCountAggregateOutputType> | number
+        }
+      }
+    }
+    NewsTopic: {
+      payload: Prisma.$NewsTopicPayload<ExtArgs>
+      fields: Prisma.NewsTopicFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsTopicFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsTopicFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsTopicFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsTopicFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        findMany: {
+          args: Prisma.NewsTopicFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>[]
+        }
+        create: {
+          args: Prisma.NewsTopicCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        createMany: {
+          args: Prisma.NewsTopicCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsTopicCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsTopicDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        update: {
+          args: Prisma.NewsTopicUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsTopicDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsTopicUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsTopicUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsTopicUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTopicPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsTopicAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsTopic>
+        }
+        groupBy: {
+          args: Prisma.NewsTopicGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsTopicGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsTopicCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsTopicCountAggregateOutputType> | number
+        }
+      }
+    }
+    NewsTag: {
+      payload: Prisma.$NewsTagPayload<ExtArgs>
+      fields: Prisma.NewsTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        findMany: {
+          args: Prisma.NewsTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>[]
+        }
+        create: {
+          args: Prisma.NewsTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        createMany: {
+          args: Prisma.NewsTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        update: {
+          args: Prisma.NewsTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsTagPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsTag>
+        }
+        groupBy: {
+          args: Prisma.NewsTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsTagCountAggregateOutputType> | number
+        }
+      }
+    }
+    NewsAuthor: {
+      payload: Prisma.$NewsAuthorPayload<ExtArgs>
+      fields: Prisma.NewsAuthorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsAuthorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsAuthorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsAuthorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsAuthorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        findMany: {
+          args: Prisma.NewsAuthorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>[]
+        }
+        create: {
+          args: Prisma.NewsAuthorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        createMany: {
+          args: Prisma.NewsAuthorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsAuthorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsAuthorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        update: {
+          args: Prisma.NewsAuthorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsAuthorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsAuthorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsAuthorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsAuthorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsAuthorPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsAuthorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsAuthor>
+        }
+        groupBy: {
+          args: Prisma.NewsAuthorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsAuthorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsAuthorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsAuthorCountAggregateOutputType> | number
         }
       }
     }
@@ -6362,6 +6662,63 @@ export const CaseStudyScalarFieldEnum = {
 export type CaseStudyScalarFieldEnum = (typeof CaseStudyScalarFieldEnum)[keyof typeof CaseStudyScalarFieldEnum]
 
 
+export const NewsScalarFieldEnum = {
+  newsId: 'newsId',
+  slug: 'slug',
+  title: 'title',
+  summary: 'summary',
+  content: 'content',
+  status: 'status',
+  scheduledPublish: 'scheduledPublish',
+  publishedAt: 'publishedAt',
+  unpublishedAt: 'unpublishedAt',
+  readingTime: 'readingTime',
+  wordCount: 'wordCount',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  industryId: 'industryId',
+  relatedArticleId: 'relatedArticleId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
+} as const
+
+export type NewsScalarFieldEnum = (typeof NewsScalarFieldEnum)[keyof typeof NewsScalarFieldEnum]
+
+
+export const NewsTopicScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  topicId: 'topicId'
+} as const
+
+export type NewsTopicScalarFieldEnum = (typeof NewsTopicScalarFieldEnum)[keyof typeof NewsTopicScalarFieldEnum]
+
+
+export const NewsTagScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  tagId: 'tagId'
+} as const
+
+export type NewsTagScalarFieldEnum = (typeof NewsTagScalarFieldEnum)[keyof typeof NewsTagScalarFieldEnum]
+
+
+export const NewsAuthorScalarFieldEnum = {
+  id: 'id',
+  newsId: 'newsId',
+  authorId: 'authorId',
+  role: 'role',
+  order: 'order'
+} as const
+
+export type NewsAuthorScalarFieldEnum = (typeof NewsAuthorScalarFieldEnum)[keyof typeof NewsAuthorScalarFieldEnum]
+
+
 export const ServiceScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -7687,6 +8044,10 @@ export type GlobalOmitConfig = {
   userIdentity?: Prisma.UserIdentityOmit
   userCredential?: Prisma.UserCredentialOmit
   caseStudy?: Prisma.CaseStudyOmit
+  news?: Prisma.NewsOmit
+  newsTopic?: Prisma.NewsTopicOmit
+  newsTag?: Prisma.NewsTagOmit
+  newsAuthor?: Prisma.NewsAuthorOmit
   service?: Prisma.ServiceOmit
   servicePillar?: Prisma.ServicePillarOmit
   serviceOffering?: Prisma.ServiceOfferingOmit

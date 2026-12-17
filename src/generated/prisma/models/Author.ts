@@ -225,6 +225,7 @@ export type AuthorWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
   teamMember?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
   articles?: Prisma.ArticleAuthorListRelationFilter
+  news?: Prisma.NewsAuthorListRelationFilter
   reportAuthors?: Prisma.ReportAuthorListRelationFilter
 }
 
@@ -242,6 +243,7 @@ export type AuthorOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   teamMember?: Prisma.TeamMemberOrderByWithRelationInput
   articles?: Prisma.ArticleAuthorOrderByRelationAggregateInput
+  news?: Prisma.NewsAuthorOrderByRelationAggregateInput
   reportAuthors?: Prisma.ReportAuthorOrderByRelationAggregateInput
 }
 
@@ -262,6 +264,7 @@ export type AuthorWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
   teamMember?: Prisma.XOR<Prisma.TeamMemberNullableScalarRelationFilter, Prisma.TeamMemberWhereInput> | null
   articles?: Prisma.ArticleAuthorListRelationFilter
+  news?: Prisma.NewsAuthorListRelationFilter
   reportAuthors?: Prisma.ReportAuthorListRelationFilter
 }, "authorId" | "email" | "teamMemberId">
 
@@ -309,6 +312,7 @@ export type AuthorCreateInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput
   teamMember?: Prisma.TeamMemberCreateNestedOneWithoutAuthorInput
   articles?: Prisma.ArticleAuthorCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorCreateNestedManyWithoutAuthorInput
 }
 
@@ -324,6 +328,7 @@ export type AuthorUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorUncheckedCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -339,6 +344,7 @@ export type AuthorUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput
   teamMember?: Prisma.TeamMemberUpdateOneWithoutAuthorNestedInput
   articles?: Prisma.ArticleAuthorUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUpdateManyWithoutAuthorNestedInput
 }
 
@@ -354,6 +360,7 @@ export type AuthorUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUncheckedUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -392,6 +399,11 @@ export type AuthorUncheckedUpdateManyInput = {
   teamMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AuthorScalarRelationFilter = {
+  is?: Prisma.AuthorWhereInput
+  isNot?: Prisma.AuthorWhereInput
 }
 
 export type AuthorNullableScalarRelationFilter = {
@@ -448,9 +460,18 @@ export type AuthorOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AuthorScalarRelationFilter = {
-  is?: Prisma.AuthorWhereInput
-  isNot?: Prisma.AuthorWhereInput
+export type AuthorCreateNestedOneWithoutNewsInput = {
+  create?: Prisma.XOR<Prisma.AuthorCreateWithoutNewsInput, Prisma.AuthorUncheckedCreateWithoutNewsInput>
+  connectOrCreate?: Prisma.AuthorCreateOrConnectWithoutNewsInput
+  connect?: Prisma.AuthorWhereUniqueInput
+}
+
+export type AuthorUpdateOneRequiredWithoutNewsNestedInput = {
+  create?: Prisma.XOR<Prisma.AuthorCreateWithoutNewsInput, Prisma.AuthorUncheckedCreateWithoutNewsInput>
+  connectOrCreate?: Prisma.AuthorCreateOrConnectWithoutNewsInput
+  upsert?: Prisma.AuthorUpsertWithoutNewsInput
+  connect?: Prisma.AuthorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuthorUpdateToOneWithWhereWithoutNewsInput, Prisma.AuthorUpdateWithoutNewsInput>, Prisma.AuthorUncheckedUpdateWithoutNewsInput>
 }
 
 export type AuthorCreateNestedOneWithoutTeamMemberInput = {
@@ -555,6 +576,82 @@ export type AuthorUpdateOneRequiredWithoutReportAuthorsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AuthorUpdateToOneWithWhereWithoutReportAuthorsInput, Prisma.AuthorUpdateWithoutReportAuthorsInput>, Prisma.AuthorUncheckedUpdateWithoutReportAuthorsInput>
 }
 
+export type AuthorCreateWithoutNewsInput = {
+  authorId?: string
+  fullName: string
+  email?: string | null
+  jobTitle?: string | null
+  bio?: string | null
+  avatarImage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput
+  teamMember?: Prisma.TeamMemberCreateNestedOneWithoutAuthorInput
+  articles?: Prisma.ArticleAuthorCreateNestedManyWithoutAuthorInput
+  reportAuthors?: Prisma.ReportAuthorCreateNestedManyWithoutAuthorInput
+}
+
+export type AuthorUncheckedCreateWithoutNewsInput = {
+  authorId?: string
+  fullName: string
+  email?: string | null
+  jobTitle?: string | null
+  bio?: string | null
+  organizationId?: string | null
+  avatarImage?: string | null
+  teamMemberId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  articles?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutAuthorInput
+  reportAuthors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type AuthorCreateOrConnectWithoutNewsInput = {
+  where: Prisma.AuthorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuthorCreateWithoutNewsInput, Prisma.AuthorUncheckedCreateWithoutNewsInput>
+}
+
+export type AuthorUpsertWithoutNewsInput = {
+  update: Prisma.XOR<Prisma.AuthorUpdateWithoutNewsInput, Prisma.AuthorUncheckedUpdateWithoutNewsInput>
+  create: Prisma.XOR<Prisma.AuthorCreateWithoutNewsInput, Prisma.AuthorUncheckedCreateWithoutNewsInput>
+  where?: Prisma.AuthorWhereInput
+}
+
+export type AuthorUpdateToOneWithWhereWithoutNewsInput = {
+  where?: Prisma.AuthorWhereInput
+  data: Prisma.XOR<Prisma.AuthorUpdateWithoutNewsInput, Prisma.AuthorUncheckedUpdateWithoutNewsInput>
+}
+
+export type AuthorUpdateWithoutNewsInput = {
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput
+  teamMember?: Prisma.TeamMemberUpdateOneWithoutAuthorNestedInput
+  articles?: Prisma.ArticleAuthorUpdateManyWithoutAuthorNestedInput
+  reportAuthors?: Prisma.ReportAuthorUpdateManyWithoutAuthorNestedInput
+}
+
+export type AuthorUncheckedUpdateWithoutNewsInput = {
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teamMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  articles?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+  reportAuthors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
 export type AuthorCreateWithoutTeamMemberInput = {
   authorId?: string
   fullName: string
@@ -566,6 +663,7 @@ export type AuthorCreateWithoutTeamMemberInput = {
   updatedAt?: Date | string
   organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput
   articles?: Prisma.ArticleAuthorCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorCreateNestedManyWithoutAuthorInput
 }
 
@@ -580,6 +678,7 @@ export type AuthorUncheckedCreateWithoutTeamMemberInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorUncheckedCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -610,6 +709,7 @@ export type AuthorUpdateWithoutTeamMemberInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput
   articles?: Prisma.ArticleAuthorUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUpdateManyWithoutAuthorNestedInput
 }
 
@@ -624,6 +724,7 @@ export type AuthorUncheckedUpdateWithoutTeamMemberInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUncheckedUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -638,6 +739,7 @@ export type AuthorCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   teamMember?: Prisma.TeamMemberCreateNestedOneWithoutAuthorInput
   articles?: Prisma.ArticleAuthorCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorCreateNestedManyWithoutAuthorInput
 }
 
@@ -652,6 +754,7 @@ export type AuthorUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorUncheckedCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -708,6 +811,7 @@ export type AuthorCreateWithoutArticlesInput = {
   updatedAt?: Date | string
   organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput
   teamMember?: Prisma.TeamMemberCreateNestedOneWithoutAuthorInput
+  news?: Prisma.NewsAuthorCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorCreateNestedManyWithoutAuthorInput
 }
 
@@ -722,6 +826,7 @@ export type AuthorUncheckedCreateWithoutArticlesInput = {
   teamMemberId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  news?: Prisma.NewsAuthorUncheckedCreateNestedManyWithoutAuthorInput
   reportAuthors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -752,6 +857,7 @@ export type AuthorUpdateWithoutArticlesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput
   teamMember?: Prisma.TeamMemberUpdateOneWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUpdateManyWithoutAuthorNestedInput
 }
 
@@ -766,6 +872,7 @@ export type AuthorUncheckedUpdateWithoutArticlesInput = {
   teamMemberId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  news?: Prisma.NewsAuthorUncheckedUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -781,6 +888,7 @@ export type AuthorCreateWithoutReportAuthorsInput = {
   organization?: Prisma.OrganizationCreateNestedOneWithoutAuthorsInput
   teamMember?: Prisma.TeamMemberCreateNestedOneWithoutAuthorInput
   articles?: Prisma.ArticleAuthorCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorCreateNestedManyWithoutAuthorInput
 }
 
 export type AuthorUncheckedCreateWithoutReportAuthorsInput = {
@@ -795,6 +903,7 @@ export type AuthorUncheckedCreateWithoutReportAuthorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   articles?: Prisma.ArticleAuthorUncheckedCreateNestedManyWithoutAuthorInput
+  news?: Prisma.NewsAuthorUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type AuthorCreateOrConnectWithoutReportAuthorsInput = {
@@ -825,6 +934,7 @@ export type AuthorUpdateWithoutReportAuthorsInput = {
   organization?: Prisma.OrganizationUpdateOneWithoutAuthorsNestedInput
   teamMember?: Prisma.TeamMemberUpdateOneWithoutAuthorNestedInput
   articles?: Prisma.ArticleAuthorUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUpdateManyWithoutAuthorNestedInput
 }
 
 export type AuthorUncheckedUpdateWithoutReportAuthorsInput = {
@@ -839,6 +949,7 @@ export type AuthorUncheckedUpdateWithoutReportAuthorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type AuthorCreateManyOrganizationInput = {
@@ -864,6 +975,7 @@ export type AuthorUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teamMember?: Prisma.TeamMemberUpdateOneWithoutAuthorNestedInput
   articles?: Prisma.ArticleAuthorUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUpdateManyWithoutAuthorNestedInput
 }
 
@@ -878,6 +990,7 @@ export type AuthorUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   articles?: Prisma.ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput
+  news?: Prisma.NewsAuthorUncheckedUpdateManyWithoutAuthorNestedInput
   reportAuthors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -900,11 +1013,13 @@ export type AuthorUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type AuthorCountOutputType = {
   articles: number
+  news: number
   reportAuthors: number
 }
 
 export type AuthorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   articles?: boolean | AuthorCountOutputTypeCountArticlesArgs
+  news?: boolean | AuthorCountOutputTypeCountNewsArgs
   reportAuthors?: boolean | AuthorCountOutputTypeCountReportAuthorsArgs
 }
 
@@ -923,6 +1038,13 @@ export type AuthorCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type AuthorCountOutputTypeCountArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ArticleAuthorWhereInput
+}
+
+/**
+ * AuthorCountOutputType without action
+ */
+export type AuthorCountOutputTypeCountNewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NewsAuthorWhereInput
 }
 
 /**
@@ -947,6 +1069,7 @@ export type AuthorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>
   teamMember?: boolean | Prisma.Author$teamMemberArgs<ExtArgs>
   articles?: boolean | Prisma.Author$articlesArgs<ExtArgs>
+  news?: boolean | Prisma.Author$newsArgs<ExtArgs>
   reportAuthors?: boolean | Prisma.Author$reportAuthorsArgs<ExtArgs>
   _count?: boolean | Prisma.AuthorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["author"]>
@@ -999,6 +1122,7 @@ export type AuthorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   organization?: boolean | Prisma.Author$organizationArgs<ExtArgs>
   teamMember?: boolean | Prisma.Author$teamMemberArgs<ExtArgs>
   articles?: boolean | Prisma.Author$articlesArgs<ExtArgs>
+  news?: boolean | Prisma.Author$newsArgs<ExtArgs>
   reportAuthors?: boolean | Prisma.Author$reportAuthorsArgs<ExtArgs>
   _count?: boolean | Prisma.AuthorCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1017,6 +1141,7 @@ export type $AuthorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     organization: Prisma.$OrganizationPayload<ExtArgs> | null
     teamMember: Prisma.$TeamMemberPayload<ExtArgs> | null
     articles: Prisma.$ArticleAuthorPayload<ExtArgs>[]
+    news: Prisma.$NewsAuthorPayload<ExtArgs>[]
     reportAuthors: Prisma.$ReportAuthorPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1427,6 +1552,7 @@ export interface Prisma__AuthorClient<T, Null = never, ExtArgs extends runtime.T
   organization<T extends Prisma.Author$organizationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Author$organizationArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   teamMember<T extends Prisma.Author$teamMemberArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Author$teamMemberArgs<ExtArgs>>): Prisma.Prisma__TeamMemberClient<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   articles<T extends Prisma.Author$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Author$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticleAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  news<T extends Prisma.Author$newsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Author$newsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NewsAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reportAuthors<T extends Prisma.Author$reportAuthorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Author$reportAuthorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1927,6 +2053,30 @@ export type Author$articlesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ArticleAuthorScalarFieldEnum | Prisma.ArticleAuthorScalarFieldEnum[]
+}
+
+/**
+ * Author.news
+ */
+export type Author$newsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NewsAuthor
+   */
+  select?: Prisma.NewsAuthorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NewsAuthor
+   */
+  omit?: Prisma.NewsAuthorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NewsAuthorInclude<ExtArgs> | null
+  where?: Prisma.NewsAuthorWhereInput
+  orderBy?: Prisma.NewsAuthorOrderByWithRelationInput | Prisma.NewsAuthorOrderByWithRelationInput[]
+  cursor?: Prisma.NewsAuthorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NewsAuthorScalarFieldEnum | Prisma.NewsAuthorScalarFieldEnum[]
 }
 
 /**
