@@ -81,6 +81,14 @@ export const ModelName = {
   NewsTopic: 'NewsTopic',
   NewsTag: 'NewsTag',
   NewsAuthor: 'NewsAuthor',
+  Report: 'Report',
+  ReportChart: 'ReportChart',
+  ReportImage: 'ReportImage',
+  ReportReference: 'ReportReference',
+  ReportIndustry: 'ReportIndustry',
+  ReportTopic: 'ReportTopic',
+  ReportTag: 'ReportTag',
+  ReportServiceActivity: 'ReportServiceActivity',
   Service: 'Service',
   ServicePillar: 'ServicePillar',
   ServiceOffering: 'ServiceOffering',
@@ -125,11 +133,7 @@ export const ModelName = {
   ProjectShowcaseBlock: 'ProjectShowcaseBlock',
   ProjectPartner: 'ProjectPartner',
   ProjectImage: 'ProjectImage',
-  ProjectNote: 'ProjectNote',
-  Report: 'Report',
-  ReportIndustry: 'ReportIndustry',
-  ReportTopic: 'ReportTopic',
-  ReportServiceActivity: 'ReportServiceActivity'
+  ProjectNote: 'ProjectNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -587,6 +591,130 @@ export const NewsAuthorScalarFieldEnum = {
 export type NewsAuthorScalarFieldEnum = (typeof NewsAuthorScalarFieldEnum)[keyof typeof NewsAuthorScalarFieldEnum]
 
 
+export const ReportScalarFieldEnum = {
+  reportId: 'reportId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  abstract: 'abstract',
+  content: 'content',
+  referenceStyle: 'referenceStyle',
+  status: 'status',
+  scheduledPublish: 'scheduledPublish',
+  publishedAt: 'publishedAt',
+  unpublishedAt: 'unpublishedAt',
+  readingTime: 'readingTime',
+  wordCount: 'wordCount',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  backgroundColor: 'backgroundColor',
+  accentColor: 'accentColor',
+  access: 'access',
+  includedInMembership: 'includedInMembership',
+  allowOneTimeRead: 'allowOneTimeRead',
+  oneTimePrice: 'oneTimePrice',
+  currency: 'currency',
+  previewParagraphs: 'previewParagraphs',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
+
+
+export const ReportChartScalarFieldEnum = {
+  chartId: 'chartId',
+  reportId: 'reportId',
+  key: 'key',
+  kind: 'kind',
+  interactive: 'interactive',
+  title: 'title',
+  subtitle: 'subtitle',
+  description: 'description',
+  source: 'source',
+  columns: 'columns',
+  rows: 'rows',
+  order: 'order',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportChartScalarFieldEnum = (typeof ReportChartScalarFieldEnum)[keyof typeof ReportChartScalarFieldEnum]
+
+
+export const ReportImageScalarFieldEnum = {
+  imageId: 'imageId',
+  reportId: 'reportId',
+  url: 'url',
+  path: 'path',
+  size: 'size',
+  mimeType: 'mimeType',
+  caption: 'caption',
+  altText: 'altText',
+  credit: 'credit',
+  sequence: 'sequence'
+} as const
+
+export type ReportImageScalarFieldEnum = (typeof ReportImageScalarFieldEnum)[keyof typeof ReportImageScalarFieldEnum]
+
+
+export const ReportReferenceScalarFieldEnum = {
+  referenceId: 'referenceId',
+  reportId: 'reportId',
+  key: 'key',
+  title: 'title',
+  publisher: 'publisher',
+  annotation: 'annotation',
+  url: 'url',
+  locator: 'locator',
+  publishedAt: 'publishedAt',
+  accessedAt: 'accessedAt',
+  order: 'order'
+} as const
+
+export type ReportReferenceScalarFieldEnum = (typeof ReportReferenceScalarFieldEnum)[keyof typeof ReportReferenceScalarFieldEnum]
+
+
+export const ReportIndustryScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  industryId: 'industryId'
+} as const
+
+export type ReportIndustryScalarFieldEnum = (typeof ReportIndustryScalarFieldEnum)[keyof typeof ReportIndustryScalarFieldEnum]
+
+
+export const ReportTopicScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  topicId: 'topicId'
+} as const
+
+export type ReportTopicScalarFieldEnum = (typeof ReportTopicScalarFieldEnum)[keyof typeof ReportTopicScalarFieldEnum]
+
+
+export const ReportTagScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  tagId: 'tagId'
+} as const
+
+export type ReportTagScalarFieldEnum = (typeof ReportTagScalarFieldEnum)[keyof typeof ReportTagScalarFieldEnum]
+
+
+export const ReportServiceActivityScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  activityId: 'activityId'
+} as const
+
+export type ReportServiceActivityScalarFieldEnum = (typeof ReportServiceActivityScalarFieldEnum)[keyof typeof ReportServiceActivityScalarFieldEnum]
+
+
 export const ServiceScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -889,12 +1017,14 @@ export type ArticleImageScalarFieldEnum = (typeof ArticleImageScalarFieldEnum)[k
 export const ReportFileScalarFieldEnum = {
   fileId: 'fileId',
   reportId: 'reportId',
+  title: 'title',
   fileName: 'fileName',
   url: 'url',
   path: 'path',
   mimeType: 'mimeType',
   size: 'size',
   hash: 'hash',
+  order: 'order',
   createdAt: 'createdAt'
 } as const
 
@@ -1065,7 +1195,8 @@ export const ReportAuthorScalarFieldEnum = {
   id: 'id',
   reportId: 'reportId',
   authorId: 'authorId',
-  role: 'role'
+  role: 'role',
+  order: 'order'
 } as const
 
 export type ReportAuthorScalarFieldEnum = (typeof ReportAuthorScalarFieldEnum)[keyof typeof ReportAuthorScalarFieldEnum]
@@ -1270,48 +1401,6 @@ export const ProjectNoteScalarFieldEnum = {
 } as const
 
 export type ProjectNoteScalarFieldEnum = (typeof ProjectNoteScalarFieldEnum)[keyof typeof ProjectNoteScalarFieldEnum]
-
-
-export const ReportScalarFieldEnum = {
-  reportId: 'reportId',
-  slug: 'slug',
-  title: 'title',
-  abstract: 'abstract',
-  status: 'status',
-  publishedAt: 'publishedAt',
-  coverImageId: 'coverImageId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
-
-
-export const ReportIndustryScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  industryId: 'industryId'
-} as const
-
-export type ReportIndustryScalarFieldEnum = (typeof ReportIndustryScalarFieldEnum)[keyof typeof ReportIndustryScalarFieldEnum]
-
-
-export const ReportTopicScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  topicId: 'topicId'
-} as const
-
-export type ReportTopicScalarFieldEnum = (typeof ReportTopicScalarFieldEnum)[keyof typeof ReportTopicScalarFieldEnum]
-
-
-export const ReportServiceActivityScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  activityId: 'activityId'
-} as const
-
-export type ReportServiceActivityScalarFieldEnum = (typeof ReportServiceActivityScalarFieldEnum)[keyof typeof ReportServiceActivityScalarFieldEnum]
 
 
 export const SortOrder = {

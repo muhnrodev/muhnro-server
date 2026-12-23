@@ -121,12 +121,6 @@ enum CommentStatus {
     REJECTED
 }
 
-enum ReportStatus {
-    DRAFT
-    REVIEW
-    PUBLISHED
-    ARCHIVED
-}
 
 enum FieldType {
     STRING

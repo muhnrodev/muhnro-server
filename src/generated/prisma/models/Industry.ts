@@ -449,6 +449,20 @@ export type IndustryUpdateOneWithoutNewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.IndustryUpdateToOneWithWhereWithoutNewsInput, Prisma.IndustryUpdateWithoutNewsInput>, Prisma.IndustryUncheckedUpdateWithoutNewsInput>
 }
 
+export type IndustryCreateNestedOneWithoutReportsInput = {
+  create?: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.IndustryCreateOrConnectWithoutReportsInput
+  connect?: Prisma.IndustryWhereUniqueInput
+}
+
+export type IndustryUpdateOneRequiredWithoutReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.IndustryCreateOrConnectWithoutReportsInput
+  upsert?: Prisma.IndustryUpsertWithoutReportsInput
+  connect?: Prisma.IndustryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.IndustryUpdateToOneWithWhereWithoutReportsInput, Prisma.IndustryUpdateWithoutReportsInput>, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
+}
+
 export type IndustryCreateNestedOneWithoutClientsInput = {
   create?: Prisma.XOR<Prisma.IndustryCreateWithoutClientsInput, Prisma.IndustryUncheckedCreateWithoutClientsInput>
   connectOrCreate?: Prisma.IndustryCreateOrConnectWithoutClientsInput
@@ -475,20 +489,6 @@ export type IndustryUpdateOneRequiredWithoutProjectIndustriesNestedInput = {
   upsert?: Prisma.IndustryUpsertWithoutProjectIndustriesInput
   connect?: Prisma.IndustryWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.IndustryUpdateToOneWithWhereWithoutProjectIndustriesInput, Prisma.IndustryUpdateWithoutProjectIndustriesInput>, Prisma.IndustryUncheckedUpdateWithoutProjectIndustriesInput>
-}
-
-export type IndustryCreateNestedOneWithoutReportsInput = {
-  create?: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
-  connectOrCreate?: Prisma.IndustryCreateOrConnectWithoutReportsInput
-  connect?: Prisma.IndustryWhereUniqueInput
-}
-
-export type IndustryUpdateOneRequiredWithoutReportsNestedInput = {
-  create?: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
-  connectOrCreate?: Prisma.IndustryCreateOrConnectWithoutReportsInput
-  upsert?: Prisma.IndustryUpsertWithoutReportsInput
-  connect?: Prisma.IndustryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.IndustryUpdateToOneWithWhereWithoutReportsInput, Prisma.IndustryUpdateWithoutReportsInput>, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
 }
 
 export type IndustryCreateWithoutCaseStudiesInput = {
@@ -719,6 +719,82 @@ export type IndustryUncheckedUpdateWithoutNewsInput = {
   projectIndustries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutIndustryNestedInput
 }
 
+export type IndustryCreateWithoutReportsInput = {
+  industryId?: string
+  code: string
+  name: string
+  description?: string | null
+  updatedBy: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  articles?: Prisma.ArticleCreateNestedManyWithoutIndustryInput
+  news?: Prisma.NewsCreateNestedManyWithoutIndustryInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutIndustryInput
+  clients?: Prisma.ClientCreateNestedManyWithoutIndustryInput
+  projectIndustries?: Prisma.ProjectIndustryCreateNestedManyWithoutIndustryInput
+}
+
+export type IndustryUncheckedCreateWithoutReportsInput = {
+  industryId?: string
+  code: string
+  name: string
+  description?: string | null
+  updatedBy: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutIndustryInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutIndustryInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutIndustryInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutIndustryInput
+  projectIndustries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutIndustryInput
+}
+
+export type IndustryCreateOrConnectWithoutReportsInput = {
+  where: Prisma.IndustryWhereUniqueInput
+  create: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
+}
+
+export type IndustryUpsertWithoutReportsInput = {
+  update: Prisma.XOR<Prisma.IndustryUpdateWithoutReportsInput, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
+  create: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
+  where?: Prisma.IndustryWhereInput
+}
+
+export type IndustryUpdateToOneWithWhereWithoutReportsInput = {
+  where?: Prisma.IndustryWhereInput
+  data: Prisma.XOR<Prisma.IndustryUpdateWithoutReportsInput, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
+}
+
+export type IndustryUpdateWithoutReportsInput = {
+  industryId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  articles?: Prisma.ArticleUpdateManyWithoutIndustryNestedInput
+  news?: Prisma.NewsUpdateManyWithoutIndustryNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutIndustryNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutIndustryNestedInput
+  projectIndustries?: Prisma.ProjectIndustryUpdateManyWithoutIndustryNestedInput
+}
+
+export type IndustryUncheckedUpdateWithoutReportsInput = {
+  industryId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutIndustryNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutIndustryNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutIndustryNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutIndustryNestedInput
+  projectIndustries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutIndustryNestedInput
+}
+
 export type IndustryCreateWithoutClientsInput = {
   industryId?: string
   code: string
@@ -869,82 +945,6 @@ export type IndustryUncheckedUpdateWithoutProjectIndustriesInput = {
   news?: Prisma.NewsUncheckedUpdateManyWithoutIndustryNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutIndustryNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutIndustryNestedInput
-}
-
-export type IndustryCreateWithoutReportsInput = {
-  industryId?: string
-  code: string
-  name: string
-  description?: string | null
-  updatedBy: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  articles?: Prisma.ArticleCreateNestedManyWithoutIndustryInput
-  news?: Prisma.NewsCreateNestedManyWithoutIndustryInput
-  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutIndustryInput
-  clients?: Prisma.ClientCreateNestedManyWithoutIndustryInput
-  projectIndustries?: Prisma.ProjectIndustryCreateNestedManyWithoutIndustryInput
-}
-
-export type IndustryUncheckedCreateWithoutReportsInput = {
-  industryId?: string
-  code: string
-  name: string
-  description?: string | null
-  updatedBy: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutIndustryInput
-  news?: Prisma.NewsUncheckedCreateNestedManyWithoutIndustryInput
-  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutIndustryInput
-  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutIndustryInput
-  projectIndustries?: Prisma.ProjectIndustryUncheckedCreateNestedManyWithoutIndustryInput
-}
-
-export type IndustryCreateOrConnectWithoutReportsInput = {
-  where: Prisma.IndustryWhereUniqueInput
-  create: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
-}
-
-export type IndustryUpsertWithoutReportsInput = {
-  update: Prisma.XOR<Prisma.IndustryUpdateWithoutReportsInput, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
-  create: Prisma.XOR<Prisma.IndustryCreateWithoutReportsInput, Prisma.IndustryUncheckedCreateWithoutReportsInput>
-  where?: Prisma.IndustryWhereInput
-}
-
-export type IndustryUpdateToOneWithWhereWithoutReportsInput = {
-  where?: Prisma.IndustryWhereInput
-  data: Prisma.XOR<Prisma.IndustryUpdateWithoutReportsInput, Prisma.IndustryUncheckedUpdateWithoutReportsInput>
-}
-
-export type IndustryUpdateWithoutReportsInput = {
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  articles?: Prisma.ArticleUpdateManyWithoutIndustryNestedInput
-  news?: Prisma.NewsUpdateManyWithoutIndustryNestedInput
-  caseStudies?: Prisma.CaseStudyUpdateManyWithoutIndustryNestedInput
-  clients?: Prisma.ClientUpdateManyWithoutIndustryNestedInput
-  projectIndustries?: Prisma.ProjectIndustryUpdateManyWithoutIndustryNestedInput
-}
-
-export type IndustryUncheckedUpdateWithoutReportsInput = {
-  industryId?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  updatedBy?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutIndustryNestedInput
-  news?: Prisma.NewsUncheckedUpdateManyWithoutIndustryNestedInput
-  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutIndustryNestedInput
-  clients?: Prisma.ClientUncheckedUpdateManyWithoutIndustryNestedInput
-  projectIndustries?: Prisma.ProjectIndustryUncheckedUpdateManyWithoutIndustryNestedInput
 }
 
 

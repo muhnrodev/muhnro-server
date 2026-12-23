@@ -36,6 +36,34 @@ export const ArticleStatus = {
 export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
 
 
+export const ReportAccess = {
+  OPEN: 'OPEN',
+  LOGIN: 'LOGIN',
+  PAID: 'PAID'
+} as const
+
+export type ReportAccess = (typeof ReportAccess)[keyof typeof ReportAccess]
+
+
+export const ReportReferenceStyle = {
+  NONE: 'NONE',
+  REFERENCES: 'REFERENCES',
+  ENDNOTES: 'ENDNOTES'
+} as const
+
+export type ReportReferenceStyle = (typeof ReportReferenceStyle)[keyof typeof ReportReferenceStyle]
+
+
+export const ReportStatus = {
+  DRAFT: 'DRAFT',
+  REVIEW: 'REVIEW',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
+
+
 export const MFAMethod = {
   SMS: 'SMS',
   EMAIL: 'EMAIL',
@@ -195,16 +223,6 @@ export const CommentStatus = {
 } as const
 
 export type CommentStatus = (typeof CommentStatus)[keyof typeof CommentStatus]
-
-
-export const ReportStatus = {
-  DRAFT: 'DRAFT',
-  REVIEW: 'REVIEW',
-  PUBLISHED: 'PUBLISHED',
-  ARCHIVED: 'ARCHIVED'
-} as const
-
-export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
 
 
 export const FieldType = {

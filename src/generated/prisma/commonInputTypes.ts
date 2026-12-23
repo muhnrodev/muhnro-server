@@ -467,6 +467,40 @@ export type EnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCommentStatusFilter<$PrismaModel>
 }
 
+export type EnumReportReferenceStyleFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportReferenceStyle | Prisma.EnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel> | $Enums.ReportReferenceStyle
+}
+
+export type EnumReportAccessFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportAccess | Prisma.EnumReportAccessFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportAccessFilter<$PrismaModel> | $Enums.ReportAccess
+}
+
+export type EnumReportReferenceStyleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportReferenceStyle | Prisma.EnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportReferenceStyleWithAggregatesFilter<$PrismaModel> | $Enums.ReportReferenceStyle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel>
+}
+
+export type EnumReportAccessWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportAccess | Prisma.EnumReportAccessFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportAccessWithAggregatesFilter<$PrismaModel> | $Enums.ReportAccess
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportAccessFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportAccessFilter<$PrismaModel>
+}
+
 export type EnumPublishStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.PublishStatus | Prisma.EnumPublishStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PublishStatus[] | Prisma.ListEnumPublishStatusFieldRefInput<$PrismaModel>
@@ -730,23 +764,6 @@ export type EnumNoteTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumNoteTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumNoteTypeFilter<$PrismaModel>
-}
-
-export type EnumReportStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.ReportStatus | Prisma.EnumReportStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
-}
-
-export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ReportStatus | Prisma.EnumReportStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumReportStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumReportStatusFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -1161,6 +1178,40 @@ export type NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumCommentStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumReportReferenceStyleFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportReferenceStyle | Prisma.EnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel> | $Enums.ReportReferenceStyle
+}
+
+export type NestedEnumReportAccessFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportAccess | Prisma.EnumReportAccessFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportAccessFilter<$PrismaModel> | $Enums.ReportAccess
+}
+
+export type NestedEnumReportReferenceStyleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportReferenceStyle | Prisma.EnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportReferenceStyle[] | Prisma.ListEnumReportReferenceStyleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportReferenceStyleWithAggregatesFilter<$PrismaModel> | $Enums.ReportReferenceStyle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportReferenceStyleFilter<$PrismaModel>
+}
+
+export type NestedEnumReportAccessWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportAccess | Prisma.EnumReportAccessFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportAccess[] | Prisma.ListEnumReportAccessFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportAccessWithAggregatesFilter<$PrismaModel> | $Enums.ReportAccess
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportAccessFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportAccessFilter<$PrismaModel>
+}
+
 export type NestedEnumPublishStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.PublishStatus | Prisma.EnumPublishStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PublishStatus[] | Prisma.ListEnumPublishStatusFieldRefInput<$PrismaModel>
@@ -1413,23 +1464,6 @@ export type NestedEnumNoteTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumNoteTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumNoteTypeFilter<$PrismaModel>
-}
-
-export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.ReportStatus | Prisma.EnumReportStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
-}
-
-export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ReportStatus | Prisma.EnumReportStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ReportStatus[] | Prisma.ListEnumReportStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumReportStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumReportStatusFilter<$PrismaModel>
 }
 
 

@@ -427,6 +427,14 @@ export const ModelName = {
   NewsTopic: 'NewsTopic',
   NewsTag: 'NewsTag',
   NewsAuthor: 'NewsAuthor',
+  Report: 'Report',
+  ReportChart: 'ReportChart',
+  ReportImage: 'ReportImage',
+  ReportReference: 'ReportReference',
+  ReportIndustry: 'ReportIndustry',
+  ReportTopic: 'ReportTopic',
+  ReportTag: 'ReportTag',
+  ReportServiceActivity: 'ReportServiceActivity',
   Service: 'Service',
   ServicePillar: 'ServicePillar',
   ServiceOffering: 'ServiceOffering',
@@ -471,11 +479,7 @@ export const ModelName = {
   ProjectShowcaseBlock: 'ProjectShowcaseBlock',
   ProjectPartner: 'ProjectPartner',
   ProjectImage: 'ProjectImage',
-  ProjectNote: 'ProjectNote',
-  Report: 'Report',
-  ReportIndustry: 'ReportIndustry',
-  ReportTopic: 'ReportTopic',
-  ReportServiceActivity: 'ReportServiceActivity'
+  ProjectNote: 'ProjectNote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -491,7 +495,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "articleResource" | "news" | "newsTopic" | "newsTag" | "newsAuthor" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote" | "report" | "reportIndustry" | "reportTopic" | "reportServiceActivity"
+    modelProps: "user" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "emailVerification" | "passwordReset" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "session" | "userIdentity" | "userCredential" | "caseStudy" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "articleResource" | "news" | "newsTopic" | "newsTag" | "newsAuthor" | "report" | "reportChart" | "reportImage" | "reportReference" | "reportIndustry" | "reportTopic" | "reportTag" | "reportServiceActivity" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2712,6 +2716,598 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.NewsAuthorCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.NewsAuthorCountAggregateOutputType> | number
+        }
+      }
+    }
+    Report: {
+      payload: Prisma.$ReportPayload<ExtArgs>
+      fields: Prisma.ReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        findMany: {
+          args: Prisma.ReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
+        }
+        create: {
+          args: Prisma.ReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        createMany: {
+          args: Prisma.ReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        update: {
+          args: Prisma.ReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReport>
+        }
+        groupBy: {
+          args: Prisma.ReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportChart: {
+      payload: Prisma.$ReportChartPayload<ExtArgs>
+      fields: Prisma.ReportChartFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportChartFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportChartFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportChartFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportChartFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        findMany: {
+          args: Prisma.ReportChartFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>[]
+        }
+        create: {
+          args: Prisma.ReportChartCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        createMany: {
+          args: Prisma.ReportChartCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportChartCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportChartDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        update: {
+          args: Prisma.ReportChartUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportChartDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportChartUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportChartUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportChartUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportChartPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportChartAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportChart>
+        }
+        groupBy: {
+          args: Prisma.ReportChartGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportChartGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportChartCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportChartCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportImage: {
+      payload: Prisma.$ReportImagePayload<ExtArgs>
+      fields: Prisma.ReportImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        findFirst: {
+          args: Prisma.ReportImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        findMany: {
+          args: Prisma.ReportImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>[]
+        }
+        create: {
+          args: Prisma.ReportImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        createMany: {
+          args: Prisma.ReportImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>[]
+        }
+        delete: {
+          args: Prisma.ReportImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        update: {
+          args: Prisma.ReportImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportImagePayload>
+        }
+        aggregate: {
+          args: Prisma.ReportImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportImage>
+        }
+        groupBy: {
+          args: Prisma.ReportImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportImageCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportReference: {
+      payload: Prisma.$ReportReferencePayload<ExtArgs>
+      fields: Prisma.ReportReferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportReferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportReferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        findFirst: {
+          args: Prisma.ReportReferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportReferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        findMany: {
+          args: Prisma.ReportReferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>[]
+        }
+        create: {
+          args: Prisma.ReportReferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        createMany: {
+          args: Prisma.ReportReferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportReferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>[]
+        }
+        delete: {
+          args: Prisma.ReportReferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        update: {
+          args: Prisma.ReportReferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportReferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportReferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportReferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportReferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportReferencePayload>
+        }
+        aggregate: {
+          args: Prisma.ReportReferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportReference>
+        }
+        groupBy: {
+          args: Prisma.ReportReferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportReferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportReferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportReferenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportIndustry: {
+      payload: Prisma.$ReportIndustryPayload<ExtArgs>
+      fields: Prisma.ReportIndustryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportIndustryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportIndustryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportIndustryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportIndustryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        findMany: {
+          args: Prisma.ReportIndustryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
+        }
+        create: {
+          args: Prisma.ReportIndustryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        createMany: {
+          args: Prisma.ReportIndustryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportIndustryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportIndustryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        update: {
+          args: Prisma.ReportIndustryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportIndustryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportIndustryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportIndustryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportIndustryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportIndustryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportIndustry>
+        }
+        groupBy: {
+          args: Prisma.ReportIndustryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportIndustryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportIndustryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportIndustryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportTopic: {
+      payload: Prisma.$ReportTopicPayload<ExtArgs>
+      fields: Prisma.ReportTopicFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportTopicFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportTopicFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportTopicFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportTopicFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        findMany: {
+          args: Prisma.ReportTopicFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
+        }
+        create: {
+          args: Prisma.ReportTopicCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        createMany: {
+          args: Prisma.ReportTopicCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportTopicCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportTopicDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        update: {
+          args: Prisma.ReportTopicUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportTopicDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportTopicUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportTopicUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportTopicUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportTopicAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportTopic>
+        }
+        groupBy: {
+          args: Prisma.ReportTopicGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportTopicGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportTopicCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportTopicCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportTag: {
+      payload: Prisma.$ReportTagPayload<ExtArgs>
+      fields: Prisma.ReportTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        findMany: {
+          args: Prisma.ReportTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>[]
+        }
+        create: {
+          args: Prisma.ReportTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        createMany: {
+          args: Prisma.ReportTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        update: {
+          args: Prisma.ReportTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTagPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportTag>
+        }
+        groupBy: {
+          args: Prisma.ReportTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportTagCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportServiceActivity: {
+      payload: Prisma.$ReportServiceActivityPayload<ExtArgs>
+      fields: Prisma.ReportServiceActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportServiceActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportServiceActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportServiceActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportServiceActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        findMany: {
+          args: Prisma.ReportServiceActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
+        }
+        create: {
+          args: Prisma.ReportServiceActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        createMany: {
+          args: Prisma.ReportServiceActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportServiceActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportServiceActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        update: {
+          args: Prisma.ReportServiceActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportServiceActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportServiceActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportServiceActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportServiceActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportServiceActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportServiceActivity>
+        }
+        groupBy: {
+          args: Prisma.ReportServiceActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportServiceActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportServiceActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportServiceActivityCountAggregateOutputType> | number
         }
       }
     }
@@ -6045,302 +6641,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Report: {
-      payload: Prisma.$ReportPayload<ExtArgs>
-      fields: Prisma.ReportFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReportFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReportFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        findFirst: {
-          args: Prisma.ReportFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReportFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        findMany: {
-          args: Prisma.ReportFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
-        }
-        create: {
-          args: Prisma.ReportCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        createMany: {
-          args: Prisma.ReportCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReportCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
-        }
-        delete: {
-          args: Prisma.ReportDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        update: {
-          args: Prisma.ReportUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReportDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReportUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReportUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReportUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportPayload>
-        }
-        aggregate: {
-          args: Prisma.ReportAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReport>
-        }
-        groupBy: {
-          args: Prisma.ReportGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReportCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportCountAggregateOutputType> | number
-        }
-      }
-    }
-    ReportIndustry: {
-      payload: Prisma.$ReportIndustryPayload<ExtArgs>
-      fields: Prisma.ReportIndustryFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReportIndustryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReportIndustryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        findFirst: {
-          args: Prisma.ReportIndustryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReportIndustryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        findMany: {
-          args: Prisma.ReportIndustryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
-        }
-        create: {
-          args: Prisma.ReportIndustryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        createMany: {
-          args: Prisma.ReportIndustryCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReportIndustryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
-        }
-        delete: {
-          args: Prisma.ReportIndustryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        update: {
-          args: Prisma.ReportIndustryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReportIndustryDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReportIndustryUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReportIndustryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReportIndustryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportIndustryPayload>
-        }
-        aggregate: {
-          args: Prisma.ReportIndustryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReportIndustry>
-        }
-        groupBy: {
-          args: Prisma.ReportIndustryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportIndustryGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReportIndustryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportIndustryCountAggregateOutputType> | number
-        }
-      }
-    }
-    ReportTopic: {
-      payload: Prisma.$ReportTopicPayload<ExtArgs>
-      fields: Prisma.ReportTopicFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReportTopicFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReportTopicFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        findFirst: {
-          args: Prisma.ReportTopicFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReportTopicFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        findMany: {
-          args: Prisma.ReportTopicFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
-        }
-        create: {
-          args: Prisma.ReportTopicCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        createMany: {
-          args: Prisma.ReportTopicCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReportTopicCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
-        }
-        delete: {
-          args: Prisma.ReportTopicDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        update: {
-          args: Prisma.ReportTopicUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReportTopicDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReportTopicUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReportTopicUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReportTopicUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportTopicPayload>
-        }
-        aggregate: {
-          args: Prisma.ReportTopicAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReportTopic>
-        }
-        groupBy: {
-          args: Prisma.ReportTopicGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportTopicGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReportTopicCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportTopicCountAggregateOutputType> | number
-        }
-      }
-    }
-    ReportServiceActivity: {
-      payload: Prisma.$ReportServiceActivityPayload<ExtArgs>
-      fields: Prisma.ReportServiceActivityFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ReportServiceActivityFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ReportServiceActivityFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        findFirst: {
-          args: Prisma.ReportServiceActivityFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ReportServiceActivityFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        findMany: {
-          args: Prisma.ReportServiceActivityFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
-        }
-        create: {
-          args: Prisma.ReportServiceActivityCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        createMany: {
-          args: Prisma.ReportServiceActivityCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ReportServiceActivityCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
-        }
-        delete: {
-          args: Prisma.ReportServiceActivityDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        update: {
-          args: Prisma.ReportServiceActivityUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        deleteMany: {
-          args: Prisma.ReportServiceActivityDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ReportServiceActivityUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ReportServiceActivityUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>[]
-        }
-        upsert: {
-          args: Prisma.ReportServiceActivityUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportServiceActivityPayload>
-        }
-        aggregate: {
-          args: Prisma.ReportServiceActivityAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReportServiceActivity>
-        }
-        groupBy: {
-          args: Prisma.ReportServiceActivityGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportServiceActivityGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ReportServiceActivityCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReportServiceActivityCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -6819,6 +7119,130 @@ export const NewsAuthorScalarFieldEnum = {
 export type NewsAuthorScalarFieldEnum = (typeof NewsAuthorScalarFieldEnum)[keyof typeof NewsAuthorScalarFieldEnum]
 
 
+export const ReportScalarFieldEnum = {
+  reportId: 'reportId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  abstract: 'abstract',
+  content: 'content',
+  referenceStyle: 'referenceStyle',
+  status: 'status',
+  scheduledPublish: 'scheduledPublish',
+  publishedAt: 'publishedAt',
+  unpublishedAt: 'unpublishedAt',
+  readingTime: 'readingTime',
+  wordCount: 'wordCount',
+  featuredImage: 'featuredImage',
+  featuredImageAlt: 'featuredImageAlt',
+  backgroundColor: 'backgroundColor',
+  accentColor: 'accentColor',
+  access: 'access',
+  includedInMembership: 'includedInMembership',
+  allowOneTimeRead: 'allowOneTimeRead',
+  oneTimePrice: 'oneTimePrice',
+  currency: 'currency',
+  previewParagraphs: 'previewParagraphs',
+  seoTitle: 'seoTitle',
+  seoDescription: 'seoDescription',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
+
+
+export const ReportChartScalarFieldEnum = {
+  chartId: 'chartId',
+  reportId: 'reportId',
+  key: 'key',
+  kind: 'kind',
+  interactive: 'interactive',
+  title: 'title',
+  subtitle: 'subtitle',
+  description: 'description',
+  source: 'source',
+  columns: 'columns',
+  rows: 'rows',
+  order: 'order',
+  createdAt: 'createdAt'
+} as const
+
+export type ReportChartScalarFieldEnum = (typeof ReportChartScalarFieldEnum)[keyof typeof ReportChartScalarFieldEnum]
+
+
+export const ReportImageScalarFieldEnum = {
+  imageId: 'imageId',
+  reportId: 'reportId',
+  url: 'url',
+  path: 'path',
+  size: 'size',
+  mimeType: 'mimeType',
+  caption: 'caption',
+  altText: 'altText',
+  credit: 'credit',
+  sequence: 'sequence'
+} as const
+
+export type ReportImageScalarFieldEnum = (typeof ReportImageScalarFieldEnum)[keyof typeof ReportImageScalarFieldEnum]
+
+
+export const ReportReferenceScalarFieldEnum = {
+  referenceId: 'referenceId',
+  reportId: 'reportId',
+  key: 'key',
+  title: 'title',
+  publisher: 'publisher',
+  annotation: 'annotation',
+  url: 'url',
+  locator: 'locator',
+  publishedAt: 'publishedAt',
+  accessedAt: 'accessedAt',
+  order: 'order'
+} as const
+
+export type ReportReferenceScalarFieldEnum = (typeof ReportReferenceScalarFieldEnum)[keyof typeof ReportReferenceScalarFieldEnum]
+
+
+export const ReportIndustryScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  industryId: 'industryId'
+} as const
+
+export type ReportIndustryScalarFieldEnum = (typeof ReportIndustryScalarFieldEnum)[keyof typeof ReportIndustryScalarFieldEnum]
+
+
+export const ReportTopicScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  topicId: 'topicId'
+} as const
+
+export type ReportTopicScalarFieldEnum = (typeof ReportTopicScalarFieldEnum)[keyof typeof ReportTopicScalarFieldEnum]
+
+
+export const ReportTagScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  tagId: 'tagId'
+} as const
+
+export type ReportTagScalarFieldEnum = (typeof ReportTagScalarFieldEnum)[keyof typeof ReportTagScalarFieldEnum]
+
+
+export const ReportServiceActivityScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  activityId: 'activityId'
+} as const
+
+export type ReportServiceActivityScalarFieldEnum = (typeof ReportServiceActivityScalarFieldEnum)[keyof typeof ReportServiceActivityScalarFieldEnum]
+
+
 export const ServiceScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -7121,12 +7545,14 @@ export type ArticleImageScalarFieldEnum = (typeof ArticleImageScalarFieldEnum)[k
 export const ReportFileScalarFieldEnum = {
   fileId: 'fileId',
   reportId: 'reportId',
+  title: 'title',
   fileName: 'fileName',
   url: 'url',
   path: 'path',
   mimeType: 'mimeType',
   size: 'size',
   hash: 'hash',
+  order: 'order',
   createdAt: 'createdAt'
 } as const
 
@@ -7297,7 +7723,8 @@ export const ReportAuthorScalarFieldEnum = {
   id: 'id',
   reportId: 'reportId',
   authorId: 'authorId',
-  role: 'role'
+  role: 'role',
+  order: 'order'
 } as const
 
 export type ReportAuthorScalarFieldEnum = (typeof ReportAuthorScalarFieldEnum)[keyof typeof ReportAuthorScalarFieldEnum]
@@ -7502,48 +7929,6 @@ export const ProjectNoteScalarFieldEnum = {
 } as const
 
 export type ProjectNoteScalarFieldEnum = (typeof ProjectNoteScalarFieldEnum)[keyof typeof ProjectNoteScalarFieldEnum]
-
-
-export const ReportScalarFieldEnum = {
-  reportId: 'reportId',
-  slug: 'slug',
-  title: 'title',
-  abstract: 'abstract',
-  status: 'status',
-  publishedAt: 'publishedAt',
-  coverImageId: 'coverImageId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
-
-
-export const ReportIndustryScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  industryId: 'industryId'
-} as const
-
-export type ReportIndustryScalarFieldEnum = (typeof ReportIndustryScalarFieldEnum)[keyof typeof ReportIndustryScalarFieldEnum]
-
-
-export const ReportTopicScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  topicId: 'topicId'
-} as const
-
-export type ReportTopicScalarFieldEnum = (typeof ReportTopicScalarFieldEnum)[keyof typeof ReportTopicScalarFieldEnum]
-
-
-export const ReportServiceActivityScalarFieldEnum = {
-  id: 'id',
-  reportId: 'reportId',
-  activityId: 'activityId'
-} as const
-
-export type ReportServiceActivityScalarFieldEnum = (typeof ReportServiceActivityScalarFieldEnum)[keyof typeof ReportServiceActivityScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -7804,6 +8189,34 @@ export type ListEnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'ReportReferenceStyle'
+ */
+export type EnumReportReferenceStyleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportReferenceStyle'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportReferenceStyle[]'
+ */
+export type ListEnumReportReferenceStyleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportReferenceStyle[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportAccess'
+ */
+export type EnumReportAccessFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportAccess'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportAccess[]'
+ */
+export type ListEnumReportAccessFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportAccess[]'>
+    
+
+
+/**
  * Reference to a field of type 'PublishStatus'
  */
 export type EnumPublishStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PublishStatus'>
@@ -7982,20 +8395,6 @@ export type EnumNoteTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'NoteType[]'
  */
 export type ListEnumNoteTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NoteType[]'>
-    
-
-
-/**
- * Reference to a field of type 'ReportStatus'
- */
-export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ReportStatus[]'
- */
-export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
     
 
 /**
@@ -8179,6 +8578,14 @@ export type GlobalOmitConfig = {
   newsTopic?: Prisma.NewsTopicOmit
   newsTag?: Prisma.NewsTagOmit
   newsAuthor?: Prisma.NewsAuthorOmit
+  report?: Prisma.ReportOmit
+  reportChart?: Prisma.ReportChartOmit
+  reportImage?: Prisma.ReportImageOmit
+  reportReference?: Prisma.ReportReferenceOmit
+  reportIndustry?: Prisma.ReportIndustryOmit
+  reportTopic?: Prisma.ReportTopicOmit
+  reportTag?: Prisma.ReportTagOmit
+  reportServiceActivity?: Prisma.ReportServiceActivityOmit
   service?: Prisma.ServiceOmit
   servicePillar?: Prisma.ServicePillarOmit
   serviceOffering?: Prisma.ServiceOfferingOmit
@@ -8224,10 +8631,6 @@ export type GlobalOmitConfig = {
   projectPartner?: Prisma.ProjectPartnerOmit
   projectImage?: Prisma.ProjectImageOmit
   projectNote?: Prisma.ProjectNoteOmit
-  report?: Prisma.ReportOmit
-  reportIndustry?: Prisma.ReportIndustryOmit
-  reportTopic?: Prisma.ReportTopicOmit
-  reportServiceActivity?: Prisma.ReportServiceActivityOmit
 }
 
 /* Types for Logging */

@@ -72,6 +72,7 @@ model Tag {
          
     articleTags         ArticleTag[]
     newsTags            NewsTag[]
+    reportTags          ReportTag[]
     projectTags         ProjectTag[]
 }
 

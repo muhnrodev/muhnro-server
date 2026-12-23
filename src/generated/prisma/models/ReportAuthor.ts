@@ -20,8 +20,18 @@ export type ReportAuthorModel = runtime.Types.Result.DefaultSelection<Prisma.$Re
 
 export type AggregateReportAuthor = {
   _count: ReportAuthorCountAggregateOutputType | null
+  _avg: ReportAuthorAvgAggregateOutputType | null
+  _sum: ReportAuthorSumAggregateOutputType | null
   _min: ReportAuthorMinAggregateOutputType | null
   _max: ReportAuthorMaxAggregateOutputType | null
+}
+
+export type ReportAuthorAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ReportAuthorSumAggregateOutputType = {
+  order: number | null
 }
 
 export type ReportAuthorMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type ReportAuthorMinAggregateOutputType = {
   reportId: string | null
   authorId: string | null
   role: string | null
+  order: number | null
 }
 
 export type ReportAuthorMaxAggregateOutputType = {
@@ -36,6 +47,7 @@ export type ReportAuthorMaxAggregateOutputType = {
   reportId: string | null
   authorId: string | null
   role: string | null
+  order: number | null
 }
 
 export type ReportAuthorCountAggregateOutputType = {
@@ -43,15 +55,25 @@ export type ReportAuthorCountAggregateOutputType = {
   reportId: number
   authorId: number
   role: number
+  order: number
   _all: number
 }
 
+
+export type ReportAuthorAvgAggregateInputType = {
+  order?: true
+}
+
+export type ReportAuthorSumAggregateInputType = {
+  order?: true
+}
 
 export type ReportAuthorMinAggregateInputType = {
   id?: true
   reportId?: true
   authorId?: true
   role?: true
+  order?: true
 }
 
 export type ReportAuthorMaxAggregateInputType = {
@@ -59,6 +81,7 @@ export type ReportAuthorMaxAggregateInputType = {
   reportId?: true
   authorId?: true
   role?: true
+  order?: true
 }
 
 export type ReportAuthorCountAggregateInputType = {
@@ -66,6 +89,7 @@ export type ReportAuthorCountAggregateInputType = {
   reportId?: true
   authorId?: true
   role?: true
+  order?: true
   _all?: true
 }
 
@@ -107,6 +131,18 @@ export type ReportAuthorAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ReportAuthorAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ReportAuthorSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ReportAuthorMinAggregateInputType
@@ -137,6 +173,8 @@ export type ReportAuthorGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: ReportAuthorCountAggregateInputType | true
+  _avg?: ReportAuthorAvgAggregateInputType
+  _sum?: ReportAuthorSumAggregateInputType
   _min?: ReportAuthorMinAggregateInputType
   _max?: ReportAuthorMaxAggregateInputType
 }
@@ -145,8 +183,11 @@ export type ReportAuthorGroupByOutputType = {
   id: string
   reportId: string
   authorId: string
-  role: string
+  role: string | null
+  order: number
   _count: ReportAuthorCountAggregateOutputType | null
+  _avg: ReportAuthorAvgAggregateOutputType | null
+  _sum: ReportAuthorSumAggregateOutputType | null
   _min: ReportAuthorMinAggregateOutputType | null
   _max: ReportAuthorMaxAggregateOutputType | null
 }
@@ -173,7 +214,8 @@ export type ReportAuthorWhereInput = {
   id?: Prisma.StringFilter<"ReportAuthor"> | string
   reportId?: Prisma.StringFilter<"ReportAuthor"> | string
   authorId?: Prisma.StringFilter<"ReportAuthor"> | string
-  role?: Prisma.StringFilter<"ReportAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ReportAuthor"> | string | null
+  order?: Prisma.IntFilter<"ReportAuthor"> | number
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
 }
@@ -182,31 +224,37 @@ export type ReportAuthorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   reportId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
-  role?: Prisma.SortOrder
+  role?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   report?: Prisma.ReportOrderByWithRelationInput
   author?: Prisma.AuthorOrderByWithRelationInput
 }
 
 export type ReportAuthorWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  reportId_authorId?: Prisma.ReportAuthorReportIdAuthorIdCompoundUniqueInput
   AND?: Prisma.ReportAuthorWhereInput | Prisma.ReportAuthorWhereInput[]
   OR?: Prisma.ReportAuthorWhereInput[]
   NOT?: Prisma.ReportAuthorWhereInput | Prisma.ReportAuthorWhereInput[]
   reportId?: Prisma.StringFilter<"ReportAuthor"> | string
   authorId?: Prisma.StringFilter<"ReportAuthor"> | string
-  role?: Prisma.StringFilter<"ReportAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ReportAuthor"> | string | null
+  order?: Prisma.IntFilter<"ReportAuthor"> | number
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
-}, "id">
+}, "id" | "reportId_authorId">
 
 export type ReportAuthorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   reportId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
-  role?: Prisma.SortOrder
+  role?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   _count?: Prisma.ReportAuthorCountOrderByAggregateInput
+  _avg?: Prisma.ReportAuthorAvgOrderByAggregateInput
   _max?: Prisma.ReportAuthorMaxOrderByAggregateInput
   _min?: Prisma.ReportAuthorMinOrderByAggregateInput
+  _sum?: Prisma.ReportAuthorSumOrderByAggregateInput
 }
 
 export type ReportAuthorScalarWhereWithAggregatesInput = {
@@ -216,12 +264,14 @@ export type ReportAuthorScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ReportAuthor"> | string
   reportId?: Prisma.StringWithAggregatesFilter<"ReportAuthor"> | string
   authorId?: Prisma.StringWithAggregatesFilter<"ReportAuthor"> | string
-  role?: Prisma.StringWithAggregatesFilter<"ReportAuthor"> | string
+  role?: Prisma.StringNullableWithAggregatesFilter<"ReportAuthor"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ReportAuthor"> | number
 }
 
 export type ReportAuthorCreateInput = {
   id?: string
-  role: string
+  role?: string | null
+  order?: number
   report: Prisma.ReportCreateNestedOneWithoutAuthorsInput
   author: Prisma.AuthorCreateNestedOneWithoutReportAuthorsInput
 }
@@ -230,12 +280,14 @@ export type ReportAuthorUncheckedCreateInput = {
   id?: string
   reportId: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ReportAuthorUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   report?: Prisma.ReportUpdateOneRequiredWithoutAuthorsNestedInput
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportAuthorsNestedInput
 }
@@ -244,26 +296,30 @@ export type ReportAuthorUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ReportAuthorCreateManyInput = {
   id?: string
   reportId: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ReportAuthorUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ReportAuthorUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ReportAuthorListRelationFilter = {
@@ -276,11 +332,21 @@ export type ReportAuthorOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ReportAuthorReportIdAuthorIdCompoundUniqueInput = {
+  reportId: string
+  authorId: string
+}
+
 export type ReportAuthorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   reportId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ReportAuthorAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ReportAuthorMaxOrderByAggregateInput = {
@@ -288,6 +354,7 @@ export type ReportAuthorMaxOrderByAggregateInput = {
   reportId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ReportAuthorMinOrderByAggregateInput = {
@@ -295,48 +362,11 @@ export type ReportAuthorMinOrderByAggregateInput = {
   reportId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
-export type ReportAuthorCreateNestedManyWithoutAuthorInput = {
-  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
-  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
-  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-}
-
-export type ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput = {
-  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
-  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
-  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-}
-
-export type ReportAuthorUpdateManyWithoutAuthorNestedInput = {
-  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
-  upsert?: Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput[]
-  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
-  set?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  disconnect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  delete?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  update?: Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput[]
-  updateMany?: Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput | Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput[]
-  deleteMany?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
-}
-
-export type ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput = {
-  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
-  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
-  upsert?: Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput[]
-  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
-  set?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  disconnect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  delete?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
-  update?: Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput[]
-  updateMany?: Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput | Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput[]
-  deleteMany?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
+export type ReportAuthorSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ReportAuthorCreateNestedManyWithoutReportInput = {
@@ -381,64 +411,60 @@ export type ReportAuthorUncheckedUpdateManyWithoutReportNestedInput = {
   deleteMany?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
 }
 
-export type ReportAuthorCreateWithoutAuthorInput = {
-  id?: string
-  role: string
-  report: Prisma.ReportCreateNestedOneWithoutAuthorsInput
+export type ReportAuthorCreateNestedManyWithoutAuthorInput = {
+  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
+  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
 }
 
-export type ReportAuthorUncheckedCreateWithoutAuthorInput = {
-  id?: string
-  reportId: string
-  role: string
+export type ReportAuthorUncheckedCreateNestedManyWithoutAuthorInput = {
+  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
+  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
 }
 
-export type ReportAuthorCreateOrConnectWithoutAuthorInput = {
-  where: Prisma.ReportAuthorWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput>
+export type ReportAuthorUpdateManyWithoutAuthorNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
+  set?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  disconnect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  delete?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  update?: Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput | Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput[]
+  deleteMany?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
 }
 
-export type ReportAuthorCreateManyAuthorInputEnvelope = {
-  data: Prisma.ReportAuthorCreateManyAuthorInput | Prisma.ReportAuthorCreateManyAuthorInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput = {
-  where: Prisma.ReportAuthorWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReportAuthorUpdateWithoutAuthorInput, Prisma.ReportAuthorUncheckedUpdateWithoutAuthorInput>
-  create: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput>
-}
-
-export type ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput = {
-  where: Prisma.ReportAuthorWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReportAuthorUpdateWithoutAuthorInput, Prisma.ReportAuthorUncheckedUpdateWithoutAuthorInput>
-}
-
-export type ReportAuthorUpdateManyWithWhereWithoutAuthorInput = {
-  where: Prisma.ReportAuthorScalarWhereInput
-  data: Prisma.XOR<Prisma.ReportAuthorUpdateManyMutationInput, Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorInput>
-}
-
-export type ReportAuthorScalarWhereInput = {
-  AND?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
-  OR?: Prisma.ReportAuthorScalarWhereInput[]
-  NOT?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
-  id?: Prisma.StringFilter<"ReportAuthor"> | string
-  reportId?: Prisma.StringFilter<"ReportAuthor"> | string
-  authorId?: Prisma.StringFilter<"ReportAuthor"> | string
-  role?: Prisma.StringFilter<"ReportAuthor"> | string
+export type ReportAuthorUncheckedUpdateManyWithoutAuthorNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput> | Prisma.ReportAuthorCreateWithoutAuthorInput[] | Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput | Prisma.ReportAuthorCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.ReportAuthorCreateManyAuthorInputEnvelope
+  set?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  disconnect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  delete?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  connect?: Prisma.ReportAuthorWhereUniqueInput | Prisma.ReportAuthorWhereUniqueInput[]
+  update?: Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput | Prisma.ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput | Prisma.ReportAuthorUpdateManyWithWhereWithoutAuthorInput[]
+  deleteMany?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
 }
 
 export type ReportAuthorCreateWithoutReportInput = {
   id?: string
-  role: string
+  role?: string | null
+  order?: number
   author: Prisma.AuthorCreateNestedOneWithoutReportAuthorsInput
 }
 
 export type ReportAuthorUncheckedCreateWithoutReportInput = {
   id?: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ReportAuthorCreateOrConnectWithoutReportInput = {
@@ -467,52 +493,111 @@ export type ReportAuthorUpdateManyWithWhereWithoutReportInput = {
   data: Prisma.XOR<Prisma.ReportAuthorUpdateManyMutationInput, Prisma.ReportAuthorUncheckedUpdateManyWithoutReportInput>
 }
 
-export type ReportAuthorCreateManyAuthorInput = {
+export type ReportAuthorScalarWhereInput = {
+  AND?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
+  OR?: Prisma.ReportAuthorScalarWhereInput[]
+  NOT?: Prisma.ReportAuthorScalarWhereInput | Prisma.ReportAuthorScalarWhereInput[]
+  id?: Prisma.StringFilter<"ReportAuthor"> | string
+  reportId?: Prisma.StringFilter<"ReportAuthor"> | string
+  authorId?: Prisma.StringFilter<"ReportAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ReportAuthor"> | string | null
+  order?: Prisma.IntFilter<"ReportAuthor"> | number
+}
+
+export type ReportAuthorCreateWithoutAuthorInput = {
+  id?: string
+  role?: string | null
+  order?: number
+  report: Prisma.ReportCreateNestedOneWithoutAuthorsInput
+}
+
+export type ReportAuthorUncheckedCreateWithoutAuthorInput = {
   id?: string
   reportId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
-export type ReportAuthorUpdateWithoutAuthorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  report?: Prisma.ReportUpdateOneRequiredWithoutAuthorsNestedInput
+export type ReportAuthorCreateOrConnectWithoutAuthorInput = {
+  where: Prisma.ReportAuthorWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput>
 }
 
-export type ReportAuthorUncheckedUpdateWithoutAuthorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  reportId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+export type ReportAuthorCreateManyAuthorInputEnvelope = {
+  data: Prisma.ReportAuthorCreateManyAuthorInput | Prisma.ReportAuthorCreateManyAuthorInput[]
+  skipDuplicates?: boolean
 }
 
-export type ReportAuthorUncheckedUpdateManyWithoutAuthorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  reportId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+export type ReportAuthorUpsertWithWhereUniqueWithoutAuthorInput = {
+  where: Prisma.ReportAuthorWhereUniqueInput
+  update: Prisma.XOR<Prisma.ReportAuthorUpdateWithoutAuthorInput, Prisma.ReportAuthorUncheckedUpdateWithoutAuthorInput>
+  create: Prisma.XOR<Prisma.ReportAuthorCreateWithoutAuthorInput, Prisma.ReportAuthorUncheckedCreateWithoutAuthorInput>
+}
+
+export type ReportAuthorUpdateWithWhereUniqueWithoutAuthorInput = {
+  where: Prisma.ReportAuthorWhereUniqueInput
+  data: Prisma.XOR<Prisma.ReportAuthorUpdateWithoutAuthorInput, Prisma.ReportAuthorUncheckedUpdateWithoutAuthorInput>
+}
+
+export type ReportAuthorUpdateManyWithWhereWithoutAuthorInput = {
+  where: Prisma.ReportAuthorScalarWhereInput
+  data: Prisma.XOR<Prisma.ReportAuthorUpdateManyMutationInput, Prisma.ReportAuthorUncheckedUpdateManyWithoutAuthorInput>
 }
 
 export type ReportAuthorCreateManyReportInput = {
   id?: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ReportAuthorUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   author?: Prisma.AuthorUpdateOneRequiredWithoutReportAuthorsNestedInput
 }
 
 export type ReportAuthorUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ReportAuthorUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type ReportAuthorCreateManyAuthorInput = {
+  id?: string
+  reportId: string
+  role?: string | null
+  order?: number
+}
+
+export type ReportAuthorUpdateWithoutAuthorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  report?: Prisma.ReportUpdateOneRequiredWithoutAuthorsNestedInput
+}
+
+export type ReportAuthorUncheckedUpdateWithoutAuthorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type ReportAuthorUncheckedUpdateManyWithoutAuthorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -522,6 +607,7 @@ export type ReportAuthorSelect<ExtArgs extends runtime.Types.Extensions.Internal
   reportId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportAuthor"]>
@@ -531,6 +617,7 @@ export type ReportAuthorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   reportId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportAuthor"]>
@@ -540,6 +627,7 @@ export type ReportAuthorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   reportId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportAuthor"]>
@@ -549,9 +637,10 @@ export type ReportAuthorSelectScalar = {
   reportId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
 }
 
-export type ReportAuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportId" | "authorId" | "role", ExtArgs["result"]["reportAuthor"]>
+export type ReportAuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportId" | "authorId" | "role" | "order", ExtArgs["result"]["reportAuthor"]>
 export type ReportAuthorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
@@ -575,7 +664,8 @@ export type $ReportAuthorPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: string
     reportId: string
     authorId: string
-    role: string
+    role: string | null
+    order: number
   }, ExtArgs["result"]["reportAuthor"]>
   composites: {}
 }
@@ -1005,6 +1095,7 @@ export interface ReportAuthorFieldRefs {
   readonly reportId: Prisma.FieldRef<"ReportAuthor", 'String'>
   readonly authorId: Prisma.FieldRef<"ReportAuthor", 'String'>
   readonly role: Prisma.FieldRef<"ReportAuthor", 'String'>
+  readonly order: Prisma.FieldRef<"ReportAuthor", 'Int'>
 }
     
 

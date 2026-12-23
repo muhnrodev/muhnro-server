@@ -147,10 +147,13 @@ model ReportAuthor {
     id        String   @id @default(dbgenerated("gen_random_uuid()"))
     reportId  String
     authorId  String
-    role      String
+    role      String?
+    order     Int      @default(0)
 
-    report    Report @relation(fields: [reportId], references: [reportId])
+    report    Report @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
     author    Author @relation(fields: [authorId], references: [authorId])
+
+    @@unique([reportId, authorId])
 }
 
 model Stakeholder {

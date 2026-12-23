@@ -190,6 +190,46 @@ export type NewsTag = Prisma.NewsTagModel
  */
 export type NewsAuthor = Prisma.NewsAuthorModel
 /**
+ * Model Report
+ * 
+ */
+export type Report = Prisma.ReportModel
+/**
+ * Model ReportChart
+ * 
+ */
+export type ReportChart = Prisma.ReportChartModel
+/**
+ * Model ReportImage
+ * 
+ */
+export type ReportImage = Prisma.ReportImageModel
+/**
+ * Model ReportReference
+ * 
+ */
+export type ReportReference = Prisma.ReportReferenceModel
+/**
+ * Model ReportIndustry
+ * 
+ */
+export type ReportIndustry = Prisma.ReportIndustryModel
+/**
+ * Model ReportTopic
+ * 
+ */
+export type ReportTopic = Prisma.ReportTopicModel
+/**
+ * Model ReportTag
+ * 
+ */
+export type ReportTag = Prisma.ReportTagModel
+/**
+ * Model ReportServiceActivity
+ * 
+ */
+export type ReportServiceActivity = Prisma.ReportServiceActivityModel
+/**
  * Model Service
  * 
  */
@@ -414,23 +454,3 @@ export type ProjectImage = Prisma.ProjectImageModel
  * 
  */
 export type ProjectNote = Prisma.ProjectNoteModel
-/**
- * Model Report
- * 
- */
-export type Report = Prisma.ReportModel
-/**
- * Model ReportIndustry
- * 
- */
-export type ReportIndustry = Prisma.ReportIndustryModel
-/**
- * Model ReportTopic
- * 
- */
-export type ReportTopic = Prisma.ReportTopicModel
-/**
- * Model ReportServiceActivity
- * 
- */
-export type ReportServiceActivity = Prisma.ReportServiceActivityModel

@@ -78,16 +78,20 @@ model ArticleImage {
     article      Article   @relation(fields: [articleId], references: [articleId])
 }
 
-model ReportFile{
+model ReportFile {
     fileId      String   @id @default(dbgenerated("gen_random_uuid()"))
     reportId    String
+    title       String
     fileName    String
     url         String
     path        String
     mimeType    String
     size        Int
     hash        String?
+    order       Int      @default(0)
     createdAt   DateTime @default(now())
 
-    report      Report   @relation(fields: [reportId], references: [reportId])
+    report      Report   @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+
+    @@index([reportId, order])
 }

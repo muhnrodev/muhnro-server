@@ -23,6 +23,7 @@ model User {
     sessions               Session[]
     articles               Article[]
     news                   News[]
+    reports                Report[]
     media                  Media[]
     caseStudies            CaseStudy[]
 }

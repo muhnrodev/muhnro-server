@@ -28,45 +28,53 @@ export type AggregateReportFile = {
 
 export type ReportFileAvgAggregateOutputType = {
   size: number | null
+  order: number | null
 }
 
 export type ReportFileSumAggregateOutputType = {
   size: number | null
+  order: number | null
 }
 
 export type ReportFileMinAggregateOutputType = {
   fileId: string | null
   reportId: string | null
+  title: string | null
   fileName: string | null
   url: string | null
   path: string | null
   mimeType: string | null
   size: number | null
   hash: string | null
+  order: number | null
   createdAt: Date | null
 }
 
 export type ReportFileMaxAggregateOutputType = {
   fileId: string | null
   reportId: string | null
+  title: string | null
   fileName: string | null
   url: string | null
   path: string | null
   mimeType: string | null
   size: number | null
   hash: string | null
+  order: number | null
   createdAt: Date | null
 }
 
 export type ReportFileCountAggregateOutputType = {
   fileId: number
   reportId: number
+  title: number
   fileName: number
   url: number
   path: number
   mimeType: number
   size: number
   hash: number
+  order: number
   createdAt: number
   _all: number
 }
@@ -74,45 +82,53 @@ export type ReportFileCountAggregateOutputType = {
 
 export type ReportFileAvgAggregateInputType = {
   size?: true
+  order?: true
 }
 
 export type ReportFileSumAggregateInputType = {
   size?: true
+  order?: true
 }
 
 export type ReportFileMinAggregateInputType = {
   fileId?: true
   reportId?: true
+  title?: true
   fileName?: true
   url?: true
   path?: true
   mimeType?: true
   size?: true
   hash?: true
+  order?: true
   createdAt?: true
 }
 
 export type ReportFileMaxAggregateInputType = {
   fileId?: true
   reportId?: true
+  title?: true
   fileName?: true
   url?: true
   path?: true
   mimeType?: true
   size?: true
   hash?: true
+  order?: true
   createdAt?: true
 }
 
 export type ReportFileCountAggregateInputType = {
   fileId?: true
   reportId?: true
+  title?: true
   fileName?: true
   url?: true
   path?: true
   mimeType?: true
   size?: true
   hash?: true
+  order?: true
   createdAt?: true
   _all?: true
 }
@@ -206,12 +222,14 @@ export type ReportFileGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type ReportFileGroupByOutputType = {
   fileId: string
   reportId: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash: string | null
+  order: number
   createdAt: Date
   _count: ReportFileCountAggregateOutputType | null
   _avg: ReportFileAvgAggregateOutputType | null
@@ -241,12 +259,14 @@ export type ReportFileWhereInput = {
   NOT?: Prisma.ReportFileWhereInput | Prisma.ReportFileWhereInput[]
   fileId?: Prisma.StringFilter<"ReportFile"> | string
   reportId?: Prisma.StringFilter<"ReportFile"> | string
+  title?: Prisma.StringFilter<"ReportFile"> | string
   fileName?: Prisma.StringFilter<"ReportFile"> | string
   url?: Prisma.StringFilter<"ReportFile"> | string
   path?: Prisma.StringFilter<"ReportFile"> | string
   mimeType?: Prisma.StringFilter<"ReportFile"> | string
   size?: Prisma.IntFilter<"ReportFile"> | number
   hash?: Prisma.StringNullableFilter<"ReportFile"> | string | null
+  order?: Prisma.IntFilter<"ReportFile"> | number
   createdAt?: Prisma.DateTimeFilter<"ReportFile"> | Date | string
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
 }
@@ -254,12 +274,14 @@ export type ReportFileWhereInput = {
 export type ReportFileOrderByWithRelationInput = {
   fileId?: Prisma.SortOrder
   reportId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
   fileName?: Prisma.SortOrder
   url?: Prisma.SortOrder
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   hash?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   report?: Prisma.ReportOrderByWithRelationInput
 }
@@ -270,12 +292,14 @@ export type ReportFileWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ReportFileWhereInput[]
   NOT?: Prisma.ReportFileWhereInput | Prisma.ReportFileWhereInput[]
   reportId?: Prisma.StringFilter<"ReportFile"> | string
+  title?: Prisma.StringFilter<"ReportFile"> | string
   fileName?: Prisma.StringFilter<"ReportFile"> | string
   url?: Prisma.StringFilter<"ReportFile"> | string
   path?: Prisma.StringFilter<"ReportFile"> | string
   mimeType?: Prisma.StringFilter<"ReportFile"> | string
   size?: Prisma.IntFilter<"ReportFile"> | number
   hash?: Prisma.StringNullableFilter<"ReportFile"> | string | null
+  order?: Prisma.IntFilter<"ReportFile"> | number
   createdAt?: Prisma.DateTimeFilter<"ReportFile"> | Date | string
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
 }, "fileId">
@@ -283,12 +307,14 @@ export type ReportFileWhereUniqueInput = Prisma.AtLeast<{
 export type ReportFileOrderByWithAggregationInput = {
   fileId?: Prisma.SortOrder
   reportId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
   fileName?: Prisma.SortOrder
   url?: Prisma.SortOrder
   path?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   hash?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ReportFileCountOrderByAggregateInput
   _avg?: Prisma.ReportFileAvgOrderByAggregateInput
@@ -303,23 +329,27 @@ export type ReportFileScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ReportFileScalarWhereWithAggregatesInput | Prisma.ReportFileScalarWhereWithAggregatesInput[]
   fileId?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   reportId?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
+  title?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   fileName?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   url?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   path?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"ReportFile"> | string
   size?: Prisma.IntWithAggregatesFilter<"ReportFile"> | number
   hash?: Prisma.StringNullableWithAggregatesFilter<"ReportFile"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ReportFile"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ReportFile"> | Date | string
 }
 
 export type ReportFileCreateInput = {
   fileId?: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
   report: Prisma.ReportCreateNestedOneWithoutFilesInput
 }
@@ -327,23 +357,27 @@ export type ReportFileCreateInput = {
 export type ReportFileUncheckedCreateInput = {
   fileId?: string
   reportId: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
 }
 
 export type ReportFileUpdateInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   report?: Prisma.ReportUpdateOneRequiredWithoutFilesNestedInput
 }
@@ -351,92 +385,56 @@ export type ReportFileUpdateInput = {
 export type ReportFileUncheckedUpdateInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReportFileCreateManyInput = {
   fileId?: string
   reportId: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
 }
 
 export type ReportFileUpdateManyMutationInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReportFileUncheckedUpdateManyInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ReportFileCountOrderByAggregateInput = {
-  fileId?: Prisma.SortOrder
-  reportId?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  url?: Prisma.SortOrder
-  path?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  hash?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type ReportFileAvgOrderByAggregateInput = {
-  size?: Prisma.SortOrder
-}
-
-export type ReportFileMaxOrderByAggregateInput = {
-  fileId?: Prisma.SortOrder
-  reportId?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  url?: Prisma.SortOrder
-  path?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  hash?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type ReportFileMinOrderByAggregateInput = {
-  fileId?: Prisma.SortOrder
-  reportId?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  url?: Prisma.SortOrder
-  path?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  size?: Prisma.SortOrder
-  hash?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type ReportFileSumOrderByAggregateInput = {
-  size?: Prisma.SortOrder
 }
 
 export type ReportFileListRelationFilter = {
@@ -447,6 +445,58 @@ export type ReportFileListRelationFilter = {
 
 export type ReportFileOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ReportFileCountOrderByAggregateInput = {
+  fileId?: Prisma.SortOrder
+  reportId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  path?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  hash?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type ReportFileAvgOrderByAggregateInput = {
+  size?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ReportFileMaxOrderByAggregateInput = {
+  fileId?: Prisma.SortOrder
+  reportId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  path?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  hash?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type ReportFileMinOrderByAggregateInput = {
+  fileId?: Prisma.SortOrder
+  reportId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  fileName?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  path?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  size?: Prisma.SortOrder
+  hash?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type ReportFileSumOrderByAggregateInput = {
+  size?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ReportFileCreateNestedManyWithoutReportInput = {
@@ -493,23 +543,27 @@ export type ReportFileUncheckedUpdateManyWithoutReportNestedInput = {
 
 export type ReportFileCreateWithoutReportInput = {
   fileId?: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
 }
 
 export type ReportFileUncheckedCreateWithoutReportInput = {
   fileId?: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
 }
 
@@ -545,56 +599,66 @@ export type ReportFileScalarWhereInput = {
   NOT?: Prisma.ReportFileScalarWhereInput | Prisma.ReportFileScalarWhereInput[]
   fileId?: Prisma.StringFilter<"ReportFile"> | string
   reportId?: Prisma.StringFilter<"ReportFile"> | string
+  title?: Prisma.StringFilter<"ReportFile"> | string
   fileName?: Prisma.StringFilter<"ReportFile"> | string
   url?: Prisma.StringFilter<"ReportFile"> | string
   path?: Prisma.StringFilter<"ReportFile"> | string
   mimeType?: Prisma.StringFilter<"ReportFile"> | string
   size?: Prisma.IntFilter<"ReportFile"> | number
   hash?: Prisma.StringNullableFilter<"ReportFile"> | string | null
+  order?: Prisma.IntFilter<"ReportFile"> | number
   createdAt?: Prisma.DateTimeFilter<"ReportFile"> | Date | string
 }
 
 export type ReportFileCreateManyReportInput = {
   fileId?: string
+  title: string
   fileName: string
   url: string
   path: string
   mimeType: string
   size: number
   hash?: string | null
+  order?: number
   createdAt?: Date | string
 }
 
 export type ReportFileUpdateWithoutReportInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReportFileUncheckedUpdateWithoutReportInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ReportFileUncheckedUpdateManyWithoutReportInput = {
   fileId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   fileName?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -603,12 +667,14 @@ export type ReportFileUncheckedUpdateManyWithoutReportInput = {
 export type ReportFileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   fileId?: boolean
   reportId?: boolean
+  title?: boolean
   fileName?: boolean
   url?: boolean
   path?: boolean
   mimeType?: boolean
   size?: boolean
   hash?: boolean
+  order?: boolean
   createdAt?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportFile"]>
@@ -616,12 +682,14 @@ export type ReportFileSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ReportFileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   fileId?: boolean
   reportId?: boolean
+  title?: boolean
   fileName?: boolean
   url?: boolean
   path?: boolean
   mimeType?: boolean
   size?: boolean
   hash?: boolean
+  order?: boolean
   createdAt?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportFile"]>
@@ -629,12 +697,14 @@ export type ReportFileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type ReportFileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   fileId?: boolean
   reportId?: boolean
+  title?: boolean
   fileName?: boolean
   url?: boolean
   path?: boolean
   mimeType?: boolean
   size?: boolean
   hash?: boolean
+  order?: boolean
   createdAt?: boolean
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportFile"]>
@@ -642,16 +712,18 @@ export type ReportFileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type ReportFileSelectScalar = {
   fileId?: boolean
   reportId?: boolean
+  title?: boolean
   fileName?: boolean
   url?: boolean
   path?: boolean
   mimeType?: boolean
   size?: boolean
   hash?: boolean
+  order?: boolean
   createdAt?: boolean
 }
 
-export type ReportFileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"fileId" | "reportId" | "fileName" | "url" | "path" | "mimeType" | "size" | "hash" | "createdAt", ExtArgs["result"]["reportFile"]>
+export type ReportFileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"fileId" | "reportId" | "title" | "fileName" | "url" | "path" | "mimeType" | "size" | "hash" | "order" | "createdAt", ExtArgs["result"]["reportFile"]>
 export type ReportFileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   report?: boolean | Prisma.ReportDefaultArgs<ExtArgs>
 }
@@ -670,12 +742,14 @@ export type $ReportFilePayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     fileId: string
     reportId: string
+    title: string
     fileName: string
     url: string
     path: string
     mimeType: string
     size: number
     hash: string | null
+    order: number
     createdAt: Date
   }, ExtArgs["result"]["reportFile"]>
   composites: {}
@@ -1103,12 +1177,14 @@ export interface Prisma__ReportFileClient<T, Null = never, ExtArgs extends runti
 export interface ReportFileFieldRefs {
   readonly fileId: Prisma.FieldRef<"ReportFile", 'String'>
   readonly reportId: Prisma.FieldRef<"ReportFile", 'String'>
+  readonly title: Prisma.FieldRef<"ReportFile", 'String'>
   readonly fileName: Prisma.FieldRef<"ReportFile", 'String'>
   readonly url: Prisma.FieldRef<"ReportFile", 'String'>
   readonly path: Prisma.FieldRef<"ReportFile", 'String'>
   readonly mimeType: Prisma.FieldRef<"ReportFile", 'String'>
   readonly size: Prisma.FieldRef<"ReportFile", 'Int'>
   readonly hash: Prisma.FieldRef<"ReportFile", 'String'>
+  readonly order: Prisma.FieldRef<"ReportFile", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ReportFile", 'DateTime'>
 }
     
