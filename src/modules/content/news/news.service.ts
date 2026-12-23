@@ -198,11 +198,11 @@ export class NewsService {
                 ? new Date()
                 : undefined,
             unpublishedAt:
-              data.status &&
-              data.status !== 'PUBLISHED' &&
-              existing.status === 'PUBLISHED'
-                ? new Date()
-                : undefined,
+              data.status === 'PUBLISHED'
+                ? null
+                : data.status && existing.status === 'PUBLISHED'
+                  ? new Date()
+                  : undefined,
             featuredImage:
               data.featuredImage === undefined
                 ? undefined

@@ -16,12 +16,15 @@ import {
   previewContent,
   type ArticleViewer,
 } from '../content/article/article.access.js';
+import { publicChart, withChartData } from '../content/report/report.chart.js';
 
-export type PageTemplateValue = 'PROJECT' | 'ARTICLE' | 'NEWS' | 'SERVICE';
+export type PageTemplateValue =
+  'PROJECT' | 'ARTICLE' | 'REPORT' | 'NEWS' | 'SERVICE';
 
 export const TEMPLATE_BY_TYPE: Record<EntryType, PageTemplateValue> = {
   project: 'PROJECT',
   article: 'ARTICLE',
+  report: 'REPORT',
   news: 'NEWS',
   service: 'SERVICE',
 };
@@ -118,7 +121,7 @@ export class EntryService {
   parseType(value: string): EntryType {
     if (!isEntryType(value)) {
       throw new BadRequestException(
-        'Type must be project, article, news or service',
+        'Type must be project, article, report, news or service',
       );
     }
     return value;
@@ -187,6 +190,32 @@ export class EntryService {
         });
         return rows.map((row) => ({
           id: row.articleId,
+          slug: row.slug,
+          title: row.title,
+          published: row.status === 'PUBLISHED',
+          updatedAt: row.updatedAt,
+        }));
+      }
+      case 'report': {
+        const rows = await this.prisma.report.findMany({
+          where: {
+            isDeleted: false,
+            ...(q
+              ? { title: { contains: q, mode: 'insensitive' as const } }
+              : {}),
+          },
+          select: {
+            reportId: true,
+            slug: true,
+            title: true,
+            status: true,
+            updatedAt: true,
+          },
+          orderBy: { updatedAt: 'desc' },
+          take,
+        });
+        return rows.map((row) => ({
+          id: row.reportId,
           slug: row.slug,
           title: row.title,
           published: row.status === 'PUBLISHED',
@@ -272,6 +301,8 @@ export class EntryService {
         return this.projectFeed(query);
       case 'articles':
         return this.articleFeed(query);
+      case 'reports':
+        return this.reportFeed(query);
       default:
         return [];
     }
@@ -377,6 +408,59 @@ export class EntryService {
     }));
   }
 
+  private async reportFeed(query: FeedQuery): Promise<FeedItem[]> {
+    const base = this.liveContent();
+    const filters = {
+      ...(query.industryIds.length
+        ? { industries: { some: { industryId: { in: query.industryIds } } } }
+        : {}),
+      ...(query.tagIds.length
+        ? { tags: { some: { tagId: { in: query.tagIds } } } }
+        : {}),
+    };
+    const include = {
+      industries: { include: { industry: { select: { name: true } } } },
+      topics: { include: { topic: { select: { name: true } } } },
+      tags: { include: { tag: { select: { name: true } } } },
+      authors: {
+        orderBy: { order: 'asc' as const },
+        include: { author: { select: { fullName: true, avatarImage: true } } },
+      },
+    };
+    const [pinned, latest] = await Promise.all([
+      this.prisma.report.findMany({
+        where: { ...base, reportId: { in: query.pinned } },
+        include,
+      }),
+      this.prisma.report.findMany({
+        where: { ...base, ...filters, reportId: { notIn: query.pinned } },
+        include,
+        orderBy: [{ publishedAt: 'desc' }, { updatedAt: 'desc' }],
+        take: query.count,
+      }),
+    ]);
+    const ordered = [
+      ...query.pinned.flatMap((id) =>
+        pinned.filter((row) => row.reportId === id),
+      ),
+      ...latest,
+    ];
+    return ordered.slice(0, query.count).map((row) => ({
+      id: row.reportId,
+      title: row.title,
+      caption: row.abstract ?? row.subtitle ?? undefined,
+      href: entryPath('report', row.slug),
+      image: image(row.featuredImage, row.featuredImageAlt ?? row.title),
+      date: iso(row.publishedAt ?? row.updatedAt),
+      tags: tagItems(row.tags.map((item) => item.tag.name)),
+      category: row.industries[0]?.industry.name ?? row.topics[0]?.topic.name,
+      author:
+        names(row.authors.map((item) => item.author.fullName)) || undefined,
+      authorImage: row.authors[0]?.author.avatarImage ?? undefined,
+      readingTime: row.readingTime > 0 ? row.readingTime : undefined,
+    }));
+  }
+
   async publishedSlugs(type: EntryType) {
     switch (type) {
       case 'project':
@@ -387,6 +471,12 @@ export class EntryService {
         });
       case 'article':
         return this.prisma.article.findMany({
+          where: this.liveContent(),
+          select: { slug: true, updatedAt: true },
+          orderBy: { updatedAt: 'desc' },
+        });
+      case 'report':
+        return this.prisma.report.findMany({
           where: this.liveContent(),
           select: { slug: true, updatedAt: true },
           orderBy: { updatedAt: 'desc' },
@@ -416,6 +506,8 @@ export class EntryService {
         return this.project(slug, options.publishedOnly);
       case 'article':
         return this.article(slug, options.publishedOnly, options.viewer);
+      case 'report':
+        return this.report(slug, options.publishedOnly, options.viewer);
       case 'news':
         return this.news(slug, options.publishedOnly);
       case 'service':
@@ -573,6 +665,130 @@ export class EntryService {
           ? []
           : row.resources.map((item) => ({
               resourceId: item.resourceId,
+              fileName: item.fileName,
+              title: item.title,
+              size: item.size,
+              mimeType: item.mimeType,
+              url: item.url,
+            })),
+        backgroundColor: row.backgroundColor ?? undefined,
+        accentColor: row.accentColor ?? undefined,
+        access: row.access,
+        locked,
+        includedInMembership: row.includedInMembership,
+        oneTimePrice:
+          row.allowOneTimeRead && row.oneTimePrice
+            ? Number(row.oneTimePrice)
+            : undefined,
+        currency: row.currency,
+      },
+    };
+  }
+
+  private async report(
+    slug: string,
+    publishedOnly: boolean,
+    viewer?: ArticleViewer,
+  ): Promise<EntryData | null> {
+    const row = await this.prisma.report.findFirst({
+      where: publishedOnly
+        ? { slug, ...this.liveContent() }
+        : { slug, isDeleted: false },
+      include: {
+        industries: { include: { industry: { select: { name: true } } } },
+        tags: { include: { tag: { select: { name: true } } } },
+        topics: { include: { topic: { select: { name: true } } } },
+        authors: {
+          orderBy: { order: 'asc' },
+          include: {
+            author: {
+              select: {
+                fullName: true,
+                jobTitle: true,
+                avatarImage: true,
+                bio: true,
+              },
+            },
+          },
+        },
+        images: { orderBy: { sequence: 'asc' } },
+        files: { orderBy: { order: 'asc' } },
+        references: { orderBy: { order: 'asc' } },
+        charts: {
+          orderBy: { order: 'asc' },
+          select: {
+            key: true,
+            kind: true,
+            interactive: true,
+            title: true,
+            subtitle: true,
+            description: true,
+            source: true,
+            columns: true,
+            rows: true,
+          },
+        },
+      },
+    });
+    if (!row) return null;
+
+    const locked = publishedOnly && !canReadArticle(row, viewer);
+    const content = locked
+      ? previewContent(row.content as TipTapNode, row.previewParagraphs)
+      : (row.content as TipTapNode);
+    const body = withChartData(
+      content,
+      new Map(row.charts.map((chart) => [chart.key, publicChart(chart)])),
+    );
+    const shown = bodyImageUrls(body);
+    const images = locked
+      ? row.images.filter((item) => shown.has(item.url))
+      : row.images;
+    const lead = row.authors[0]?.author;
+
+    return {
+      type: 'report',
+      id: row.reportId,
+      slug: row.slug,
+      title: row.title,
+      seoTitle: row.seoTitle ?? undefined,
+      seoDescription: row.seoDescription ?? row.abstract ?? undefined,
+      fields: {
+        title: row.title,
+        subtitle: row.subtitle ?? undefined,
+        summary: row.abstract ?? undefined,
+        featuredImage: image(
+          row.featuredImage,
+          row.featuredImageAlt ?? row.title,
+        ),
+        authors:
+          names(row.authors.map((item) => item.author.fullName)) || undefined,
+        author: lead?.fullName,
+        authorRole: lead?.jobTitle ?? undefined,
+        authorImage: image(lead?.avatarImage, lead?.fullName),
+        authorBio: lead?.bio ?? undefined,
+        references: locked
+          ? undefined
+          : referenceText(row.referenceStyle, row.references),
+        color: row.backgroundColor ?? undefined,
+        publishedAt: iso(row.publishedAt),
+        readingTime: minutes(row.readingTime),
+        industry:
+          names(row.industries.map((item) => item.industry.name)) || undefined,
+        topics: row.topics.map((item) => item.topic.name),
+        tags: row.tags.map((item) => item.tag.name),
+        body,
+        url: entryPath('report', row.slug),
+        images: images.map((item) => ({
+          imageUrl: item.url,
+          altText: item.altText ?? undefined,
+          caption: item.caption ?? undefined,
+          credit: item.credit ?? undefined,
+        })),
+        resources: locked
+          ? []
+          : row.files.map((item) => ({
+              resourceId: item.fileId,
               fileName: item.fileName,
               title: item.title,
               size: item.size,

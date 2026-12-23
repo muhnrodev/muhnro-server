@@ -203,3 +203,19 @@ export const bodyChartKeys = (doc: TipTapNode) => {
   });
   return keys;
 };
+
+export const withChartData = (
+  node: TipTapNode,
+  charts: Map<string, unknown>,
+): TipTapNode => {
+  const content = node.content?.map((child) => withChartData(child, charts));
+  const chart =
+    node.type === 'chart' && typeof node.attrs?.key === 'string'
+      ? charts.get(node.attrs.key)
+      : undefined;
+  return {
+    ...node,
+    ...(content && { content }),
+    ...(chart !== undefined && { attrs: { ...node.attrs, chart } }),
+  };
+};

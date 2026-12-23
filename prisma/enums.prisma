@@ -180,6 +180,7 @@ enum StakeholderType {
 enum PageTemplate {
     PROJECT
     ARTICLE
+    REPORT
     NEWS
     SERVICE
 }
