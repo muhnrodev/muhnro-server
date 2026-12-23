@@ -6,14 +6,17 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import {
+  ENTRY_DEFINITIONS,
   getBlockDefinition,
   validateBlockProps,
+  type EntryType,
 } from '@muhnrodev/muhnro-ui/schema';
 import { Prisma } from 'src/generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import {
   CreateWebpageComponentDto,
   CreateWebpageDto,
+  EnsureTemplateDto,
   SavePageBlocksDto,
   UpdateWebpageDto,
 } from './webpage.dto.js';
@@ -21,6 +24,7 @@ import {
 const MAX_PAGE_BYTES = 256 * 1024;
 import { WebsiteService } from '../website/website.service.js';
 import { GeneratorService } from '../../common/generator/generator.service.js';
+import { TEMPLATE_BY_TYPE, typeFromTemplate } from '../entry/entry.service.js';
 
 @Injectable()
 export class WebpageService {
@@ -104,13 +108,49 @@ export class WebpageService {
     }
   }
 
+  async ensureTemplate(data: EnsureTemplateDto, userId: string) {
+    const type = data.template as EntryType;
+    const template = TEMPLATE_BY_TYPE[type];
+
+    const existing = await this.prisma.webpage.findFirst({
+      where: { websiteId: data.websiteId, template },
+    });
+    if (existing) {
+      return { message: 'Template ready', webpage: existing };
+    }
+
+    const webpage = await this.prisma.webpage.create({
+      data: {
+        websiteId: data.websiteId,
+        name: `${ENTRY_DEFINITIONS[type].label} page`,
+        slug: null,
+        template,
+        createdBy: userId,
+        updatedBy: userId,
+      },
+    });
+
+    await this.websiteService.incrementWebsiteVersion(data.websiteId);
+    const website = await this.websiteService.getWebsiteById(data.websiteId);
+
+    return { message: 'Template created', webpage, website };
+  }
+
   async updateWebpage(data: UpdateWebpageDto, updatedBy: string) {
     try {
+      const existing = await this.prisma.webpage.findUnique({
+        where: { id: data.id },
+        select: { template: true },
+      });
+      if (!existing) {
+        throw new NotFoundException('Page not found');
+      }
+
       const webpage = await this.prisma.webpage.update({
         where: { id: data.id },
         data: {
           name: data.name,
-          slug: data.slug,
+          slug: existing.template ? null : data.slug,
           websiteId: data.websiteId,
           seoTitle: data.seoTitle || null,
           seoDescription: data.seoDescription || null,
@@ -241,12 +281,14 @@ export class WebpageService {
   async saveBlocks(webpageId: string, data: SavePageBlocksDto, userId: string) {
     const webpage = await this.prisma.webpage.findUnique({
       where: { id: webpageId },
-      select: { id: true, websiteId: true },
+      select: { id: true, websiteId: true, template: true },
     });
 
     if (!webpage) {
       throw new NotFoundException('Page not found');
     }
+
+    const entryType = typeFromTemplate(webpage.template);
 
     const errors: {
       index: number;
@@ -266,7 +308,7 @@ export class WebpageService {
         return null;
       }
 
-      const result = validateBlockProps(definition, block.props);
+      const result = validateBlockProps(definition, block.props, { entryType });
 
       if (!result.valid) {
         errors.push({ index, type: block.type, issues: result.issues });

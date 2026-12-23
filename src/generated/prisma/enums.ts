@@ -9,6 +9,61 @@
 * 🟢 You can import this file directly.
 */
 
+export const ArticleAccess = {
+  OPEN: 'OPEN',
+  LOGIN: 'LOGIN',
+  PAID: 'PAID'
+} as const
+
+export type ArticleAccess = (typeof ArticleAccess)[keyof typeof ArticleAccess]
+
+
+export const ArticleReferenceStyle = {
+  NONE: 'NONE',
+  REFERENCES: 'REFERENCES',
+  ENDNOTES: 'ENDNOTES'
+} as const
+
+export type ArticleReferenceStyle = (typeof ArticleReferenceStyle)[keyof typeof ArticleReferenceStyle]
+
+
+export const ArticleStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
+
+
+export const ReportAccess = {
+  OPEN: 'OPEN',
+  LOGIN: 'LOGIN',
+  PAID: 'PAID'
+} as const
+
+export type ReportAccess = (typeof ReportAccess)[keyof typeof ReportAccess]
+
+
+export const ReportReferenceStyle = {
+  NONE: 'NONE',
+  REFERENCES: 'REFERENCES',
+  ENDNOTES: 'ENDNOTES'
+} as const
+
+export type ReportReferenceStyle = (typeof ReportReferenceStyle)[keyof typeof ReportReferenceStyle]
+
+
+export const ReportStatus = {
+  DRAFT: 'DRAFT',
+  REVIEW: 'REVIEW',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
+
+
 export const MFAMethod = {
   SMS: 'SMS',
   EMAIL: 'EMAIL',
@@ -141,15 +196,6 @@ export const ProjectStatus = {
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
 
 
-export const ArticleStatus = {
-  DRAFT: 'DRAFT',
-  PUBLISHED: 'PUBLISHED',
-  ARCHIVED: 'ARCHIVED'
-} as const
-
-export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
-
-
 export const EmploymentType = {
   FULL_TIME: 'FULL_TIME',
   PART_TIME: 'PART_TIME',
@@ -177,16 +223,6 @@ export const CommentStatus = {
 } as const
 
 export type CommentStatus = (typeof CommentStatus)[keyof typeof CommentStatus]
-
-
-export const ReportStatus = {
-  DRAFT: 'DRAFT',
-  REVIEW: 'REVIEW',
-  PUBLISHED: 'PUBLISHED',
-  ARCHIVED: 'ARCHIVED'
-} as const
-
-export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
 
 
 export const FieldType = {
@@ -254,3 +290,14 @@ export const StakeholderType = {
 } as const
 
 export type StakeholderType = (typeof StakeholderType)[keyof typeof StakeholderType]
+
+
+export const PageTemplate = {
+  PROJECT: 'PROJECT',
+  ARTICLE: 'ARTICLE',
+  REPORT: 'REPORT',
+  NEWS: 'NEWS',
+  SERVICE: 'SERVICE'
+} as const
+
+export type PageTemplate = (typeof PageTemplate)[keyof typeof PageTemplate]

@@ -1,0 +1,166 @@
+model Report {
+    reportId            String   @id @default(dbgenerated("gen_random_uuid()"))
+    slug                String   @unique
+    title               String
+    subtitle            String?  @db.Text
+    abstract            String?  @db.Text
+    content             Json
+    referenceStyle      ReportReferenceStyle @default(NONE)
+    status              ContentStatus @default(DRAFT)
+    scheduledPublish    DateTime?
+    publishedAt         DateTime?
+    unpublishedAt       DateTime?
+    readingTime         Int      @default(0)
+    wordCount           Int      @default(0)
+    featuredImage       String?
+    featuredImageAlt    String?
+    backgroundColor     String?  @db.VarChar(7)
+    accentColor         String?  @db.VarChar(7)
+    access              ReportAccess @default(OPEN)
+    includedInMembership Boolean @default(true)
+    allowOneTimeRead    Boolean  @default(false)
+    oneTimePrice        Decimal? @db.Decimal(10, 2)
+    currency            String   @default("USD") @db.VarChar(3)
+    previewParagraphs   Int      @default(2)
+    seoTitle            String?
+    seoDescription      String?
+
+    createdById         String
+    createdAt           DateTime @default(now())
+    updatedAt           DateTime @updatedAt
+    isDeleted           Boolean  @default(false)
+    deletedAt           DateTime?
+
+    createdBy           User        @relation(fields: [createdById], references: [id])
+
+    charts              ReportChart[]
+    files               ReportFile[]
+    images              ReportImage[]
+    references          ReportReference[]
+    industries          ReportIndustry[]
+    topics              ReportTopic[]
+    tags                ReportTag[]
+    serviceActivities   ReportServiceActivity[]
+    authors             ReportAuthor[]
+
+    @@index([status, isDeleted])
+    @@index([publishedAt])
+}
+
+model ReportChart {
+    chartId         String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId        String
+    key             String
+    kind            String   @db.VarChar(30)
+    interactive     Boolean  @default(true)
+    title           String
+    subtitle        String?
+    description     String?  @db.Text
+    source          String?
+    columns         Json
+    rows            Json
+    order           Int      @default(0)
+    createdAt       DateTime @default(now())
+
+    report          Report @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+
+    @@unique([reportId, key])
+    @@index([reportId, order])
+}
+
+model ReportImage {
+    imageId      String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId     String
+    url          String
+    path         String
+    size         Int
+    mimeType     String
+    caption      String?
+    altText      String?
+    credit       String?
+    sequence     Int
+
+    report       Report   @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+
+    @@index([reportId, sequence])
+}
+
+model ReportReference {
+    referenceId     String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId        String
+    key             String
+    title           String
+    publisher       String?
+    annotation      String?  @db.Text
+    url             String?
+    locator         String?
+    publishedAt     DateTime?
+    accessedAt      DateTime?
+    order           Int      @default(0)
+
+    report          Report @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+
+    @@unique([reportId, key])
+    @@index([reportId, order])
+}
+
+model ReportIndustry {
+    id          String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId    String
+    industryId  String
+
+    report      Report   @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+    industry    Industry @relation(fields: [industryId], references: [industryId])
+
+    @@unique([reportId, industryId])
+}
+
+model ReportTopic {
+    id        String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId  String
+    topicId   String
+
+    report    Report @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+    topic     Topic  @relation(fields: [topicId], references: [topicId])
+
+    @@unique([reportId, topicId])
+}
+
+model ReportTag {
+    id        String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId  String
+    tagId     String
+
+    report    Report @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+    tag       Tag    @relation(fields: [tagId], references: [tagId])
+
+    @@unique([reportId, tagId])
+}
+
+model ReportServiceActivity {
+    id         String   @id @default(dbgenerated("gen_random_uuid()"))
+    reportId   String
+    activityId String
+
+    report          Report          @relation(fields: [reportId], references: [reportId], onDelete: Cascade)
+    serviceActivity ServiceActivity @relation(fields: [activityId], references: [activityId])
+}
+
+enum ReportAccess {
+    OPEN
+    LOGIN
+    PAID
+}
+
+enum ReportReferenceStyle {
+    NONE
+    REFERENCES
+    ENDNOTES
+}
+
+enum ReportStatus {
+    DRAFT
+    REVIEW
+    PUBLISHED
+    ARCHIVED
+}

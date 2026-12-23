@@ -100,11 +100,6 @@ enum ProjectStatus {
     ARCHIVED
 }
 
-enum ArticleStatus {
-    DRAFT
-    PUBLISHED
-    ARCHIVED
-}
 
 enum EmploymentType {
     FULL_TIME
@@ -126,12 +121,6 @@ enum CommentStatus {
     REJECTED
 }
 
-enum ReportStatus {
-    DRAFT
-    REVIEW
-    PUBLISHED
-    ARCHIVED
-}
 
 enum FieldType {
     STRING
@@ -186,4 +175,12 @@ enum StakeholderType {
     EMPLOYEE
     INVESTOR
     OTHER
+}
+
+enum PageTemplate {
+    PROJECT
+    ARTICLE
+    REPORT
+    NEWS
+    SERVICE
 }

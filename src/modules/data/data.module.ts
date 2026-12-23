@@ -12,8 +12,10 @@ import { StakeholdersService } from '../admin/stakeholder/stakeholder.service.js
 import { LocationService } from '../admin/location/location.service.js';
 import { TeamMemberService } from '../admin/team-member/team-member.service.js';
 import { WorkService } from '../admin/work/work.service.js';
+import { EntryModule } from '../entry/entry.module.js';
 
 @Module({
+  imports: [EntryModule],
   controllers: [DataController],
   providers: [
     DataService,

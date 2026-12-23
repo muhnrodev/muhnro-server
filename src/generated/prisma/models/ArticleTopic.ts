@@ -180,6 +180,7 @@ export type ArticleTopicOrderByWithRelationInput = {
 
 export type ArticleTopicWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  articleId_topicId?: Prisma.ArticleTopicArticleIdTopicIdCompoundUniqueInput
   AND?: Prisma.ArticleTopicWhereInput | Prisma.ArticleTopicWhereInput[]
   OR?: Prisma.ArticleTopicWhereInput[]
   NOT?: Prisma.ArticleTopicWhereInput | Prisma.ArticleTopicWhereInput[]
@@ -187,7 +188,7 @@ export type ArticleTopicWhereUniqueInput = Prisma.AtLeast<{
   topicId?: Prisma.StringFilter<"ArticleTopic"> | string
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
   topic?: Prisma.XOR<Prisma.TopicScalarRelationFilter, Prisma.TopicWhereInput>
-}, "id">
+}, "id" | "articleId_topicId">
 
 export type ArticleTopicOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -255,6 +256,11 @@ export type ArticleTopicListRelationFilter = {
 
 export type ArticleTopicOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ArticleTopicArticleIdTopicIdCompoundUniqueInput = {
+  articleId: string
+  topicId: string
 }
 
 export type ArticleTopicCountOrderByAggregateInput = {

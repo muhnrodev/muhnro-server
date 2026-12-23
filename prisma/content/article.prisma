@@ -2,25 +2,38 @@ model Article {
     articleId           String   @id @default(dbgenerated("gen_random_uuid()"))
     slug                String   @unique
     title               String
-    subtitle            String?
+    subtitle            String?  @db.Text
     summary             String?  @db.Text
     content             Json
+    referenceStyle      ArticleReferenceStyle @default(NONE)
     status              ContentStatus @default(DRAFT)
     scheduledPublish    DateTime?
     publishedAt         DateTime?
     unpublishedAt       DateTime?
-    readingTime         Int
-    wordCount           Int
-    featuredImageId     String
+    readingTime         Int      @default(0)
+    wordCount           Int      @default(0)
+    featuredImage       String?
+    featuredImageAlt    String?
+    backgroundColor     String?  @db.VarChar(7)
+    accentColor         String?  @db.VarChar(7)
+    access              ArticleAccess @default(OPEN)
+    includedInMembership Boolean @default(true)
+    allowOneTimeRead    Boolean  @default(false)
+    oneTimePrice        Decimal? @db.Decimal(10, 2)
+    currency            String   @default("USD") @db.VarChar(3)
+    previewParagraphs   Int      @default(2)
+    seoTitle            String?
+    seoDescription      String?
     projectId           String?
     industryId          String?
 
     createdById         String
     createdAt           DateTime @default(now())
     updatedAt           DateTime @updatedAt
+    isDeleted           Boolean  @default(false)
+    deletedAt           DateTime?
 
     // project             Project?    @relation(fields: [projectId], references: [id])
-    featuredImage       Media       @relation(fields: [featuredImageId], references: [id])
     createdBy           User        @relation(fields: [createdById], references: [id])
     industry            Industry?   @relation(fields: [industryId], references: [industryId])
 
@@ -29,9 +42,14 @@ model Article {
     tags                ArticleTag[]
     authors             ArticleAuthor[]
     images              ArticleImage[]
+    resources           ArticleResource[]
     references          ArticleReference[]
     versions            ArticleVersion[]
     comments            ArticleComment[]
+    relatedNews         News[]
+
+    @@index([status, isDeleted])
+    @@index([publishedAt])
 }
 
 
@@ -40,8 +58,10 @@ model ArticleTopic {
     articleId String
     topicId   String
 
-    article   Article @relation(fields: [articleId], references: [articleId])
+    article   Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
     topic     Topic   @relation(fields: [topicId], references: [topicId])
+
+    @@unique([articleId, topicId])
 }
 
 model ArticleServiceActivity {
@@ -49,7 +69,7 @@ model ArticleServiceActivity {
     articleId  String
     activityId String
 
-    article         Article         @relation(fields: [articleId], references: [articleId])
+    article         Article         @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
     serviceActivity ServiceActivity @relation(fields: [activityId], references: [activityId])
 }
 
@@ -59,19 +79,28 @@ model ArticleTag {
     tagId           String
 
     tag             Tag     @relation(fields: [tagId], references: [tagId])
-    article         Article @relation(fields: [articleId], references: [articleId])
+    article         Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
+
+    @@unique([articleId, tagId])
 }
 
 model ArticleReference {
     referenceId     String   @id @default(dbgenerated("gen_random_uuid()"))
     articleId       String
+    key             String
     title           String
-    url             String
-    publisher       String
+    publisher       String?
+    annotation      String?  @db.Text
+    url             String?
+    locator         String?
     publishedAt     DateTime?
     accessedAt      DateTime?
+    order           Int      @default(0)
 
-    article         Article @relation(fields: [articleId], references: [articleId])
+    article         Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
+
+    @@unique([articleId, key])
+    @@index([articleId, order])
 }
 
 model ArticleVersion {
@@ -96,4 +125,39 @@ model ArticleComment {
     createdAt       DateTime @default(now())
 
     article         Article @relation(fields: [articleId], references: [articleId])
+}
+
+model ArticleResource {
+    resourceId      String   @id @default(dbgenerated("gen_random_uuid()"))
+    articleId       String
+    title           String
+    fileName         String
+    url             String
+    path            String
+    mimeType        String
+    size            Int
+    order           Int      @default(0)
+    createdAt       DateTime @default(now())
+
+    article         Article @relation(fields: [articleId], references: [articleId], onDelete: Cascade)
+
+    @@index([articleId, order])
+}
+
+enum ArticleAccess {
+    OPEN
+    LOGIN
+    PAID
+}
+
+enum ArticleReferenceStyle {
+    NONE
+    REFERENCES
+    ENDNOTES
+}
+
+enum ArticleStatus {
+    DRAFT
+    PUBLISHED
+    ARCHIVED
 }

@@ -20,82 +20,234 @@ export type ReportModel = runtime.Types.Result.DefaultSelection<Prisma.$ReportPa
 
 export type AggregateReport = {
   _count: ReportCountAggregateOutputType | null
+  _avg: ReportAvgAggregateOutputType | null
+  _sum: ReportSumAggregateOutputType | null
   _min: ReportMinAggregateOutputType | null
   _max: ReportMaxAggregateOutputType | null
+}
+
+export type ReportAvgAggregateOutputType = {
+  readingTime: number | null
+  wordCount: number | null
+  oneTimePrice: runtime.Decimal | null
+  previewParagraphs: number | null
+}
+
+export type ReportSumAggregateOutputType = {
+  readingTime: number | null
+  wordCount: number | null
+  oneTimePrice: runtime.Decimal | null
+  previewParagraphs: number | null
 }
 
 export type ReportMinAggregateOutputType = {
   reportId: string | null
   slug: string | null
   title: string | null
+  subtitle: string | null
   abstract: string | null
-  status: $Enums.ReportStatus | null
+  referenceStyle: $Enums.ReportReferenceStyle | null
+  status: $Enums.ContentStatus | null
+  scheduledPublish: Date | null
   publishedAt: Date | null
-  coverImageId: string | null
+  unpublishedAt: Date | null
+  readingTime: number | null
+  wordCount: number | null
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ReportAccess | null
+  includedInMembership: boolean | null
+  allowOneTimeRead: boolean | null
+  oneTimePrice: runtime.Decimal | null
+  currency: string | null
+  previewParagraphs: number | null
+  seoTitle: string | null
+  seoDescription: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ReportMaxAggregateOutputType = {
   reportId: string | null
   slug: string | null
   title: string | null
+  subtitle: string | null
   abstract: string | null
-  status: $Enums.ReportStatus | null
+  referenceStyle: $Enums.ReportReferenceStyle | null
+  status: $Enums.ContentStatus | null
+  scheduledPublish: Date | null
   publishedAt: Date | null
-  coverImageId: string | null
+  unpublishedAt: Date | null
+  readingTime: number | null
+  wordCount: number | null
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ReportAccess | null
+  includedInMembership: boolean | null
+  allowOneTimeRead: boolean | null
+  oneTimePrice: runtime.Decimal | null
+  currency: string | null
+  previewParagraphs: number | null
+  seoTitle: string | null
+  seoDescription: string | null
+  createdById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  isDeleted: boolean | null
+  deletedAt: Date | null
 }
 
 export type ReportCountAggregateOutputType = {
   reportId: number
   slug: number
   title: number
+  subtitle: number
   abstract: number
+  content: number
+  referenceStyle: number
   status: number
+  scheduledPublish: number
   publishedAt: number
-  coverImageId: number
+  unpublishedAt: number
+  readingTime: number
+  wordCount: number
+  featuredImage: number
+  featuredImageAlt: number
+  backgroundColor: number
+  accentColor: number
+  access: number
+  includedInMembership: number
+  allowOneTimeRead: number
+  oneTimePrice: number
+  currency: number
+  previewParagraphs: number
+  seoTitle: number
+  seoDescription: number
+  createdById: number
   createdAt: number
   updatedAt: number
+  isDeleted: number
+  deletedAt: number
   _all: number
 }
 
+
+export type ReportAvgAggregateInputType = {
+  readingTime?: true
+  wordCount?: true
+  oneTimePrice?: true
+  previewParagraphs?: true
+}
+
+export type ReportSumAggregateInputType = {
+  readingTime?: true
+  wordCount?: true
+  oneTimePrice?: true
+  previewParagraphs?: true
+}
 
 export type ReportMinAggregateInputType = {
   reportId?: true
   slug?: true
   title?: true
+  subtitle?: true
   abstract?: true
+  referenceStyle?: true
   status?: true
+  scheduledPublish?: true
   publishedAt?: true
-  coverImageId?: true
+  unpublishedAt?: true
+  readingTime?: true
+  wordCount?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
+  seoTitle?: true
+  seoDescription?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ReportMaxAggregateInputType = {
   reportId?: true
   slug?: true
   title?: true
+  subtitle?: true
   abstract?: true
+  referenceStyle?: true
   status?: true
+  scheduledPublish?: true
   publishedAt?: true
-  coverImageId?: true
+  unpublishedAt?: true
+  readingTime?: true
+  wordCount?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
+  seoTitle?: true
+  seoDescription?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
 }
 
 export type ReportCountAggregateInputType = {
   reportId?: true
   slug?: true
   title?: true
+  subtitle?: true
   abstract?: true
+  content?: true
+  referenceStyle?: true
   status?: true
+  scheduledPublish?: true
   publishedAt?: true
-  coverImageId?: true
+  unpublishedAt?: true
+  readingTime?: true
+  wordCount?: true
+  featuredImage?: true
+  featuredImageAlt?: true
+  backgroundColor?: true
+  accentColor?: true
+  access?: true
+  includedInMembership?: true
+  allowOneTimeRead?: true
+  oneTimePrice?: true
+  currency?: true
+  previewParagraphs?: true
+  seoTitle?: true
+  seoDescription?: true
+  createdById?: true
   createdAt?: true
   updatedAt?: true
+  isDeleted?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -137,6 +289,18 @@ export type ReportAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ReportAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ReportSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ReportMinAggregateInputType
@@ -167,6 +331,8 @@ export type ReportGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: ReportCountAggregateInputType | true
+  _avg?: ReportAvgAggregateInputType
+  _sum?: ReportSumAggregateInputType
   _min?: ReportMinAggregateInputType
   _max?: ReportMaxAggregateInputType
 }
@@ -175,13 +341,36 @@ export type ReportGroupByOutputType = {
   reportId: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle: string | null
+  abstract: string | null
+  content: runtime.JsonValue
+  referenceStyle: $Enums.ReportReferenceStyle
+  status: $Enums.ContentStatus
+  scheduledPublish: Date | null
   publishedAt: Date | null
-  coverImageId: string | null
+  unpublishedAt: Date | null
+  readingTime: number
+  wordCount: number
+  featuredImage: string | null
+  featuredImageAlt: string | null
+  backgroundColor: string | null
+  accentColor: string | null
+  access: $Enums.ReportAccess
+  includedInMembership: boolean
+  allowOneTimeRead: boolean
+  oneTimePrice: runtime.Decimal | null
+  currency: string
+  previewParagraphs: number
+  seoTitle: string | null
+  seoDescription: string | null
+  createdById: string
   createdAt: Date
   updatedAt: Date
+  isDeleted: boolean
+  deletedAt: Date | null
   _count: ReportCountAggregateOutputType | null
+  _avg: ReportAvgAggregateOutputType | null
+  _sum: ReportSumAggregateOutputType | null
   _min: ReportMinAggregateOutputType | null
   _max: ReportMaxAggregateOutputType | null
 }
@@ -208,15 +397,41 @@ export type ReportWhereInput = {
   reportId?: Prisma.StringFilter<"Report"> | string
   slug?: Prisma.StringFilter<"Report"> | string
   title?: Prisma.StringFilter<"Report"> | string
-  abstract?: Prisma.StringFilter<"Report"> | string
-  status?: Prisma.EnumReportStatusFilter<"Report"> | $Enums.ReportStatus
+  subtitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  abstract?: Prisma.StringNullableFilter<"Report"> | string | null
+  content?: Prisma.JsonFilter<"Report">
+  referenceStyle?: Prisma.EnumReportReferenceStyleFilter<"Report"> | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFilter<"Report"> | $Enums.ContentStatus
+  scheduledPublish?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
-  coverImageId?: Prisma.StringNullableFilter<"Report"> | string | null
+  unpublishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  readingTime?: Prisma.IntFilter<"Report"> | number
+  wordCount?: Prisma.IntFilter<"Report"> | number
+  featuredImage?: Prisma.StringNullableFilter<"Report"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Report"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  access?: Prisma.EnumReportAccessFilter<"Report"> | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFilter<"Report"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Report"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Report"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Report"> | string
+  previewParagraphs?: Prisma.IntFilter<"Report"> | number
+  seoTitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Report"> | string | null
+  createdById?: Prisma.StringFilter<"Report"> | string
   createdAt?: Prisma.DateTimeFilter<"Report"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Report"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Report"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  charts?: Prisma.ReportChartListRelationFilter
   files?: Prisma.ReportFileListRelationFilter
+  images?: Prisma.ReportImageListRelationFilter
+  references?: Prisma.ReportReferenceListRelationFilter
   industries?: Prisma.ReportIndustryListRelationFilter
   topics?: Prisma.ReportTopicListRelationFilter
+  tags?: Prisma.ReportTagListRelationFilter
   serviceActivities?: Prisma.ReportServiceActivityListRelationFilter
   authors?: Prisma.ReportAuthorListRelationFilter
 }
@@ -225,15 +440,41 @@ export type ReportOrderByWithRelationInput = {
   reportId?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  abstract?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  abstract?: Prisma.SortOrderInput | Prisma.SortOrder
+  content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledPublish?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  coverImageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  unpublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  charts?: Prisma.ReportChartOrderByRelationAggregateInput
   files?: Prisma.ReportFileOrderByRelationAggregateInput
+  images?: Prisma.ReportImageOrderByRelationAggregateInput
+  references?: Prisma.ReportReferenceOrderByRelationAggregateInput
   industries?: Prisma.ReportIndustryOrderByRelationAggregateInput
   topics?: Prisma.ReportTopicOrderByRelationAggregateInput
+  tags?: Prisma.ReportTagOrderByRelationAggregateInput
   serviceActivities?: Prisma.ReportServiceActivityOrderByRelationAggregateInput
   authors?: Prisma.ReportAuthorOrderByRelationAggregateInput
 }
@@ -245,15 +486,41 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ReportWhereInput[]
   NOT?: Prisma.ReportWhereInput | Prisma.ReportWhereInput[]
   title?: Prisma.StringFilter<"Report"> | string
-  abstract?: Prisma.StringFilter<"Report"> | string
-  status?: Prisma.EnumReportStatusFilter<"Report"> | $Enums.ReportStatus
+  subtitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  abstract?: Prisma.StringNullableFilter<"Report"> | string | null
+  content?: Prisma.JsonFilter<"Report">
+  referenceStyle?: Prisma.EnumReportReferenceStyleFilter<"Report"> | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFilter<"Report"> | $Enums.ContentStatus
+  scheduledPublish?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
-  coverImageId?: Prisma.StringNullableFilter<"Report"> | string | null
+  unpublishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  readingTime?: Prisma.IntFilter<"Report"> | number
+  wordCount?: Prisma.IntFilter<"Report"> | number
+  featuredImage?: Prisma.StringNullableFilter<"Report"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Report"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  access?: Prisma.EnumReportAccessFilter<"Report"> | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFilter<"Report"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Report"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Report"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Report"> | string
+  previewParagraphs?: Prisma.IntFilter<"Report"> | number
+  seoTitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Report"> | string | null
+  createdById?: Prisma.StringFilter<"Report"> | string
   createdAt?: Prisma.DateTimeFilter<"Report"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Report"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Report"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  charts?: Prisma.ReportChartListRelationFilter
   files?: Prisma.ReportFileListRelationFilter
+  images?: Prisma.ReportImageListRelationFilter
+  references?: Prisma.ReportReferenceListRelationFilter
   industries?: Prisma.ReportIndustryListRelationFilter
   topics?: Prisma.ReportTopicListRelationFilter
+  tags?: Prisma.ReportTagListRelationFilter
   serviceActivities?: Prisma.ReportServiceActivityListRelationFilter
   authors?: Prisma.ReportAuthorListRelationFilter
 }, "reportId" | "slug">
@@ -262,15 +529,38 @@ export type ReportOrderByWithAggregationInput = {
   reportId?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  abstract?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  abstract?: Prisma.SortOrderInput | Prisma.SortOrder
+  content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledPublish?: Prisma.SortOrderInput | Prisma.SortOrder
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  coverImageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  unpublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrderInput | Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  seoDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ReportCountOrderByAggregateInput
+  _avg?: Prisma.ReportAvgOrderByAggregateInput
   _max?: Prisma.ReportMaxOrderByAggregateInput
   _min?: Prisma.ReportMinOrderByAggregateInput
+  _sum?: Prisma.ReportSumOrderByAggregateInput
 }
 
 export type ReportScalarWhereWithAggregatesInput = {
@@ -280,27 +570,73 @@ export type ReportScalarWhereWithAggregatesInput = {
   reportId?: Prisma.StringWithAggregatesFilter<"Report"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Report"> | string
   title?: Prisma.StringWithAggregatesFilter<"Report"> | string
-  abstract?: Prisma.StringWithAggregatesFilter<"Report"> | string
-  status?: Prisma.EnumReportStatusWithAggregatesFilter<"Report"> | $Enums.ReportStatus
+  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  abstract?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  content?: Prisma.JsonWithAggregatesFilter<"Report">
+  referenceStyle?: Prisma.EnumReportReferenceStyleWithAggregatesFilter<"Report"> | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusWithAggregatesFilter<"Report"> | $Enums.ContentStatus
+  scheduledPublish?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
   publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
-  coverImageId?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  unpublishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
+  readingTime?: Prisma.IntWithAggregatesFilter<"Report"> | number
+  wordCount?: Prisma.IntWithAggregatesFilter<"Report"> | number
+  featuredImage?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  featuredImageAlt?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  backgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  accentColor?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  access?: Prisma.EnumReportAccessWithAggregatesFilter<"Report"> | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolWithAggregatesFilter<"Report"> | boolean
+  allowOneTimeRead?: Prisma.BoolWithAggregatesFilter<"Report"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableWithAggregatesFilter<"Report"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringWithAggregatesFilter<"Report"> | string
+  previewParagraphs?: Prisma.IntWithAggregatesFilter<"Report"> | number
+  seoTitle?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  seoDescription?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
+  createdById?: Prisma.StringWithAggregatesFilter<"Report"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Report"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Report"> | Date | string
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Report"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
 }
 
 export type ReportCreateInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
@@ -309,15 +645,40 @@ export type ReportUncheckedCreateInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
@@ -326,15 +687,40 @@ export type ReportUpdateInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
@@ -343,15 +729,40 @@ export type ReportUncheckedUpdateInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
 }
@@ -360,36 +771,219 @@ export type ReportCreateManyInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type ReportUpdateManyMutationInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ReportUncheckedUpdateManyInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ReportListRelationFilter = {
+  every?: Prisma.ReportWhereInput
+  some?: Prisma.ReportWhereInput
+  none?: Prisma.ReportWhereInput
+}
+
+export type ReportOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ReportCountOrderByAggregateInput = {
+  reportId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  abstract?: Prisma.SortOrder
+  content?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  scheduledPublish?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  unpublishedAt?: Prisma.SortOrder
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type ReportAvgOrderByAggregateInput = {
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+}
+
+export type ReportMaxOrderByAggregateInput = {
+  reportId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  abstract?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  scheduledPublish?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  unpublishedAt?: Prisma.SortOrder
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type ReportMinOrderByAggregateInput = {
+  reportId?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
+  title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  abstract?: Prisma.SortOrder
+  referenceStyle?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  scheduledPublish?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  unpublishedAt?: Prisma.SortOrder
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  featuredImage?: Prisma.SortOrder
+  featuredImageAlt?: Prisma.SortOrder
+  backgroundColor?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  access?: Prisma.SortOrder
+  includedInMembership?: Prisma.SortOrder
+  allowOneTimeRead?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
+  seoTitle?: Prisma.SortOrder
+  seoDescription?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+}
+
+export type ReportSumOrderByAggregateInput = {
+  readingTime?: Prisma.SortOrder
+  wordCount?: Prisma.SortOrder
+  oneTimePrice?: Prisma.SortOrder
+  previewParagraphs?: Prisma.SortOrder
 }
 
 export type ReportScalarRelationFilter = {
@@ -397,72 +991,96 @@ export type ReportScalarRelationFilter = {
   isNot?: Prisma.ReportWhereInput
 }
 
-export type ReportCountOrderByAggregateInput = {
-  reportId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  abstract?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
-  coverImageId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+export type ReportCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput> | Prisma.ReportCreateWithoutCreatedByInput[] | Prisma.ReportUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutCreatedByInput | Prisma.ReportCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ReportCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
 }
 
-export type ReportMaxOrderByAggregateInput = {
-  reportId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  abstract?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
-  coverImageId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+export type ReportUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput> | Prisma.ReportCreateWithoutCreatedByInput[] | Prisma.ReportUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutCreatedByInput | Prisma.ReportCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ReportCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
 }
 
-export type ReportMinOrderByAggregateInput = {
-  reportId?: Prisma.SortOrder
-  slug?: Prisma.SortOrder
-  title?: Prisma.SortOrder
-  abstract?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
-  coverImageId?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+export type ReportUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput> | Prisma.ReportCreateWithoutCreatedByInput[] | Prisma.ReportUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutCreatedByInput | Prisma.ReportCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ReportUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ReportUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ReportCreateManyCreatedByInputEnvelope
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  update?: Prisma.ReportUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ReportUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ReportUpdateManyWithWhereWithoutCreatedByInput | Prisma.ReportUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[]
 }
 
-export type ReportCreateNestedOneWithoutFilesInput = {
-  create?: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
-  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutFilesInput
+export type ReportUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput> | Prisma.ReportCreateWithoutCreatedByInput[] | Prisma.ReportUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutCreatedByInput | Prisma.ReportCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ReportUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ReportUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ReportCreateManyCreatedByInputEnvelope
+  set?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  disconnect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  delete?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  connect?: Prisma.ReportWhereUniqueInput | Prisma.ReportWhereUniqueInput[]
+  update?: Prisma.ReportUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ReportUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ReportUpdateManyWithWhereWithoutCreatedByInput | Prisma.ReportUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[]
+}
+
+export type EnumReportReferenceStyleFieldUpdateOperationsInput = {
+  set?: $Enums.ReportReferenceStyle
+}
+
+export type EnumReportAccessFieldUpdateOperationsInput = {
+  set?: $Enums.ReportAccess
+}
+
+export type ReportCreateNestedOneWithoutChartsInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutChartsInput, Prisma.ReportUncheckedCreateWithoutChartsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutChartsInput
   connect?: Prisma.ReportWhereUniqueInput
 }
 
-export type ReportUpdateOneRequiredWithoutFilesNestedInput = {
-  create?: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
-  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutFilesInput
-  upsert?: Prisma.ReportUpsertWithoutFilesInput
+export type ReportUpdateOneRequiredWithoutChartsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutChartsInput, Prisma.ReportUncheckedCreateWithoutChartsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutChartsInput
+  upsert?: Prisma.ReportUpsertWithoutChartsInput
   connect?: Prisma.ReportWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutFilesInput, Prisma.ReportUpdateWithoutFilesInput>, Prisma.ReportUncheckedUpdateWithoutFilesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutChartsInput, Prisma.ReportUpdateWithoutChartsInput>, Prisma.ReportUncheckedUpdateWithoutChartsInput>
 }
 
-export type ReportCreateNestedOneWithoutAuthorsInput = {
-  create?: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
-  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutAuthorsInput
+export type ReportCreateNestedOneWithoutImagesInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutImagesInput, Prisma.ReportUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutImagesInput
   connect?: Prisma.ReportWhereUniqueInput
 }
 
-export type ReportUpdateOneRequiredWithoutAuthorsNestedInput = {
-  create?: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
-  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutAuthorsInput
-  upsert?: Prisma.ReportUpsertWithoutAuthorsInput
+export type ReportUpdateOneRequiredWithoutImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutImagesInput, Prisma.ReportUncheckedCreateWithoutImagesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutImagesInput
+  upsert?: Prisma.ReportUpsertWithoutImagesInput
   connect?: Prisma.ReportWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutAuthorsInput, Prisma.ReportUpdateWithoutAuthorsInput>, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutImagesInput, Prisma.ReportUpdateWithoutImagesInput>, Prisma.ReportUncheckedUpdateWithoutImagesInput>
 }
 
-export type EnumReportStatusFieldUpdateOperationsInput = {
-  set?: $Enums.ReportStatus
+export type ReportCreateNestedOneWithoutReferencesInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutReferencesInput, Prisma.ReportUncheckedCreateWithoutReferencesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutReferencesInput
+  connect?: Prisma.ReportWhereUniqueInput
+}
+
+export type ReportUpdateOneRequiredWithoutReferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutReferencesInput, Prisma.ReportUncheckedCreateWithoutReferencesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutReferencesInput
+  upsert?: Prisma.ReportUpsertWithoutReferencesInput
+  connect?: Prisma.ReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutReferencesInput, Prisma.ReportUpdateWithoutReferencesInput>, Prisma.ReportUncheckedUpdateWithoutReferencesInput>
 }
 
 export type ReportCreateNestedOneWithoutIndustriesInput = {
@@ -493,6 +1111,20 @@ export type ReportUpdateOneRequiredWithoutTopicsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutTopicsInput, Prisma.ReportUpdateWithoutTopicsInput>, Prisma.ReportUncheckedUpdateWithoutTopicsInput>
 }
 
+export type ReportCreateNestedOneWithoutTagsInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutTagsInput, Prisma.ReportUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutTagsInput
+  connect?: Prisma.ReportWhereUniqueInput
+}
+
+export type ReportUpdateOneRequiredWithoutTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutTagsInput, Prisma.ReportUncheckedCreateWithoutTagsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutTagsInput
+  upsert?: Prisma.ReportUpsertWithoutTagsInput
+  connect?: Prisma.ReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutTagsInput, Prisma.ReportUpdateWithoutTagsInput>, Prisma.ReportUncheckedUpdateWithoutTagsInput>
+}
+
 export type ReportCreateNestedOneWithoutServiceActivitiesInput = {
   create?: Prisma.XOR<Prisma.ReportCreateWithoutServiceActivitiesInput, Prisma.ReportUncheckedCreateWithoutServiceActivitiesInput>
   connectOrCreate?: Prisma.ReportCreateOrConnectWithoutServiceActivitiesInput
@@ -507,178 +1139,755 @@ export type ReportUpdateOneRequiredWithoutServiceActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutServiceActivitiesInput, Prisma.ReportUpdateWithoutServiceActivitiesInput>, Prisma.ReportUncheckedUpdateWithoutServiceActivitiesInput>
 }
 
-export type ReportCreateWithoutFilesInput = {
+export type ReportCreateNestedOneWithoutFilesInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutFilesInput
+  connect?: Prisma.ReportWhereUniqueInput
+}
+
+export type ReportUpdateOneRequiredWithoutFilesNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutFilesInput
+  upsert?: Prisma.ReportUpsertWithoutFilesInput
+  connect?: Prisma.ReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutFilesInput, Prisma.ReportUpdateWithoutFilesInput>, Prisma.ReportUncheckedUpdateWithoutFilesInput>
+}
+
+export type ReportCreateNestedOneWithoutAuthorsInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutAuthorsInput
+  connect?: Prisma.ReportWhereUniqueInput
+}
+
+export type ReportUpdateOneRequiredWithoutAuthorsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+  connectOrCreate?: Prisma.ReportCreateOrConnectWithoutAuthorsInput
+  upsert?: Prisma.ReportUpsertWithoutAuthorsInput
+  connect?: Prisma.ReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportUpdateToOneWithWhereWithoutAuthorsInput, Prisma.ReportUpdateWithoutAuthorsInput>, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
+}
+
+export type ReportCreateWithoutCreatedByInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
 
-export type ReportUncheckedCreateWithoutFilesInput = {
+export type ReportUncheckedCreateWithoutCreatedByInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
 
-export type ReportCreateOrConnectWithoutFilesInput = {
+export type ReportCreateOrConnectWithoutCreatedByInput = {
   where: Prisma.ReportWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput>
 }
 
-export type ReportUpsertWithoutFilesInput = {
-  update: Prisma.XOR<Prisma.ReportUpdateWithoutFilesInput, Prisma.ReportUncheckedUpdateWithoutFilesInput>
-  create: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+export type ReportCreateManyCreatedByInputEnvelope = {
+  data: Prisma.ReportCreateManyCreatedByInput | Prisma.ReportCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ReportUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ReportWhereUniqueInput
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutCreatedByInput, Prisma.ReportUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutCreatedByInput, Prisma.ReportUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ReportUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ReportWhereUniqueInput
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutCreatedByInput, Prisma.ReportUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type ReportUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.ReportScalarWhereInput
+  data: Prisma.XOR<Prisma.ReportUpdateManyMutationInput, Prisma.ReportUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type ReportScalarWhereInput = {
+  AND?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[]
+  OR?: Prisma.ReportScalarWhereInput[]
+  NOT?: Prisma.ReportScalarWhereInput | Prisma.ReportScalarWhereInput[]
+  reportId?: Prisma.StringFilter<"Report"> | string
+  slug?: Prisma.StringFilter<"Report"> | string
+  title?: Prisma.StringFilter<"Report"> | string
+  subtitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  abstract?: Prisma.StringNullableFilter<"Report"> | string | null
+  content?: Prisma.JsonFilter<"Report">
+  referenceStyle?: Prisma.EnumReportReferenceStyleFilter<"Report"> | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFilter<"Report"> | $Enums.ContentStatus
+  scheduledPublish?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  publishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  unpublishedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  readingTime?: Prisma.IntFilter<"Report"> | number
+  wordCount?: Prisma.IntFilter<"Report"> | number
+  featuredImage?: Prisma.StringNullableFilter<"Report"> | string | null
+  featuredImageAlt?: Prisma.StringNullableFilter<"Report"> | string | null
+  backgroundColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  accentColor?: Prisma.StringNullableFilter<"Report"> | string | null
+  access?: Prisma.EnumReportAccessFilter<"Report"> | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFilter<"Report"> | boolean
+  allowOneTimeRead?: Prisma.BoolFilter<"Report"> | boolean
+  oneTimePrice?: Prisma.DecimalNullableFilter<"Report"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFilter<"Report"> | string
+  previewParagraphs?: Prisma.IntFilter<"Report"> | number
+  seoTitle?: Prisma.StringNullableFilter<"Report"> | string | null
+  seoDescription?: Prisma.StringNullableFilter<"Report"> | string | null
+  createdById?: Prisma.StringFilter<"Report"> | string
+  createdAt?: Prisma.DateTimeFilter<"Report"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Report"> | Date | string
+  isDeleted?: Prisma.BoolFilter<"Report"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+}
+
+export type ReportCreateWithoutChartsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
+}
+
+export type ReportUncheckedCreateWithoutChartsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type ReportCreateOrConnectWithoutChartsInput = {
+  where: Prisma.ReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCreateWithoutChartsInput, Prisma.ReportUncheckedCreateWithoutChartsInput>
+}
+
+export type ReportUpsertWithoutChartsInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutChartsInput, Prisma.ReportUncheckedUpdateWithoutChartsInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutChartsInput, Prisma.ReportUncheckedCreateWithoutChartsInput>
   where?: Prisma.ReportWhereInput
 }
 
-export type ReportUpdateToOneWithWhereWithoutFilesInput = {
+export type ReportUpdateToOneWithWhereWithoutChartsInput = {
   where?: Prisma.ReportWhereInput
-  data: Prisma.XOR<Prisma.ReportUpdateWithoutFilesInput, Prisma.ReportUncheckedUpdateWithoutFilesInput>
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutChartsInput, Prisma.ReportUncheckedUpdateWithoutChartsInput>
 }
 
-export type ReportUpdateWithoutFilesInput = {
+export type ReportUpdateWithoutChartsInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
 
-export type ReportUncheckedUpdateWithoutFilesInput = {
+export type ReportUncheckedUpdateWithoutChartsInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
 }
 
-export type ReportCreateWithoutAuthorsInput = {
+export type ReportCreateWithoutImagesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
 
-export type ReportUncheckedCreateWithoutAuthorsInput = {
+export type ReportUncheckedCreateWithoutImagesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
 
-export type ReportCreateOrConnectWithoutAuthorsInput = {
+export type ReportCreateOrConnectWithoutImagesInput = {
   where: Prisma.ReportWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutImagesInput, Prisma.ReportUncheckedCreateWithoutImagesInput>
 }
 
-export type ReportUpsertWithoutAuthorsInput = {
-  update: Prisma.XOR<Prisma.ReportUpdateWithoutAuthorsInput, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
-  create: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+export type ReportUpsertWithoutImagesInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutImagesInput, Prisma.ReportUncheckedUpdateWithoutImagesInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutImagesInput, Prisma.ReportUncheckedCreateWithoutImagesInput>
   where?: Prisma.ReportWhereInput
 }
 
-export type ReportUpdateToOneWithWhereWithoutAuthorsInput = {
+export type ReportUpdateToOneWithWhereWithoutImagesInput = {
   where?: Prisma.ReportWhereInput
-  data: Prisma.XOR<Prisma.ReportUpdateWithoutAuthorsInput, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutImagesInput, Prisma.ReportUncheckedUpdateWithoutImagesInput>
 }
 
-export type ReportUpdateWithoutAuthorsInput = {
+export type ReportUpdateWithoutImagesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
 
-export type ReportUncheckedUpdateWithoutAuthorsInput = {
+export type ReportUncheckedUpdateWithoutImagesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportCreateWithoutReferencesInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
+}
+
+export type ReportUncheckedCreateWithoutReferencesInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type ReportCreateOrConnectWithoutReferencesInput = {
+  where: Prisma.ReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCreateWithoutReferencesInput, Prisma.ReportUncheckedCreateWithoutReferencesInput>
+}
+
+export type ReportUpsertWithoutReferencesInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutReferencesInput, Prisma.ReportUncheckedUpdateWithoutReferencesInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutReferencesInput, Prisma.ReportUncheckedCreateWithoutReferencesInput>
+  where?: Prisma.ReportWhereInput
+}
+
+export type ReportUpdateToOneWithWhereWithoutReferencesInput = {
+  where?: Prisma.ReportWhereInput
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutReferencesInput, Prisma.ReportUncheckedUpdateWithoutReferencesInput>
+}
+
+export type ReportUpdateWithoutReferencesInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateWithoutReferencesInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
 }
 
 export type ReportCreateWithoutIndustriesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
@@ -687,14 +1896,39 @@ export type ReportUncheckedCreateWithoutIndustriesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
@@ -719,14 +1953,39 @@ export type ReportUpdateWithoutIndustriesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
@@ -735,14 +1994,39 @@ export type ReportUncheckedUpdateWithoutIndustriesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
 }
@@ -751,14 +2035,39 @@ export type ReportCreateWithoutTopicsInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
@@ -767,14 +2076,39 @@ export type ReportUncheckedCreateWithoutTopicsInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
@@ -799,14 +2133,39 @@ export type ReportUpdateWithoutTopicsInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
@@ -815,14 +2174,219 @@ export type ReportUncheckedUpdateWithoutTopicsInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportCreateWithoutTagsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
+}
+
+export type ReportUncheckedCreateWithoutTagsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type ReportCreateOrConnectWithoutTagsInput = {
+  where: Prisma.ReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCreateWithoutTagsInput, Prisma.ReportUncheckedCreateWithoutTagsInput>
+}
+
+export type ReportUpsertWithoutTagsInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutTagsInput, Prisma.ReportUncheckedUpdateWithoutTagsInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutTagsInput, Prisma.ReportUncheckedCreateWithoutTagsInput>
+  where?: Prisma.ReportWhereInput
+}
+
+export type ReportUpdateToOneWithWhereWithoutTagsInput = {
+  where?: Prisma.ReportWhereInput
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutTagsInput, Prisma.ReportUncheckedUpdateWithoutTagsInput>
+}
+
+export type ReportUpdateWithoutTagsInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateWithoutTagsInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
   serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
 }
@@ -831,15 +2395,40 @@ export type ReportCreateWithoutServiceActivitiesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
 }
 
@@ -847,15 +2436,40 @@ export type ReportUncheckedCreateWithoutServiceActivitiesInput = {
   reportId?: string
   slug: string
   title: string
-  abstract: string
-  status: $Enums.ReportStatus
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
   publishedAt?: Date | string | null
-  coverImageId?: string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
   files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
   industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
   topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
   authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
 }
 
@@ -879,15 +2493,40 @@ export type ReportUpdateWithoutServiceActivitiesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
 }
 
@@ -895,16 +2534,547 @@ export type ReportUncheckedUpdateWithoutServiceActivitiesInput = {
   reportId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  abstract?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  coverImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
   files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
   industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
   topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
   authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportCreateWithoutFilesInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorCreateNestedManyWithoutReportInput
+}
+
+export type ReportUncheckedCreateWithoutFilesInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+  authors?: Prisma.ReportAuthorUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type ReportCreateOrConnectWithoutFilesInput = {
+  where: Prisma.ReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+}
+
+export type ReportUpsertWithoutFilesInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutFilesInput, Prisma.ReportUncheckedUpdateWithoutFilesInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutFilesInput, Prisma.ReportUncheckedCreateWithoutFilesInput>
+  where?: Prisma.ReportWhereInput
+}
+
+export type ReportUpdateToOneWithWhereWithoutFilesInput = {
+  where?: Prisma.ReportWhereInput
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutFilesInput, Prisma.ReportUncheckedUpdateWithoutFilesInput>
+}
+
+export type ReportUpdateWithoutFilesInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateWithoutFilesInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportCreateWithoutAuthorsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutReportsInput
+  charts?: Prisma.ReportChartCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityCreateNestedManyWithoutReportInput
+}
+
+export type ReportUncheckedCreateWithoutAuthorsInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+  charts?: Prisma.ReportChartUncheckedCreateNestedManyWithoutReportInput
+  files?: Prisma.ReportFileUncheckedCreateNestedManyWithoutReportInput
+  images?: Prisma.ReportImageUncheckedCreateNestedManyWithoutReportInput
+  references?: Prisma.ReportReferenceUncheckedCreateNestedManyWithoutReportInput
+  industries?: Prisma.ReportIndustryUncheckedCreateNestedManyWithoutReportInput
+  topics?: Prisma.ReportTopicUncheckedCreateNestedManyWithoutReportInput
+  tags?: Prisma.ReportTagUncheckedCreateNestedManyWithoutReportInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type ReportCreateOrConnectWithoutAuthorsInput = {
+  where: Prisma.ReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+}
+
+export type ReportUpsertWithoutAuthorsInput = {
+  update: Prisma.XOR<Prisma.ReportUpdateWithoutAuthorsInput, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
+  create: Prisma.XOR<Prisma.ReportCreateWithoutAuthorsInput, Prisma.ReportUncheckedCreateWithoutAuthorsInput>
+  where?: Prisma.ReportWhereInput
+}
+
+export type ReportUpdateToOneWithWhereWithoutAuthorsInput = {
+  where?: Prisma.ReportWhereInput
+  data: Prisma.XOR<Prisma.ReportUpdateWithoutAuthorsInput, Prisma.ReportUncheckedUpdateWithoutAuthorsInput>
+}
+
+export type ReportUpdateWithoutAuthorsInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutReportsNestedInput
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateWithoutAuthorsInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportCreateManyCreatedByInput = {
+  reportId?: string
+  slug: string
+  title: string
+  subtitle?: string | null
+  abstract?: string | null
+  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: $Enums.ReportReferenceStyle
+  status?: $Enums.ContentStatus
+  scheduledPublish?: Date | string | null
+  publishedAt?: Date | string | null
+  unpublishedAt?: Date | string | null
+  readingTime?: number
+  wordCount?: number
+  featuredImage?: string | null
+  featuredImageAlt?: string | null
+  backgroundColor?: string | null
+  accentColor?: string | null
+  access?: $Enums.ReportAccess
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  previewParagraphs?: number
+  seoTitle?: string | null
+  seoDescription?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  isDeleted?: boolean
+  deletedAt?: Date | string | null
+}
+
+export type ReportUpdateWithoutCreatedByInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateWithoutCreatedByInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charts?: Prisma.ReportChartUncheckedUpdateManyWithoutReportNestedInput
+  files?: Prisma.ReportFileUncheckedUpdateManyWithoutReportNestedInput
+  images?: Prisma.ReportImageUncheckedUpdateManyWithoutReportNestedInput
+  references?: Prisma.ReportReferenceUncheckedUpdateManyWithoutReportNestedInput
+  industries?: Prisma.ReportIndustryUncheckedUpdateManyWithoutReportNestedInput
+  topics?: Prisma.ReportTopicUncheckedUpdateManyWithoutReportNestedInput
+  tags?: Prisma.ReportTagUncheckedUpdateManyWithoutReportNestedInput
+  serviceActivities?: Prisma.ReportServiceActivityUncheckedUpdateManyWithoutReportNestedInput
+  authors?: Prisma.ReportAuthorUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type ReportUncheckedUpdateManyWithoutCreatedByInput = {
+  reportId?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abstract?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  referenceStyle?: Prisma.EnumReportReferenceStyleFieldUpdateOperationsInput | $Enums.ReportReferenceStyle
+  status?: Prisma.EnumContentStatusFieldUpdateOperationsInput | $Enums.ContentStatus
+  scheduledPublish?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unpublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  readingTime?: Prisma.IntFieldUpdateOperationsInput | number
+  wordCount?: Prisma.IntFieldUpdateOperationsInput | number
+  featuredImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  featuredImageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  backgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  access?: Prisma.EnumReportAccessFieldUpdateOperationsInput | $Enums.ReportAccess
+  includedInMembership?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowOneTimeRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  oneTimePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  previewParagraphs?: Prisma.IntFieldUpdateOperationsInput | number
+  seoTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seoDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -913,17 +3083,25 @@ export type ReportUncheckedUpdateWithoutServiceActivitiesInput = {
  */
 
 export type ReportCountOutputType = {
+  charts: number
   files: number
+  images: number
+  references: number
   industries: number
   topics: number
+  tags: number
   serviceActivities: number
   authors: number
 }
 
 export type ReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  charts?: boolean | ReportCountOutputTypeCountChartsArgs
   files?: boolean | ReportCountOutputTypeCountFilesArgs
+  images?: boolean | ReportCountOutputTypeCountImagesArgs
+  references?: boolean | ReportCountOutputTypeCountReferencesArgs
   industries?: boolean | ReportCountOutputTypeCountIndustriesArgs
   topics?: boolean | ReportCountOutputTypeCountTopicsArgs
+  tags?: boolean | ReportCountOutputTypeCountTagsArgs
   serviceActivities?: boolean | ReportCountOutputTypeCountServiceActivitiesArgs
   authors?: boolean | ReportCountOutputTypeCountAuthorsArgs
 }
@@ -941,8 +3119,29 @@ export type ReportCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * ReportCountOutputType without action
  */
+export type ReportCountOutputTypeCountChartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportChartWhereInput
+}
+
+/**
+ * ReportCountOutputType without action
+ */
 export type ReportCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReportFileWhereInput
+}
+
+/**
+ * ReportCountOutputType without action
+ */
+export type ReportCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportImageWhereInput
+}
+
+/**
+ * ReportCountOutputType without action
+ */
+export type ReportCountOutputTypeCountReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportReferenceWhereInput
 }
 
 /**
@@ -957,6 +3156,13 @@ export type ReportCountOutputTypeCountIndustriesArgs<ExtArgs extends runtime.Typ
  */
 export type ReportCountOutputTypeCountTopicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReportTopicWhereInput
+}
+
+/**
+ * ReportCountOutputType without action
+ */
+export type ReportCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportTagWhereInput
 }
 
 /**
@@ -978,15 +3184,41 @@ export type ReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   reportId?: boolean
   slug?: boolean
   title?: boolean
+  subtitle?: boolean
   abstract?: boolean
+  content?: boolean
+  referenceStyle?: boolean
   status?: boolean
+  scheduledPublish?: boolean
   publishedAt?: boolean
-  coverImageId?: boolean
+  unpublishedAt?: boolean
+  readingTime?: boolean
+  wordCount?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  charts?: boolean | Prisma.Report$chartsArgs<ExtArgs>
   files?: boolean | Prisma.Report$filesArgs<ExtArgs>
+  images?: boolean | Prisma.Report$imagesArgs<ExtArgs>
+  references?: boolean | Prisma.Report$referencesArgs<ExtArgs>
   industries?: boolean | Prisma.Report$industriesArgs<ExtArgs>
   topics?: boolean | Prisma.Report$topicsArgs<ExtArgs>
+  tags?: boolean | Prisma.Report$tagsArgs<ExtArgs>
   serviceActivities?: boolean | Prisma.Report$serviceActivitiesArgs<ExtArgs>
   authors?: boolean | Prisma.Report$authorsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportCountOutputTypeDefaultArgs<ExtArgs>
@@ -996,56 +3228,135 @@ export type ReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   reportId?: boolean
   slug?: boolean
   title?: boolean
+  subtitle?: boolean
   abstract?: boolean
+  content?: boolean
+  referenceStyle?: boolean
   status?: boolean
+  scheduledPublish?: boolean
   publishedAt?: boolean
-  coverImageId?: boolean
+  unpublishedAt?: boolean
+  readingTime?: boolean
+  wordCount?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["report"]>
 
 export type ReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   reportId?: boolean
   slug?: boolean
   title?: boolean
+  subtitle?: boolean
   abstract?: boolean
+  content?: boolean
+  referenceStyle?: boolean
   status?: boolean
+  scheduledPublish?: boolean
   publishedAt?: boolean
-  coverImageId?: boolean
+  unpublishedAt?: boolean
+  readingTime?: boolean
+  wordCount?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["report"]>
 
 export type ReportSelectScalar = {
   reportId?: boolean
   slug?: boolean
   title?: boolean
+  subtitle?: boolean
   abstract?: boolean
+  content?: boolean
+  referenceStyle?: boolean
   status?: boolean
+  scheduledPublish?: boolean
   publishedAt?: boolean
-  coverImageId?: boolean
+  unpublishedAt?: boolean
+  readingTime?: boolean
+  wordCount?: boolean
+  featuredImage?: boolean
+  featuredImageAlt?: boolean
+  backgroundColor?: boolean
+  accentColor?: boolean
+  access?: boolean
+  includedInMembership?: boolean
+  allowOneTimeRead?: boolean
+  oneTimePrice?: boolean
+  currency?: boolean
+  previewParagraphs?: boolean
+  seoTitle?: boolean
+  seoDescription?: boolean
+  createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  isDeleted?: boolean
+  deletedAt?: boolean
 }
 
-export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"reportId" | "slug" | "title" | "abstract" | "status" | "publishedAt" | "coverImageId" | "createdAt" | "updatedAt", ExtArgs["result"]["report"]>
+export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"reportId" | "slug" | "title" | "subtitle" | "abstract" | "content" | "referenceStyle" | "status" | "scheduledPublish" | "publishedAt" | "unpublishedAt" | "readingTime" | "wordCount" | "featuredImage" | "featuredImageAlt" | "backgroundColor" | "accentColor" | "access" | "includedInMembership" | "allowOneTimeRead" | "oneTimePrice" | "currency" | "previewParagraphs" | "seoTitle" | "seoDescription" | "createdById" | "createdAt" | "updatedAt" | "isDeleted" | "deletedAt", ExtArgs["result"]["report"]>
 export type ReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  charts?: boolean | Prisma.Report$chartsArgs<ExtArgs>
   files?: boolean | Prisma.Report$filesArgs<ExtArgs>
+  images?: boolean | Prisma.Report$imagesArgs<ExtArgs>
+  references?: boolean | Prisma.Report$referencesArgs<ExtArgs>
   industries?: boolean | Prisma.Report$industriesArgs<ExtArgs>
   topics?: boolean | Prisma.Report$topicsArgs<ExtArgs>
+  tags?: boolean | Prisma.Report$tagsArgs<ExtArgs>
   serviceActivities?: boolean | Prisma.Report$serviceActivitiesArgs<ExtArgs>
   authors?: boolean | Prisma.Report$authorsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ReportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type ReportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
 
 export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Report"
   objects: {
+    createdBy: Prisma.$UserPayload<ExtArgs>
+    charts: Prisma.$ReportChartPayload<ExtArgs>[]
     files: Prisma.$ReportFilePayload<ExtArgs>[]
+    images: Prisma.$ReportImagePayload<ExtArgs>[]
+    references: Prisma.$ReportReferencePayload<ExtArgs>[]
     industries: Prisma.$ReportIndustryPayload<ExtArgs>[]
     topics: Prisma.$ReportTopicPayload<ExtArgs>[]
+    tags: Prisma.$ReportTagPayload<ExtArgs>[]
     serviceActivities: Prisma.$ReportServiceActivityPayload<ExtArgs>[]
     authors: Prisma.$ReportAuthorPayload<ExtArgs>[]
   }
@@ -1053,12 +3364,33 @@ export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     reportId: string
     slug: string
     title: string
-    abstract: string
-    status: $Enums.ReportStatus
+    subtitle: string | null
+    abstract: string | null
+    content: runtime.JsonValue
+    referenceStyle: $Enums.ReportReferenceStyle
+    status: $Enums.ContentStatus
+    scheduledPublish: Date | null
     publishedAt: Date | null
-    coverImageId: string | null
+    unpublishedAt: Date | null
+    readingTime: number
+    wordCount: number
+    featuredImage: string | null
+    featuredImageAlt: string | null
+    backgroundColor: string | null
+    accentColor: string | null
+    access: $Enums.ReportAccess
+    includedInMembership: boolean
+    allowOneTimeRead: boolean
+    oneTimePrice: runtime.Decimal | null
+    currency: string
+    previewParagraphs: number
+    seoTitle: string | null
+    seoDescription: string | null
+    createdById: string
     createdAt: Date
     updatedAt: Date
+    isDeleted: boolean
+    deletedAt: Date | null
   }, ExtArgs["result"]["report"]>
   composites: {}
 }
@@ -1453,9 +3785,14 @@ readonly fields: ReportFieldRefs;
  */
 export interface Prisma__ReportClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  charts<T extends Prisma.Report$chartsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$chartsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportChartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   files<T extends Prisma.Report$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  images<T extends Prisma.Report$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  references<T extends Prisma.Report$referencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$referencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   industries<T extends Prisma.Report$industriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$industriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportIndustryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   topics<T extends Prisma.Report$topicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$topicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportTopicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tags<T extends Prisma.Report$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   serviceActivities<T extends Prisma.Report$serviceActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$serviceActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportServiceActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authors<T extends Prisma.Report$authorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Report$authorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportAuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1490,12 +3827,33 @@ export interface ReportFieldRefs {
   readonly reportId: Prisma.FieldRef<"Report", 'String'>
   readonly slug: Prisma.FieldRef<"Report", 'String'>
   readonly title: Prisma.FieldRef<"Report", 'String'>
+  readonly subtitle: Prisma.FieldRef<"Report", 'String'>
   readonly abstract: Prisma.FieldRef<"Report", 'String'>
-  readonly status: Prisma.FieldRef<"Report", 'ReportStatus'>
+  readonly content: Prisma.FieldRef<"Report", 'Json'>
+  readonly referenceStyle: Prisma.FieldRef<"Report", 'ReportReferenceStyle'>
+  readonly status: Prisma.FieldRef<"Report", 'ContentStatus'>
+  readonly scheduledPublish: Prisma.FieldRef<"Report", 'DateTime'>
   readonly publishedAt: Prisma.FieldRef<"Report", 'DateTime'>
-  readonly coverImageId: Prisma.FieldRef<"Report", 'String'>
+  readonly unpublishedAt: Prisma.FieldRef<"Report", 'DateTime'>
+  readonly readingTime: Prisma.FieldRef<"Report", 'Int'>
+  readonly wordCount: Prisma.FieldRef<"Report", 'Int'>
+  readonly featuredImage: Prisma.FieldRef<"Report", 'String'>
+  readonly featuredImageAlt: Prisma.FieldRef<"Report", 'String'>
+  readonly backgroundColor: Prisma.FieldRef<"Report", 'String'>
+  readonly accentColor: Prisma.FieldRef<"Report", 'String'>
+  readonly access: Prisma.FieldRef<"Report", 'ReportAccess'>
+  readonly includedInMembership: Prisma.FieldRef<"Report", 'Boolean'>
+  readonly allowOneTimeRead: Prisma.FieldRef<"Report", 'Boolean'>
+  readonly oneTimePrice: Prisma.FieldRef<"Report", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Report", 'String'>
+  readonly previewParagraphs: Prisma.FieldRef<"Report", 'Int'>
+  readonly seoTitle: Prisma.FieldRef<"Report", 'String'>
+  readonly seoDescription: Prisma.FieldRef<"Report", 'String'>
+  readonly createdById: Prisma.FieldRef<"Report", 'String'>
   readonly createdAt: Prisma.FieldRef<"Report", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Report", 'DateTime'>
+  readonly isDeleted: Prisma.FieldRef<"Report", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"Report", 'DateTime'>
 }
     
 
@@ -1750,6 +4108,10 @@ export type ReportCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.ReportCreateManyInput | Prisma.ReportCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1820,6 +4182,10 @@ export type ReportUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Reports to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1889,6 +4255,30 @@ export type ReportDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Report.charts
+ */
+export type Report$chartsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportChart
+   */
+  select?: Prisma.ReportChartSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportChart
+   */
+  omit?: Prisma.ReportChartOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportChartInclude<ExtArgs> | null
+  where?: Prisma.ReportChartWhereInput
+  orderBy?: Prisma.ReportChartOrderByWithRelationInput | Prisma.ReportChartOrderByWithRelationInput[]
+  cursor?: Prisma.ReportChartWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportChartScalarFieldEnum | Prisma.ReportChartScalarFieldEnum[]
+}
+
+/**
  * Report.files
  */
 export type Report$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1910,6 +4300,54 @@ export type Report$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ReportFileScalarFieldEnum | Prisma.ReportFileScalarFieldEnum[]
+}
+
+/**
+ * Report.images
+ */
+export type Report$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportImage
+   */
+  select?: Prisma.ReportImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportImage
+   */
+  omit?: Prisma.ReportImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportImageInclude<ExtArgs> | null
+  where?: Prisma.ReportImageWhereInput
+  orderBy?: Prisma.ReportImageOrderByWithRelationInput | Prisma.ReportImageOrderByWithRelationInput[]
+  cursor?: Prisma.ReportImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportImageScalarFieldEnum | Prisma.ReportImageScalarFieldEnum[]
+}
+
+/**
+ * Report.references
+ */
+export type Report$referencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportReference
+   */
+  select?: Prisma.ReportReferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportReference
+   */
+  omit?: Prisma.ReportReferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportReferenceInclude<ExtArgs> | null
+  where?: Prisma.ReportReferenceWhereInput
+  orderBy?: Prisma.ReportReferenceOrderByWithRelationInput | Prisma.ReportReferenceOrderByWithRelationInput[]
+  cursor?: Prisma.ReportReferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportReferenceScalarFieldEnum | Prisma.ReportReferenceScalarFieldEnum[]
 }
 
 /**
@@ -1958,6 +4396,30 @@ export type Report$topicsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ReportTopicScalarFieldEnum | Prisma.ReportTopicScalarFieldEnum[]
+}
+
+/**
+ * Report.tags
+ */
+export type Report$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportTag
+   */
+  select?: Prisma.ReportTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportTag
+   */
+  omit?: Prisma.ReportTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportTagInclude<ExtArgs> | null
+  where?: Prisma.ReportTagWhereInput
+  orderBy?: Prisma.ReportTagOrderByWithRelationInput | Prisma.ReportTagOrderByWithRelationInput[]
+  cursor?: Prisma.ReportTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportTagScalarFieldEnum | Prisma.ReportTagScalarFieldEnum[]
 }
 
 /**

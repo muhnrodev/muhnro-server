@@ -5,6 +5,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -15,6 +16,7 @@ import {
   CreateWebsiteDto,
   UpdateWebsiteDto,
 } from './dto/create-website.dto.js';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt-auth.guard.js';
 
 @Controller('website')
 export class WebsiteController {
@@ -50,6 +52,30 @@ export class WebsiteController {
     @Param('slug') slug: string,
   ) {
     return this.websiteService.getPublishedPage(websiteId, slug);
+  }
+
+  @Get(':websiteId/feed')
+  async getFeed(@Query() query: Record<string, unknown>) {
+    return this.websiteService.getFeed(query);
+  }
+
+  @Get(':websiteId/entries/:type')
+  async getEntrySlugs(
+    @Param('websiteId') websiteId: string,
+    @Param('type') type: string,
+  ) {
+    return this.websiteService.getEntrySlugs(websiteId, type);
+  }
+
+  @Get(':websiteId/entries/:type/:slug')
+  @UseGuards(OptionalJwtAuthGuard)
+  async getEntryPage(
+    @Param('websiteId') websiteId: string,
+    @Param('type') type: string,
+    @Param('slug') slug: string,
+    @Request() req,
+  ) {
+    return this.websiteService.getEntryPage(websiteId, type, slug, req.user);
   }
 
   @Post()

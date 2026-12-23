@@ -6,6 +6,8 @@ import {
   Post,
   Put,
   Delete,
+  NotFoundException,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -13,19 +15,47 @@ import { WebpageService } from './webpage.service.js';
 import {
   CreateWebpageComponentDto,
   CreateWebpageDto,
+  EnsureTemplateDto,
   SavePageBlocksDto,
   UpdateWebpageDto,
 } from './webpage.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { Roles } from '../auth/decorator/role.decorator.js';
+import { EntryService } from '../entry/entry.service.js';
 
 @Controller('webpage')
 @UseGuards(JwtAuthGuard)
 export class WebpageController {
-  constructor(private readonly webpageService: WebpageService) {}
+  constructor(
+    private readonly webpageService: WebpageService,
+    private readonly entryService: EntryService,
+  ) {}
 
   @Get()
   async getAllWebpages() {
     return this.webpageService.getAllWebpages();
+  }
+
+  @Post('template')
+  async ensureTemplate(@Body() data: EnsureTemplateDto, @Request() req) {
+    return this.webpageService.ensureTemplate(data, req.user.id);
+  }
+
+  @Get('entries/:type')
+  async listEntries(@Param('type') type: string, @Query('q') q?: string) {
+    return this.entryService.list(this.entryService.parseType(type), q ?? '');
+  }
+
+  @Get('entries/:type/:slug')
+  @Roles('EDITOR', 'ADMIN')
+  async getEntry(@Param('type') type: string, @Param('slug') slug: string) {
+    const entry = await this.entryService.get(
+      this.entryService.parseType(type),
+      slug,
+      { publishedOnly: false },
+    );
+    if (!entry) throw new NotFoundException('Not found');
+    return entry;
   }
 
   @Get('id/:id')

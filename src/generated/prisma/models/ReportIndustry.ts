@@ -180,6 +180,7 @@ export type ReportIndustryOrderByWithRelationInput = {
 
 export type ReportIndustryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  reportId_industryId?: Prisma.ReportIndustryReportIdIndustryIdCompoundUniqueInput
   AND?: Prisma.ReportIndustryWhereInput | Prisma.ReportIndustryWhereInput[]
   OR?: Prisma.ReportIndustryWhereInput[]
   NOT?: Prisma.ReportIndustryWhereInput | Prisma.ReportIndustryWhereInput[]
@@ -187,7 +188,7 @@ export type ReportIndustryWhereUniqueInput = Prisma.AtLeast<{
   industryId?: Prisma.StringFilter<"ReportIndustry"> | string
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
   industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
-}, "id">
+}, "id" | "reportId_industryId">
 
 export type ReportIndustryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -255,6 +256,11 @@ export type ReportIndustryListRelationFilter = {
 
 export type ReportIndustryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ReportIndustryReportIdIndustryIdCompoundUniqueInput = {
+  reportId: string
+  industryId: string
 }
 
 export type ReportIndustryCountOrderByAggregateInput = {

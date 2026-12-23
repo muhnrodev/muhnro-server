@@ -45,6 +45,7 @@ export type ArticleImageMinAggregateOutputType = {
   mimeType: string | null
   caption: string | null
   altText: string | null
+  credit: string | null
   sequence: number | null
 }
 
@@ -57,6 +58,7 @@ export type ArticleImageMaxAggregateOutputType = {
   mimeType: string | null
   caption: string | null
   altText: string | null
+  credit: string | null
   sequence: number | null
 }
 
@@ -69,6 +71,7 @@ export type ArticleImageCountAggregateOutputType = {
   mimeType: number
   caption: number
   altText: number
+  credit: number
   sequence: number
   _all: number
 }
@@ -93,6 +96,7 @@ export type ArticleImageMinAggregateInputType = {
   mimeType?: true
   caption?: true
   altText?: true
+  credit?: true
   sequence?: true
 }
 
@@ -105,6 +109,7 @@ export type ArticleImageMaxAggregateInputType = {
   mimeType?: true
   caption?: true
   altText?: true
+  credit?: true
   sequence?: true
 }
 
@@ -117,6 +122,7 @@ export type ArticleImageCountAggregateInputType = {
   mimeType?: true
   caption?: true
   altText?: true
+  credit?: true
   sequence?: true
   _all?: true
 }
@@ -216,6 +222,7 @@ export type ArticleImageGroupByOutputType = {
   mimeType: string
   caption: string | null
   altText: string | null
+  credit: string | null
   sequence: number
   _count: ArticleImageCountAggregateOutputType | null
   _avg: ArticleImageAvgAggregateOutputType | null
@@ -251,6 +258,7 @@ export type ArticleImageWhereInput = {
   mimeType?: Prisma.StringFilter<"ArticleImage"> | string
   caption?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   altText?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
+  credit?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   sequence?: Prisma.IntFilter<"ArticleImage"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
 }
@@ -264,6 +272,7 @@ export type ArticleImageOrderByWithRelationInput = {
   mimeType?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
+  credit?: Prisma.SortOrderInput | Prisma.SortOrder
   sequence?: Prisma.SortOrder
   article?: Prisma.ArticleOrderByWithRelationInput
 }
@@ -280,6 +289,7 @@ export type ArticleImageWhereUniqueInput = Prisma.AtLeast<{
   mimeType?: Prisma.StringFilter<"ArticleImage"> | string
   caption?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   altText?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
+  credit?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   sequence?: Prisma.IntFilter<"ArticleImage"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
 }, "imageId">
@@ -293,6 +303,7 @@ export type ArticleImageOrderByWithAggregationInput = {
   mimeType?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
+  credit?: Prisma.SortOrderInput | Prisma.SortOrder
   sequence?: Prisma.SortOrder
   _count?: Prisma.ArticleImageCountOrderByAggregateInput
   _avg?: Prisma.ArticleImageAvgOrderByAggregateInput
@@ -313,6 +324,7 @@ export type ArticleImageScalarWhereWithAggregatesInput = {
   mimeType?: Prisma.StringWithAggregatesFilter<"ArticleImage"> | string
   caption?: Prisma.StringNullableWithAggregatesFilter<"ArticleImage"> | string | null
   altText?: Prisma.StringNullableWithAggregatesFilter<"ArticleImage"> | string | null
+  credit?: Prisma.StringNullableWithAggregatesFilter<"ArticleImage"> | string | null
   sequence?: Prisma.IntWithAggregatesFilter<"ArticleImage"> | number
 }
 
@@ -324,6 +336,7 @@ export type ArticleImageCreateInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
   article: Prisma.ArticleCreateNestedOneWithoutImagesInput
 }
@@ -337,6 +350,7 @@ export type ArticleImageUncheckedCreateInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
 }
 
@@ -348,6 +362,7 @@ export type ArticleImageUpdateInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
   article?: Prisma.ArticleUpdateOneRequiredWithoutImagesNestedInput
 }
@@ -361,6 +376,7 @@ export type ArticleImageUncheckedUpdateInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -373,6 +389,7 @@ export type ArticleImageCreateManyInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
 }
 
@@ -384,6 +401,7 @@ export type ArticleImageUpdateManyMutationInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -396,6 +414,7 @@ export type ArticleImageUncheckedUpdateManyInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -418,6 +437,7 @@ export type ArticleImageCountOrderByAggregateInput = {
   mimeType?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   altText?: Prisma.SortOrder
+  credit?: Prisma.SortOrder
   sequence?: Prisma.SortOrder
 }
 
@@ -435,6 +455,7 @@ export type ArticleImageMaxOrderByAggregateInput = {
   mimeType?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   altText?: Prisma.SortOrder
+  credit?: Prisma.SortOrder
   sequence?: Prisma.SortOrder
 }
 
@@ -447,6 +468,7 @@ export type ArticleImageMinOrderByAggregateInput = {
   mimeType?: Prisma.SortOrder
   caption?: Prisma.SortOrder
   altText?: Prisma.SortOrder
+  credit?: Prisma.SortOrder
   sequence?: Prisma.SortOrder
 }
 
@@ -505,6 +527,7 @@ export type ArticleImageCreateWithoutArticleInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
 }
 
@@ -516,6 +539,7 @@ export type ArticleImageUncheckedCreateWithoutArticleInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
 }
 
@@ -557,6 +581,7 @@ export type ArticleImageScalarWhereInput = {
   mimeType?: Prisma.StringFilter<"ArticleImage"> | string
   caption?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   altText?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
+  credit?: Prisma.StringNullableFilter<"ArticleImage"> | string | null
   sequence?: Prisma.IntFilter<"ArticleImage"> | number
 }
 
@@ -568,6 +593,7 @@ export type ArticleImageCreateManyArticleInput = {
   mimeType: string
   caption?: string | null
   altText?: string | null
+  credit?: string | null
   sequence: number
 }
 
@@ -579,6 +605,7 @@ export type ArticleImageUpdateWithoutArticleInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -590,6 +617,7 @@ export type ArticleImageUncheckedUpdateWithoutArticleInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -601,6 +629,7 @@ export type ArticleImageUncheckedUpdateManyWithoutArticleInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sequence?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -615,6 +644,7 @@ export type ArticleImageSelect<ExtArgs extends runtime.Types.Extensions.Internal
   mimeType?: boolean
   caption?: boolean
   altText?: boolean
+  credit?: boolean
   sequence?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleImage"]>
@@ -628,6 +658,7 @@ export type ArticleImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   mimeType?: boolean
   caption?: boolean
   altText?: boolean
+  credit?: boolean
   sequence?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleImage"]>
@@ -641,6 +672,7 @@ export type ArticleImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   mimeType?: boolean
   caption?: boolean
   altText?: boolean
+  credit?: boolean
   sequence?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleImage"]>
@@ -654,10 +686,11 @@ export type ArticleImageSelectScalar = {
   mimeType?: boolean
   caption?: boolean
   altText?: boolean
+  credit?: boolean
   sequence?: boolean
 }
 
-export type ArticleImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"imageId" | "articleId" | "url" | "path" | "size" | "mimeType" | "caption" | "altText" | "sequence", ExtArgs["result"]["articleImage"]>
+export type ArticleImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"imageId" | "articleId" | "url" | "path" | "size" | "mimeType" | "caption" | "altText" | "credit" | "sequence", ExtArgs["result"]["articleImage"]>
 export type ArticleImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
 }
@@ -682,6 +715,7 @@ export type $ArticleImagePayload<ExtArgs extends runtime.Types.Extensions.Intern
     mimeType: string
     caption: string | null
     altText: string | null
+    credit: string | null
     sequence: number
   }, ExtArgs["result"]["articleImage"]>
   composites: {}
@@ -1115,6 +1149,7 @@ export interface ArticleImageFieldRefs {
   readonly mimeType: Prisma.FieldRef<"ArticleImage", 'String'>
   readonly caption: Prisma.FieldRef<"ArticleImage", 'String'>
   readonly altText: Prisma.FieldRef<"ArticleImage", 'String'>
+  readonly credit: Prisma.FieldRef<"ArticleImage", 'String'>
   readonly sequence: Prisma.FieldRef<"ArticleImage", 'Int'>
 }
     

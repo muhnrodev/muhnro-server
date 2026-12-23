@@ -1,46 +1,109 @@
 import {
-  Controller,
-  Get,
-  UseGuards,
-  Request,
-  Post,
   Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  Request,
+  UseGuards,
 } from '@nestjs/common';
-import { ArticleService } from './article.service.js';
-import { JwtAuthGuard } from '../../../modules/auth/guards/jwt-auth.guard.js';
-import { CreateArticleDto } from './article.dto.js';
+import { JwtAuthGuard } from 'src/modules/auth/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from 'src/modules/auth/guards/optional-jwt-auth.guard';
+import { Roles } from 'src/modules/auth/decorator/role.decorator';
+import { ArticleService } from './article.service';
+import {
+  CreateArticleDto,
+  CreateAuthorDto,
+  CreateTopicDto,
+  UpdateArticleDto,
+  UpdateAuthorDto,
+} from './article.dto';
 
 @Controller('article')
-@UseGuards(JwtAuthGuard)
 export class ArticleController {
-  constructor(private readonly articleService: ArticleService) {}
+  constructor(private readonly articles: ArticleService) {}
 
-  @Get()
-  async getAllArticles(@Request() req) {
-    const { role, id } = req.user;
-
-    if (role === 'ADMIN') {
-      return this.articleService.getAllArticles();
-    } else {
-      return this.articleService.getUserArticles(id);
-    }
-  }
-
-  @Get(':id')
-  async getArticleById(@Request() req) {
-    const { id } = req.params;
-    return this.articleService.getArticleById(id);
+  @Get('published')
+  getPublishedArticles() {
+    return this.articles.getPublishedArticles();
   }
 
   @Get('slug/:slug')
-  async getArticleBySlug(@Request() req) {
-    const { slug } = req.params;
-    return this.articleService.getArticleBySlug(slug);
+  @UseGuards(OptionalJwtAuthGuard)
+  getPublishedArticle(@Param('slug') slug: string, @Request() req) {
+    return this.articles.getPublishedArticleBySlug(slug, req.user);
+  }
+
+  @Get()
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  getArticles(@Request() req) {
+    const { role, id } = req.user;
+    return this.articles.getArticles(id, role);
+  }
+
+  @Get('topics')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  getTopics() {
+    return this.articles.getTopics();
+  }
+
+  @Post('topics')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  createTopic(@Body() data: CreateTopicDto) {
+    return this.articles.createTopic(data);
+  }
+
+  @Get('authors')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  getAuthors() {
+    return this.articles.getAuthors();
+  }
+
+  @Post('authors')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  createAuthor(@Body() data: CreateAuthorDto) {
+    return this.articles.createAuthor(data);
+  }
+
+  @Put('authors')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  updateAuthor(@Body() data: UpdateAuthorDto) {
+    return this.articles.updateAuthor(data);
+  }
+
+  @Get(':id')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  getArticle(@Param('id') id: string) {
+    return this.articles.getArticleById(id);
   }
 
   @Post()
-  async createArticle(@Body() data: CreateArticleDto, @Request() req) {
-    const { id } = req.user;
-    return this.articleService.createArticle(data, id);
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  createArticle(@Body() data: CreateArticleDto, @Request() req) {
+    return this.articles.createArticle(data, req.user.id);
+  }
+
+  @Put()
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  updateArticle(@Body() data: UpdateArticleDto) {
+    return this.articles.updateArticle(data);
+  }
+
+  @Delete(':id')
+  @UseGuards(JwtAuthGuard)
+  @Roles('EDITOR', 'ADMIN')
+  deleteArticle(@Param('id') id: string) {
+    return this.articles.deleteArticle(id);
   }
 }

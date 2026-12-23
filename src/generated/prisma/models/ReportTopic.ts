@@ -180,6 +180,7 @@ export type ReportTopicOrderByWithRelationInput = {
 
 export type ReportTopicWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  reportId_topicId?: Prisma.ReportTopicReportIdTopicIdCompoundUniqueInput
   AND?: Prisma.ReportTopicWhereInput | Prisma.ReportTopicWhereInput[]
   OR?: Prisma.ReportTopicWhereInput[]
   NOT?: Prisma.ReportTopicWhereInput | Prisma.ReportTopicWhereInput[]
@@ -187,7 +188,7 @@ export type ReportTopicWhereUniqueInput = Prisma.AtLeast<{
   topicId?: Prisma.StringFilter<"ReportTopic"> | string
   report?: Prisma.XOR<Prisma.ReportScalarRelationFilter, Prisma.ReportWhereInput>
   topic?: Prisma.XOR<Prisma.TopicScalarRelationFilter, Prisma.TopicWhereInput>
-}, "id">
+}, "id" | "reportId_topicId">
 
 export type ReportTopicOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -255,6 +256,11 @@ export type ReportTopicListRelationFilter = {
 
 export type ReportTopicOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ReportTopicReportIdTopicIdCompoundUniqueInput = {
+  reportId: string
+  topicId: string
 }
 
 export type ReportTopicCountOrderByAggregateInput = {

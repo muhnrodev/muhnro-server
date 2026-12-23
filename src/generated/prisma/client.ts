@@ -110,6 +110,26 @@ export type Tag = Prisma.TagModel
  */
 export type Industry = Prisma.IndustryModel
 /**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model UserIdentity
+ * 
+ */
+export type UserIdentity = Prisma.UserIdentityModel
+/**
+ * Model UserCredential
+ * 
+ */
+export type UserCredential = Prisma.UserCredentialModel
+/**
+ * Model CaseStudy
+ * 
+ */
+export type CaseStudy = Prisma.CaseStudyModel
+/**
  * Model Article
  * 
  */
@@ -145,25 +165,70 @@ export type ArticleVersion = Prisma.ArticleVersionModel
  */
 export type ArticleComment = Prisma.ArticleCommentModel
 /**
- * Model Session
+ * Model ArticleResource
  * 
  */
-export type Session = Prisma.SessionModel
+export type ArticleResource = Prisma.ArticleResourceModel
 /**
- * Model UserIdentity
+ * Model News
  * 
  */
-export type UserIdentity = Prisma.UserIdentityModel
+export type News = Prisma.NewsModel
 /**
- * Model UserCredential
+ * Model NewsTopic
  * 
  */
-export type UserCredential = Prisma.UserCredentialModel
+export type NewsTopic = Prisma.NewsTopicModel
 /**
- * Model CaseStudy
+ * Model NewsTag
  * 
  */
-export type CaseStudy = Prisma.CaseStudyModel
+export type NewsTag = Prisma.NewsTagModel
+/**
+ * Model NewsAuthor
+ * 
+ */
+export type NewsAuthor = Prisma.NewsAuthorModel
+/**
+ * Model Report
+ * 
+ */
+export type Report = Prisma.ReportModel
+/**
+ * Model ReportChart
+ * 
+ */
+export type ReportChart = Prisma.ReportChartModel
+/**
+ * Model ReportImage
+ * 
+ */
+export type ReportImage = Prisma.ReportImageModel
+/**
+ * Model ReportReference
+ * 
+ */
+export type ReportReference = Prisma.ReportReferenceModel
+/**
+ * Model ReportIndustry
+ * 
+ */
+export type ReportIndustry = Prisma.ReportIndustryModel
+/**
+ * Model ReportTopic
+ * 
+ */
+export type ReportTopic = Prisma.ReportTopicModel
+/**
+ * Model ReportTag
+ * 
+ */
+export type ReportTag = Prisma.ReportTagModel
+/**
+ * Model ReportServiceActivity
+ * 
+ */
+export type ReportServiceActivity = Prisma.ReportServiceActivityModel
 /**
  * Model Service
  * 
@@ -234,11 +299,6 @@ export type ObjectSchemaField = Prisma.ObjectSchemaFieldModel
  * 
  */
 export type ComponentFieldValue = Prisma.ComponentFieldValueModel
-/**
- * Model AvatarImage
- * 
- */
-export type AvatarImage = Prisma.AvatarImageModel
 /**
  * Model Media
  * 
@@ -394,23 +454,3 @@ export type ProjectImage = Prisma.ProjectImageModel
  * 
  */
 export type ProjectNote = Prisma.ProjectNoteModel
-/**
- * Model Report
- * 
- */
-export type Report = Prisma.ReportModel
-/**
- * Model ReportIndustry
- * 
- */
-export type ReportIndustry = Prisma.ReportIndustryModel
-/**
- * Model ReportTopic
- * 
- */
-export type ReportTopic = Prisma.ReportTopicModel
-/**
- * Model ReportServiceActivity
- * 
- */
-export type ReportServiceActivity = Prisma.ReportServiceActivityModel

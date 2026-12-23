@@ -17,6 +17,7 @@ model Webpage {
     websiteId           String
     name                String
     slug                String?
+    template            PageTemplate?
     seoTitle            String?
     seoDescription      String?
     
@@ -30,6 +31,7 @@ model Webpage {
     blocks              PageBlock[]
 
     @@unique([websiteId, slug])
+    @@unique([websiteId, template])
 }
 
 model PageBlock {

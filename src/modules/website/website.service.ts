@@ -5,7 +5,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  ENTRY_DEFINITIONS,
+  resolveEntryBindings,
+} from '@muhnrodev/muhnro-ui/schema';
 import { PrismaService } from '../../prisma/prisma.service.js';
+import type { ArticleViewer } from '../content/article/article.access.js';
+import { EntryService, TEMPLATE_BY_TYPE } from '../entry/entry.service.js';
 import {
   CreateWebsiteDto,
   UpdateWebsiteDto,
@@ -28,9 +34,7 @@ const normaliseDomain = (input: string) => {
     throw new BadRequestException('Enter a domain like muhnro.com');
   }
   if (url.pathname !== '/' || url.search || url.hash) {
-    throw new BadRequestException(
-      'Enter just the domain, without a page path',
-    );
+    throw new BadRequestException('Enter just the domain, without a page path');
   }
 
   return url.origin;
@@ -40,7 +44,10 @@ const normaliseDomain = (input: string) => {
 export class WebsiteService {
   private readonly logger = new Logger(WebsiteService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly entries: EntryService,
+  ) {}
 
   async getAllWebsites() {
     try {
@@ -195,7 +202,7 @@ export class WebsiteService {
 
   async getPublishedPages(websiteId: string) {
     return this.prisma.webpage.findMany({
-      where: { websiteId, slug: { not: null } },
+      where: { websiteId, slug: { not: null }, template: null },
       select: { slug: true, name: true, updatedAt: true },
       orderBy: { name: 'asc' },
     });
@@ -203,7 +210,7 @@ export class WebsiteService {
 
   async getPublishedPage(websiteId: string, slug: string) {
     const page = await this.prisma.webpage.findFirst({
-      where: { websiteId, slug },
+      where: { websiteId, slug, template: null },
       select: {
         id: true,
         name: true,
@@ -224,6 +231,76 @@ export class WebsiteService {
     }
 
     return page;
+  }
+
+  async getFeed(query: Record<string, unknown>) {
+    return this.entries.feed(this.entries.parseFeedQuery(query));
+  }
+
+  async getEntrySlugs(websiteId: string, typeParam: string) {
+    const type = this.entries.parseType(typeParam);
+    const template = await this.prisma.webpage.findFirst({
+      where: { websiteId, template: TEMPLATE_BY_TYPE[type] },
+      select: { id: true },
+    });
+    if (!template) return [];
+    return this.entries.publishedSlugs(type);
+  }
+
+  async getEntryPage(
+    websiteId: string,
+    typeParam: string,
+    slug: string,
+    viewer?: ArticleViewer,
+  ) {
+    const type = this.entries.parseType(typeParam);
+    const label = ENTRY_DEFINITIONS[type].label;
+
+    const page = await this.prisma.webpage.findFirst({
+      where: { websiteId, template: TEMPLATE_BY_TYPE[type] },
+      select: {
+        id: true,
+        name: true,
+        updatedAt: true,
+        blocks: {
+          where: { hidden: false },
+          orderBy: { order: 'asc' },
+          select: { id: true, type: true, props: true },
+        },
+      },
+    });
+    if (!page) {
+      throw new NotFoundException(
+        `This website has no ${label.toLowerCase()} page yet`,
+      );
+    }
+
+    const entry = await this.entries.get(type, slug, {
+      publishedOnly: true,
+      viewer,
+    });
+    if (!entry) {
+      throw new NotFoundException(`${label} not found`);
+    }
+
+    const blocks = resolveEntryBindings(
+      page.blocks.map((block) => ({
+        id: block.id,
+        type: block.type,
+        props: (block.props ?? {}) as Record<string, unknown>,
+      })),
+      entry,
+    );
+
+    return {
+      page: { id: page.id, name: page.name, updatedAt: page.updatedAt },
+      seo: {
+        title: entry.seoTitle ?? entry.title,
+        description: entry.seoDescription ?? null,
+      },
+      entry,
+      blocks,
+    };
   }
 
   async updateWebsite(data: UpdateWebsiteDto, updatedBy: string) {

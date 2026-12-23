@@ -1,0 +1,72 @@
+model News {
+    newsId              String   @id @default(dbgenerated("gen_random_uuid()"))
+    slug                String   @unique
+    title               String
+    summary             String?  @db.Text
+    content             Json
+    status              ContentStatus @default(DRAFT)
+    scheduledPublish    DateTime?
+    publishedAt         DateTime?
+    unpublishedAt       DateTime?
+    readingTime         Int      @default(0)
+    wordCount           Int      @default(0)
+    featuredImage       String?
+    featuredImageAlt    String?
+    accentColor         String?  @db.VarChar(7)
+    seoTitle            String?
+    seoDescription      String?
+    industryId          String?
+    relatedArticleId    String?
+
+    createdById         String
+    createdAt           DateTime @default(now())
+    updatedAt           DateTime @updatedAt
+    isDeleted           Boolean  @default(false)
+    deletedAt           DateTime?
+
+    createdBy           User      @relation(fields: [createdById], references: [id])
+    industry            Industry? @relation(fields: [industryId], references: [industryId])
+    relatedArticle      Article?  @relation(fields: [relatedArticleId], references: [articleId], onDelete: SetNull)
+
+    topics              NewsTopic[]
+    tags                NewsTag[]
+    authors             NewsAuthor[]
+
+    @@index([status, isDeleted])
+    @@index([publishedAt])
+}
+
+model NewsTopic {
+    id        String   @id @default(dbgenerated("gen_random_uuid()"))
+    newsId    String
+    topicId   String
+
+    news      News  @relation(fields: [newsId], references: [newsId], onDelete: Cascade)
+    topic     Topic @relation(fields: [topicId], references: [topicId])
+
+    @@unique([newsId, topicId])
+}
+
+model NewsTag {
+    id        String   @id @default(dbgenerated("gen_random_uuid()"))
+    newsId    String
+    tagId     String
+
+    news      News @relation(fields: [newsId], references: [newsId], onDelete: Cascade)
+    tag       Tag  @relation(fields: [tagId], references: [tagId])
+
+    @@unique([newsId, tagId])
+}
+
+model NewsAuthor {
+    id        String   @id @default(dbgenerated("gen_random_uuid()"))
+    newsId    String
+    authorId  String
+    role      String?
+    order     Int      @default(0)
+
+    news      News   @relation(fields: [newsId], references: [newsId], onDelete: Cascade)
+    author    Author @relation(fields: [authorId], references: [authorId])
+
+    @@unique([newsId, authorId])
+}

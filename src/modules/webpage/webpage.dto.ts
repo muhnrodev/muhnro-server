@@ -1,8 +1,10 @@
 import { Type } from 'class-transformer';
+import { ENTRY_TYPES } from '@muhnrodev/muhnro-ui/schema';
 import {
   ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsIn,
   IsNotEmpty,
   IsObject,
   IsOptional,
@@ -31,6 +33,14 @@ export class CreateWebpageDto {
   @IsString()
   @MaxLength(170)
   seoDescription?: string;
+}
+
+export class EnsureTemplateDto {
+  @IsString()
+  websiteId: string;
+
+  @IsIn(ENTRY_TYPES)
+  template: string;
 }
 
 export class UpdateWebpageDto extends CreateWebpageDto {

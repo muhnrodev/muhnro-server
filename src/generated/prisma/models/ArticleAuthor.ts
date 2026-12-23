@@ -20,8 +20,18 @@ export type ArticleAuthorModel = runtime.Types.Result.DefaultSelection<Prisma.$A
 
 export type AggregateArticleAuthor = {
   _count: ArticleAuthorCountAggregateOutputType | null
+  _avg: ArticleAuthorAvgAggregateOutputType | null
+  _sum: ArticleAuthorSumAggregateOutputType | null
   _min: ArticleAuthorMinAggregateOutputType | null
   _max: ArticleAuthorMaxAggregateOutputType | null
+}
+
+export type ArticleAuthorAvgAggregateOutputType = {
+  order: number | null
+}
+
+export type ArticleAuthorSumAggregateOutputType = {
+  order: number | null
 }
 
 export type ArticleAuthorMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type ArticleAuthorMinAggregateOutputType = {
   articleId: string | null
   authorId: string | null
   role: string | null
+  order: number | null
 }
 
 export type ArticleAuthorMaxAggregateOutputType = {
@@ -36,6 +47,7 @@ export type ArticleAuthorMaxAggregateOutputType = {
   articleId: string | null
   authorId: string | null
   role: string | null
+  order: number | null
 }
 
 export type ArticleAuthorCountAggregateOutputType = {
@@ -43,15 +55,25 @@ export type ArticleAuthorCountAggregateOutputType = {
   articleId: number
   authorId: number
   role: number
+  order: number
   _all: number
 }
 
+
+export type ArticleAuthorAvgAggregateInputType = {
+  order?: true
+}
+
+export type ArticleAuthorSumAggregateInputType = {
+  order?: true
+}
 
 export type ArticleAuthorMinAggregateInputType = {
   id?: true
   articleId?: true
   authorId?: true
   role?: true
+  order?: true
 }
 
 export type ArticleAuthorMaxAggregateInputType = {
@@ -59,6 +81,7 @@ export type ArticleAuthorMaxAggregateInputType = {
   articleId?: true
   authorId?: true
   role?: true
+  order?: true
 }
 
 export type ArticleAuthorCountAggregateInputType = {
@@ -66,6 +89,7 @@ export type ArticleAuthorCountAggregateInputType = {
   articleId?: true
   authorId?: true
   role?: true
+  order?: true
   _all?: true
 }
 
@@ -107,6 +131,18 @@ export type ArticleAuthorAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ArticleAuthorAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ArticleAuthorSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ArticleAuthorMinAggregateInputType
@@ -137,6 +173,8 @@ export type ArticleAuthorGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: ArticleAuthorCountAggregateInputType | true
+  _avg?: ArticleAuthorAvgAggregateInputType
+  _sum?: ArticleAuthorSumAggregateInputType
   _min?: ArticleAuthorMinAggregateInputType
   _max?: ArticleAuthorMaxAggregateInputType
 }
@@ -145,8 +183,11 @@ export type ArticleAuthorGroupByOutputType = {
   id: string
   articleId: string
   authorId: string
-  role: string
+  role: string | null
+  order: number
   _count: ArticleAuthorCountAggregateOutputType | null
+  _avg: ArticleAuthorAvgAggregateOutputType | null
+  _sum: ArticleAuthorSumAggregateOutputType | null
   _min: ArticleAuthorMinAggregateOutputType | null
   _max: ArticleAuthorMaxAggregateOutputType | null
 }
@@ -173,7 +214,8 @@ export type ArticleAuthorWhereInput = {
   id?: Prisma.StringFilter<"ArticleAuthor"> | string
   articleId?: Prisma.StringFilter<"ArticleAuthor"> | string
   authorId?: Prisma.StringFilter<"ArticleAuthor"> | string
-  role?: Prisma.StringFilter<"ArticleAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ArticleAuthor"> | string | null
+  order?: Prisma.IntFilter<"ArticleAuthor"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
 }
@@ -182,31 +224,37 @@ export type ArticleAuthorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
-  role?: Prisma.SortOrder
+  role?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   article?: Prisma.ArticleOrderByWithRelationInput
   author?: Prisma.AuthorOrderByWithRelationInput
 }
 
 export type ArticleAuthorWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  articleId_authorId?: Prisma.ArticleAuthorArticleIdAuthorIdCompoundUniqueInput
   AND?: Prisma.ArticleAuthorWhereInput | Prisma.ArticleAuthorWhereInput[]
   OR?: Prisma.ArticleAuthorWhereInput[]
   NOT?: Prisma.ArticleAuthorWhereInput | Prisma.ArticleAuthorWhereInput[]
   articleId?: Prisma.StringFilter<"ArticleAuthor"> | string
   authorId?: Prisma.StringFilter<"ArticleAuthor"> | string
-  role?: Prisma.StringFilter<"ArticleAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ArticleAuthor"> | string | null
+  order?: Prisma.IntFilter<"ArticleAuthor"> | number
   article?: Prisma.XOR<Prisma.ArticleScalarRelationFilter, Prisma.ArticleWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
-}, "id">
+}, "id" | "articleId_authorId">
 
 export type ArticleAuthorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
-  role?: Prisma.SortOrder
+  role?: Prisma.SortOrderInput | Prisma.SortOrder
+  order?: Prisma.SortOrder
   _count?: Prisma.ArticleAuthorCountOrderByAggregateInput
+  _avg?: Prisma.ArticleAuthorAvgOrderByAggregateInput
   _max?: Prisma.ArticleAuthorMaxOrderByAggregateInput
   _min?: Prisma.ArticleAuthorMinOrderByAggregateInput
+  _sum?: Prisma.ArticleAuthorSumOrderByAggregateInput
 }
 
 export type ArticleAuthorScalarWhereWithAggregatesInput = {
@@ -216,12 +264,14 @@ export type ArticleAuthorScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ArticleAuthor"> | string
   articleId?: Prisma.StringWithAggregatesFilter<"ArticleAuthor"> | string
   authorId?: Prisma.StringWithAggregatesFilter<"ArticleAuthor"> | string
-  role?: Prisma.StringWithAggregatesFilter<"ArticleAuthor"> | string
+  role?: Prisma.StringNullableWithAggregatesFilter<"ArticleAuthor"> | string | null
+  order?: Prisma.IntWithAggregatesFilter<"ArticleAuthor"> | number
 }
 
 export type ArticleAuthorCreateInput = {
   id?: string
-  role: string
+  role?: string | null
+  order?: number
   article: Prisma.ArticleCreateNestedOneWithoutAuthorsInput
   author: Prisma.AuthorCreateNestedOneWithoutArticlesInput
 }
@@ -230,12 +280,14 @@ export type ArticleAuthorUncheckedCreateInput = {
   id?: string
   articleId: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   article?: Prisma.ArticleUpdateOneRequiredWithoutAuthorsNestedInput
   author?: Prisma.AuthorUpdateOneRequiredWithoutArticlesNestedInput
 }
@@ -244,26 +296,30 @@ export type ArticleAuthorUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorCreateManyInput = {
   id?: string
   articleId: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorListRelationFilter = {
@@ -276,11 +332,21 @@ export type ArticleAuthorOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ArticleAuthorArticleIdAuthorIdCompoundUniqueInput = {
+  articleId: string
+  authorId: string
+}
+
 export type ArticleAuthorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   articleId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ArticleAuthorAvgOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ArticleAuthorMaxOrderByAggregateInput = {
@@ -288,6 +354,7 @@ export type ArticleAuthorMaxOrderByAggregateInput = {
   articleId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type ArticleAuthorMinOrderByAggregateInput = {
@@ -295,6 +362,11 @@ export type ArticleAuthorMinOrderByAggregateInput = {
   articleId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  order?: Prisma.SortOrder
+}
+
+export type ArticleAuthorSumOrderByAggregateInput = {
+  order?: Prisma.SortOrder
 }
 
 export type ArticleAuthorCreateNestedManyWithoutArticleInput = {
@@ -383,14 +455,16 @@ export type ArticleAuthorUncheckedUpdateManyWithoutAuthorNestedInput = {
 
 export type ArticleAuthorCreateWithoutArticleInput = {
   id?: string
-  role: string
+  role?: string | null
+  order?: number
   author: Prisma.AuthorCreateNestedOneWithoutArticlesInput
 }
 
 export type ArticleAuthorUncheckedCreateWithoutArticleInput = {
   id?: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorCreateOrConnectWithoutArticleInput = {
@@ -426,19 +500,22 @@ export type ArticleAuthorScalarWhereInput = {
   id?: Prisma.StringFilter<"ArticleAuthor"> | string
   articleId?: Prisma.StringFilter<"ArticleAuthor"> | string
   authorId?: Prisma.StringFilter<"ArticleAuthor"> | string
-  role?: Prisma.StringFilter<"ArticleAuthor"> | string
+  role?: Prisma.StringNullableFilter<"ArticleAuthor"> | string | null
+  order?: Prisma.IntFilter<"ArticleAuthor"> | number
 }
 
 export type ArticleAuthorCreateWithoutAuthorInput = {
   id?: string
-  role: string
+  role?: string | null
+  order?: number
   article: Prisma.ArticleCreateNestedOneWithoutAuthorsInput
 }
 
 export type ArticleAuthorUncheckedCreateWithoutAuthorInput = {
   id?: string
   articleId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorCreateOrConnectWithoutAuthorInput = {
@@ -470,49 +547,57 @@ export type ArticleAuthorUpdateManyWithWhereWithoutAuthorInput = {
 export type ArticleAuthorCreateManyArticleInput = {
   id?: string
   authorId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorUpdateWithoutArticleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   author?: Prisma.AuthorUpdateOneRequiredWithoutArticlesNestedInput
 }
 
 export type ArticleAuthorUncheckedUpdateWithoutArticleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorUncheckedUpdateManyWithoutArticleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorCreateManyAuthorInput = {
   id?: string
   articleId: string
-  role: string
+  role?: string | null
+  order?: number
 }
 
 export type ArticleAuthorUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   article?: Prisma.ArticleUpdateOneRequiredWithoutAuthorsNestedInput
 }
 
 export type ArticleAuthorUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ArticleAuthorUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   articleId?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -522,6 +607,7 @@ export type ArticleAuthorSelect<ExtArgs extends runtime.Types.Extensions.Interna
   articleId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleAuthor"]>
@@ -531,6 +617,7 @@ export type ArticleAuthorSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   articleId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleAuthor"]>
@@ -540,6 +627,7 @@ export type ArticleAuthorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   articleId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["articleAuthor"]>
@@ -549,9 +637,10 @@ export type ArticleAuthorSelectScalar = {
   articleId?: boolean
   authorId?: boolean
   role?: boolean
+  order?: boolean
 }
 
-export type ArticleAuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "articleId" | "authorId" | "role", ExtArgs["result"]["articleAuthor"]>
+export type ArticleAuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "articleId" | "authorId" | "role" | "order", ExtArgs["result"]["articleAuthor"]>
 export type ArticleAuthorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   article?: boolean | Prisma.ArticleDefaultArgs<ExtArgs>
   author?: boolean | Prisma.AuthorDefaultArgs<ExtArgs>
@@ -575,7 +664,8 @@ export type $ArticleAuthorPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     articleId: string
     authorId: string
-    role: string
+    role: string | null
+    order: number
   }, ExtArgs["result"]["articleAuthor"]>
   composites: {}
 }
@@ -1005,6 +1095,7 @@ export interface ArticleAuthorFieldRefs {
   readonly articleId: Prisma.FieldRef<"ArticleAuthor", 'String'>
   readonly authorId: Prisma.FieldRef<"ArticleAuthor", 'String'>
   readonly role: Prisma.FieldRef<"ArticleAuthor", 'String'>
+  readonly order: Prisma.FieldRef<"ArticleAuthor", 'Int'>
 }
     
 
