@@ -36,6 +36,7 @@ export type UserMinAggregateOutputType = {
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
   deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -54,6 +55,7 @@ export type UserMaxAggregateOutputType = {
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
   deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -72,6 +74,7 @@ export type UserCountAggregateOutputType = {
   lastLoginAt: number
   emailVerifiedAt: number
   deactivatedAt: number
+  deletionScheduledAt: number
   locale: number
   timezone: number
   deletedAt: number
@@ -92,6 +95,7 @@ export type UserMinAggregateInputType = {
   lastLoginAt?: true
   emailVerifiedAt?: true
   deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -110,6 +114,7 @@ export type UserMaxAggregateInputType = {
   lastLoginAt?: true
   emailVerifiedAt?: true
   deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -128,6 +133,7 @@ export type UserCountAggregateInputType = {
   lastLoginAt?: true
   emailVerifiedAt?: true
   deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -219,6 +225,7 @@ export type UserGroupByOutputType = {
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
   deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string
   timezone: string
   deletedAt: Date | null
@@ -258,6 +265,7 @@ export type UserWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -278,6 +286,7 @@ export type UserWhereInput = {
   media?: Prisma.MediaListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
   recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
+  passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -292,6 +301,7 @@ export type UserOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -312,6 +322,7 @@ export type UserOrderByWithRelationInput = {
   media?: Prisma.MediaOrderByRelationAggregateInput
   caseStudies?: Prisma.CaseStudyOrderByRelationAggregateInput
   recoveryCodes?: Prisma.RecoveryCodeOrderByRelationAggregateInput
+  passkeys?: Prisma.UserCredentialWebAuthnOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -329,6 +340,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -349,6 +361,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   media?: Prisma.MediaListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
   recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
+  passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -363,6 +376,7 @@ export type UserOrderByWithAggregationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -387,6 +401,7 @@ export type UserScalarWhereWithAggregatesInput = {
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   deactivatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   locale?: Prisma.StringWithAggregatesFilter<"User"> | string
   timezone?: Prisma.StringWithAggregatesFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -405,6 +420,7 @@ export type UserCreateInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -425,6 +441,7 @@ export type UserCreateInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -439,6 +456,7 @@ export type UserUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -459,6 +477,7 @@ export type UserUncheckedCreateInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -473,6 +492,7 @@ export type UserUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -493,6 +513,7 @@ export type UserUpdateInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -507,6 +528,7 @@ export type UserUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -527,6 +549,7 @@ export type UserUncheckedUpdateInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -541,6 +564,7 @@ export type UserCreateManyInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -559,6 +583,7 @@ export type UserUpdateManyMutationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -577,6 +602,7 @@ export type UserUncheckedUpdateManyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -595,6 +621,7 @@ export type UserCountOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -613,6 +640,7 @@ export type UserMaxOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -631,6 +659,7 @@ export type UserMinOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -749,6 +778,20 @@ export type UserUpdateOneRequiredWithoutPasswordResetsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutPasswordResetsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetsInput, Prisma.UserUpdateWithoutPasswordResetsInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+}
+
+export type UserCreateNestedOneWithoutPasskeysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasskeysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  upsert?: Prisma.UserUpsertWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasskeysInput, Prisma.UserUpdateWithoutPasskeysInput>, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
 }
 
 export type UserCreateNestedOneWithoutUserMFAsInput = {
@@ -905,6 +948,7 @@ export type UserCreateWithoutPrivacyInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -924,6 +968,7 @@ export type UserCreateWithoutPrivacyInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPrivacyInput = {
@@ -938,6 +983,7 @@ export type UserUncheckedCreateWithoutPrivacyInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -957,6 +1003,7 @@ export type UserUncheckedCreateWithoutPrivacyInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPrivacyInput = {
@@ -987,6 +1034,7 @@ export type UserUpdateWithoutPrivacyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1006,6 +1054,7 @@ export type UserUpdateWithoutPrivacyInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrivacyInput = {
@@ -1020,6 +1069,7 @@ export type UserUncheckedUpdateWithoutPrivacyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1039,6 +1089,7 @@ export type UserUncheckedUpdateWithoutPrivacyInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1053,6 +1104,7 @@ export type UserCreateWithoutSessionsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1072,6 +1124,7 @@ export type UserCreateWithoutSessionsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1086,6 +1139,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1105,6 +1159,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1135,6 +1190,7 @@ export type UserUpdateWithoutSessionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1154,6 +1210,7 @@ export type UserUpdateWithoutSessionsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1168,6 +1225,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1187,6 +1245,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
@@ -1201,6 +1260,7 @@ export type UserCreateWithoutIdentitiesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1220,6 +1280,7 @@ export type UserCreateWithoutIdentitiesInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
@@ -1234,6 +1295,7 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1253,6 +1315,7 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -1283,6 +1346,7 @@ export type UserUpdateWithoutIdentitiesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1302,6 +1366,7 @@ export type UserUpdateWithoutIdentitiesInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
@@ -1316,6 +1381,7 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1335,6 +1401,7 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCredentialInput = {
@@ -1349,6 +1416,7 @@ export type UserCreateWithoutCredentialInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1368,6 +1436,7 @@ export type UserCreateWithoutCredentialInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCredentialInput = {
@@ -1382,6 +1451,7 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1401,6 +1471,7 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCredentialInput = {
@@ -1431,6 +1502,7 @@ export type UserUpdateWithoutCredentialInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1450,6 +1522,7 @@ export type UserUpdateWithoutCredentialInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialInput = {
@@ -1464,6 +1537,7 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1483,6 +1557,7 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationsInput = {
@@ -1497,6 +1572,7 @@ export type UserCreateWithoutEmailVerificationsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1516,6 +1592,7 @@ export type UserCreateWithoutEmailVerificationsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationsInput = {
@@ -1530,6 +1607,7 @@ export type UserUncheckedCreateWithoutEmailVerificationsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1549,6 +1627,7 @@ export type UserUncheckedCreateWithoutEmailVerificationsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationsInput = {
@@ -1579,6 +1658,7 @@ export type UserUpdateWithoutEmailVerificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1598,6 +1678,7 @@ export type UserUpdateWithoutEmailVerificationsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
@@ -1612,6 +1693,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1631,6 +1713,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetsInput = {
@@ -1645,6 +1728,7 @@ export type UserCreateWithoutPasswordResetsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1664,6 +1748,7 @@ export type UserCreateWithoutPasswordResetsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetsInput = {
@@ -1678,6 +1763,7 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1697,6 +1783,7 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetsInput = {
@@ -1727,6 +1814,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1746,6 +1834,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetsInput = {
@@ -1760,6 +1849,7 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1773,6 +1863,163 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPasskeysInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPasskeysInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPasskeysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+}
+
+export type UserUpsertWithoutPasskeysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasskeysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+}
+
+export type UserUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1793,6 +2040,7 @@ export type UserCreateWithoutUserMFAsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1812,6 +2060,7 @@ export type UserCreateWithoutUserMFAsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserMFAsInput = {
@@ -1826,6 +2075,7 @@ export type UserUncheckedCreateWithoutUserMFAsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1845,6 +2095,7 @@ export type UserUncheckedCreateWithoutUserMFAsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserMFAsInput = {
@@ -1875,6 +2126,7 @@ export type UserUpdateWithoutUserMFAsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1894,6 +2146,7 @@ export type UserUpdateWithoutUserMFAsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserMFAsInput = {
@@ -1908,6 +2161,7 @@ export type UserUncheckedUpdateWithoutUserMFAsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1927,6 +2181,7 @@ export type UserUncheckedUpdateWithoutUserMFAsInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecoveryCodesInput = {
@@ -1941,6 +2196,7 @@ export type UserCreateWithoutRecoveryCodesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1960,6 +2216,7 @@ export type UserCreateWithoutRecoveryCodesInput = {
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecoveryCodesInput = {
@@ -1974,6 +2231,7 @@ export type UserUncheckedCreateWithoutRecoveryCodesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1993,6 +2251,7 @@ export type UserUncheckedCreateWithoutRecoveryCodesInput = {
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecoveryCodesInput = {
@@ -2023,6 +2282,7 @@ export type UserUpdateWithoutRecoveryCodesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2042,6 +2302,7 @@ export type UserUpdateWithoutRecoveryCodesInput = {
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
@@ -2056,6 +2317,7 @@ export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2075,6 +2337,7 @@ export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCaseStudiesInput = {
@@ -2089,6 +2352,7 @@ export type UserCreateWithoutCaseStudiesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2108,6 +2372,7 @@ export type UserCreateWithoutCaseStudiesInput = {
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCaseStudiesInput = {
@@ -2122,6 +2387,7 @@ export type UserUncheckedCreateWithoutCaseStudiesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2141,6 +2407,7 @@ export type UserUncheckedCreateWithoutCaseStudiesInput = {
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCaseStudiesInput = {
@@ -2171,6 +2438,7 @@ export type UserUpdateWithoutCaseStudiesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2190,6 +2458,7 @@ export type UserUpdateWithoutCaseStudiesInput = {
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCaseStudiesInput = {
@@ -2204,6 +2473,7 @@ export type UserUncheckedUpdateWithoutCaseStudiesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2223,6 +2493,7 @@ export type UserUncheckedUpdateWithoutCaseStudiesInput = {
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutArticlesInput = {
@@ -2237,6 +2508,7 @@ export type UserCreateWithoutArticlesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2256,6 +2528,7 @@ export type UserCreateWithoutArticlesInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutArticlesInput = {
@@ -2270,6 +2543,7 @@ export type UserUncheckedCreateWithoutArticlesInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2289,6 +2563,7 @@ export type UserUncheckedCreateWithoutArticlesInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutArticlesInput = {
@@ -2319,6 +2594,7 @@ export type UserUpdateWithoutArticlesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2338,6 +2614,7 @@ export type UserUpdateWithoutArticlesInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutArticlesInput = {
@@ -2352,6 +2629,7 @@ export type UserUncheckedUpdateWithoutArticlesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2371,6 +2649,7 @@ export type UserUncheckedUpdateWithoutArticlesInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNewsInput = {
@@ -2385,6 +2664,7 @@ export type UserCreateWithoutNewsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2404,6 +2684,7 @@ export type UserCreateWithoutNewsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNewsInput = {
@@ -2418,6 +2699,7 @@ export type UserUncheckedCreateWithoutNewsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2437,6 +2719,7 @@ export type UserUncheckedCreateWithoutNewsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNewsInput = {
@@ -2467,6 +2750,7 @@ export type UserUpdateWithoutNewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2486,6 +2770,7 @@ export type UserUpdateWithoutNewsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNewsInput = {
@@ -2500,6 +2785,7 @@ export type UserUncheckedUpdateWithoutNewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2519,6 +2805,7 @@ export type UserUncheckedUpdateWithoutNewsInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReportsInput = {
@@ -2533,6 +2820,7 @@ export type UserCreateWithoutReportsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2552,6 +2840,7 @@ export type UserCreateWithoutReportsInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReportsInput = {
@@ -2566,6 +2855,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2585,6 +2875,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReportsInput = {
@@ -2615,6 +2906,7 @@ export type UserUpdateWithoutReportsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2634,6 +2926,7 @@ export type UserUpdateWithoutReportsInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsInput = {
@@ -2648,6 +2941,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2667,6 +2961,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMediaInput = {
@@ -2681,6 +2976,7 @@ export type UserCreateWithoutMediaInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2700,6 +2996,7 @@ export type UserCreateWithoutMediaInput = {
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMediaInput = {
@@ -2714,6 +3011,7 @@ export type UserUncheckedCreateWithoutMediaInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2733,6 +3031,7 @@ export type UserUncheckedCreateWithoutMediaInput = {
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMediaInput = {
@@ -2763,6 +3062,7 @@ export type UserUpdateWithoutMediaInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2782,6 +3082,7 @@ export type UserUpdateWithoutMediaInput = {
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaInput = {
@@ -2796,6 +3097,7 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2815,6 +3117,7 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationInput = {
@@ -2829,6 +3132,7 @@ export type UserCreateWithoutNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2848,6 +3152,7 @@ export type UserCreateWithoutNotificationInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationInput = {
@@ -2862,6 +3167,7 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2881,6 +3187,7 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationInput = {
@@ -2911,6 +3218,7 @@ export type UserUpdateWithoutNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2930,6 +3238,7 @@ export type UserUpdateWithoutNotificationInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationInput = {
@@ -2944,6 +3253,7 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2963,6 +3273,7 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPromotionalNotificationInput = {
@@ -2977,6 +3288,7 @@ export type UserCreateWithoutPromotionalNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2996,6 +3308,7 @@ export type UserCreateWithoutPromotionalNotificationInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
@@ -3010,6 +3323,7 @@ export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -3029,6 +3343,7 @@ export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPromotionalNotificationInput = {
@@ -3059,6 +3374,7 @@ export type UserUpdateWithoutPromotionalNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3078,6 +3394,7 @@ export type UserUpdateWithoutPromotionalNotificationInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
@@ -3092,6 +3409,7 @@ export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3111,6 +3429,7 @@ export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInsightsNotificationInput = {
@@ -3125,6 +3444,7 @@ export type UserCreateWithoutInsightsNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -3144,6 +3464,7 @@ export type UserCreateWithoutInsightsNotificationInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInsightsNotificationInput = {
@@ -3158,6 +3479,7 @@ export type UserUncheckedCreateWithoutInsightsNotificationInput = {
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -3177,6 +3499,7 @@ export type UserUncheckedCreateWithoutInsightsNotificationInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInsightsNotificationInput = {
@@ -3207,6 +3530,7 @@ export type UserUpdateWithoutInsightsNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3226,6 +3550,7 @@ export type UserUpdateWithoutInsightsNotificationInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
@@ -3240,6 +3565,7 @@ export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3259,6 +3585,7 @@ export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -3278,6 +3605,7 @@ export type UserCountOutputType = {
   media: number
   caseStudies: number
   recoveryCodes: number
+  passkeys: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3292,6 +3620,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   media?: boolean | UserCountOutputTypeCountMediaArgs
   caseStudies?: boolean | UserCountOutputTypeCountCaseStudiesArgs
   recoveryCodes?: boolean | UserCountOutputTypeCountRecoveryCodesArgs
+  passkeys?: boolean | UserCountOutputTypeCountPasskeysArgs
 }
 
 /**
@@ -3381,6 +3710,13 @@ export type UserCountOutputTypeCountRecoveryCodesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.RecoveryCodeWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasskeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCredentialWebAuthnWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3394,6 +3730,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
   deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3414,6 +3751,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
   recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3429,6 +3767,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
   deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3447,6 +3786,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
   deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3465,13 +3805,14 @@ export type UserSelectScalar = {
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
   deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
   role?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "emailVerifiedAt" | "deactivatedAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "emailVerifiedAt" | "deactivatedAt" | "deletionScheduledAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   privacy?: boolean | Prisma.User$privacyArgs<ExtArgs>
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
@@ -3489,6 +3830,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
   recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3513,6 +3855,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     media: Prisma.$MediaPayload<ExtArgs>[]
     caseStudies: Prisma.$CaseStudyPayload<ExtArgs>[]
     recoveryCodes: Prisma.$RecoveryCodePayload<ExtArgs>[]
+    passkeys: Prisma.$UserCredentialWebAuthnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3526,6 +3869,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     lastLoginAt: Date | null
     emailVerifiedAt: Date | null
     deactivatedAt: Date | null
+    deletionScheduledAt: Date | null
     locale: string
     timezone: string
     deletedAt: Date | null
@@ -3940,6 +4284,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   media<T extends Prisma.User$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   caseStudies<T extends Prisma.User$caseStudiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$caseStudiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaseStudyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recoveryCodes<T extends Prisma.User$recoveryCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recoveryCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passkeys<T extends Prisma.User$passkeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCredentialWebAuthnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3980,6 +4325,7 @@ export interface UserFieldRefs {
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly deactivatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly deletionScheduledAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly locale: Prisma.FieldRef<"User", 'String'>
   readonly timezone: Prisma.FieldRef<"User", 'String'>
   readonly deletedAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -4733,6 +5079,30 @@ export type User$recoveryCodesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.RecoveryCodeScalarFieldEnum | Prisma.RecoveryCodeScalarFieldEnum[]
+}
+
+/**
+ * User.passkeys
+ */
+export type User$passkeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCredentialWebAuthn
+   */
+  select?: Prisma.UserCredentialWebAuthnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCredentialWebAuthn
+   */
+  omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
+  where?: Prisma.UserCredentialWebAuthnWhereInput
+  orderBy?: Prisma.UserCredentialWebAuthnOrderByWithRelationInput | Prisma.UserCredentialWebAuthnOrderByWithRelationInput[]
+  cursor?: Prisma.UserCredentialWebAuthnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCredentialWebAuthnScalarFieldEnum | Prisma.UserCredentialWebAuthnScalarFieldEnum[]
 }
 
 /**

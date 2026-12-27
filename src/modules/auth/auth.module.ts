@@ -17,6 +17,7 @@ import { EmailCodeService } from './services/email-code.service.js';
 import { RegistrationService } from './services/registration.service.js';
 import { PasswordResetService } from './services/password-reset.service.js';
 import { AccountStatusService } from './services/account-status.service.js';
+import { AccountErasureService } from './services/account-erasure.service.js';
 import { AuthController } from './controllers/auth.controller.js';
 import { PasswordController } from './controllers/password.controller.js';
 import { RegistrationController } from './controllers/registration.controller.js';
@@ -28,6 +29,8 @@ import { TwoFactorController } from './controllers/two-factor.controller.js';
 import { SecretBoxService } from './services/secret-box.service.js';
 import { TwoFactorService } from './services/two-factor.service.js';
 import { SignInService } from './services/sign-in.service.js';
+import { PasskeyController } from './controllers/passkey.controller.js';
+import { PasskeyService } from './services/passkey.service.js';
 
 @Module({
   imports: [
@@ -45,6 +48,7 @@ import { SignInService } from './services/sign-in.service.js';
     EmailChangeController,
     AccountStatusController,
     TwoFactorController,
+    PasskeyController,
   ],
   providers: [
     AuthService,
@@ -55,9 +59,11 @@ import { SignInService } from './services/sign-in.service.js';
     PasswordResetService,
     EmailChangeService,
     AccountStatusService,
+    AccountErasureService,
     SecretBoxService,
     TwoFactorService,
     SignInService,
+    PasskeyService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,

@@ -164,6 +164,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   emailVerifiedAt: 'emailVerifiedAt',
   deactivatedAt: 'deactivatedAt',
+  deletionScheduledAt: 'deletionScheduledAt',
   locale: 'locale',
   timezone: 'timezone',
   deletedAt: 'deletedAt',
@@ -358,9 +359,11 @@ export const UserCredentialWebAuthnScalarFieldEnum = {
   publicKey: 'publicKey',
   signCount: 'signCount',
   transports: 'transports',
+  name: 'name',
+  deviceType: 'deviceType',
   createdAt: 'createdAt',
-  attestationFmt: 'attestationFmt',
-  updatedAt: 'updatedAt'
+  lastUsedAt: 'lastUsedAt',
+  lastUsedOn: 'lastUsedOn'
 } as const
 
 export type UserCredentialWebAuthnScalarFieldEnum = (typeof UserCredentialWebAuthnScalarFieldEnum)[keyof typeof UserCredentialWebAuthnScalarFieldEnum]

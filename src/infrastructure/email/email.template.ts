@@ -214,3 +214,35 @@ export const twoFactorChangedEmail = (data: {
     ],
     note: "If you made this change, you don't need to do anything. If you didn't, change your password and contact us straight away.",
   });
+
+export const accountDeletionEmail = (data: { email: string; date: Date }) =>
+  buildEmail({
+    subject: 'Your Muhnro account will be deleted',
+    title: 'Account Deletion',
+    intro: 'We received a request to delete your Muhnro account.',
+    details: [
+      ['Account', data.email],
+      [
+        'Deleted on',
+        data.date.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }),
+      ],
+    ],
+    note: 'Changed your mind, or was this not you? Sign in before that date to keep your account.',
+  });
+
+export const passkeyAddedEmail = (data: { email: string; device: string }) =>
+  buildEmail({
+    subject: 'A passkey was added to your Muhnro account',
+    title: 'Passkey Added',
+    intro: 'A new passkey can now be used to sign in to your Muhnro account.',
+    details: [
+      ['Account', data.email],
+      ['Added on', data.device],
+    ],
+    note: "If this was you, you don't need to do anything. If it wasn't, remove the passkey, change your password and contact us straight away.",
+  });

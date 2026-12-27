@@ -27,37 +27,37 @@ export type AggregateUserCredentialWebAuthn = {
 }
 
 export type UserCredentialWebAuthnAvgAggregateOutputType = {
-  id: number | null
   signCount: number | null
 }
 
 export type UserCredentialWebAuthnSumAggregateOutputType = {
-  id: number | null
-  signCount: number | null
+  signCount: bigint | null
 }
 
 export type UserCredentialWebAuthnMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   userId: string | null
   credentialId: string | null
   publicKey: string | null
-  signCount: number | null
-  transports: string | null
+  signCount: bigint | null
+  name: string | null
+  deviceType: string | null
   createdAt: Date | null
-  attestationFmt: string | null
-  updatedAt: Date | null
+  lastUsedAt: Date | null
+  lastUsedOn: string | null
 }
 
 export type UserCredentialWebAuthnMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   userId: string | null
   credentialId: string | null
   publicKey: string | null
-  signCount: number | null
-  transports: string | null
+  signCount: bigint | null
+  name: string | null
+  deviceType: string | null
   createdAt: Date | null
-  attestationFmt: string | null
-  updatedAt: Date | null
+  lastUsedAt: Date | null
+  lastUsedOn: string | null
 }
 
 export type UserCredentialWebAuthnCountAggregateOutputType = {
@@ -67,20 +67,20 @@ export type UserCredentialWebAuthnCountAggregateOutputType = {
   publicKey: number
   signCount: number
   transports: number
+  name: number
+  deviceType: number
   createdAt: number
-  attestationFmt: number
-  updatedAt: number
+  lastUsedAt: number
+  lastUsedOn: number
   _all: number
 }
 
 
 export type UserCredentialWebAuthnAvgAggregateInputType = {
-  id?: true
   signCount?: true
 }
 
 export type UserCredentialWebAuthnSumAggregateInputType = {
-  id?: true
   signCount?: true
 }
 
@@ -90,10 +90,11 @@ export type UserCredentialWebAuthnMinAggregateInputType = {
   credentialId?: true
   publicKey?: true
   signCount?: true
-  transports?: true
+  name?: true
+  deviceType?: true
   createdAt?: true
-  attestationFmt?: true
-  updatedAt?: true
+  lastUsedAt?: true
+  lastUsedOn?: true
 }
 
 export type UserCredentialWebAuthnMaxAggregateInputType = {
@@ -102,10 +103,11 @@ export type UserCredentialWebAuthnMaxAggregateInputType = {
   credentialId?: true
   publicKey?: true
   signCount?: true
-  transports?: true
+  name?: true
+  deviceType?: true
   createdAt?: true
-  attestationFmt?: true
-  updatedAt?: true
+  lastUsedAt?: true
+  lastUsedOn?: true
 }
 
 export type UserCredentialWebAuthnCountAggregateInputType = {
@@ -115,9 +117,11 @@ export type UserCredentialWebAuthnCountAggregateInputType = {
   publicKey?: true
   signCount?: true
   transports?: true
+  name?: true
+  deviceType?: true
   createdAt?: true
-  attestationFmt?: true
-  updatedAt?: true
+  lastUsedAt?: true
+  lastUsedOn?: true
   _all?: true
 }
 
@@ -208,15 +212,17 @@ export type UserCredentialWebAuthnGroupByArgs<ExtArgs extends runtime.Types.Exte
 }
 
 export type UserCredentialWebAuthnGroupByOutputType = {
-  id: number
+  id: string
   userId: string
   credentialId: string
   publicKey: string
-  signCount: number
-  transports: string
+  signCount: bigint
+  transports: string[]
+  name: string
+  deviceType: string
   createdAt: Date
-  attestationFmt: string
-  updatedAt: Date
+  lastUsedAt: Date | null
+  lastUsedOn: string | null
   _count: UserCredentialWebAuthnCountAggregateOutputType | null
   _avg: UserCredentialWebAuthnAvgAggregateOutputType | null
   _sum: UserCredentialWebAuthnSumAggregateOutputType | null
@@ -243,15 +249,18 @@ export type UserCredentialWebAuthnWhereInput = {
   AND?: Prisma.UserCredentialWebAuthnWhereInput | Prisma.UserCredentialWebAuthnWhereInput[]
   OR?: Prisma.UserCredentialWebAuthnWhereInput[]
   NOT?: Prisma.UserCredentialWebAuthnWhereInput | Prisma.UserCredentialWebAuthnWhereInput[]
-  id?: Prisma.IntFilter<"UserCredentialWebAuthn"> | number
+  id?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   userId?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   credentialId?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   publicKey?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
-  signCount?: Prisma.IntFilter<"UserCredentialWebAuthn"> | number
-  transports?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  signCount?: Prisma.BigIntFilter<"UserCredentialWebAuthn"> | bigint | number
+  transports?: Prisma.StringNullableListFilter<"UserCredentialWebAuthn">
+  name?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  deviceType?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   createdAt?: Prisma.DateTimeFilter<"UserCredentialWebAuthn"> | Date | string
-  attestationFmt?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
-  updatedAt?: Prisma.DateTimeFilter<"UserCredentialWebAuthn"> | Date | string
+  lastUsedAt?: Prisma.DateTimeNullableFilter<"UserCredentialWebAuthn"> | Date | string | null
+  lastUsedOn?: Prisma.StringNullableFilter<"UserCredentialWebAuthn"> | string | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type UserCredentialWebAuthnOrderByWithRelationInput = {
@@ -261,24 +270,30 @@ export type UserCredentialWebAuthnOrderByWithRelationInput = {
   publicKey?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
   transports?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  attestationFmt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  lastUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastUsedOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type UserCredentialWebAuthnWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   credentialId?: string
   AND?: Prisma.UserCredentialWebAuthnWhereInput | Prisma.UserCredentialWebAuthnWhereInput[]
   OR?: Prisma.UserCredentialWebAuthnWhereInput[]
   NOT?: Prisma.UserCredentialWebAuthnWhereInput | Prisma.UserCredentialWebAuthnWhereInput[]
   userId?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   publicKey?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
-  signCount?: Prisma.IntFilter<"UserCredentialWebAuthn"> | number
-  transports?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  signCount?: Prisma.BigIntFilter<"UserCredentialWebAuthn"> | bigint | number
+  transports?: Prisma.StringNullableListFilter<"UserCredentialWebAuthn">
+  name?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  deviceType?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
   createdAt?: Prisma.DateTimeFilter<"UserCredentialWebAuthn"> | Date | string
-  attestationFmt?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
-  updatedAt?: Prisma.DateTimeFilter<"UserCredentialWebAuthn"> | Date | string
+  lastUsedAt?: Prisma.DateTimeNullableFilter<"UserCredentialWebAuthn"> | Date | string | null
+  lastUsedOn?: Prisma.StringNullableFilter<"UserCredentialWebAuthn"> | string | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "credentialId">
 
 export type UserCredentialWebAuthnOrderByWithAggregationInput = {
@@ -288,9 +303,11 @@ export type UserCredentialWebAuthnOrderByWithAggregationInput = {
   publicKey?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
   transports?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  attestationFmt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  lastUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastUsedOn?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCredentialWebAuthnCountOrderByAggregateInput
   _avg?: Prisma.UserCredentialWebAuthnAvgOrderByAggregateInput
   _max?: Prisma.UserCredentialWebAuthnMaxOrderByAggregateInput
@@ -302,96 +319,132 @@ export type UserCredentialWebAuthnScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserCredentialWebAuthnScalarWhereWithAggregatesInput | Prisma.UserCredentialWebAuthnScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserCredentialWebAuthnScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserCredentialWebAuthnScalarWhereWithAggregatesInput | Prisma.UserCredentialWebAuthnScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"UserCredentialWebAuthn"> | number
+  id?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
   userId?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
   credentialId?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
   publicKey?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
-  signCount?: Prisma.IntWithAggregatesFilter<"UserCredentialWebAuthn"> | number
-  transports?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
+  signCount?: Prisma.BigIntWithAggregatesFilter<"UserCredentialWebAuthn"> | bigint | number
+  transports?: Prisma.StringNullableListFilter<"UserCredentialWebAuthn">
+  name?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
+  deviceType?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserCredentialWebAuthn"> | Date | string
-  attestationFmt?: Prisma.StringWithAggregatesFilter<"UserCredentialWebAuthn"> | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserCredentialWebAuthn"> | Date | string
+  lastUsedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UserCredentialWebAuthn"> | Date | string | null
+  lastUsedOn?: Prisma.StringNullableWithAggregatesFilter<"UserCredentialWebAuthn"> | string | null
 }
 
 export type UserCredentialWebAuthnCreateInput = {
-  userId: string
+  id?: string
   credentialId: string
   publicKey: string
-  signCount: number
-  transports: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
   createdAt?: Date | string
-  attestationFmt: string
-  updatedAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
+  user: Prisma.UserCreateNestedOneWithoutPasskeysInput
 }
 
 export type UserCredentialWebAuthnUncheckedCreateInput = {
-  id?: number
+  id?: string
   userId: string
   credentialId: string
   publicKey: string
-  signCount: number
-  transports: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
   createdAt?: Date | string
-  attestationFmt: string
-  updatedAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
 }
 
 export type UserCredentialWebAuthnUpdateInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   credentialId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
-  signCount?: Prisma.IntFieldUpdateOperationsInput | number
-  transports?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attestationFmt?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutPasskeysNestedInput
 }
 
 export type UserCredentialWebAuthnUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   credentialId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
-  signCount?: Prisma.IntFieldUpdateOperationsInput | number
-  transports?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attestationFmt?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCredentialWebAuthnCreateManyInput = {
-  id?: number
+  id?: string
   userId: string
   credentialId: string
   publicKey: string
-  signCount: number
-  transports: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
   createdAt?: Date | string
-  attestationFmt: string
-  updatedAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
 }
 
 export type UserCredentialWebAuthnUpdateManyMutationInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   credentialId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
-  signCount?: Prisma.IntFieldUpdateOperationsInput | number
-  transports?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attestationFmt?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCredentialWebAuthnUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   credentialId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
-  signCount?: Prisma.IntFieldUpdateOperationsInput | number
-  transports?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attestationFmt?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserCredentialWebAuthnListRelationFilter = {
+  every?: Prisma.UserCredentialWebAuthnWhereInput
+  some?: Prisma.UserCredentialWebAuthnWhereInput
+  none?: Prisma.UserCredentialWebAuthnWhereInput
+}
+
+export type UserCredentialWebAuthnOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCredentialWebAuthnCountOrderByAggregateInput = {
@@ -401,13 +454,14 @@ export type UserCredentialWebAuthnCountOrderByAggregateInput = {
   publicKey?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
   transports?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  attestationFmt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  lastUsedAt?: Prisma.SortOrder
+  lastUsedOn?: Prisma.SortOrder
 }
 
 export type UserCredentialWebAuthnAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
 }
 
@@ -417,10 +471,11 @@ export type UserCredentialWebAuthnMaxOrderByAggregateInput = {
   credentialId?: Prisma.SortOrder
   publicKey?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
-  transports?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  attestationFmt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  lastUsedAt?: Prisma.SortOrder
+  lastUsedOn?: Prisma.SortOrder
 }
 
 export type UserCredentialWebAuthnMinOrderByAggregateInput = {
@@ -429,15 +484,195 @@ export type UserCredentialWebAuthnMinOrderByAggregateInput = {
   credentialId?: Prisma.SortOrder
   publicKey?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
-  transports?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  deviceType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  attestationFmt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  lastUsedAt?: Prisma.SortOrder
+  lastUsedOn?: Prisma.SortOrder
 }
 
 export type UserCredentialWebAuthnSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   signCount?: Prisma.SortOrder
+}
+
+export type UserCredentialWebAuthnCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput> | Prisma.UserCredentialWebAuthnCreateWithoutUserInput[] | Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput | Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.UserCredentialWebAuthnCreateManyUserInputEnvelope
+  connect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+}
+
+export type UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput> | Prisma.UserCredentialWebAuthnCreateWithoutUserInput[] | Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput | Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.UserCredentialWebAuthnCreateManyUserInputEnvelope
+  connect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+}
+
+export type UserCredentialWebAuthnUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput> | Prisma.UserCredentialWebAuthnCreateWithoutUserInput[] | Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput | Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.UserCredentialWebAuthnUpsertWithWhereUniqueWithoutUserInput | Prisma.UserCredentialWebAuthnUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.UserCredentialWebAuthnCreateManyUserInputEnvelope
+  set?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  disconnect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  delete?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  connect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  update?: Prisma.UserCredentialWebAuthnUpdateWithWhereUniqueWithoutUserInput | Prisma.UserCredentialWebAuthnUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.UserCredentialWebAuthnUpdateManyWithWhereWithoutUserInput | Prisma.UserCredentialWebAuthnUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.UserCredentialWebAuthnScalarWhereInput | Prisma.UserCredentialWebAuthnScalarWhereInput[]
+}
+
+export type UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput> | Prisma.UserCredentialWebAuthnCreateWithoutUserInput[] | Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput | Prisma.UserCredentialWebAuthnCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.UserCredentialWebAuthnUpsertWithWhereUniqueWithoutUserInput | Prisma.UserCredentialWebAuthnUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.UserCredentialWebAuthnCreateManyUserInputEnvelope
+  set?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  disconnect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  delete?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  connect?: Prisma.UserCredentialWebAuthnWhereUniqueInput | Prisma.UserCredentialWebAuthnWhereUniqueInput[]
+  update?: Prisma.UserCredentialWebAuthnUpdateWithWhereUniqueWithoutUserInput | Prisma.UserCredentialWebAuthnUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.UserCredentialWebAuthnUpdateManyWithWhereWithoutUserInput | Prisma.UserCredentialWebAuthnUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.UserCredentialWebAuthnScalarWhereInput | Prisma.UserCredentialWebAuthnScalarWhereInput[]
+}
+
+export type UserCredentialWebAuthnCreatetransportsInput = {
+  set: string[]
+}
+
+export type BigIntFieldUpdateOperationsInput = {
+  set?: bigint | number
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
+export type UserCredentialWebAuthnUpdatetransportsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type UserCredentialWebAuthnCreateWithoutUserInput = {
+  id?: string
+  credentialId: string
+  publicKey: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
+  createdAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
+}
+
+export type UserCredentialWebAuthnUncheckedCreateWithoutUserInput = {
+  id?: string
+  credentialId: string
+  publicKey: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
+  createdAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
+}
+
+export type UserCredentialWebAuthnCreateOrConnectWithoutUserInput = {
+  where: Prisma.UserCredentialWebAuthnWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput>
+}
+
+export type UserCredentialWebAuthnCreateManyUserInputEnvelope = {
+  data: Prisma.UserCredentialWebAuthnCreateManyUserInput | Prisma.UserCredentialWebAuthnCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserCredentialWebAuthnUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.UserCredentialWebAuthnWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserCredentialWebAuthnUpdateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedCreateWithoutUserInput>
+}
+
+export type UserCredentialWebAuthnUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.UserCredentialWebAuthnWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserCredentialWebAuthnUpdateWithoutUserInput, Prisma.UserCredentialWebAuthnUncheckedUpdateWithoutUserInput>
+}
+
+export type UserCredentialWebAuthnUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.UserCredentialWebAuthnScalarWhereInput
+  data: Prisma.XOR<Prisma.UserCredentialWebAuthnUpdateManyMutationInput, Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserInput>
+}
+
+export type UserCredentialWebAuthnScalarWhereInput = {
+  AND?: Prisma.UserCredentialWebAuthnScalarWhereInput | Prisma.UserCredentialWebAuthnScalarWhereInput[]
+  OR?: Prisma.UserCredentialWebAuthnScalarWhereInput[]
+  NOT?: Prisma.UserCredentialWebAuthnScalarWhereInput | Prisma.UserCredentialWebAuthnScalarWhereInput[]
+  id?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  userId?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  credentialId?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  publicKey?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  signCount?: Prisma.BigIntFilter<"UserCredentialWebAuthn"> | bigint | number
+  transports?: Prisma.StringNullableListFilter<"UserCredentialWebAuthn">
+  name?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  deviceType?: Prisma.StringFilter<"UserCredentialWebAuthn"> | string
+  createdAt?: Prisma.DateTimeFilter<"UserCredentialWebAuthn"> | Date | string
+  lastUsedAt?: Prisma.DateTimeNullableFilter<"UserCredentialWebAuthn"> | Date | string | null
+  lastUsedOn?: Prisma.StringNullableFilter<"UserCredentialWebAuthn"> | string | null
+}
+
+export type UserCredentialWebAuthnCreateManyUserInput = {
+  id?: string
+  credentialId: string
+  publicKey: string
+  signCount: bigint | number
+  transports?: Prisma.UserCredentialWebAuthnCreatetransportsInput | string[]
+  name: string
+  deviceType: string
+  createdAt?: Date | string
+  lastUsedAt?: Date | string | null
+  lastUsedOn?: string | null
+}
+
+export type UserCredentialWebAuthnUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  credentialId?: Prisma.StringFieldUpdateOperationsInput | string
+  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserCredentialWebAuthnUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  credentialId?: Prisma.StringFieldUpdateOperationsInput | string
+  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type UserCredentialWebAuthnUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  credentialId?: Prisma.StringFieldUpdateOperationsInput | string
+  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
+  signCount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  transports?: Prisma.UserCredentialWebAuthnUpdatetransportsInput | string[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deviceType?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -449,9 +684,12 @@ export type UserCredentialWebAuthnSelect<ExtArgs extends runtime.Types.Extension
   publicKey?: boolean
   signCount?: boolean
   transports?: boolean
+  name?: boolean
+  deviceType?: boolean
   createdAt?: boolean
-  attestationFmt?: boolean
-  updatedAt?: boolean
+  lastUsedAt?: boolean
+  lastUsedOn?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredentialWebAuthn"]>
 
 export type UserCredentialWebAuthnSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -461,9 +699,12 @@ export type UserCredentialWebAuthnSelectCreateManyAndReturn<ExtArgs extends runt
   publicKey?: boolean
   signCount?: boolean
   transports?: boolean
+  name?: boolean
+  deviceType?: boolean
   createdAt?: boolean
-  attestationFmt?: boolean
-  updatedAt?: boolean
+  lastUsedAt?: boolean
+  lastUsedOn?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredentialWebAuthn"]>
 
 export type UserCredentialWebAuthnSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -473,9 +714,12 @@ export type UserCredentialWebAuthnSelectUpdateManyAndReturn<ExtArgs extends runt
   publicKey?: boolean
   signCount?: boolean
   transports?: boolean
+  name?: boolean
+  deviceType?: boolean
   createdAt?: boolean
-  attestationFmt?: boolean
-  updatedAt?: boolean
+  lastUsedAt?: boolean
+  lastUsedOn?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCredentialWebAuthn"]>
 
 export type UserCredentialWebAuthnSelectScalar = {
@@ -485,26 +729,41 @@ export type UserCredentialWebAuthnSelectScalar = {
   publicKey?: boolean
   signCount?: boolean
   transports?: boolean
+  name?: boolean
+  deviceType?: boolean
   createdAt?: boolean
-  attestationFmt?: boolean
-  updatedAt?: boolean
+  lastUsedAt?: boolean
+  lastUsedOn?: boolean
 }
 
-export type UserCredentialWebAuthnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "credentialId" | "publicKey" | "signCount" | "transports" | "createdAt" | "attestationFmt" | "updatedAt", ExtArgs["result"]["userCredentialWebAuthn"]>
+export type UserCredentialWebAuthnOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "credentialId" | "publicKey" | "signCount" | "transports" | "name" | "deviceType" | "createdAt" | "lastUsedAt" | "lastUsedOn", ExtArgs["result"]["userCredentialWebAuthn"]>
+export type UserCredentialWebAuthnInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type UserCredentialWebAuthnIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type UserCredentialWebAuthnIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
 
 export type $UserCredentialWebAuthnPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserCredentialWebAuthn"
-  objects: {}
+  objects: {
+    user: Prisma.$UserPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     userId: string
     credentialId: string
     publicKey: string
-    signCount: number
-    transports: string
+    signCount: bigint
+    transports: string[]
+    name: string
+    deviceType: string
     createdAt: Date
-    attestationFmt: string
-    updatedAt: Date
+    lastUsedAt: Date | null
+    lastUsedOn: string | null
   }, ExtArgs["result"]["userCredentialWebAuthn"]>
   composites: {}
 }
@@ -899,6 +1158,7 @@ readonly fields: UserCredentialWebAuthnFieldRefs;
  */
 export interface Prisma__UserCredentialWebAuthnClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -928,15 +1188,17 @@ export interface Prisma__UserCredentialWebAuthnClient<T, Null = never, ExtArgs e
  * Fields of the UserCredentialWebAuthn model
  */
 export interface UserCredentialWebAuthnFieldRefs {
-  readonly id: Prisma.FieldRef<"UserCredentialWebAuthn", 'Int'>
+  readonly id: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
   readonly userId: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
   readonly credentialId: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
   readonly publicKey: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
-  readonly signCount: Prisma.FieldRef<"UserCredentialWebAuthn", 'Int'>
-  readonly transports: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
+  readonly signCount: Prisma.FieldRef<"UserCredentialWebAuthn", 'BigInt'>
+  readonly transports: Prisma.FieldRef<"UserCredentialWebAuthn", 'String[]'>
+  readonly name: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
+  readonly deviceType: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
   readonly createdAt: Prisma.FieldRef<"UserCredentialWebAuthn", 'DateTime'>
-  readonly attestationFmt: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
-  readonly updatedAt: Prisma.FieldRef<"UserCredentialWebAuthn", 'DateTime'>
+  readonly lastUsedAt: Prisma.FieldRef<"UserCredentialWebAuthn", 'DateTime'>
+  readonly lastUsedOn: Prisma.FieldRef<"UserCredentialWebAuthn", 'String'>
 }
     
 
@@ -953,6 +1215,10 @@ export type UserCredentialWebAuthnFindUniqueArgs<ExtArgs extends runtime.Types.E
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * Filter, which UserCredentialWebAuthn to fetch.
    */
@@ -972,6 +1238,10 @@ export type UserCredentialWebAuthnFindUniqueOrThrowArgs<ExtArgs extends runtime.
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
+  /**
    * Filter, which UserCredentialWebAuthn to fetch.
    */
   where: Prisma.UserCredentialWebAuthnWhereUniqueInput
@@ -989,6 +1259,10 @@ export type UserCredentialWebAuthnFindFirstArgs<ExtArgs extends runtime.Types.Ex
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * Filter, which UserCredentialWebAuthn to fetch.
    */
@@ -1038,6 +1312,10 @@ export type UserCredentialWebAuthnFindFirstOrThrowArgs<ExtArgs extends runtime.T
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
+  /**
    * Filter, which UserCredentialWebAuthn to fetch.
    */
   where?: Prisma.UserCredentialWebAuthnWhereInput
@@ -1085,6 +1363,10 @@ export type UserCredentialWebAuthnFindManyArgs<ExtArgs extends runtime.Types.Ext
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * Filter, which UserCredentialWebAuthns to fetch.
    */
@@ -1134,6 +1416,10 @@ export type UserCredentialWebAuthnCreateArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
+  /**
    * The data needed to create a UserCredentialWebAuthn.
    */
   data: Prisma.XOR<Prisma.UserCredentialWebAuthnCreateInput, Prisma.UserCredentialWebAuthnUncheckedCreateInput>
@@ -1167,6 +1453,10 @@ export type UserCredentialWebAuthnCreateManyAndReturnArgs<ExtArgs extends runtim
    */
   data: Prisma.UserCredentialWebAuthnCreateManyInput | Prisma.UserCredentialWebAuthnCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1181,6 +1471,10 @@ export type UserCredentialWebAuthnUpdateArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * The data needed to update a UserCredentialWebAuthn.
    */
@@ -1233,6 +1527,10 @@ export type UserCredentialWebAuthnUpdateManyAndReturnArgs<ExtArgs extends runtim
    * Limit how many UserCredentialWebAuthns to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1247,6 +1545,10 @@ export type UserCredentialWebAuthnUpsertArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * The filter to search for the UserCredentialWebAuthn to update in case it exists.
    */
@@ -1273,6 +1575,10 @@ export type UserCredentialWebAuthnDeleteArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
   /**
    * Filter which UserCredentialWebAuthn to delete.
    */
@@ -1305,4 +1611,8 @@ export type UserCredentialWebAuthnDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Omit specific fields from the UserCredentialWebAuthn
    */
   omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
 }

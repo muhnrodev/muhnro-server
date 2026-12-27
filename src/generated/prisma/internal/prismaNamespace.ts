@@ -6692,6 +6692,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   emailVerifiedAt: 'emailVerifiedAt',
   deactivatedAt: 'deactivatedAt',
+  deletionScheduledAt: 'deletionScheduledAt',
   locale: 'locale',
   timezone: 'timezone',
   deletedAt: 'deletedAt',
@@ -6886,9 +6887,11 @@ export const UserCredentialWebAuthnScalarFieldEnum = {
   publicKey: 'publicKey',
   signCount: 'signCount',
   transports: 'transports',
+  name: 'name',
+  deviceType: 'deviceType',
   createdAt: 'createdAt',
-  attestationFmt: 'attestationFmt',
-  updatedAt: 'updatedAt'
+  lastUsedAt: 'lastUsedAt',
+  lastUsedOn: 'lastUsedOn'
 } as const
 
 export type UserCredentialWebAuthnScalarFieldEnum = (typeof UserCredentialWebAuthnScalarFieldEnum)[keyof typeof UserCredentialWebAuthnScalarFieldEnum]
@@ -8121,6 +8124,20 @@ export type EnumSignInMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'SignInMethod[]'
  */
 export type ListEnumSignInMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignInMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
     
 
 

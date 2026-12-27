@@ -35,7 +35,6 @@ export class RolesGuard implements CanActivate {
             select: {
               role: true,
               isActive: true,
-              isLocked: true,
               deletedAt: true,
             },
           },
@@ -47,7 +46,6 @@ export class RolesGuard implements CanActivate {
         session.userId !== payload.sub ||
         session.expiresAt < new Date() ||
         !session.user.isActive ||
-        session.user.isLocked ||
         session.user.deletedAt
       ) {
         return null;

@@ -68,15 +68,21 @@ model PasswordReset {
 }
 
 model UserCredentialWebAuthn {
-    id              Int      @id @default(autoincrement())
+    id              String    @id @default(dbgenerated("gen_random_uuid()"))
     userId          String
-    credentialId    String   @unique
+    credentialId    String    @unique
     publicKey       String
-    signCount       Int
-    transports      String
-    createdAt       DateTime @default(now())
-    attestationFmt  String
-    updatedAt       DateTime @updatedAt
+    signCount       BigInt
+    transports      String[]
+    name            String
+    deviceType      String
+    createdAt       DateTime  @default(now())
+    lastUsedAt      DateTime?
+    lastUsedOn      String?
+
+    user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
 }
 
 model UserMFA {

@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AppService } from './app.service.js';
 import { AppController } from './app.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -36,6 +37,7 @@ import { WorkModule } from './modules/admin/work/work.module.js';
       ],
     }),
 
+    ScheduleModule.forRoot(),
     AwsModule,
     PrismaModule,
     GeneratorModule,

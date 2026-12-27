@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   ForbiddenException,
   HttpStatus,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -10,13 +12,17 @@ import {
   SignInMethod,
   UserRole,
 } from '../../../generated/prisma/enums.js';
+import { EmailService } from '../../../infrastructure/email/email.service.js';
+import { accountDeletionEmail } from '../../../infrastructure/email/email.template.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { UserService } from '../../user/user.service.js';
+import type { DeleteAccountDto } from '../dto/account-status.dto.js';
 import type { RequestContext } from '../request-context.js';
 import { EventService } from './event.service.js';
 
 const TOKEN_PURPOSE = 'reactivate-account';
 const TOKEN_LIFETIME_MS = 15 * 60 * 1000;
+const DELETION_WAIT_MS = 30 * 24 * 60 * 60 * 1000;
 
 type ReactivationToken = {
   sub: string;
@@ -26,11 +32,14 @@ type ReactivationToken = {
 
 @Injectable()
 export class AccountStatusService {
+  private readonly logger = new Logger(AccountStatusService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly userService: UserService,
     private readonly eventService: EventService,
+    private readonly emailService: EmailService,
   ) {}
 
   async deactivate(
@@ -38,17 +47,7 @@ export class AccountStatusService {
     currentPassword: string,
     context: RequestContext,
   ) {
-    const { role } = await this.prisma.user.findUniqueOrThrow({
-      where: { id: userId },
-    });
-    if (role !== UserRole.USER) {
-      throw new ForbiddenException({
-        statusCode: HttpStatus.FORBIDDEN,
-        code: 'STAFF_ACCOUNT',
-        message: 'Staff accounts can only be deactivated by an admin.',
-      });
-    }
-
+    await this.getMember(userId);
     await this.userService.assertPassword(userId, currentPassword);
 
     await this.prisma.$transaction([
@@ -65,6 +64,52 @@ export class AccountStatusService {
       context.userAgent,
       { by: userId },
     );
+  }
+
+  async scheduleDeletion(
+    userId: string,
+    { username, currentPassword }: DeleteAccountDto,
+    context: RequestContext,
+  ) {
+    const user = await this.getMember(userId);
+    if (username.trim().toLowerCase() !== user.username.toLowerCase()) {
+      throw new BadRequestException({
+        statusCode: HttpStatus.BAD_REQUEST,
+        code: 'WRONG_USERNAME',
+        message: 'That isn’t your username.',
+      });
+    }
+    await this.userService.assertPassword(userId, currentPassword);
+
+    const deletionDate = new Date(Date.now() + DELETION_WAIT_MS);
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          isActive: false,
+          deactivatedAt: new Date(),
+          deletionScheduledAt: deletionDate,
+        },
+      }),
+      this.prisma.session.deleteMany({ where: { userId } }),
+    ]);
+    await this.eventService.createAuthEvent(
+      userId,
+      AuthEventType.ACCOUNT_DISABLED,
+      context.ipAddress,
+      context.userAgent,
+      { by: userId, deletionDate: deletionDate.toISOString() },
+    );
+    this.emailService
+      .send(
+        user.email,
+        accountDeletionEmail({ email: user.email, date: deletionDate }),
+      )
+      .catch((error) =>
+        this.logger.error('Failed to send account deletion notice', error),
+      );
+
+    return { deletionDate };
   }
 
   createReactivationToken(userId: string, signInMethod: SignInMethod) {
@@ -101,6 +146,7 @@ export class AccountStatusService {
     return {
       id: user.id,
       displayName: user.displayName,
+      deletionDate: user.deletionScheduledAt,
       signInMethod: payload.signInMethod,
     };
   }
@@ -109,8 +155,13 @@ export class AccountStatusService {
     const { id, signInMethod } = await this.getDeactivatedUser(token);
 
     const { count } = await this.prisma.user.updateMany({
-      where: { id, isActive: false, deactivatedAt: { not: null } },
-      data: { isActive: true, deactivatedAt: null },
+      where: {
+        id,
+        isActive: false,
+        deactivatedAt: { not: null },
+        deletedAt: null,
+      },
+      data: { isActive: true, deactivatedAt: null, deletionScheduledAt: null },
     });
     if (count === 0) throw this.signInAgain();
 
@@ -123,6 +174,20 @@ export class AccountStatusService {
     );
 
     return { id, signInMethod };
+  }
+
+  private async getMember(userId: string) {
+    const user = await this.prisma.user.findUniqueOrThrow({
+      where: { id: userId },
+    });
+    if (user.role !== UserRole.USER) {
+      throw new ForbiddenException({
+        statusCode: HttpStatus.FORBIDDEN,
+        code: 'STAFF_ACCOUNT',
+        message: 'Only an admin can close a staff account.',
+      });
+    }
+    return user;
   }
 
   private signInAgain() {

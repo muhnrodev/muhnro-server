@@ -79,3 +79,15 @@ export const setTrustedDeviceCookie = (
 ) => {
   res.cookie('trusted_device', token, { ...cookieOptions(), expires });
 };
+
+export const setPasskeyCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('passkey_token', token, { ...cookieOptions(), expires });
+};
+
+export const clearPasskeyCookie = (res: Response) => {
+  res.clearCookie('passkey_token', cookieOptions());
+};

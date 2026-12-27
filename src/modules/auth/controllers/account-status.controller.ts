@@ -17,7 +17,10 @@ import {
   setAuthCookies,
 } from '../auth.cookies.js';
 import { AuthService } from '../auth.service.js';
-import { DeactivateAccountDto } from '../dto/account-status.dto.js';
+import {
+  DeactivateAccountDto,
+  DeleteAccountDto,
+} from '../dto/account-status.dto.js';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
 import { getRequestContext } from '../request-context.js';
 import { AccountStatusService } from '../services/account-status.service.js';
@@ -48,12 +51,32 @@ export class AccountStatusController {
     return { success: true };
   }
 
+  @HttpCode(HttpStatus.OK)
+  @Post('user/delete')
+  @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
+  @UseGuards(ThrottlerGuard, JwtAuthGuard)
+  async deleteAccount(
+    @Body() body: DeleteAccountDto,
+    @Request() req,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.accountStatusService.scheduleDeletion(
+      req.user.id,
+      body,
+      getRequestContext(req),
+    );
+    clearAuthCookies(res);
+
+    return result;
+  }
+
   @Get('auth/reactivate')
   async getDeactivatedUser(@Request() req) {
-    const { displayName } = await this.accountStatusService.getDeactivatedUser(
-      req.cookies?.reactivate_token,
-    );
-    return { displayName };
+    const { displayName, deletionDate } =
+      await this.accountStatusService.getDeactivatedUser(
+        req.cookies?.reactivate_token,
+      );
+    return { displayName, deletionDate };
   }
 
   @HttpCode(HttpStatus.OK)

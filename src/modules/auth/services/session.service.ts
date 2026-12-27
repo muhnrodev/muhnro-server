@@ -96,7 +96,6 @@ export class SessionService {
       !timingSafeEqual(received, stored) ||
       session.expiresAt < new Date() ||
       !session.user.isActive ||
-      session.user.isLocked ||
       session.user.deletedAt
     ) {
       throw new UnauthorizedException('Invalid session');
