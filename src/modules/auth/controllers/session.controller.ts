@@ -7,8 +7,8 @@ import {
   Request,
   UseGuards,
 } from '@nestjs/common';
-import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-import { SessionService } from './services/session.service.js';
+import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
+import { SessionService } from '../services/session.service.js';
 
 @UseGuards(JwtAuthGuard)
 @Controller('auth')

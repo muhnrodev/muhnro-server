@@ -1,5 +1,6 @@
 import {
   Controller,
+  ForbiddenException,
   Get,
   Post,
   UseGuards,
@@ -8,36 +9,52 @@ import {
   HttpCode,
   Res,
 } from '@nestjs/common';
-import type { Response } from 'express';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
-import { SignInMethod } from '../../generated/prisma/enums.js';
-import { GoogleAuthGuard } from './guards/google-auth.guard.js';
-import { LocalAuthGuard } from './guards/local-auth.guard.js';
-import { AuthService } from './auth.service.js';
-import { RefreshAuthGuard } from './guards/refresh-auth.guard.js';
-import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-import { getRequestContext } from './request-context.js';
+import type { Response } from 'express';
+import { SignInMethod } from 'src/generated/prisma/enums';
 import {
+  setVerificationCookie,
   setAuthCookies,
   clearAuthCookies,
   setAccessCookie,
-} from './auth.cookies.js';
+} from '../auth.cookies';
+import { AuthService } from '../auth.service';
+import { GoogleAuthGuard } from '../guards/google-auth.guard';
+import { JwtAuthGuard } from '../guards/jwt-auth.guard';
+import { LocalAuthGuard } from '../guards/local-auth.guard';
+import { RefreshAuthGuard } from '../guards/refresh-auth.guard';
+import { getRequestContext } from '../request-context';
+import { RegistrationService } from '../services/registration.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly registrationService: RegistrationService,
+  ) {}
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
   @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
   @UseGuards(ThrottlerGuard, LocalAuthGuard)
   async login(@Request() req, @Res({ passthrough: true }) res: Response) {
+    const context = getRequestContext(req);
+
+    if (req.user.needsVerification) {
+      const { email, token, expiresAt } =
+        await this.registrationService.startVerification(req.user.id, context);
+      setVerificationCookie(res, token, expiresAt);
+
+      throw new ForbiddenException({
+        statusCode: HttpStatus.FORBIDDEN,
+        code: 'EMAIL_NOT_VERIFIED',
+        message: 'Verify your e-mail to continue',
+        email,
+      });
+    }
+
     const { id, accessToken, refreshToken, expiresAt, user } =
-      await this.authService.login(
-        req.user.id,
-        SignInMethod.PASSWORD,
-        getRequestContext(req),
-      );
+      await this.authService.login(req.user.id, SignInMethod.PASSWORD, context);
 
     setAuthCookies(res, { accessToken, refreshToken, expiresAt });
 

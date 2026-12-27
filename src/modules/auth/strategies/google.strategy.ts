@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-google-oauth20';
 import googleOauthConfig from '../config/google-oauth.config.js';
@@ -21,8 +21,13 @@ export class GoogleStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(_accessToken: string, _refreshToken: string, profile: any) {
+    const email = profile.emails?.[0];
+    if (!email?.verified) {
+      throw new UnauthorizedException('Your Google e-mail is not verified');
+    }
+
     return this.authService.validateGoogleUser({
-      email: profile.emails[0].value,
+      email: email.value,
       firstName: profile.name?.givenName ?? profile.displayName ?? 'User',
       lastName: profile.name?.familyName ?? '',
       password: '',

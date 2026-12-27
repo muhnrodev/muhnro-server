@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
-import { AuthController } from './auth.controller.js';
-import { SessionController } from './session.controller.js';
+
 import { AuthService } from './auth.service.js';
 import { ConfigModule } from '@nestjs/config';
 import googleOauthConfig from './config/google-oauth.config.js';
@@ -14,6 +13,13 @@ import refreshJwtConfig from './config/refresh-jwt.config.js';
 import { RefreshJwtStrategy } from './strategies/refresh.strategy.js';
 import { EventService } from './services/event.service.js';
 import { SessionService } from './services/session.service.js';
+import { EmailCodeService } from './services/email-code.service.js';
+import { RegistrationService } from './services/registration.service.js';
+import { PasswordResetService } from './services/password-reset.service.js';
+import { AuthController } from './controllers/auth.controller.js';
+import { PasswordController } from './controllers/password.controller.js';
+import { RegistrationController } from './controllers/registration.controller.js';
+import { SessionController } from './controllers/session.controller.js';
 
 @Module({
   imports: [
@@ -23,11 +29,19 @@ import { SessionService } from './services/session.service.js';
     JwtModule.registerAsync(jwtConfig.asProvider()),
     UserModule,
   ],
-  controllers: [AuthController, SessionController],
+  controllers: [
+    AuthController,
+    SessionController,
+    RegistrationController,
+    PasswordController,
+  ],
   providers: [
     AuthService,
     EventService,
     SessionService,
+    EmailCodeService,
+    RegistrationService,
+    PasswordResetService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,

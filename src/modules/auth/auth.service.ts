@@ -2,11 +2,18 @@ import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { compare } from 'bcrypt';
 import { CreateUserDto } from '../user/dto/create-user.dto.js';
 import { UserService } from '../user/user.service.js';
-import { AuthEventType, SignInMethod } from '../../generated/prisma/enums.js';
+import {
+  AuthEventType,
+  SignInMethod,
+  UserRole,
+} from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { EventService } from './services/event.service.js';
 import { SessionService } from './services/session.service.js';
 import type { RequestContext } from './request-context.js';
+
+const MAX_FAILED_LOGINS = 10;
+const FAILED_LOGIN_WINDOW_MS = 60 * 60 * 1000;
 
 @Injectable()
 export class AuthService {
@@ -36,12 +43,64 @@ export class AuthService {
 
     if (user.isLocked) {
       this.logger.warn(`Login attempt on locked account: ${user.id}`);
-      throw new UnauthorizedException({
-        statusCode: 401,
-        code: 'ACCOUNT_LOCKED',
-        message: 'This account is locked',
-      });
+      throw this.accountLocked();
     }
+  }
+
+  private accountLocked() {
+    return new UnauthorizedException({
+      statusCode: 401,
+      code: 'ACCOUNT_LOCKED',
+      message: 'This account is locked',
+    });
+  }
+
+  private async recordFailedLogin(userId: string, context: RequestContext) {
+    await this.eventService.createAuthEvent(
+      userId,
+      AuthEventType.LOGIN_FAILED,
+      context.ipAddress,
+      context.userAgent,
+    );
+
+    const windowStart = new Date(Date.now() - FAILED_LOGIN_WINDOW_MS);
+    const lastReset = await this.prisma.authEvent.findFirst({
+      where: {
+        userId,
+        occurredAt: { gt: windowStart },
+        eventType: {
+          in: [
+            AuthEventType.LOGIN_SUCCESS,
+            AuthEventType.PASSWORD_RESET_COMPLETED,
+            AuthEventType.ACCOUNT_UNLOCKED,
+          ],
+        },
+      },
+      orderBy: { occurredAt: 'desc' },
+    });
+    const failedLogins = await this.prisma.authEvent.count({
+      where: {
+        userId,
+        eventType: AuthEventType.LOGIN_FAILED,
+        occurredAt: { gt: lastReset?.occurredAt ?? windowStart },
+      },
+    });
+    if (failedLogins < MAX_FAILED_LOGINS) return;
+
+    const { count } = await this.prisma.user.updateMany({
+      where: { id: userId, isLocked: false },
+      data: { isLocked: true },
+    });
+    if (count > 0) {
+      await this.eventService.createAuthEvent(
+        userId,
+        AuthEventType.ACCOUNT_LOCKED,
+        context.ipAddress,
+        context.userAgent,
+      );
+    }
+
+    throw this.accountLocked();
   }
 
   private invalidCredentials() {
@@ -58,15 +117,11 @@ export class AuthService {
 
     const credential = await this.userService.getUserCredentials(user.id);
     if (!credential) throw this.invalidCredentials();
+    if (user.isLocked) throw this.accountLocked();
 
     if (!(await compare(password, credential.passwordHash))) {
       this.logger.warn(`Invalid password for userId: ${user.id}`);
-      await this.eventService.createAuthEvent(
-        user.id,
-        AuthEventType.LOGIN_FAILED,
-        context.ipAddress,
-        context.userAgent,
-      );
+      await this.recordFailedLogin(user.id, context);
       throw this.invalidCredentials();
     }
 
@@ -77,6 +132,7 @@ export class AuthService {
       role: user.role,
       email: user.email,
       username: user.username,
+      needsVerification: user.role === UserRole.USER && !user.emailVerifiedAt,
     };
   }
 
@@ -143,10 +199,28 @@ export class AuthService {
   }
 
   async validateGoogleUser(googleUser: CreateUserDto) {
-    const existing = await this.userService.findByEmail(googleUser.email);
-    if (existing) return existing;
+    let user = await this.userService.findByEmail(googleUser.email);
 
-    await this.userService.createUser(googleUser);
-    return this.userService.findByEmail(googleUser.email);
+    if (!user) {
+      await this.userService.createUser(googleUser);
+      user = await this.userService.findByEmail(googleUser.email);
+    }
+    if (!user || user.emailVerifiedAt) return user;
+
+    const userId = user.id;
+    const [verifiedUser] = await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: userId },
+        data: { emailVerifiedAt: new Date() },
+      }),
+      ...(user.role === UserRole.USER
+        ? [
+            this.prisma.userCredential.deleteMany({ where: { userId } }),
+            this.prisma.session.deleteMany({ where: { userId } }),
+          ]
+        : []),
+    ]);
+
+    return verifiedUser;
   }
 }

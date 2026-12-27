@@ -39,7 +39,7 @@ export class UserService {
 
   async findByEmail(email: string) {
     return this.prisma.user.findUnique({
-      where: { email },
+      where: { email: email.trim().toLowerCase() },
     });
   }
 
@@ -67,7 +67,7 @@ export class UserService {
 
       const user = await this.prisma.user.create({
         data: {
-          email: data.email,
+          email: data.email.trim().toLowerCase(),
           displayName: `${data.firstName} ${data.lastName}`.trim(),
           username,
           role: data.role ?? UserRole.USER,

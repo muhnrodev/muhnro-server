@@ -1,0 +1,177 @@
+export type EmailContent = {
+  subject: string;
+  text: string;
+  html: string;
+};
+
+type Detail = [label: string, value: string];
+
+type EmailTemplate = {
+  subject: string;
+  title: string;
+  intro: string;
+  details: Detail[];
+  button?: { label: string; url: string };
+  note: string;
+};
+
+const WEBSITE_URL = 'https://www.muhnro.com';
+const ACCOUNTS_URL = 'https://accounts.muhnro.com';
+const SUPPORT_EMAIL = 'support@muhnro.com';
+const IMAGES_URL = `${WEBSITE_URL}/email`;
+const FONT = "Archivo, 'Helvetica Neue', Arial, sans-serif";
+
+const footerLinks = [
+  { label: 'Privacy', url: `${WEBSITE_URL}/privacy-policy` },
+  { label: 'Muhnro Account', url: ACCOUNTS_URL },
+  { label: 'Terms of Use', url: `${WEBSITE_URL}/terms-of-use` },
+];
+
+const socialLinks = [
+  { label: 'Muhnro', icon: 'icon-grey.png', url: WEBSITE_URL },
+];
+
+const legalText = [
+  'You are receiving this message because this email has been registered to an account with Muhnro.com.',
+  'This email and any attachments are intended only for the recipient. They may contain confidential, proprietary, or privileged information. If you are not the intended recipient, any review, distribution, copying, or reliance on this email is strictly prohibited. If you have received this email in error, please notify the sender immediately and delete the original message and any copies. Unauthorized use or disclosure of the contents may result in legal action.',
+  'All rights to the Muhnro logo and associated trademarks are the exclusive property of the Muhnro Corporation.',
+  'Any questions about Muhnro Corporation policies and guidelines should be directed to publications@group.muhnro.com.',
+];
+
+const ADDRESS =
+  'PO Box 636, Saint George Parish, Commonwealth of Dominica, 00109-8000';
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const copyright = () =>
+  `Copyright © ${new Date().getFullYear()} Muhnro Corporation. All rights reserved.`;
+
+const renderDetail = ([label, value]: Detail) => `
+              <tr>
+                <td class="label" width="165" valign="top" style="padding:0 0 12px;font-weight:700">${escapeHtml(label)}</td>
+                <td valign="top" style="padding:0 0 12px;word-break:break-word">${escapeHtml(value)}</td>
+              </tr>`;
+
+const renderButton = (button: { label: string; url: string }) => `
+            <p style="margin:12px 0 24px"><a href="${escapeHtml(button.url)}" style="display:inline-block;padding:9px 20px;border-radius:99px;background:#825cff;color:#ffffff;font-size:18px;line-height:24px;text-decoration:none">${escapeHtml(button.label)}</a></p>`;
+
+const renderHtml = (template: EmailTemplate) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(template.subject)}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+      @media (max-width: 599px) {
+        .pad { padding-left: 24px !important; padding-right: 24px !important; }
+        .title { font-size: 22px !important; }
+        .label { width: 110px !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;padding:0;background:#ffffff">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;border:1px solid #000000;font-family:${FONT};color:#4e4e4e">
+            <tr>
+              <td class="pad" bgcolor="#000000" style="padding:20px 60px;background:#000000">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="40"><img src="${IMAGES_URL}/icon-white.png" width="28" height="28" alt="Muhnro" style="display:block;border:0;color:#ffffff;font-size:12px"></td>
+                    <td class="title" align="right" style="font-size:28px;line-height:32px;font-weight:300;color:#ffffff">${escapeHtml(template.title)}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="pad" style="padding:36px 60px;font-size:16px;line-height:25px">
+                <p style="margin:0 0 24px">${escapeHtml(template.intro)}</p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:16px;line-height:25px">${template.details.map(renderDetail).join('')}
+                </table>${template.button ? renderButton(template.button) : ''}
+                <p style="margin:12px 0 24px">${escapeHtml(template.note)}</p>
+                <p style="margin:0 0 24px">If you need any further help, email <a href="mailto:${SUPPORT_EMAIL}" style="color:#4e4e4e">${SUPPORT_EMAIL}</a>.</p>
+                <p style="margin:0">Regards,<br>Muhnro Team<br><a href="${WEBSITE_URL}" style="color:#825cff">www.muhnro.com</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td class="pad" bgcolor="#f5f5f5" style="padding:36px 60px;background:#f5f5f5;font-size:12px;line-height:17px">
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 36px">
+                  <tr>
+                    <td valign="top"><img src="${IMAGES_URL}/logo-black.png" width="128" height="29" alt="Muhnro" style="display:block;border:0;color:#000000;font-size:24px;font-weight:700"></td>
+                    <td class="title" style="padding:4px 0 0 10px;font-size:28px;line-height:32px;font-weight:300;color:#000000">&middot;&nbsp;It&rsquo;s your move</td>
+                  </tr>
+                </table>
+                ${legalText.map((text) => `<p style="margin:0 0 20px">${escapeHtml(text)}</p>`).join('\n                ')}
+                <p style="margin:0 0 16px">${socialLinks.map((link) => `<a href="${link.url}" style="display:inline-block;margin-right:16px"><img src="${IMAGES_URL}/${link.icon}" width="24" height="24" alt="${link.label}" style="display:block;border:0"></a>`).join('')}</p>
+                <p style="margin:0 0 4px;color:#825cff">${footerLinks.map((link) => `<a href="${link.url}" style="color:#825cff;text-decoration:none">${link.label}</a>`).join(' | ')}</p>
+                <p style="margin:0">${copyright()}<br>${ADDRESS}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
+const renderText = (template: EmailTemplate) =>
+  [
+    template.intro,
+    template.details.map(([label, value]) => `${label}: ${value}`).join('\n'),
+    ...(template.button
+      ? [`${template.button.label}: ${template.button.url}`]
+      : []),
+    template.note,
+    `If you need any further help, email ${SUPPORT_EMAIL}.`,
+    `Regards,\nMuhnro Team\n${WEBSITE_URL}`,
+    '--',
+    ...legalText,
+    `${copyright()}\n${ADDRESS}`,
+  ].join('\n\n');
+
+const buildEmail = (template: EmailTemplate): EmailContent => ({
+  subject: template.subject,
+  text: renderText(template),
+  html: renderHtml(template),
+});
+
+export const verificationCodeEmail = (data: {
+  email: string;
+  code: string;
+  minutes: number;
+}) =>
+  buildEmail({
+    subject: `${data.code} is your Muhnro code`,
+    title: 'E-mail Confirmation',
+    intro: 'Enter this code to confirm your e-mail address.',
+    details: [
+      ['Code', data.code],
+      ['E-mail', data.email],
+      ['Expires in', `${data.minutes} minutes`],
+    ],
+    note: "If you didn't ask for this code, you can ignore this e-mail.",
+  });
+
+export const passwordResetEmail = (data: {
+  email: string;
+  link: string;
+  minutes: number;
+}) =>
+  buildEmail({
+    subject: 'Reset your Muhnro password',
+    title: 'Password Reset',
+    intro: 'We received a request to reset the password for your account.',
+    details: [
+      ['Account', data.email],
+      ['Expires in', `${data.minutes} minutes`],
+    ],
+    button: { label: 'Reset Password', url: data.link },
+    note: "This link works once. If you didn't ask for it, you can ignore this e-mail and your password won't change.",
+  });

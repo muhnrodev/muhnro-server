@@ -35,3 +35,15 @@ export const clearAuthCookies = (res: Response) => {
   res.clearCookie('access_token', cookieOptions());
   res.clearCookie('refresh_token', cookieOptions());
 };
+
+export const setVerificationCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('verify_token', token, { ...cookieOptions(), expires });
+};
+
+export const clearVerificationCookie = (res: Response) => {
+  res.clearCookie('verify_token', cookieOptions());
+};
