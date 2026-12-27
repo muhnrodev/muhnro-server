@@ -18,6 +18,7 @@ import { EmailService } from '../../../infrastructure/email/email.service.js';
 import { passkeyAddedEmail } from '../../../infrastructure/email/email.template.js';
 import type { UserCredentialWebAuthn } from '../../../generated/prisma/client.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
+import { UserService } from '../../user/user.service.js';
 import { getPasskeySettings } from '../passkey-settings.js';
 import { describeDevice, type RequestContext } from '../request-context.js';
 
@@ -36,6 +37,7 @@ export class PasskeyService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly emailService: EmailService,
+    private readonly userService: UserService,
   ) {}
 
   async list(userId: string) {
@@ -54,11 +56,21 @@ export class PasskeyService {
     return this.shape(passkey);
   }
 
-  async createOptions(userId: string) {
+  async createOptions(userId: string, currentPassword?: string) {
     const user = await this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
-      include: { passkeys: true },
+      include: { passkeys: true, credential: { select: { id: true } } },
     });
+    if (user.credential) {
+      if (!currentPassword) {
+        throw new BadRequestException({
+          statusCode: HttpStatus.BAD_REQUEST,
+          code: 'CONFIRM_PASSWORD',
+          message: 'Enter your password to add a passkey.',
+        });
+      }
+      await this.userService.assertPassword(userId, currentPassword);
+    }
     if (user.passkeys.length >= MAX_PASSKEYS) {
       throw new BadRequestException({
         statusCode: HttpStatus.BAD_REQUEST,

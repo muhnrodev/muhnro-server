@@ -13,9 +13,14 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { clearPasskeyCookie, setPasskeyCookie } from '../auth.cookies.js';
-import { AddPasskeyDto, RenamePasskeyDto } from '../dto/passkey.dto.js';
+import {
+  AddPasskeyDto,
+  RenamePasskeyDto,
+  StartPasskeyDto,
+} from '../dto/passkey.dto.js';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
 import { getRequestContext } from '../request-context.js';
 import { PasskeyService } from '../services/passkey.service.js';
@@ -37,12 +42,18 @@ export class PasskeyController {
 
   @HttpCode(HttpStatus.OK)
   @Post('options')
+  @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
+  @UseGuards(ThrottlerGuard)
   async createOptions(
+    @Body() body: StartPasskeyDto,
     @Request() req,
     @Res({ passthrough: true }) res: Response,
   ) {
     const { options, token, expiresAt } =
-      await this.passkeyService.createOptions(req.user.id);
+      await this.passkeyService.createOptions(
+        req.user.id,
+        body.currentPassword,
+      );
     setPasskeyCookie(res, token, expiresAt);
 
     return options;

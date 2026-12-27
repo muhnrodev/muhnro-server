@@ -281,3 +281,15 @@ export const googleConnectedEmail = (data: {
     ],
     note: "If this was you, you don't need to do anything. If it wasn't, disconnect it, change your password and contact us straight away.",
   });
+
+export const dataDeletedEmail = (data: { email: string }) =>
+  buildEmail({
+    subject: 'Your Muhnro data has been deleted',
+    title: 'Data Deleted',
+    intro: 'We deleted the data you asked us to. Your account is still open.',
+    details: [
+      ['Account', data.email],
+      ['Deleted', 'Login history, notification settings and cookie settings'],
+    ],
+    note: "If you didn't ask for this, change your password and contact us straight away.",
+  });

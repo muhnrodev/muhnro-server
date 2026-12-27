@@ -3,7 +3,13 @@ import type {
   RegistrationResponseJSON,
 } from '@simplewebauthn/server';
 import { Transform } from 'class-transformer';
-import { IsObject, IsString, Length } from 'class-validator';
+import { IsObject, IsOptional, IsString, Length } from 'class-validator';
+
+export class StartPasskeyDto {
+  @IsOptional()
+  @IsString()
+  currentPassword?: string;
+}
 
 export class AddPasskeyDto {
   @IsObject()
