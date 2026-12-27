@@ -91,3 +91,15 @@ export const setPasskeyCookie = (
 export const clearPasskeyCookie = (res: Response) => {
   res.clearCookie('passkey_token', cookieOptions());
 };
+
+export const setGoogleCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('google_token', token, { ...cookieOptions(), expires });
+};
+
+export const clearGoogleCookie = (res: Response) => {
+  res.clearCookie('google_token', cookieOptions());
+};

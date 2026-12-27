@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
-import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
 import {
   ChangePasswordDto,
@@ -61,18 +60,6 @@ export class UserController {
   @Patch('username')
   async updateUsername(@Request() req, @Body() body: UpdateUsernameDto) {
     return this.userService.updateUsername(req.user.id, body.username);
-  }
-
-  @UseGuards(JwtAuthGuard)
-  @Post('notifications')
-  async updateNotifications(
-    @Request() req,
-    @Body() notificationPreferenceDto: NotificationPreferenceDto,
-  ) {
-    return this.userService.updateNotificationPreferences(
-      req.user.id,
-      notificationPreferenceDto,
-    );
   }
 
   @UseGuards(JwtAuthGuard)

@@ -287,6 +287,7 @@ export type UserWhereInput = {
   caseStudies?: Prisma.CaseStudyListRelationFilter
   recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
   passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
+  dataRequest?: Prisma.XOR<Prisma.DataRequestNullableScalarRelationFilter, Prisma.DataRequestWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type UserOrderByWithRelationInput = {
   caseStudies?: Prisma.CaseStudyOrderByRelationAggregateInput
   recoveryCodes?: Prisma.RecoveryCodeOrderByRelationAggregateInput
   passkeys?: Prisma.UserCredentialWebAuthnOrderByRelationAggregateInput
+  dataRequest?: Prisma.DataRequestOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -362,6 +364,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   caseStudies?: Prisma.CaseStudyListRelationFilter
   recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
   passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
+  dataRequest?: Prisma.XOR<Prisma.DataRequestNullableScalarRelationFilter, Prisma.DataRequestWhereInput> | null
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -442,6 +445,7 @@ export type UserCreateInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -478,6 +482,7 @@ export type UserUncheckedCreateInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -514,6 +519,7 @@ export type UserUpdateInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -550,6 +556,7 @@ export type UserUncheckedUpdateInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -936,6 +943,20 @@ export type UserUpdateOneRequiredWithoutInsightsNotificationNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInsightsNotificationInput, Prisma.UserUpdateWithoutInsightsNotificationInput>, Prisma.UserUncheckedUpdateWithoutInsightsNotificationInput>
 }
 
+export type UserCreateNestedOneWithoutDataRequestInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDataRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataRequestInput
+  upsert?: Prisma.UserUpsertWithoutDataRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDataRequestInput, Prisma.UserUpdateWithoutDataRequestInput>, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
+}
+
 export type UserCreateWithoutPrivacyInput = {
   id?: string
   email: string
@@ -969,6 +990,7 @@ export type UserCreateWithoutPrivacyInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPrivacyInput = {
@@ -1004,6 +1026,7 @@ export type UserUncheckedCreateWithoutPrivacyInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPrivacyInput = {
@@ -1055,6 +1078,7 @@ export type UserUpdateWithoutPrivacyInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrivacyInput = {
@@ -1090,6 +1114,7 @@ export type UserUncheckedUpdateWithoutPrivacyInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1125,6 +1150,7 @@ export type UserCreateWithoutSessionsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1160,6 +1186,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1211,6 +1238,7 @@ export type UserUpdateWithoutSessionsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1246,6 +1274,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
@@ -1281,6 +1310,7 @@ export type UserCreateWithoutIdentitiesInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
@@ -1316,6 +1346,7 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -1367,6 +1398,7 @@ export type UserUpdateWithoutIdentitiesInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
@@ -1402,6 +1434,7 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCredentialInput = {
@@ -1437,6 +1470,7 @@ export type UserCreateWithoutCredentialInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCredentialInput = {
@@ -1472,6 +1506,7 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCredentialInput = {
@@ -1523,6 +1558,7 @@ export type UserUpdateWithoutCredentialInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialInput = {
@@ -1558,6 +1594,7 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationsInput = {
@@ -1593,6 +1630,7 @@ export type UserCreateWithoutEmailVerificationsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationsInput = {
@@ -1628,6 +1666,7 @@ export type UserUncheckedCreateWithoutEmailVerificationsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationsInput = {
@@ -1679,6 +1718,7 @@ export type UserUpdateWithoutEmailVerificationsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
@@ -1714,6 +1754,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetsInput = {
@@ -1749,6 +1790,7 @@ export type UserCreateWithoutPasswordResetsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetsInput = {
@@ -1784,6 +1826,7 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetsInput = {
@@ -1835,6 +1878,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetsInput = {
@@ -1870,6 +1914,7 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasskeysInput = {
@@ -1905,6 +1950,7 @@ export type UserCreateWithoutPasskeysInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasskeysInput = {
@@ -1940,6 +1986,7 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasskeysInput = {
@@ -1991,6 +2038,7 @@ export type UserUpdateWithoutPasskeysInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasskeysInput = {
@@ -2026,6 +2074,7 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUserMFAsInput = {
@@ -2061,6 +2110,7 @@ export type UserCreateWithoutUserMFAsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserMFAsInput = {
@@ -2096,6 +2146,7 @@ export type UserUncheckedCreateWithoutUserMFAsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUserMFAsInput = {
@@ -2147,6 +2198,7 @@ export type UserUpdateWithoutUserMFAsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserMFAsInput = {
@@ -2182,6 +2234,7 @@ export type UserUncheckedUpdateWithoutUserMFAsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecoveryCodesInput = {
@@ -2217,6 +2270,7 @@ export type UserCreateWithoutRecoveryCodesInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecoveryCodesInput = {
@@ -2252,6 +2306,7 @@ export type UserUncheckedCreateWithoutRecoveryCodesInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecoveryCodesInput = {
@@ -2303,6 +2358,7 @@ export type UserUpdateWithoutRecoveryCodesInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
@@ -2338,6 +2394,7 @@ export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCaseStudiesInput = {
@@ -2373,6 +2430,7 @@ export type UserCreateWithoutCaseStudiesInput = {
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCaseStudiesInput = {
@@ -2408,6 +2466,7 @@ export type UserUncheckedCreateWithoutCaseStudiesInput = {
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCaseStudiesInput = {
@@ -2459,6 +2518,7 @@ export type UserUpdateWithoutCaseStudiesInput = {
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCaseStudiesInput = {
@@ -2494,6 +2554,7 @@ export type UserUncheckedUpdateWithoutCaseStudiesInput = {
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutArticlesInput = {
@@ -2529,6 +2590,7 @@ export type UserCreateWithoutArticlesInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutArticlesInput = {
@@ -2564,6 +2626,7 @@ export type UserUncheckedCreateWithoutArticlesInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutArticlesInput = {
@@ -2615,6 +2678,7 @@ export type UserUpdateWithoutArticlesInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutArticlesInput = {
@@ -2650,6 +2714,7 @@ export type UserUncheckedUpdateWithoutArticlesInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNewsInput = {
@@ -2685,6 +2750,7 @@ export type UserCreateWithoutNewsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNewsInput = {
@@ -2720,6 +2786,7 @@ export type UserUncheckedCreateWithoutNewsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNewsInput = {
@@ -2771,6 +2838,7 @@ export type UserUpdateWithoutNewsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNewsInput = {
@@ -2806,6 +2874,7 @@ export type UserUncheckedUpdateWithoutNewsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReportsInput = {
@@ -2841,6 +2910,7 @@ export type UserCreateWithoutReportsInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReportsInput = {
@@ -2876,6 +2946,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReportsInput = {
@@ -2927,6 +2998,7 @@ export type UserUpdateWithoutReportsInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsInput = {
@@ -2962,6 +3034,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMediaInput = {
@@ -2997,6 +3070,7 @@ export type UserCreateWithoutMediaInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMediaInput = {
@@ -3032,6 +3106,7 @@ export type UserUncheckedCreateWithoutMediaInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMediaInput = {
@@ -3083,6 +3158,7 @@ export type UserUpdateWithoutMediaInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaInput = {
@@ -3118,6 +3194,7 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationInput = {
@@ -3153,6 +3230,7 @@ export type UserCreateWithoutNotificationInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationInput = {
@@ -3188,6 +3266,7 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationInput = {
@@ -3239,6 +3318,7 @@ export type UserUpdateWithoutNotificationInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationInput = {
@@ -3274,6 +3354,7 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPromotionalNotificationInput = {
@@ -3309,6 +3390,7 @@ export type UserCreateWithoutPromotionalNotificationInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
@@ -3344,6 +3426,7 @@ export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPromotionalNotificationInput = {
@@ -3395,6 +3478,7 @@ export type UserUpdateWithoutPromotionalNotificationInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
@@ -3430,6 +3514,7 @@ export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInsightsNotificationInput = {
@@ -3465,6 +3550,7 @@ export type UserCreateWithoutInsightsNotificationInput = {
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInsightsNotificationInput = {
@@ -3500,6 +3586,7 @@ export type UserUncheckedCreateWithoutInsightsNotificationInput = {
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
   recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
   passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInsightsNotificationInput = {
@@ -3551,6 +3638,7 @@ export type UserUpdateWithoutInsightsNotificationInput = {
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
   recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
   passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
@@ -3573,6 +3661,167 @@ export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutDataRequestInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutDataRequestInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutDataRequestInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+}
+
+export type UserUpsertWithoutDataRequestInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDataRequestInput, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDataRequestInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDataRequestInput, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
+}
+
+export type UserUpdateWithoutDataRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDataRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
   credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
   userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
@@ -3752,6 +4001,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
   recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
   passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
+  dataRequest?: boolean | Prisma.User$dataRequestArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3831,6 +4081,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
   recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
   passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
+  dataRequest?: boolean | Prisma.User$dataRequestArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3856,6 +4107,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     caseStudies: Prisma.$CaseStudyPayload<ExtArgs>[]
     recoveryCodes: Prisma.$RecoveryCodePayload<ExtArgs>[]
     passkeys: Prisma.$UserCredentialWebAuthnPayload<ExtArgs>[]
+    dataRequest: Prisma.$DataRequestPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4285,6 +4537,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   caseStudies<T extends Prisma.User$caseStudiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$caseStudiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaseStudyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recoveryCodes<T extends Prisma.User$recoveryCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recoveryCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passkeys<T extends Prisma.User$passkeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCredentialWebAuthnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dataRequest<T extends Prisma.User$dataRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dataRequestArgs<ExtArgs>>): Prisma.Prisma__DataRequestClient<runtime.Types.Result.GetResult<Prisma.$DataRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5103,6 +5356,25 @@ export type User$passkeysArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.UserCredentialWebAuthnScalarFieldEnum | Prisma.UserCredentialWebAuthnScalarFieldEnum[]
+}
+
+/**
+ * User.dataRequest
+ */
+export type User$dataRequestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataRequest
+   */
+  select?: Prisma.DataRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataRequest
+   */
+  omit?: Prisma.DataRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataRequestInclude<ExtArgs> | null
+  where?: Prisma.DataRequestWhereInput
 }
 
 /**

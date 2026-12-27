@@ -20,11 +20,13 @@ model UserIdentity {
     providerId      Int
     providerUserId  String
     emailAtProvider String
-    profileJson      Json
     createdAt       DateTime @default(now())
 
-    user          User             @relation(fields: [userId], references: [id])
-    provider      IdentityProvider @relation(fields: [providerId], references: [id])
+    user            User             @relation(fields: [userId], references: [id])
+    provider        IdentityProvider @relation(fields: [providerId], references: [id])
+
+    @@unique([providerId, providerUserId])
+    @@unique([userId, providerId])
 }
 
 model UserCredential {

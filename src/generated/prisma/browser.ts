@@ -368,6 +368,11 @@ export type ReportAuthor = Prisma.ReportAuthorModel
  */
 export type Stakeholder = Prisma.StakeholderModel
 /**
+ * Model DataRequest
+ * 
+ */
+export type DataRequest = Prisma.DataRequestModel
+/**
  * Model Project
  * 
  */

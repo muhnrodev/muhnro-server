@@ -9,7 +9,6 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { GeneratorService } from '../../common/generator/generator.service.js';
 import * as bcrypt from 'bcrypt';
-import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
 import { EventService } from '../auth/services/event.service.js';
 import type { RequestContext } from '../auth/request-context.js';
@@ -146,83 +145,28 @@ export class UserService {
     });
   }
 
-  async updateNotificationPreferences(
-    userId: string,
-    data: NotificationPreferenceDto,
-  ) {
-    try {
-      // await this.prisma.notificationPreference.upsert({
-      //   where: { userId },
-      //   update: {
-      //     pushNotifications: data.pushNotifications,
-      //     monthlyNewsletter: data.monthlyNewsletter,
-      //     vacancies: data.vacancies,
-      //     dataInsights: data.dataInsights,
-      //     productAnnouncements: data.productAnnouncements,
-      //     specialOffers: data.specialOffers,
-      //     eventInvitations: data.eventInvitations,
-      //     projectUpdates: data.projectUpdates,
-      //     subscriptionReminders: data.subscriptionReminders,
-      //   },
-      //   create: {
-      //     id: data.id,
-      //     userId,
-      //     pushNotifications: data.pushNotifications,
-      //     monthlyNewsletter: data.monthlyNewsletter,
-      //     vacancies: data.vacancies,
-      //     dataInsights: data.dataInsights,
-      //     productAnnouncements: data.productAnnouncements,
-      //     specialOffers: data.specialOffers,
-      //     eventInvitations: data.eventInvitations,
-      //     projectUpdates: data.projectUpdates,
-      //     subscriptionReminders: data.subscriptionReminders,
-      //   },
-      // });
-
-      const user = await this.getUserById(userId);
-      return {
-        message: 'Notification preferences updated successfully',
-        user: user,
-      };
-    } catch (error) {}
-  }
-
   async updatePrivacySettings(userId: string, data: PrivacySettingsDto) {
-    try {
-      await this.prisma.privacySettings.upsert({
-        where: { userId },
-        update: {
-          trackUserBehavior: data.trackUserBehavior,
-          essentialCookies: data.essentialCookies,
-          performanceCookies: data.performanceCookies,
-          functionalCookies: data.functionalCookies,
-          advertisingCookies: data.advertisingCookies,
-          thirdPartyCookies: data.thirdPartyCookies,
-          socialMediaCookies: data.socialMediaCookies,
-          preferenceCookies: data.preferenceCookies,
-        },
-        create: {
-          id: data.id,
-          userId,
-          trackUserBehavior: data.trackUserBehavior,
-          essentialCookies: data.essentialCookies,
-          performanceCookies: data.performanceCookies,
-          functionalCookies: data.functionalCookies,
-          advertisingCookies: data.advertisingCookies,
-          thirdPartyCookies: data.thirdPartyCookies,
-          socialMediaCookies: data.socialMediaCookies,
-          preferenceCookies: data.preferenceCookies,
-        },
-      });
+    const settings = {
+      trackUserBehavior: data.trackUserBehavior,
+      essentialCookies: true,
+      performanceCookies: data.performanceCookies,
+      functionalCookies: data.functionalCookies,
+      advertisingCookies: data.advertisingCookies,
+      thirdPartyCookies: data.thirdPartyCookies,
+      socialMediaCookies: data.socialMediaCookies,
+      preferenceCookies: data.preferenceCookies,
+    };
 
-      const user = await this.getUserById(userId);
-      return {
-        message: 'Privacy Settings updated successfully',
-        user: user,
-      };
-    } catch (error) {
-      throw new Error('Failed to update privacy settings');
-    }
+    await this.prisma.privacySettings.upsert({
+      where: { userId },
+      update: settings,
+      create: { userId, ...settings },
+    });
+
+    return {
+      message: 'Privacy settings updated',
+      user: await this.getUserById(userId),
+    };
   }
 
   async changePassword(

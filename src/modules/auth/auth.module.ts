@@ -31,6 +31,8 @@ import { TwoFactorService } from './services/two-factor.service.js';
 import { SignInService } from './services/sign-in.service.js';
 import { PasskeyController } from './controllers/passkey.controller.js';
 import { PasskeyService } from './services/passkey.service.js';
+import { IdentityController } from './controllers/identity.controller.js';
+import { GoogleAccountService } from './services/google-account.service.js';
 
 @Module({
   imports: [
@@ -49,6 +51,7 @@ import { PasskeyService } from './services/passkey.service.js';
     AccountStatusController,
     TwoFactorController,
     PasskeyController,
+    IdentityController,
   ],
   providers: [
     AuthService,
@@ -64,6 +67,7 @@ import { PasskeyService } from './services/passkey.service.js';
     TwoFactorService,
     SignInService,
     PasskeyService,
+    GoogleAccountService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,

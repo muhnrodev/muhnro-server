@@ -121,6 +121,7 @@ export const ModelName = {
   ArticleAuthor: 'ArticleAuthor',
   ReportAuthor: 'ReportAuthor',
   Stakeholder: 'Stakeholder',
+  DataRequest: 'DataRequest',
   Project: 'Project',
   ProjectIndustry: 'ProjectIndustry',
   ProjectLocation: 'ProjectLocation',
@@ -306,7 +307,6 @@ export const UserIdentityScalarFieldEnum = {
   providerId: 'providerId',
   providerUserId: 'providerUserId',
   emailAtProvider: 'emailAtProvider',
-  profileJson: 'profileJson',
   createdAt: 'createdAt'
 } as const
 
@@ -1226,6 +1226,18 @@ export const StakeholderScalarFieldEnum = {
 } as const
 
 export type StakeholderScalarFieldEnum = (typeof StakeholderScalarFieldEnum)[keyof typeof StakeholderScalarFieldEnum]
+
+
+export const DataRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sections: 'sections',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  availableUntil: 'availableUntil'
+} as const
+
+export type DataRequestScalarFieldEnum = (typeof DataRequestScalarFieldEnum)[keyof typeof DataRequestScalarFieldEnum]
 
 
 export const ProjectScalarFieldEnum = {

@@ -9,6 +9,7 @@ import {
   HttpStatus,
   HttpCode,
   Res,
+  UseFilters,
 } from '@nestjs/common';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import type { Response } from 'express';
@@ -17,6 +18,7 @@ import {
   setVerificationCookie,
   setAuthCookies,
   clearAuthCookies,
+  clearGoogleCookie,
   clearPasskeyCookie,
   clearTwoFactorCookie,
   setAccessCookie,
@@ -28,7 +30,11 @@ import {
 import { AuthService } from '../auth.service';
 import { PasskeySignInDto } from '../dto/passkey.dto';
 import { RecoveryCodeDto, SignInCodeDto } from '../dto/two-factor.dto';
-import { GoogleAuthGuard } from '../guards/google-auth.guard';
+import { GoogleErrorFilter } from '../google-error.filter';
+import {
+  GoogleCallbackGuard,
+  GoogleStartGuard,
+} from '../guards/google-auth.guard';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { LocalAuthGuard } from '../guards/local-auth.guard';
 import { RefreshAuthGuard } from '../guards/refresh-auth.guard';
@@ -162,13 +168,24 @@ export class AuthController {
   }
 
   @Get('google/login')
-  @UseGuards(GoogleAuthGuard)
+  @UseGuards(GoogleStartGuard)
   async googleLogin() {}
 
+  @Get('google/connect')
+  @UseGuards(JwtAuthGuard, GoogleStartGuard)
+  async googleConnect() {}
+
   @Get('google/callback')
-  @UseGuards(GoogleAuthGuard)
+  @UseFilters(GoogleErrorFilter)
+  @UseGuards(GoogleCallbackGuard)
   async googleCallback(@Request() req, @Res() res: Response) {
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    clearGoogleCookie(res);
+
+    if (req.googleConnectTo) {
+      return res.redirect(`${frontendUrl}/app/services/google`);
+    }
+
     const result = await this.signInService.start(
       req.user.id,
       SignInMethod.GOOGLE,

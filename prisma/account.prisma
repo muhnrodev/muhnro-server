@@ -33,6 +33,7 @@ model User {
     caseStudies            CaseStudy[]
     recoveryCodes          RecoveryCode[]
     passkeys               UserCredentialWebAuthn[]
+    dataRequest            DataRequest?
 }
 
 model AuthEvent {

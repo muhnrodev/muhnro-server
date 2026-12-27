@@ -66,6 +66,7 @@ export class AccountErasureService {
       await tx.notificationPreference.deleteMany({ where });
       await tx.promotionalPreference.deleteMany({ where });
       await tx.insightsPreference.deleteMany({ where });
+      await tx.dataRequest.deleteMany({ where });
       await tx.authEvent.deleteMany({ where });
 
       return true;

@@ -1,12 +1,7 @@
 import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { compare } from 'bcrypt';
-import { CreateUserDto } from '../user/dto/create-user.dto.js';
 import { UserService } from '../user/user.service.js';
-import {
-  AuthEventType,
-  SignInMethod,
-  UserRole,
-} from '../../generated/prisma/enums.js';
+import { AuthEventType, SignInMethod } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { EventService } from './services/event.service.js';
 import { SessionService } from './services/session.service.js';
@@ -228,31 +223,5 @@ export class AuthService {
     );
 
     return { accessToken, expiresAt };
-  }
-
-  async validateGoogleUser(googleUser: CreateUserDto) {
-    let user = await this.userService.findByEmail(googleUser.email);
-
-    if (!user) {
-      await this.userService.createUser(googleUser);
-      user = await this.userService.findByEmail(googleUser.email);
-    }
-    if (!user || user.emailVerifiedAt) return user;
-
-    const userId = user.id;
-    const [verifiedUser] = await this.prisma.$transaction([
-      this.prisma.user.update({
-        where: { id: userId },
-        data: { emailVerifiedAt: new Date() },
-      }),
-      ...(user.role === UserRole.USER
-        ? [
-            this.prisma.userCredential.deleteMany({ where: { userId } }),
-            this.prisma.session.deleteMany({ where: { userId } }),
-          ]
-        : []),
-    ]);
-
-    return verifiedUser;
   }
 }

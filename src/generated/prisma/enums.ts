@@ -311,3 +311,21 @@ export const PageTemplate = {
 } as const
 
 export type PageTemplate = (typeof PageTemplate)[keyof typeof PageTemplate]
+
+
+export const DataSection = {
+  ACCOUNT: 'ACCOUNT',
+  SETTINGS: 'SETTINGS',
+  LOGINS: 'LOGINS',
+  BILLING: 'BILLING'
+} as const
+
+export type DataSection = (typeof DataSection)[keyof typeof DataSection]
+
+
+export const DataRequestStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY'
+} as const
+
+export type DataRequestStatus = (typeof DataRequestStatus)[keyof typeof DataRequestStatus]

@@ -48,6 +48,14 @@ const escapeHtml = (value: string) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
 const copyright = () =>
   `Copyright © ${new Date().getFullYear()} Muhnro Corporation. All rights reserved.`;
 
@@ -222,15 +230,7 @@ export const accountDeletionEmail = (data: { email: string; date: Date }) =>
     intro: 'We received a request to delete your Muhnro account.',
     details: [
       ['Account', data.email],
-      [
-        'Deleted on',
-        data.date.toLocaleDateString('en-GB', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-          timeZone: 'UTC',
-        }),
-      ],
+      ['Deleted on', formatDate(data.date)],
     ],
     note: 'Changed your mind, or was this not you? Sign in before that date to keep your account.',
   });
@@ -245,4 +245,39 @@ export const passkeyAddedEmail = (data: { email: string; device: string }) =>
       ['Added on', data.device],
     ],
     note: "If this was you, you don't need to do anything. If it wasn't, remove the passkey, change your password and contact us straight away.",
+  });
+
+export const dataReadyEmail = (data: {
+  email: string;
+  availableUntil: Date;
+  link: string;
+}) =>
+  buildEmail({
+    subject: 'Your Muhnro data is ready',
+    title: 'Data Request',
+    intro: 'The copy of your data that you asked for is ready to download.',
+    details: [
+      ['Account', data.email],
+      ['Available until', formatDate(data.availableUntil)],
+    ],
+    button: {
+      label: 'Download',
+      url: data.link,
+    },
+    note: "You'll need to sign in to download it. If you didn't ask for this, change your password and contact us straight away.",
+  });
+
+export const googleConnectedEmail = (data: {
+  email: string;
+  googleEmail: string;
+}) =>
+  buildEmail({
+    subject: 'A Google account was connected to your Muhnro account',
+    title: 'Google Connected',
+    intro: 'This Google account can now be used to sign in to Muhnro.',
+    details: [
+      ['Muhnro account', data.email],
+      ['Google account', data.googleEmail],
+    ],
+    note: "If this was you, you don't need to do anything. If it wasn't, disconnect it, change your password and contact us straight away.",
   });
