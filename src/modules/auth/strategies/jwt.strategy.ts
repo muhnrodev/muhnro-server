@@ -5,6 +5,8 @@ import jwtConfig from '../config/jwt.config.js';
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 
+const ACTIVITY_INTERVAL_MS = 5 * 60 * 1000;
+
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(
@@ -26,6 +28,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       select: {
         userId: true,
         expiresAt: true,
+        lastActiveAt: true,
         user: {
           select: {
             role: true,
@@ -46,6 +49,13 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       session.user.deletedAt
     ) {
       throw new UnauthorizedException('Invalid session');
+    }
+
+    if (Date.now() - session.lastActiveAt.getTime() > ACTIVITY_INTERVAL_MS) {
+      await this.prisma.session.updateMany({
+        where: { id: payload.sessionId },
+        data: { lastActiveAt: new Date() },
+      });
     }
 
     return {

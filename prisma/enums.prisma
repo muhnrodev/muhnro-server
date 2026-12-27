@@ -5,6 +5,13 @@ enum MFAMethod {
     WEBAUTHN
 }
 
+enum SignInMethod {
+    PASSWORD
+    GOOGLE
+    APPLE
+    PASSKEY
+}
+
 enum AuthEventType {
     ACCOUNT_CREATED
     ACCOUNT_VERIFIED

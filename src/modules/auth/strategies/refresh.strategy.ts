@@ -1,10 +1,15 @@
 import type { ConfigType } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
+import type { Request } from 'express';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import jwtConfig from '../config/jwt.config.js';
 import { AuthJwtPayload } from '../types/auth-jwtPayload.js';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import refreshJwtConfig from '../config/refresh-jwt.config.js';
+
+const extractRefreshToken = ExtractJwt.fromExtractors([
+  (req: Request) => req?.cookies?.refresh_token ?? null,
+  ExtractJwt.fromAuthHeaderAsBearerToken(),
+]);
 
 @Injectable()
 export class RefreshJwtStrategy extends PassportStrategy(
@@ -13,16 +18,23 @@ export class RefreshJwtStrategy extends PassportStrategy(
 ) {
   constructor(
     @Inject(refreshJwtConfig.KEY)
-    private config: ConfigType<typeof refreshJwtConfig>,
+    config: ConfigType<typeof refreshJwtConfig>,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: extractRefreshToken,
       secretOrKey: config.secret as string,
       ignoreExpiration: false,
+      passReqToCallback: true,
     });
   }
 
-  validate(payload: AuthJwtPayload) {
-    return { id: payload.sub };
+  validate(req: Request, payload: AuthJwtPayload) {
+    if (!payload.sessionId) throw new UnauthorizedException('Invalid session');
+
+    return {
+      id: payload.sub,
+      sessionId: payload.sessionId,
+      refreshToken: extractRefreshToken(req),
+    };
   }
 }

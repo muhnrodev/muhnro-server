@@ -1,0 +1,37 @@
+import type { CookieOptions, Response } from 'express';
+
+const cookieOptions = (): CookieOptions => {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  return {
+    domain: isProd ? '.muhnro.com' : undefined,
+    httpOnly: true,
+    secure: isProd,
+    sameSite: 'lax',
+    path: '/',
+  };
+};
+
+export const setAccessCookie = (
+  res: Response,
+  accessToken: string,
+  expires: Date,
+) => {
+  res.cookie('access_token', accessToken, { ...cookieOptions(), expires });
+};
+
+export const setAuthCookies = (
+  res: Response,
+  tokens: { accessToken: string; refreshToken: string; expiresAt: Date },
+) => {
+  setAccessCookie(res, tokens.accessToken, tokens.expiresAt);
+  res.cookie('refresh_token', tokens.refreshToken, {
+    ...cookieOptions(),
+    expires: tokens.expiresAt,
+  });
+};
+
+export const clearAuthCookies = (res: Response) => {
+  res.clearCookie('access_token', cookieOptions());
+  res.clearCookie('refresh_token', cookieOptions());
+};

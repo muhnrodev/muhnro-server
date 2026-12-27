@@ -4,8 +4,14 @@ model Session {
   tokenHash         String
   expiresAt         DateTime
   createdAt         DateTime @default(now())
-  
+  lastActiveAt      DateTime @default(now())
+  ipAddress         String?
+  userAgent         String?
+  signInMethod      SignInMethod?
+
   user              User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
 }
 
 model UserIdentity {

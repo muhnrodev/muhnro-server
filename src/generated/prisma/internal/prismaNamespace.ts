@@ -6882,7 +6882,11 @@ export const SessionScalarFieldEnum = {
   userId: 'userId',
   tokenHash: 'tokenHash',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  lastActiveAt: 'lastActiveAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  signInMethod: 'signInMethod'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -8115,6 +8119,20 @@ export type EnumIdentityProviderCodeFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'IdentityProviderCode[]'
  */
 export type ListEnumIdentityProviderCodeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IdentityProviderCode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SignInMethod'
+ */
+export type EnumSignInMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignInMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'SignInMethod[]'
+ */
+export type ListEnumSignInMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SignInMethod[]'>
     
 
 

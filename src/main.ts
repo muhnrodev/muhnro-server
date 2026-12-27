@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import { ValidationPipe } from '@nestjs/common';
 import * as crypto from 'node:crypto';
@@ -12,10 +13,11 @@ import { json, urlencoded } from 'express';
 const requestBodyLimit = process.env.REQUEST_BODY_LIMIT ?? '50mb';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: WinstonModule.createLogger(winstonConfig),
     bodyParser: false,
   });
+  app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1));
   app.setGlobalPrefix('api/v1');
   app.use(json({ limit: requestBodyLimit }));
   app.use(urlencoded({ extended: true, limit: requestBodyLimit }));
@@ -58,7 +60,7 @@ async function bootstrap() {
     ) => {
       if (!origin) return callback(null, true);
       const isAllowed =
-        origin.endsWith('muhnro.com') ||
+        /^https:\/\/([a-z0-9-]+\.)*muhnro\.com$/.test(origin) ||
         origin === 'http://localhost:5173' ||
         origin === 'http://localhost:3000' ||
         origin === 'http://localhost:3001';

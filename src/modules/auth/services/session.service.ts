@@ -1,146 +1,189 @@
 import {
+  BadRequestException,
   Inject,
   Injectable,
-  Logger,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '../../../prisma/prisma.service.js';
-import refreshJwtConfig from '../config/refresh-jwt.config.js';
 import type { ConfigType } from '@nestjs/config';
-import { UserRole } from '../../../generated/prisma/browser.js';
-import * as bcrypt from 'bcrypt';
-import { EventService } from './event.service.js';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
+import { PrismaService } from '../../../prisma/prisma.service.js';
+import {
+  AuthEventType,
+  SignInMethod,
+  UserRole,
+} from '../../../generated/prisma/enums.js';
+import refreshJwtConfig from '../config/refresh-jwt.config.js';
+import { describeDevice, type RequestContext } from '../request-context.js';
+
+const RECENT_LOGINS_LIMIT = 20;
+
+type SessionRecord = {
+  id: string;
+  createdAt: Date;
+  lastActiveAt: Date;
+  ipAddress: string | null;
+  userAgent: string | null;
+  signInMethod: SignInMethod | null;
+};
 
 @Injectable()
 export class SessionService {
-  private readonly logger = new Logger(SessionService.name);
-
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
-    private readonly eventService: EventService,
     @Inject(refreshJwtConfig.KEY)
-    private refreshTokenConfig: ConfigType<typeof refreshJwtConfig>,
+    private readonly refreshTokenConfig: ConfigType<typeof refreshJwtConfig>,
   ) {}
 
-  async getSessionById(sessionId: string) {
-    try {
-      const session = await this.prisma.session.findUnique({
-        where: { id: sessionId },
-      });
-
-      if (!session) {
-        this.logger.warn(`Session with ID ${sessionId} not found`);
-        throw new UnauthorizedException('Invalid session');
-      }
-
-      return session;
-    } catch (error) {
-      this.logger.error(`Error retrieving session with ID ${sessionId}`, error);
-      throw error;
-    }
+  private hashToken(token: string) {
+    return createHash('sha256').update(token).digest('hex');
   }
 
-  async createLoginSession(userId: string, role: UserRole) {
-    try {
-      const session = await this.createSession(userId);
-
-      const payload = { sub: userId, role, sessionId: session.id };
-
-      const accessToken = this.jwtService.sign(payload);
-      const refreshToken = this.jwtService.sign(
-        payload,
-        this.refreshTokenConfig,
-      );
-
-      await this.updateSessionToken(session.id, refreshToken);
-
-      return { accessToken, refreshToken, session };
-    } catch (error) {
-      this.logger.error(
-        `Error creating login session for user ${userId}`,
-        error,
-      );
-      throw error;
-    }
+  private shape(session: SessionRecord, currentSessionId: string) {
+    return {
+      id: session.id,
+      device: describeDevice(session.userAgent),
+      ipAddress: session.ipAddress,
+      signInMethod: session.signInMethod,
+      signedInAt: session.createdAt,
+      lastActiveAt: session.lastActiveAt,
+      isCurrent: session.id === currentSessionId,
+    };
   }
 
-  async validateSession(userId: string, refreshToken: string) {
-    try {
-      const sessions = await this.prisma.session.findMany({
-        where: { userId },
-      });
+  async createLoginSession(
+    userId: string,
+    role: UserRole,
+    signInMethod: SignInMethod,
+    context: RequestContext,
+  ) {
+    const sessionId = randomUUID();
+    const payload = { sub: userId, role, sessionId };
 
-      for (const session of sessions) {
-        const isValid = await bcrypt.compare(refreshToken, session.tokenHash);
+    const accessToken = this.jwtService.sign(payload);
+    const refreshToken = this.jwtService.sign(payload, this.refreshTokenConfig);
+    const { exp } = this.jwtService.decode<{ exp: number }>(refreshToken);
+    const expiresAt = new Date(exp * 1000);
 
-        if (isValid && session.expiresAt > new Date()) {
-          return session;
-        }
-      }
+    await this.prisma.session.create({
+      data: {
+        id: sessionId,
+        userId,
+        tokenHash: this.hashToken(refreshToken),
+        expiresAt,
+        signInMethod,
+        ...context,
+      },
+    });
 
-      this.logger.warn(`No valid session found for user ${userId}`);
+    return { accessToken, refreshToken, expiresAt };
+  }
+
+  async refreshAccessToken(sessionId: string, refreshToken: string) {
+    const session = await this.prisma.session.findUnique({
+      where: { id: sessionId },
+      include: { user: true },
+    });
+
+    const received = Buffer.from(this.hashToken(refreshToken));
+    const stored = Buffer.from(session?.tokenHash ?? '');
+
+    if (
+      !session ||
+      received.length !== stored.length ||
+      !timingSafeEqual(received, stored) ||
+      session.expiresAt < new Date() ||
+      !session.user.isActive ||
+      session.user.isLocked ||
+      session.user.deletedAt
+    ) {
       throw new UnauthorizedException('Invalid session');
-    } catch (error) {}
-  }
-
-  async revokeSession(sessionId: string) {
-    try {
-      await this.prisma.session.delete({
-        where: { id: sessionId },
-      });
-    } catch (error) {
-      this.logger.error(`Error revoking session with ID ${sessionId}`, error);
-      throw error;
     }
+
+    await this.prisma.session.updateMany({
+      where: { id: sessionId },
+      data: { lastActiveAt: new Date() },
+    });
+
+    return {
+      userId: session.userId,
+      accessToken: this.jwtService.sign({
+        sub: session.userId,
+        role: session.user.role,
+        sessionId,
+      }),
+      expiresAt: session.expiresAt,
+    };
   }
 
-  async revokeAllUserSessions(userId: string) {
-    try {
-      return this.prisma.session.deleteMany({
-        where: { userId },
-      });
-    } catch (error: any) {
-      this.logger.error(
-        `Failed to revoke all sessions for userId: ${userId}`,
-        error.stack,
-      );
-      throw error;
+  async listSessions(userId: string, currentSessionId: string) {
+    const sessions = await this.prisma.session.findMany({
+      where: { userId, expiresAt: { gt: new Date() } },
+      orderBy: { lastActiveAt: 'desc' },
+    });
+
+    return sessions
+      .map((session) => this.shape(session, currentSessionId))
+      .sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent));
+  }
+
+  async getSession(
+    userId: string,
+    sessionId: string,
+    currentSessionId: string,
+  ) {
+    const session = await this.prisma.session.findFirst({
+      where: { id: sessionId, userId, expiresAt: { gt: new Date() } },
+    });
+    if (!session) throw new NotFoundException('Session not found');
+
+    return this.shape(session, currentSessionId);
+  }
+
+  async revokeSession(
+    userId: string,
+    sessionId: string,
+    currentSessionId: string,
+  ) {
+    if (sessionId === currentSessionId) {
+      throw new BadRequestException('Use logout to sign out of this device');
     }
+
+    const { count } = await this.prisma.session.deleteMany({
+      where: { id: sessionId, userId },
+    });
+    if (count === 0) throw new NotFoundException('Session not found');
   }
 
-  async createSession(userId: string) {
-    try {
-      return this.prisma.session.create({
-        data: {
-          userId,
-          tokenHash: '',
-          expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+  async revokeOtherSessions(userId: string, currentSessionId: string) {
+    const { count } = await this.prisma.session.deleteMany({
+      where: { userId, id: { not: currentSessionId } },
+    });
+    return count;
+  }
+
+  async listRecentLogins(userId: string) {
+    const events = await this.prisma.authEvent.findMany({
+      where: {
+        userId,
+        eventType: {
+          in: [AuthEventType.LOGIN_SUCCESS, AuthEventType.LOGIN_FAILED],
         },
-      });
-    } catch (error: any) {
-      this.logger.error(
-        `Failed to create session for userId: ${userId}`,
-        error.stack,
-      );
-      throw error;
-    }
-  }
+      },
+      orderBy: { occurredAt: 'desc' },
+      take: RECENT_LOGINS_LIMIT,
+    });
 
-  async updateSessionToken(sessionId: string, refreshToken: string) {
-    try {
-      const tokenHash = await bcrypt.hash(refreshToken, 10);
-      return this.prisma.session.update({
-        where: { id: sessionId },
-        data: { tokenHash },
-      });
-    } catch (error: any) {
-      this.logger.error(
-        `Failed to update session token for sessionId: ${sessionId}`,
-        error.stack,
-      );
-      throw error;
-    }
+    return events.map((event) => ({
+      id: event.id,
+      occurredAt: event.occurredAt,
+      device: describeDevice(event.userAgent),
+      result:
+        event.eventType === AuthEventType.LOGIN_SUCCESS
+          ? 'SIGNED_IN'
+          : 'WRONG_PASSWORD',
+    }));
   }
 }

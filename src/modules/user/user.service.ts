@@ -68,7 +68,7 @@ export class UserService {
       const user = await this.prisma.user.create({
         data: {
           email: data.email,
-          displayName: `${data.firstName} ${data.lastName}`,
+          displayName: `${data.firstName} ${data.lastName}`.trim(),
           username,
           role: data.role ?? UserRole.USER,
         },
@@ -86,7 +86,9 @@ export class UserService {
         metadata,
       );
 
-      await this.createUserCredentials(user.id, data.password);
+      if (data.password) {
+        await this.createUserCredentials(user.id, data.password);
+      }
 
       return {
         message: 'User created successfully',

@@ -321,6 +321,23 @@ export type EnumIdentityProviderCodeWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumIdentityProviderCodeFilter<$PrismaModel>
 }
 
+export type EnumSignInMethodNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SignInMethod | Prisma.EnumSignInMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel> | $Enums.SignInMethod | null
+}
+
+export type EnumSignInMethodNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SignInMethod | Prisma.EnumSignInMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSignInMethodNullableWithAggregatesFilter<$PrismaModel> | $Enums.SignInMethod | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel>
+}
+
 export type JsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -1057,6 +1074,23 @@ export type NestedEnumIdentityProviderCodeWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumIdentityProviderCodeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumIdentityProviderCodeFilter<$PrismaModel>
+}
+
+export type NestedEnumSignInMethodNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SignInMethod | Prisma.EnumSignInMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel> | $Enums.SignInMethod | null
+}
+
+export type NestedEnumSignInMethodNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SignInMethod | Prisma.EnumSignInMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SignInMethod[] | Prisma.ListEnumSignInMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSignInMethodNullableWithAggregatesFilter<$PrismaModel> | $Enums.SignInMethod | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSignInMethodNullableFilter<$PrismaModel>
 }
 
 export type NestedJsonFilter<$PrismaModel = never> =

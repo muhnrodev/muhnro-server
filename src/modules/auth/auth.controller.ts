@@ -9,11 +9,19 @@ import {
   Res,
 } from '@nestjs/common';
 import type { Response } from 'express';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
+import { SignInMethod } from '../../generated/prisma/enums.js';
 import { GoogleAuthGuard } from './guards/google-auth.guard.js';
 import { LocalAuthGuard } from './guards/local-auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { RefreshAuthGuard } from './guards/refresh-auth.guard.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { getRequestContext } from './request-context.js';
+import {
+  setAuthCookies,
+  clearAuthCookies,
+  setAccessCookie,
+} from './auth.cookies.js';
 
 @Controller('auth')
 export class AuthController {
@@ -21,28 +29,17 @@ export class AuthController {
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  @UseGuards(LocalAuthGuard)
+  @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
+  @UseGuards(ThrottlerGuard, LocalAuthGuard)
   async login(@Request() req, @Res({ passthrough: true }) res: Response) {
-    const { id, accessToken, refreshToken, user } =
-      await this.authService.login(req.user.id);
+    const { id, accessToken, refreshToken, expiresAt, user } =
+      await this.authService.login(
+        req.user.id,
+        SignInMethod.PASSWORD,
+        getRequestContext(req),
+      );
 
-    const isProd = process.env.NODE_ENV === 'production';
-
-    res.cookie('access_token', accessToken, {
-      domain: isProd ? '.muhnro.com' : undefined,
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-    });
-
-    res.cookie('refresh_token', refreshToken, {
-      domain: isProd ? '.muhnro.com' : undefined,
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-    });
+    setAuthCookies(res, { accessToken, refreshToken, expiresAt });
 
     return { id, accessToken, refreshToken, user, success: true };
   }
@@ -51,27 +48,31 @@ export class AuthController {
   @Post('logout')
   @UseGuards(JwtAuthGuard)
   async logout(@Request() req, @Res({ passthrough: true }) res: Response) {
-    await this.authService.logout(req.user.id, req.user.sessionId);
-
-    const isProd = process.env.NODE_ENV === 'production';
-    const options = {
-      domain: isProd ? '.muhnro.com' : undefined,
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax' as const,
-      path: '/',
-    };
-    res.clearCookie('access_token', options);
-    res.clearCookie('refresh_token', options);
+    await this.authService.logout(
+      req.user.id,
+      req.user.sessionId,
+      getRequestContext(req),
+    );
+    clearAuthCookies(res);
 
     return { success: true };
   }
 
-  @UseGuards(RefreshAuthGuard)
+  @HttpCode(HttpStatus.OK)
   @Post('refresh')
-  async refreshToken(@Request() req) {
-    const { id, role, sessionId } = req.user;
-    return await this.authService.refreshToken(id, role, sessionId);
+  @UseGuards(RefreshAuthGuard)
+  async refreshToken(
+    @Request() req,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { accessToken, expiresAt } = await this.authService.refreshToken(
+      req.user.sessionId,
+      req.user.refreshToken,
+      getRequestContext(req),
+    );
+    setAccessCookie(res, accessToken, expiresAt);
+
+    return { accessToken };
   }
 
   @Get('google/login')
@@ -80,33 +81,14 @@ export class AuthController {
 
   @Get('google/callback')
   @UseGuards(GoogleAuthGuard)
-  async googleCallback(
-    @Request() req,
-    @Res({ passthrough: true }) res: Response,
-  ) {
-    const { accessToken, refreshToken } = await this.authService.login(
+  async googleCallback(@Request() req, @Res() res: Response) {
+    const tokens = await this.authService.login(
       req.user.id,
+      SignInMethod.GOOGLE,
+      getRequestContext(req),
     );
+    setAuthCookies(res, tokens);
 
-    const isProd = process.env.NODE_ENV === 'production';
-
-    res.cookie('access_token', accessToken, {
-      domain: isProd ? '.muhnro.com' : undefined,
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-    });
-
-    res.cookie('refresh_token', refreshToken, {
-      domain: isProd ? '.muhnro.com' : undefined,
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-    });
-
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
-    return res.redirect(frontendUrl);
+    res.redirect(process.env.FRONTEND_URL || 'http://localhost:3000');
   }
 }

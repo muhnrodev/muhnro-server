@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthController } from './auth.controller.js';
+import { SessionController } from './session.controller.js';
 import { AuthService } from './auth.service.js';
 import { ConfigModule } from '@nestjs/config';
 import googleOauthConfig from './config/google-oauth.config.js';
@@ -22,7 +23,7 @@ import { SessionService } from './services/session.service.js';
     JwtModule.registerAsync(jwtConfig.asProvider()),
     UserModule,
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, SessionController],
   providers: [
     AuthService,
     EventService,

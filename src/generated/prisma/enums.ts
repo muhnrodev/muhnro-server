@@ -74,6 +74,16 @@ export const MFAMethod = {
 export type MFAMethod = (typeof MFAMethod)[keyof typeof MFAMethod]
 
 
+export const SignInMethod = {
+  PASSWORD: 'PASSWORD',
+  GOOGLE: 'GOOGLE',
+  APPLE: 'APPLE',
+  PASSKEY: 'PASSKEY'
+} as const
+
+export type SignInMethod = (typeof SignInMethod)[keyof typeof SignInMethod]
+
+
 export const AuthEventType = {
   ACCOUNT_CREATED: 'ACCOUNT_CREATED',
   ACCOUNT_VERIFIED: 'ACCOUNT_VERIFIED',

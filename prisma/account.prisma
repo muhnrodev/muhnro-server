@@ -95,6 +95,8 @@ model AuthEvent {
     userAgent   String
     occurredAt  DateTime @default(now())
     metadata    Json?
+    
+    @@index([userId, occurredAt])
 }
 
 

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Strategy, VerifyCallback } from 'passport-google-oauth20';
+import { Strategy } from 'passport-google-oauth20';
 import googleOauthConfig from '../config/google-oauth.config.js';
 import type { ConfigType } from '@nestjs/config';
 import { AuthService } from '../auth.service.js';
@@ -20,20 +20,13 @@ export class GoogleStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(
-    accessToken: string,
-    refreshToken: string,
-    profile: any,
-    done: VerifyCallback,
-  ) {
-    const user = this.authService.validateGoogleUser({
+  async validate(_accessToken: string, _refreshToken: string, profile: any) {
+    return this.authService.validateGoogleUser({
       email: profile.emails[0].value,
-      firstName: profile.name.givenName,
-      lastName: profile.name.familyName,
+      firstName: profile.name?.givenName ?? profile.displayName ?? 'User',
+      lastName: profile.name?.familyName ?? '',
       password: '',
       role: 'USER',
     });
-
-    done(null, user);
   }
 }
