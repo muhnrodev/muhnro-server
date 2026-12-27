@@ -5,6 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import type { AuthenticationResponseJSON } from '@simplewebauthn/server';
 import {
   AuthEventType,
   SignInMethod,
@@ -15,6 +16,7 @@ import { AuthService } from '../auth.service.js';
 import type { RequestContext } from '../request-context.js';
 import { AccountStatusService } from './account-status.service.js';
 import { EventService } from './event.service.js';
+import { PasskeyService } from './passkey.service.js';
 import { RegistrationService } from './registration.service.js';
 import { TwoFactorService } from './two-factor.service.js';
 
@@ -58,6 +60,7 @@ export class SignInService {
     private readonly accountStatusService: AccountStatusService,
     private readonly registrationService: RegistrationService,
     private readonly eventService: EventService,
+    private readonly passkeyService: PasskeyService,
   ) {}
 
   async start(
@@ -139,6 +142,19 @@ export class SignInService {
     );
 
     return this.finish(userId, signInMethod, context);
+  }
+
+  async finishWithPasskey(
+    token: string | undefined,
+    credential: AuthenticationResponseJSON,
+    context: RequestContext,
+  ) {
+    const userId = await this.passkeyService.verifySignIn(
+      token,
+      credential,
+      context,
+    );
+    return this.finish(userId, SignInMethod.PASSKEY, context);
   }
 
   private async finish(

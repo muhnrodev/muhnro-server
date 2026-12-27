@@ -7,8 +7,11 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import {
+  generateAuthenticationOptions,
   generateRegistrationOptions,
+  verifyAuthenticationResponse,
   verifyRegistrationResponse,
+  type AuthenticationResponseJSON,
   type RegistrationResponseJSON,
 } from '@simplewebauthn/server';
 import { EmailService } from '../../../infrastructure/email/email.service.js';
@@ -18,7 +21,8 @@ import { PrismaService } from '../../../prisma/prisma.service.js';
 import { getPasskeySettings } from '../passkey-settings.js';
 import { describeDevice, type RequestContext } from '../request-context.js';
 
-const TOKEN_PURPOSE = 'add-passkey';
+const ADD_PURPOSE = 'add-passkey';
+const SIGN_IN_PURPOSE = 'passkey-sign-in';
 const TOKEN_LIFETIME_MS = 5 * 60 * 1000;
 const MAX_PASSKEYS = 20;
 
@@ -82,16 +86,79 @@ export class PasskeyService {
 
     return {
       options,
-      token: this.jwtService.sign(
-        {
-          sub: userId,
-          purpose: TOKEN_PURPOSE,
-          challenge: options.challenge,
-        } satisfies ChallengeToken,
-        { expiresIn: TOKEN_LIFETIME_MS / 1000 },
-      ),
-      expiresAt: new Date(Date.now() + TOKEN_LIFETIME_MS),
+      ...this.signChallenge({
+        sub: userId,
+        purpose: ADD_PURPOSE,
+        challenge: options.challenge,
+      }),
     };
+  }
+
+  async createSignInOptions() {
+    const options = await generateAuthenticationOptions({
+      rpID: getPasskeySettings().domain,
+      userVerification: 'required',
+    });
+
+    return {
+      options,
+      ...this.signChallenge({
+        sub: '',
+        purpose: SIGN_IN_PURPOSE,
+        challenge: options.challenge,
+      }),
+    };
+  }
+
+  async verifySignIn(
+    token: string | undefined,
+    response: AuthenticationResponseJSON,
+    context: RequestContext,
+  ) {
+    const payload = await this.readChallenge(token);
+    const passkey =
+      typeof response.id === 'string'
+        ? await this.prisma.userCredentialWebAuthn.findUnique({
+            where: { credentialId: response.id },
+          })
+        : null;
+    if (payload?.purpose !== SIGN_IN_PURPOSE || !passkey) {
+      throw this.notRecognised();
+    }
+
+    const { origin, domain } = getPasskeySettings();
+    const { verified, authenticationInfo } = await verifyAuthenticationResponse(
+      {
+        response,
+        expectedChallenge: payload.challenge,
+        expectedOrigin: origin,
+        expectedRPID: domain,
+        requireUserVerification: true,
+        credential: {
+          id: passkey.credentialId,
+          publicKey: new Uint8Array(
+            Buffer.from(passkey.publicKey, 'base64url'),
+          ),
+          counter: Number(passkey.signCount),
+          transports: passkey.transports,
+        },
+      },
+    ).catch((error: Error) => {
+      this.logger.warn(`Passkey ${passkey.id} rejected: ${error.message}`);
+      throw this.notRecognised();
+    });
+    if (!verified) throw this.notRecognised();
+
+    await this.prisma.userCredentialWebAuthn.updateMany({
+      where: { id: passkey.id },
+      data: {
+        signCount: authenticationInfo.newCounter,
+        lastUsedAt: new Date(),
+        lastUsedOn: describeDevice(context.userAgent).name,
+      },
+    });
+
+    return passkey.userId;
   }
 
   async add(
@@ -100,10 +167,8 @@ export class PasskeyService {
     response: RegistrationResponseJSON,
     context: RequestContext,
   ) {
-    const payload = await this.jwtService
-      .verifyAsync<ChallengeToken>(token ?? '')
-      .catch(() => null);
-    if (payload?.purpose !== TOKEN_PURPOSE || payload.sub !== userId) {
+    const payload = await this.readChallenge(token);
+    if (payload?.purpose !== ADD_PURPOSE || payload.sub !== userId) {
       throw this.notCreated();
     }
 
@@ -168,6 +233,21 @@ export class PasskeyService {
     if (count === 0) throw this.notFound();
   }
 
+  private signChallenge(payload: ChallengeToken) {
+    return {
+      token: this.jwtService.sign(payload, {
+        expiresIn: TOKEN_LIFETIME_MS / 1000,
+      }),
+      expiresAt: new Date(Date.now() + TOKEN_LIFETIME_MS),
+    };
+  }
+
+  private readChallenge(token: string | undefined) {
+    return this.jwtService
+      .verifyAsync<ChallengeToken>(token ?? '')
+      .catch(() => null);
+  }
+
   private shape(passkey: UserCredentialWebAuthn) {
     return {
       id: passkey.id,
@@ -181,6 +261,14 @@ export class PasskeyService {
 
   private notFound() {
     return new NotFoundException('Passkey not found');
+  }
+
+  private notRecognised() {
+    return new BadRequestException({
+      statusCode: HttpStatus.BAD_REQUEST,
+      code: 'PASSKEY_NOT_RECOGNISED',
+      message: 'That passkey didn’t work. Try again or use your password.',
+    });
   }
 
   private notCreated() {

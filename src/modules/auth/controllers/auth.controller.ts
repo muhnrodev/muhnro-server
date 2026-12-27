@@ -17,19 +17,23 @@ import {
   setVerificationCookie,
   setAuthCookies,
   clearAuthCookies,
+  clearPasskeyCookie,
   clearTwoFactorCookie,
   setAccessCookie,
+  setPasskeyCookie,
   setReactivationCookie,
   setTrustedDeviceCookie,
   setTwoFactorCookie,
 } from '../auth.cookies';
 import { AuthService } from '../auth.service';
+import { PasskeySignInDto } from '../dto/passkey.dto';
 import { RecoveryCodeDto, SignInCodeDto } from '../dto/two-factor.dto';
 import { GoogleAuthGuard } from '../guards/google-auth.guard';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { LocalAuthGuard } from '../guards/local-auth.guard';
 import { RefreshAuthGuard } from '../guards/refresh-auth.guard';
 import { getRequestContext } from '../request-context';
+import { PasskeyService } from '../services/passkey.service';
 import { SignInService, type SignInResult } from '../services/sign-in.service';
 
 const SIGN_IN_LIMIT = { default: { limit: 10, ttl: 60 * 1000 } };
@@ -39,6 +43,7 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly signInService: SignInService,
+    private readonly passkeyService: PasskeyService,
   ) {}
 
   @HttpCode(HttpStatus.OK)
@@ -92,6 +97,36 @@ export class AuthController {
       getRequestContext(req),
     );
     clearTwoFactorCookie(res);
+    return this.respond(res, result);
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('login/passkey/options')
+  @Throttle(SIGN_IN_LIMIT)
+  @UseGuards(ThrottlerGuard)
+  async createPasskeyOptions(@Res({ passthrough: true }) res: Response) {
+    const { options, token, expiresAt } =
+      await this.passkeyService.createSignInOptions();
+    setPasskeyCookie(res, token, expiresAt);
+
+    return options;
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('login/passkey')
+  @Throttle(SIGN_IN_LIMIT)
+  @UseGuards(ThrottlerGuard)
+  async loginWithPasskey(
+    @Body() body: PasskeySignInDto,
+    @Request() req,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.signInService.finishWithPasskey(
+      req.cookies?.passkey_token,
+      body.credential,
+      getRequestContext(req),
+    );
+    clearPasskeyCookie(res);
     return this.respond(res, result);
   }
 

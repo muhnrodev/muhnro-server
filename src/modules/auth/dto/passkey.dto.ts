@@ -1,10 +1,18 @@
-import type { RegistrationResponseJSON } from '@simplewebauthn/server';
+import type {
+  AuthenticationResponseJSON,
+  RegistrationResponseJSON,
+} from '@simplewebauthn/server';
 import { Transform } from 'class-transformer';
 import { IsObject, IsString, Length } from 'class-validator';
 
 export class AddPasskeyDto {
   @IsObject()
   credential: RegistrationResponseJSON;
+}
+
+export class PasskeySignInDto {
+  @IsObject()
+  credential: AuthenticationResponseJSON;
 }
 
 export class RenamePasskeyDto {
