@@ -175,3 +175,18 @@ export const passwordResetEmail = (data: {
     button: { label: 'Reset Password', url: data.link },
     note: "This link works once. If you didn't ask for it, you can ignore this e-mail and your password won't change.",
   });
+
+export const emailChangedEmail = (data: {
+  oldEmail: string;
+  newEmail: string;
+}) =>
+  buildEmail({
+    subject: 'Your Muhnro e-mail was changed',
+    title: 'E-mail Changed',
+    intro: 'The e-mail for your Muhnro account was changed.',
+    details: [
+      ['Old e-mail', data.oldEmail],
+      ['New e-mail', data.newEmail],
+    ],
+    note: "If you made this change, you don't need to do anything. If you didn't, contact us straight away.",
+  });

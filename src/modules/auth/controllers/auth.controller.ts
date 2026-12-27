@@ -17,6 +17,7 @@ import {
   setAuthCookies,
   clearAuthCookies,
   setAccessCookie,
+  setReactivationCookie,
 } from '../auth.cookies';
 import { AuthService } from '../auth.service';
 import { GoogleAuthGuard } from '../guards/google-auth.guard';
@@ -24,6 +25,7 @@ import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { LocalAuthGuard } from '../guards/local-auth.guard';
 import { RefreshAuthGuard } from '../guards/refresh-auth.guard';
 import { getRequestContext } from '../request-context';
+import { AccountStatusService } from '../services/account-status.service';
 import { RegistrationService } from '../services/registration.service';
 
 @Controller('auth')
@@ -31,6 +33,7 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly registrationService: RegistrationService,
+    private readonly accountStatusService: AccountStatusService,
   ) {}
 
   @HttpCode(HttpStatus.OK)
@@ -39,6 +42,21 @@ export class AuthController {
   @UseGuards(ThrottlerGuard, LocalAuthGuard)
   async login(@Request() req, @Res({ passthrough: true }) res: Response) {
     const context = getRequestContext(req);
+
+    if (req.user.needsReactivation) {
+      const { token, expiresAt } =
+        this.accountStatusService.createReactivationToken(
+          req.user.id,
+          SignInMethod.PASSWORD,
+        );
+      setReactivationCookie(res, token, expiresAt);
+
+      throw new ForbiddenException({
+        statusCode: HttpStatus.FORBIDDEN,
+        code: 'REACTIVATE_ACCOUNT',
+        message: 'Reactivate your account to continue',
+      });
+    }
 
     if (req.user.needsVerification) {
       const { email, token, expiresAt } =
@@ -99,6 +117,18 @@ export class AuthController {
   @Get('google/callback')
   @UseGuards(GoogleAuthGuard)
   async googleCallback(@Request() req, @Res() res: Response) {
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+
+    if (this.authService.canReactivate(req.user)) {
+      const { token, expiresAt } =
+        this.accountStatusService.createReactivationToken(
+          req.user.id,
+          SignInMethod.GOOGLE,
+        );
+      setReactivationCookie(res, token, expiresAt);
+      return res.redirect(`${frontendUrl}/reactivate`);
+    }
+
     const tokens = await this.authService.login(
       req.user.id,
       SignInMethod.GOOGLE,
@@ -106,6 +136,6 @@ export class AuthController {
     );
     setAuthCookies(res, tokens);
 
-    res.redirect(process.env.FRONTEND_URL || 'http://localhost:3000');
+    res.redirect(frontendUrl);
   }
 }

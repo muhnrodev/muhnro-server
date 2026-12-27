@@ -13,7 +13,9 @@ import * as bcrypt from 'bcrypt';
 import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
 import { EventService } from '../auth/services/event.service.js';
+import { Prisma } from '../../generated/prisma/client.js';
 
+const RESERVED_USERNAMES = ['admin', 'help', 'muhnro', 'silban', 'support'];
 @Injectable()
 export class UserService {
   private readonly logger = new Logger(UserService.name);
@@ -97,6 +99,47 @@ export class UserService {
       this.logger.error('Failed to create user', error);
       throw error;
     }
+  }
+
+  async updateName(userId: string, displayName: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { displayName },
+    });
+
+    return { message: 'Name updated', user: await this.getUserById(userId) };
+  }
+
+  async updateUsername(userId: string, username: string) {
+    if (RESERVED_USERNAMES.includes(username)) throw this.usernameTaken();
+
+    try {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { username },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw this.usernameTaken();
+      }
+      throw error;
+    }
+
+    return {
+      message: 'Username updated',
+      user: await this.getUserById(userId),
+    };
+  }
+
+  private usernameTaken() {
+    return new ConflictException({
+      statusCode: 409,
+      code: 'USERNAME_TAKEN',
+      message: 'That username is taken. Try another.',
+    });
   }
 
   async updateNotificationPreferences(
@@ -219,6 +262,25 @@ export class UserService {
     );
 
     return { message: 'Password changed' };
+  }
+
+  async assertPassword(userId: string, password: string) {
+    const credential = await this.getUserCredentials(userId);
+
+    if (!credential) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'PASSWORD_REQUIRED',
+        message: 'Create a password first, then try again.',
+      });
+    }
+    if (!(await bcrypt.compare(password, credential.passwordHash))) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'WRONG_PASSWORD',
+        message: 'Your current password is incorrect',
+      });
+    }
   }
 
   async createUserCredentials(userId: string, password: string) {

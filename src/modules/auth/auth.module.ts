@@ -16,10 +16,14 @@ import { SessionService } from './services/session.service.js';
 import { EmailCodeService } from './services/email-code.service.js';
 import { RegistrationService } from './services/registration.service.js';
 import { PasswordResetService } from './services/password-reset.service.js';
+import { AccountStatusService } from './services/account-status.service.js';
 import { AuthController } from './controllers/auth.controller.js';
 import { PasswordController } from './controllers/password.controller.js';
 import { RegistrationController } from './controllers/registration.controller.js';
 import { SessionController } from './controllers/session.controller.js';
+import { EmailChangeController } from './controllers/email-change.controller.js';
+import { EmailChangeService } from './services/email-change.service.js';
+import { AccountStatusController } from './controllers/account-status.controller.js';
 
 @Module({
   imports: [
@@ -34,6 +38,8 @@ import { SessionController } from './controllers/session.controller.js';
     SessionController,
     RegistrationController,
     PasswordController,
+    EmailChangeController,
+    AccountStatusController,
   ],
   providers: [
     AuthService,
@@ -42,6 +48,8 @@ import { SessionController } from './controllers/session.controller.js';
     EmailCodeService,
     RegistrationService,
     PasswordResetService,
+    EmailChangeService,
+    AccountStatusService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,

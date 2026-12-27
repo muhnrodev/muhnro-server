@@ -6691,6 +6691,7 @@ export const UserScalarFieldEnum = {
   updatedAt: 'updatedAt',
   lastLoginAt: 'lastLoginAt',
   emailVerifiedAt: 'emailVerifiedAt',
+  deactivatedAt: 'deactivatedAt',
   locale: 'locale',
   timezone: 'timezone',
   deletedAt: 'deletedAt',

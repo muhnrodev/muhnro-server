@@ -236,7 +236,7 @@ export class UserAdminService {
 
     const updated = await this.prisma.user.update({
       where: { id },
-      data: { isActive },
+      data: { isActive, deactivatedAt: null },
       select: USER_FIELDS,
     });
     if (!isActive) await this.revokeSessions(id);

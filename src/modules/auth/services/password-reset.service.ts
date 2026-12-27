@@ -101,7 +101,8 @@ export class PasswordResetService {
 
   private async sendLink(email: string, context: RequestContext) {
     const user = await this.userService.findByEmail(email);
-    if (!user || !user.isActive || user.deletedAt) return;
+    if (!user || user.deletedAt) return;
+    if (!user.isActive && !user.deactivatedAt) return;
     if (await this.hasReachedLimit(user.id)) return;
 
     const token = randomBytes(32).toString('base64url');
@@ -158,7 +159,10 @@ export class PasswordResetService {
       tokenHash: this.hashToken(token),
       consumedAt: null,
       expiresAt: { gt: new Date() },
-      user: { isActive: true, deletedAt: null },
+      user: {
+        deletedAt: null,
+        OR: [{ isActive: true }, { deactivatedAt: { not: null } }],
+      },
     };
   }
 

@@ -9,6 +9,7 @@ model User {
     updatedAt              DateTime @updatedAt
     lastLoginAt            DateTime?
     emailVerifiedAt         DateTime?
+    deactivatedAt          DateTime?
     locale                 String   @default("en-US")
     timezone               String   @default("UTC")
     deletedAt              DateTime?

@@ -47,3 +47,15 @@ export const setVerificationCookie = (
 export const clearVerificationCookie = (res: Response) => {
   res.clearCookie('verify_token', cookieOptions());
 };
+
+export const setReactivationCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('reactivate_token', token, { ...cookieOptions(), expires });
+};
+
+export const clearReactivationCookie = (res: Response) => {
+  res.clearCookie('reactivate_token', cookieOptions());
+};

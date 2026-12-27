@@ -35,6 +35,7 @@ export type UserMinAggregateOutputType = {
   updatedAt: Date | null
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -52,6 +53,7 @@ export type UserMaxAggregateOutputType = {
   updatedAt: Date | null
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -69,6 +71,7 @@ export type UserCountAggregateOutputType = {
   updatedAt: number
   lastLoginAt: number
   emailVerifiedAt: number
+  deactivatedAt: number
   locale: number
   timezone: number
   deletedAt: number
@@ -88,6 +91,7 @@ export type UserMinAggregateInputType = {
   updatedAt?: true
   lastLoginAt?: true
   emailVerifiedAt?: true
+  deactivatedAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -105,6 +109,7 @@ export type UserMaxAggregateInputType = {
   updatedAt?: true
   lastLoginAt?: true
   emailVerifiedAt?: true
+  deactivatedAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -122,6 +127,7 @@ export type UserCountAggregateInputType = {
   updatedAt?: true
   lastLoginAt?: true
   emailVerifiedAt?: true
+  deactivatedAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -212,6 +218,7 @@ export type UserGroupByOutputType = {
   updatedAt: Date
   lastLoginAt: Date | null
   emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
   locale: string
   timezone: string
   deletedAt: Date | null
@@ -250,6 +257,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -282,6 +290,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -317,6 +326,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -349,6 +359,7 @@ export type UserOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -372,6 +383,7 @@ export type UserScalarWhereWithAggregatesInput = {
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   locale?: Prisma.StringWithAggregatesFilter<"User"> | string
   timezone?: Prisma.StringWithAggregatesFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -389,6 +401,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -421,6 +434,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -453,6 +467,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -485,6 +500,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -517,6 +533,7 @@ export type UserCreateManyInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -534,6 +551,7 @@ export type UserUpdateManyMutationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -551,6 +569,7 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -568,6 +587,7 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -585,6 +605,7 @@ export type UserMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -602,6 +623,7 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -861,6 +883,7 @@ export type UserCreateWithoutPrivacyInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -892,6 +915,7 @@ export type UserUncheckedCreateWithoutPrivacyInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -939,6 +963,7 @@ export type UserUpdateWithoutPrivacyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -970,6 +995,7 @@ export type UserUncheckedUpdateWithoutPrivacyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1001,6 +1027,7 @@ export type UserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1032,6 +1059,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1079,6 +1107,7 @@ export type UserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1110,6 +1139,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1141,6 +1171,7 @@ export type UserCreateWithoutIdentitiesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1172,6 +1203,7 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1219,6 +1251,7 @@ export type UserUpdateWithoutIdentitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1250,6 +1283,7 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1281,6 +1315,7 @@ export type UserCreateWithoutCredentialInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1312,6 +1347,7 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1359,6 +1395,7 @@ export type UserUpdateWithoutCredentialInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1390,6 +1427,7 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1421,6 +1459,7 @@ export type UserCreateWithoutEmailVerificationsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1452,6 +1491,7 @@ export type UserUncheckedCreateWithoutEmailVerificationsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1499,6 +1539,7 @@ export type UserUpdateWithoutEmailVerificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1530,6 +1571,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1561,6 +1603,7 @@ export type UserCreateWithoutPasswordResetsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1592,6 +1635,7 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1639,6 +1683,7 @@ export type UserUpdateWithoutPasswordResetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1670,6 +1715,7 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1701,6 +1747,7 @@ export type UserCreateWithoutUserMFAsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1732,6 +1779,7 @@ export type UserUncheckedCreateWithoutUserMFAsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1779,6 +1827,7 @@ export type UserUpdateWithoutUserMFAsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1810,6 +1859,7 @@ export type UserUncheckedUpdateWithoutUserMFAsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1841,6 +1891,7 @@ export type UserCreateWithoutCaseStudiesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1872,6 +1923,7 @@ export type UserUncheckedCreateWithoutCaseStudiesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -1919,6 +1971,7 @@ export type UserUpdateWithoutCaseStudiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1950,6 +2003,7 @@ export type UserUncheckedUpdateWithoutCaseStudiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1981,6 +2035,7 @@ export type UserCreateWithoutArticlesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2012,6 +2067,7 @@ export type UserUncheckedCreateWithoutArticlesInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2059,6 +2115,7 @@ export type UserUpdateWithoutArticlesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2090,6 +2147,7 @@ export type UserUncheckedUpdateWithoutArticlesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2121,6 +2179,7 @@ export type UserCreateWithoutNewsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2152,6 +2211,7 @@ export type UserUncheckedCreateWithoutNewsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2199,6 +2259,7 @@ export type UserUpdateWithoutNewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2230,6 +2291,7 @@ export type UserUncheckedUpdateWithoutNewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2261,6 +2323,7 @@ export type UserCreateWithoutReportsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2292,6 +2355,7 @@ export type UserUncheckedCreateWithoutReportsInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2339,6 +2403,7 @@ export type UserUpdateWithoutReportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2370,6 +2435,7 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2401,6 +2467,7 @@ export type UserCreateWithoutMediaInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2432,6 +2499,7 @@ export type UserUncheckedCreateWithoutMediaInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2479,6 +2547,7 @@ export type UserUpdateWithoutMediaInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2510,6 +2579,7 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2541,6 +2611,7 @@ export type UserCreateWithoutNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2572,6 +2643,7 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2619,6 +2691,7 @@ export type UserUpdateWithoutNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2650,6 +2723,7 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2681,6 +2755,7 @@ export type UserCreateWithoutPromotionalNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2712,6 +2787,7 @@ export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2759,6 +2835,7 @@ export type UserUpdateWithoutPromotionalNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2790,6 +2867,7 @@ export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2821,6 +2899,7 @@ export type UserCreateWithoutInsightsNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2852,6 +2931,7 @@ export type UserUncheckedCreateWithoutInsightsNotificationInput = {
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -2899,6 +2979,7 @@ export type UserUpdateWithoutInsightsNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2930,6 +3011,7 @@ export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3073,6 +3155,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3106,6 +3189,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3123,6 +3207,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -3140,13 +3225,14 @@ export type UserSelectScalar = {
   updatedAt?: boolean
   lastLoginAt?: boolean
   emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
   role?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "emailVerifiedAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "emailVerifiedAt" | "deactivatedAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
   credential?: boolean | Prisma.User$credentialArgs<ExtArgs>
@@ -3198,6 +3284,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     updatedAt: Date
     lastLoginAt: Date | null
     emailVerifiedAt: Date | null
+    deactivatedAt: Date | null
     locale: string
     timezone: string
     deletedAt: Date | null
@@ -3650,6 +3737,7 @@ export interface UserFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly deactivatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly locale: Prisma.FieldRef<"User", 'String'>
   readonly timezone: Prisma.FieldRef<"User", 'String'>
   readonly deletedAt: Prisma.FieldRef<"User", 'DateTime'>

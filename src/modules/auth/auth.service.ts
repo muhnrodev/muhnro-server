@@ -103,6 +103,20 @@ export class AuthService {
     throw this.accountLocked();
   }
 
+  canReactivate(user: {
+    isActive: boolean;
+    isLocked: boolean;
+    deactivatedAt: Date | null;
+    deletedAt: Date | null;
+  }) {
+    return (
+      !user.isActive &&
+      !user.isLocked &&
+      !user.deletedAt &&
+      Boolean(user.deactivatedAt)
+    );
+  }
+
   private invalidCredentials() {
     return new UnauthorizedException({
       statusCode: 401,
@@ -125,13 +139,15 @@ export class AuthService {
       throw this.invalidCredentials();
     }
 
-    this.assertCanSignIn(user);
+    const needsReactivation = this.canReactivate(user);
+    if (!needsReactivation) this.assertCanSignIn(user);
 
     return {
       id: user.id,
       role: user.role,
       email: user.email,
       username: user.username,
+      needsReactivation,
       needsVerification: user.role === UserRole.USER && !user.emailVerifiedAt,
     };
   }
