@@ -59,3 +59,23 @@ export const setReactivationCookie = (
 export const clearReactivationCookie = (res: Response) => {
   res.clearCookie('reactivate_token', cookieOptions());
 };
+
+export const setTwoFactorCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('two_factor_token', token, { ...cookieOptions(), expires });
+};
+
+export const clearTwoFactorCookie = (res: Response) => {
+  res.clearCookie('two_factor_token', cookieOptions());
+};
+
+export const setTrustedDeviceCookie = (
+  res: Response,
+  token: string,
+  expires: Date,
+) => {
+  res.cookie('trusted_device', token, { ...cookieOptions(), expires });
+};

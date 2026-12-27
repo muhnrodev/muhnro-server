@@ -27,6 +27,7 @@ import { AccountStatusController } from './controllers/account-status.controller
 import { TwoFactorController } from './controllers/two-factor.controller.js';
 import { SecretBoxService } from './services/secret-box.service.js';
 import { TwoFactorService } from './services/two-factor.service.js';
+import { SignInService } from './services/sign-in.service.js';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { TwoFactorService } from './services/two-factor.service.js';
     AccountStatusService,
     SecretBoxService,
     TwoFactorService,
+    SignInService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,

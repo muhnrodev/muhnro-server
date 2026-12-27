@@ -55,10 +55,23 @@ export class AuthService {
     });
   }
 
-  private async recordFailedLogin(userId: string, context: RequestContext) {
+  async assertNotLocked(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { isLocked: true },
+    });
+    if (!user) throw this.invalidCredentials();
+    if (user.isLocked) throw this.accountLocked();
+  }
+
+  async recordFailedLogin(
+    userId: string,
+    eventType: AuthEventType,
+    context: RequestContext,
+  ) {
     await this.eventService.createAuthEvent(
       userId,
-      AuthEventType.LOGIN_FAILED,
+      eventType,
       context.ipAddress,
       context.userAgent,
     );
@@ -81,7 +94,9 @@ export class AuthService {
     const failedLogins = await this.prisma.authEvent.count({
       where: {
         userId,
-        eventType: AuthEventType.LOGIN_FAILED,
+        eventType: {
+          in: [AuthEventType.LOGIN_FAILED, AuthEventType.LOGIN_2FA_FAILED],
+        },
         occurredAt: { gt: lastReset?.occurredAt ?? windowStart },
       },
     });
@@ -135,20 +150,21 @@ export class AuthService {
 
     if (!(await compare(password, credential.passwordHash))) {
       this.logger.warn(`Invalid password for userId: ${user.id}`);
-      await this.recordFailedLogin(user.id, context);
+      await this.recordFailedLogin(
+        user.id,
+        AuthEventType.LOGIN_FAILED,
+        context,
+      );
       throw this.invalidCredentials();
     }
 
-    const needsReactivation = this.canReactivate(user);
-    if (!needsReactivation) this.assertCanSignIn(user);
+    if (!this.canReactivate(user)) this.assertCanSignIn(user);
 
     return {
       id: user.id,
       role: user.role,
       email: user.email,
       username: user.username,
-      needsReactivation,
-      needsVerification: user.role === UserRole.USER && !user.emailVerifiedAt,
     };
   }
 

@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   ForbiddenException,
   Get,
@@ -16,67 +17,82 @@ import {
   setVerificationCookie,
   setAuthCookies,
   clearAuthCookies,
+  clearTwoFactorCookie,
   setAccessCookie,
   setReactivationCookie,
+  setTrustedDeviceCookie,
+  setTwoFactorCookie,
 } from '../auth.cookies';
 import { AuthService } from '../auth.service';
+import { RecoveryCodeDto, SignInCodeDto } from '../dto/two-factor.dto';
 import { GoogleAuthGuard } from '../guards/google-auth.guard';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { LocalAuthGuard } from '../guards/local-auth.guard';
 import { RefreshAuthGuard } from '../guards/refresh-auth.guard';
 import { getRequestContext } from '../request-context';
-import { AccountStatusService } from '../services/account-status.service';
-import { RegistrationService } from '../services/registration.service';
+import { SignInService, type SignInResult } from '../services/sign-in.service';
+
+const SIGN_IN_LIMIT = { default: { limit: 10, ttl: 60 * 1000 } };
 
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly registrationService: RegistrationService,
-    private readonly accountStatusService: AccountStatusService,
+    private readonly signInService: SignInService,
   ) {}
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
+  @Throttle(SIGN_IN_LIMIT)
   @UseGuards(ThrottlerGuard, LocalAuthGuard)
   async login(@Request() req, @Res({ passthrough: true }) res: Response) {
-    const context = getRequestContext(req);
+    const result = await this.signInService.start(
+      req.user.id,
+      SignInMethod.PASSWORD,
+      req.cookies?.trusted_device,
+      getRequestContext(req),
+    );
+    return this.respond(res, result);
+  }
 
-    if (req.user.needsReactivation) {
-      const { token, expiresAt } =
-        this.accountStatusService.createReactivationToken(
-          req.user.id,
-          SignInMethod.PASSWORD,
-        );
-      setReactivationCookie(res, token, expiresAt);
-
-      throw new ForbiddenException({
-        statusCode: HttpStatus.FORBIDDEN,
-        code: 'REACTIVATE_ACCOUNT',
-        message: 'Reactivate your account to continue',
-      });
+  @HttpCode(HttpStatus.OK)
+  @Post('login/two-factor')
+  @Throttle(SIGN_IN_LIMIT)
+  @UseGuards(ThrottlerGuard)
+  async loginWithCode(
+    @Body() body: SignInCodeDto,
+    @Request() req,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { result, trustedDevice } = await this.signInService.finishWithCode(
+      req.cookies?.two_factor_token,
+      body.code,
+      body.trustDevice ?? false,
+      getRequestContext(req),
+    );
+    clearTwoFactorCookie(res);
+    if (trustedDevice) {
+      setTrustedDeviceCookie(res, trustedDevice.token, trustedDevice.expiresAt);
     }
+    return this.respond(res, result);
+  }
 
-    if (req.user.needsVerification) {
-      const { email, token, expiresAt } =
-        await this.registrationService.startVerification(req.user.id, context);
-      setVerificationCookie(res, token, expiresAt);
-
-      throw new ForbiddenException({
-        statusCode: HttpStatus.FORBIDDEN,
-        code: 'EMAIL_NOT_VERIFIED',
-        message: 'Verify your e-mail to continue',
-        email,
-      });
-    }
-
-    const { id, accessToken, refreshToken, expiresAt, user } =
-      await this.authService.login(req.user.id, SignInMethod.PASSWORD, context);
-
-    setAuthCookies(res, { accessToken, refreshToken, expiresAt });
-
-    return { id, accessToken, refreshToken, user, success: true };
+  @HttpCode(HttpStatus.OK)
+  @Post('login/recovery-code')
+  @Throttle(SIGN_IN_LIMIT)
+  @UseGuards(ThrottlerGuard)
+  async loginWithRecoveryCode(
+    @Body() body: RecoveryCodeDto,
+    @Request() req,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.signInService.finishWithRecoveryCode(
+      req.cookies?.two_factor_token,
+      body.code,
+      getRequestContext(req),
+    );
+    clearTwoFactorCookie(res);
+    return this.respond(res, result);
   }
 
   @HttpCode(HttpStatus.OK)
@@ -118,24 +134,59 @@ export class AuthController {
   @UseGuards(GoogleAuthGuard)
   async googleCallback(@Request() req, @Res() res: Response) {
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
-
-    if (this.authService.canReactivate(req.user)) {
-      const { token, expiresAt } =
-        this.accountStatusService.createReactivationToken(
-          req.user.id,
-          SignInMethod.GOOGLE,
-        );
-      setReactivationCookie(res, token, expiresAt);
-      return res.redirect(`${frontendUrl}/reactivate`);
-    }
-
-    const tokens = await this.authService.login(
+    const result = await this.signInService.start(
       req.user.id,
       SignInMethod.GOOGLE,
+      req.cookies?.trusted_device,
       getRequestContext(req),
     );
-    setAuthCookies(res, tokens);
+    const paths = {
+      TWO_FACTOR: '/login/two-factor',
+      REACTIVATE: '/reactivate',
+      VERIFY_EMAIL: '/register/verify',
+      DONE: '',
+    };
 
-    res.redirect(frontendUrl);
+    this.setCookies(res, result);
+    res.redirect(`${frontendUrl}${paths[result.next]}`);
+  }
+
+  private setCookies(res: Response, result: SignInResult) {
+    switch (result.next) {
+      case 'TWO_FACTOR':
+        return setTwoFactorCookie(res, result.token, result.expiresAt);
+      case 'REACTIVATE':
+        return setReactivationCookie(res, result.token, result.expiresAt);
+      case 'VERIFY_EMAIL':
+        return setVerificationCookie(res, result.token, result.expiresAt);
+      case 'DONE':
+        return setAuthCookies(res, result.session);
+    }
+  }
+
+  private respond(res: Response, result: SignInResult) {
+    this.setCookies(res, result);
+
+    switch (result.next) {
+      case 'TWO_FACTOR':
+        return { success: false, twoFactorRequired: true };
+      case 'REACTIVATE':
+        throw new ForbiddenException({
+          statusCode: HttpStatus.FORBIDDEN,
+          code: 'REACTIVATE_ACCOUNT',
+          message: 'Reactivate your account to continue',
+        });
+      case 'VERIFY_EMAIL':
+        throw new ForbiddenException({
+          statusCode: HttpStatus.FORBIDDEN,
+          code: 'EMAIL_NOT_VERIFIED',
+          message: 'Verify your e-mail to continue',
+          email: result.email,
+        });
+      case 'DONE': {
+        const { id, accessToken, refreshToken, user } = result.session;
+        return { id, accessToken, refreshToken, user, success: true };
+      }
+    }
   }
 }

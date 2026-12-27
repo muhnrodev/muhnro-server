@@ -12,9 +12,9 @@ import { twoFactorChangedEmail } from '../../../infrastructure/email/email.templ
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { UserService } from '../../user/user.service.js';
 import type { RequestContext } from '../request-context.js';
-import { findTotpStep, generateTotpSecret, totpUrl } from '../totp.js';
 import { EventService } from './event.service.js';
 import { SecretBoxService } from './secret-box.service.js';
+import { findTotpStep, generateTotpSecret, totpUrl } from '../totp.js';
 
 const SETUP_LIFETIME_MS = 60 * 60 * 1000;
 const RECOVERY_CODE_COUNT = 8;
@@ -45,7 +45,18 @@ export class TwoFactorService {
     };
   }
 
-  async startSetup(userId: string) {
+  async startSetup(userId: string, currentPassword?: string) {
+    const { isEnabled } = await this.getStatus(userId);
+    if (isEnabled) {
+      if (!currentPassword) {
+        throw new BadRequestException({
+          statusCode: HttpStatus.BAD_REQUEST,
+          code: 'CONFIRM_PASSWORD',
+          message: 'Enter your password to move to a new phone.',
+        });
+      }
+      await this.userService.assertPassword(userId, currentPassword);
+    }
     const { email } = await this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
     });
@@ -158,6 +169,32 @@ export class TwoFactorService {
       'Turned off',
       context,
     );
+  }
+
+  async useCode(userId: string, code: string) {
+    const mfa = await this.findAuthenticator(userId);
+    if (!mfa?.enabledAt || !mfa.secret) return false;
+
+    const step = findTotpStep(this.secretBox.decrypt(mfa.secret), code);
+    if (step === undefined) return false;
+
+    const { count } = await this.prisma.userMFA.updateMany({
+      where: {
+        id: mfa.id,
+        secret: mfa.secret,
+        OR: [{ lastUsedStep: null }, { lastUsedStep: { lt: step } }],
+      },
+      data: { lastUsedStep: step },
+    });
+    return count > 0;
+  }
+
+  async useRecoveryCode(userId: string, code: string) {
+    const { count } = await this.prisma.recoveryCode.updateMany({
+      where: { userId, codeHash: this.secretBox.hash(code), usedAt: null },
+      data: { usedAt: new Date() },
+    });
+    return count > 0;
   }
 
   private findAuthenticator(userId: string) {

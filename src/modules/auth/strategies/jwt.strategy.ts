@@ -33,7 +33,6 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
           select: {
             role: true,
             isActive: true,
-            isLocked: true,
             deletedAt: true,
           },
         },
@@ -45,7 +44,6 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       session.userId !== payload.sub ||
       session.expiresAt < new Date() ||
       !session.user.isActive ||
-      session.user.isLocked ||
       session.user.deletedAt
     ) {
       throw new UnauthorizedException('Invalid session');

@@ -12,7 +12,11 @@ import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
 import { getRequestContext } from '../request-context.js';
 import { TwoFactorService } from '../services/two-factor.service.js';
-import { TwoFactorCodeDto, ConfirmPasswordDto } from '../dto/two-factor.dto.js';
+import {
+  TwoFactorCodeDto,
+  ConfirmPasswordDto,
+  StartSetupDto,
+} from '../dto/two-factor.dto.js';
 
 @Controller('auth/two-factor')
 @Throttle({ default: { limit: 10, ttl: 60 * 1000 } })
@@ -27,8 +31,8 @@ export class TwoFactorController {
 
   @HttpCode(HttpStatus.OK)
   @Post('setup')
-  async startSetup(@Request() req) {
-    return this.twoFactorService.startSetup(req.user.id);
+  async startSetup(@Body() body: StartSetupDto, @Request() req) {
+    return this.twoFactorService.startSetup(req.user.id, body.currentPassword);
   }
 
   @HttpCode(HttpStatus.OK)
