@@ -23,31 +23,6 @@ export * from './enums.js';
  */
 export type User = Prisma.UserModel
 /**
- * Model UserCredentialWebAuthn
- * 
- */
-export type UserCredentialWebAuthn = Prisma.UserCredentialWebAuthnModel
-/**
- * Model UserMFA
- * 
- */
-export type UserMFA = Prisma.UserMFAModel
-/**
- * Model OAuthToken
- * 
- */
-export type OAuthToken = Prisma.OAuthTokenModel
-/**
- * Model EmailVerification
- * 
- */
-export type EmailVerification = Prisma.EmailVerificationModel
-/**
- * Model PasswordReset
- * 
- */
-export type PasswordReset = Prisma.PasswordResetModel
-/**
  * Model AuthEvent
  * 
  */
@@ -102,6 +77,31 @@ export type UserIdentity = Prisma.UserIdentityModel
  * 
  */
 export type UserCredential = Prisma.UserCredentialModel
+/**
+ * Model EmailVerification
+ * 
+ */
+export type EmailVerification = Prisma.EmailVerificationModel
+/**
+ * Model PasswordReset
+ * 
+ */
+export type PasswordReset = Prisma.PasswordResetModel
+/**
+ * Model UserCredentialWebAuthn
+ * 
+ */
+export type UserCredentialWebAuthn = Prisma.UserCredentialWebAuthnModel
+/**
+ * Model UserMFA
+ * 
+ */
+export type UserMFA = Prisma.UserMFAModel
+/**
+ * Model OAuthToken
+ * 
+ */
+export type OAuthToken = Prisma.OAuthTokenModel
 /**
  * Model CaseStudy
  * 

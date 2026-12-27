@@ -28,80 +28,90 @@ export type AggregateEmailVerification = {
 
 export type EmailVerificationAvgAggregateOutputType = {
   id: number | null
+  attempts: number | null
 }
 
 export type EmailVerificationSumAggregateOutputType = {
   id: number | null
+  attempts: number | null
 }
 
 export type EmailVerificationMinAggregateOutputType = {
   id: number | null
   userId: string | null
-  token: string | null
+  email: string | null
+  codeHash: string | null
+  attempts: number | null
   sentAt: Date | null
   consumedAt: Date | null
   expiresAt: Date | null
-  createdAt: Date | null
 }
 
 export type EmailVerificationMaxAggregateOutputType = {
   id: number | null
   userId: string | null
-  token: string | null
+  email: string | null
+  codeHash: string | null
+  attempts: number | null
   sentAt: Date | null
   consumedAt: Date | null
   expiresAt: Date | null
-  createdAt: Date | null
 }
 
 export type EmailVerificationCountAggregateOutputType = {
   id: number
   userId: number
-  token: number
+  email: number
+  codeHash: number
+  attempts: number
   sentAt: number
   consumedAt: number
   expiresAt: number
-  createdAt: number
   _all: number
 }
 
 
 export type EmailVerificationAvgAggregateInputType = {
   id?: true
+  attempts?: true
 }
 
 export type EmailVerificationSumAggregateInputType = {
   id?: true
+  attempts?: true
 }
 
 export type EmailVerificationMinAggregateInputType = {
   id?: true
   userId?: true
-  token?: true
+  email?: true
+  codeHash?: true
+  attempts?: true
   sentAt?: true
   consumedAt?: true
   expiresAt?: true
-  createdAt?: true
 }
 
 export type EmailVerificationMaxAggregateInputType = {
   id?: true
   userId?: true
-  token?: true
+  email?: true
+  codeHash?: true
+  attempts?: true
   sentAt?: true
   consumedAt?: true
   expiresAt?: true
-  createdAt?: true
 }
 
 export type EmailVerificationCountAggregateInputType = {
   id?: true
   userId?: true
-  token?: true
+  email?: true
+  codeHash?: true
+  attempts?: true
   sentAt?: true
   consumedAt?: true
   expiresAt?: true
-  createdAt?: true
   _all?: true
 }
 
@@ -194,11 +204,12 @@ export type EmailVerificationGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type EmailVerificationGroupByOutputType = {
   id: number
   userId: string
-  token: string
+  email: string
+  codeHash: string
+  attempts: number
   sentAt: Date
   consumedAt: Date | null
   expiresAt: Date
-  createdAt: Date
   _count: EmailVerificationCountAggregateOutputType | null
   _avg: EmailVerificationAvgAggregateOutputType | null
   _sum: EmailVerificationSumAggregateOutputType | null
@@ -227,44 +238,51 @@ export type EmailVerificationWhereInput = {
   NOT?: Prisma.EmailVerificationWhereInput | Prisma.EmailVerificationWhereInput[]
   id?: Prisma.IntFilter<"EmailVerification"> | number
   userId?: Prisma.StringFilter<"EmailVerification"> | string
-  token?: Prisma.StringFilter<"EmailVerification"> | string
+  email?: Prisma.StringFilter<"EmailVerification"> | string
+  codeHash?: Prisma.StringFilter<"EmailVerification"> | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
   sentAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"EmailVerification"> | Date | string | null
   expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type EmailVerificationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  token?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  codeHash?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type EmailVerificationWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  token?: string
   AND?: Prisma.EmailVerificationWhereInput | Prisma.EmailVerificationWhereInput[]
   OR?: Prisma.EmailVerificationWhereInput[]
   NOT?: Prisma.EmailVerificationWhereInput | Prisma.EmailVerificationWhereInput[]
   userId?: Prisma.StringFilter<"EmailVerification"> | string
+  email?: Prisma.StringFilter<"EmailVerification"> | string
+  codeHash?: Prisma.StringFilter<"EmailVerification"> | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
   sentAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
   consumedAt?: Prisma.DateTimeNullableFilter<"EmailVerification"> | Date | string | null
   expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
-}, "id" | "token">
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+}, "id">
 
 export type EmailVerificationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  token?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  codeHash?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
   _count?: Prisma.EmailVerificationCountOrderByAggregateInput
   _avg?: Prisma.EmailVerificationAvgOrderByAggregateInput
   _max?: Prisma.EmailVerificationMaxOrderByAggregateInput
@@ -278,116 +296,278 @@ export type EmailVerificationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.EmailVerificationScalarWhereWithAggregatesInput | Prisma.EmailVerificationScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"EmailVerification"> | number
   userId?: Prisma.StringWithAggregatesFilter<"EmailVerification"> | string
-  token?: Prisma.StringWithAggregatesFilter<"EmailVerification"> | string
+  email?: Prisma.StringWithAggregatesFilter<"EmailVerification"> | string
+  codeHash?: Prisma.StringWithAggregatesFilter<"EmailVerification"> | string
+  attempts?: Prisma.IntWithAggregatesFilter<"EmailVerification"> | number
   sentAt?: Prisma.DateTimeWithAggregatesFilter<"EmailVerification"> | Date | string
   consumedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EmailVerification"> | Date | string | null
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"EmailVerification"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"EmailVerification"> | Date | string
 }
 
 export type EmailVerificationCreateInput = {
-  userId: string
-  token: string
+  email: string
+  codeHash: string
+  attempts?: number
   sentAt?: Date | string
   consumedAt?: Date | string | null
   expiresAt: Date | string
-  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutEmailVerificationsInput
 }
 
 export type EmailVerificationUncheckedCreateInput = {
   id?: number
   userId: string
-  token: string
+  email: string
+  codeHash: string
+  attempts?: number
   sentAt?: Date | string
   consumedAt?: Date | string | null
   expiresAt: Date | string
-  createdAt?: Date | string
 }
 
 export type EmailVerificationUpdateInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  token?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEmailVerificationsNestedInput
 }
 
 export type EmailVerificationUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  token?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type EmailVerificationCreateManyInput = {
   id?: number
   userId: string
-  token: string
+  email: string
+  codeHash: string
+  attempts?: number
   sentAt?: Date | string
   consumedAt?: Date | string | null
   expiresAt: Date | string
-  createdAt?: Date | string
 }
 
 export type EmailVerificationUpdateManyMutationInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  token?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type EmailVerificationUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  token?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
   sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EmailVerificationListRelationFilter = {
+  every?: Prisma.EmailVerificationWhereInput
+  some?: Prisma.EmailVerificationWhereInput
+  none?: Prisma.EmailVerificationWhereInput
+}
+
+export type EmailVerificationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type EmailVerificationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  token?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  codeHash?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type EmailVerificationAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
 }
 
 export type EmailVerificationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  token?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  codeHash?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type EmailVerificationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  token?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  codeHash?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   consumedAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type EmailVerificationSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  attempts?: Prisma.SortOrder
+}
+
+export type EmailVerificationCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput> | Prisma.EmailVerificationCreateWithoutUserInput[] | Prisma.EmailVerificationUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EmailVerificationCreateOrConnectWithoutUserInput | Prisma.EmailVerificationCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.EmailVerificationCreateManyUserInputEnvelope
+  connect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+}
+
+export type EmailVerificationUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput> | Prisma.EmailVerificationCreateWithoutUserInput[] | Prisma.EmailVerificationUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EmailVerificationCreateOrConnectWithoutUserInput | Prisma.EmailVerificationCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.EmailVerificationCreateManyUserInputEnvelope
+  connect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+}
+
+export type EmailVerificationUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput> | Prisma.EmailVerificationCreateWithoutUserInput[] | Prisma.EmailVerificationUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EmailVerificationCreateOrConnectWithoutUserInput | Prisma.EmailVerificationCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.EmailVerificationUpsertWithWhereUniqueWithoutUserInput | Prisma.EmailVerificationUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.EmailVerificationCreateManyUserInputEnvelope
+  set?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  disconnect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  delete?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  connect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  update?: Prisma.EmailVerificationUpdateWithWhereUniqueWithoutUserInput | Prisma.EmailVerificationUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.EmailVerificationUpdateManyWithWhereWithoutUserInput | Prisma.EmailVerificationUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.EmailVerificationScalarWhereInput | Prisma.EmailVerificationScalarWhereInput[]
+}
+
+export type EmailVerificationUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput> | Prisma.EmailVerificationCreateWithoutUserInput[] | Prisma.EmailVerificationUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EmailVerificationCreateOrConnectWithoutUserInput | Prisma.EmailVerificationCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.EmailVerificationUpsertWithWhereUniqueWithoutUserInput | Prisma.EmailVerificationUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.EmailVerificationCreateManyUserInputEnvelope
+  set?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  disconnect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  delete?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  connect?: Prisma.EmailVerificationWhereUniqueInput | Prisma.EmailVerificationWhereUniqueInput[]
+  update?: Prisma.EmailVerificationUpdateWithWhereUniqueWithoutUserInput | Prisma.EmailVerificationUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.EmailVerificationUpdateManyWithWhereWithoutUserInput | Prisma.EmailVerificationUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.EmailVerificationScalarWhereInput | Prisma.EmailVerificationScalarWhereInput[]
+}
+
+export type EmailVerificationCreateWithoutUserInput = {
+  email: string
+  codeHash: string
+  attempts?: number
+  sentAt?: Date | string
+  consumedAt?: Date | string | null
+  expiresAt: Date | string
+}
+
+export type EmailVerificationUncheckedCreateWithoutUserInput = {
+  id?: number
+  email: string
+  codeHash: string
+  attempts?: number
+  sentAt?: Date | string
+  consumedAt?: Date | string | null
+  expiresAt: Date | string
+}
+
+export type EmailVerificationCreateOrConnectWithoutUserInput = {
+  where: Prisma.EmailVerificationWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput>
+}
+
+export type EmailVerificationCreateManyUserInputEnvelope = {
+  data: Prisma.EmailVerificationCreateManyUserInput | Prisma.EmailVerificationCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type EmailVerificationUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.EmailVerificationWhereUniqueInput
+  update: Prisma.XOR<Prisma.EmailVerificationUpdateWithoutUserInput, Prisma.EmailVerificationUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.EmailVerificationCreateWithoutUserInput, Prisma.EmailVerificationUncheckedCreateWithoutUserInput>
+}
+
+export type EmailVerificationUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.EmailVerificationWhereUniqueInput
+  data: Prisma.XOR<Prisma.EmailVerificationUpdateWithoutUserInput, Prisma.EmailVerificationUncheckedUpdateWithoutUserInput>
+}
+
+export type EmailVerificationUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.EmailVerificationScalarWhereInput
+  data: Prisma.XOR<Prisma.EmailVerificationUpdateManyMutationInput, Prisma.EmailVerificationUncheckedUpdateManyWithoutUserInput>
+}
+
+export type EmailVerificationScalarWhereInput = {
+  AND?: Prisma.EmailVerificationScalarWhereInput | Prisma.EmailVerificationScalarWhereInput[]
+  OR?: Prisma.EmailVerificationScalarWhereInput[]
+  NOT?: Prisma.EmailVerificationScalarWhereInput | Prisma.EmailVerificationScalarWhereInput[]
+  id?: Prisma.IntFilter<"EmailVerification"> | number
+  userId?: Prisma.StringFilter<"EmailVerification"> | string
+  email?: Prisma.StringFilter<"EmailVerification"> | string
+  codeHash?: Prisma.StringFilter<"EmailVerification"> | string
+  attempts?: Prisma.IntFilter<"EmailVerification"> | number
+  sentAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+  consumedAt?: Prisma.DateTimeNullableFilter<"EmailVerification"> | Date | string | null
+  expiresAt?: Prisma.DateTimeFilter<"EmailVerification"> | Date | string
+}
+
+export type EmailVerificationCreateManyUserInput = {
+  id?: number
+  email: string
+  codeHash: string
+  attempts?: number
+  sentAt?: Date | string
+  consumedAt?: Date | string | null
+  expiresAt: Date | string
+}
+
+export type EmailVerificationUpdateWithoutUserInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EmailVerificationUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EmailVerificationUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  codeHash?: Prisma.StringFieldUpdateOperationsInput | string
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consumedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -395,56 +575,75 @@ export type EmailVerificationSumOrderByAggregateInput = {
 export type EmailVerificationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  token?: boolean
+  email?: boolean
+  codeHash?: boolean
+  attempts?: boolean
   sentAt?: boolean
   consumedAt?: boolean
   expiresAt?: boolean
-  createdAt?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
 export type EmailVerificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  token?: boolean
+  email?: boolean
+  codeHash?: boolean
+  attempts?: boolean
   sentAt?: boolean
   consumedAt?: boolean
   expiresAt?: boolean
-  createdAt?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
 export type EmailVerificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  token?: boolean
+  email?: boolean
+  codeHash?: boolean
+  attempts?: boolean
   sentAt?: boolean
   consumedAt?: boolean
   expiresAt?: boolean
-  createdAt?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["emailVerification"]>
 
 export type EmailVerificationSelectScalar = {
   id?: boolean
   userId?: boolean
-  token?: boolean
+  email?: boolean
+  codeHash?: boolean
+  attempts?: boolean
   sentAt?: boolean
   consumedAt?: boolean
   expiresAt?: boolean
-  createdAt?: boolean
 }
 
-export type EmailVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "token" | "sentAt" | "consumedAt" | "expiresAt" | "createdAt", ExtArgs["result"]["emailVerification"]>
+export type EmailVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "email" | "codeHash" | "attempts" | "sentAt" | "consumedAt" | "expiresAt", ExtArgs["result"]["emailVerification"]>
+export type EmailVerificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type EmailVerificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type EmailVerificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
 
 export type $EmailVerificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EmailVerification"
-  objects: {}
+  objects: {
+    user: Prisma.$UserPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: string
-    token: string
+    email: string
+    codeHash: string
+    attempts: number
     sentAt: Date
     consumedAt: Date | null
     expiresAt: Date
-    createdAt: Date
   }, ExtArgs["result"]["emailVerification"]>
   composites: {}
 }
@@ -839,6 +1038,7 @@ readonly fields: EmailVerificationFieldRefs;
  */
 export interface Prisma__EmailVerificationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -870,11 +1070,12 @@ export interface Prisma__EmailVerificationClient<T, Null = never, ExtArgs extend
 export interface EmailVerificationFieldRefs {
   readonly id: Prisma.FieldRef<"EmailVerification", 'Int'>
   readonly userId: Prisma.FieldRef<"EmailVerification", 'String'>
-  readonly token: Prisma.FieldRef<"EmailVerification", 'String'>
+  readonly email: Prisma.FieldRef<"EmailVerification", 'String'>
+  readonly codeHash: Prisma.FieldRef<"EmailVerification", 'String'>
+  readonly attempts: Prisma.FieldRef<"EmailVerification", 'Int'>
   readonly sentAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
   readonly consumedAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
   readonly expiresAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
-  readonly createdAt: Prisma.FieldRef<"EmailVerification", 'DateTime'>
 }
     
 
@@ -891,6 +1092,10 @@ export type EmailVerificationFindUniqueArgs<ExtArgs extends runtime.Types.Extens
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * Filter, which EmailVerification to fetch.
    */
@@ -910,6 +1115,10 @@ export type EmailVerificationFindUniqueOrThrowArgs<ExtArgs extends runtime.Types
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
+  /**
    * Filter, which EmailVerification to fetch.
    */
   where: Prisma.EmailVerificationWhereUniqueInput
@@ -927,6 +1136,10 @@ export type EmailVerificationFindFirstArgs<ExtArgs extends runtime.Types.Extensi
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * Filter, which EmailVerification to fetch.
    */
@@ -976,6 +1189,10 @@ export type EmailVerificationFindFirstOrThrowArgs<ExtArgs extends runtime.Types.
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
+  /**
    * Filter, which EmailVerification to fetch.
    */
   where?: Prisma.EmailVerificationWhereInput
@@ -1023,6 +1240,10 @@ export type EmailVerificationFindManyArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * Filter, which EmailVerifications to fetch.
    */
@@ -1072,6 +1293,10 @@ export type EmailVerificationCreateArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
+  /**
    * The data needed to create a EmailVerification.
    */
   data: Prisma.XOR<Prisma.EmailVerificationCreateInput, Prisma.EmailVerificationUncheckedCreateInput>
@@ -1105,6 +1330,10 @@ export type EmailVerificationCreateManyAndReturnArgs<ExtArgs extends runtime.Typ
    */
   data: Prisma.EmailVerificationCreateManyInput | Prisma.EmailVerificationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1119,6 +1348,10 @@ export type EmailVerificationUpdateArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * The data needed to update a EmailVerification.
    */
@@ -1171,6 +1404,10 @@ export type EmailVerificationUpdateManyAndReturnArgs<ExtArgs extends runtime.Typ
    * Limit how many EmailVerifications to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1185,6 +1422,10 @@ export type EmailVerificationUpsertArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * The filter to search for the EmailVerification to update in case it exists.
    */
@@ -1211,6 +1452,10 @@ export type EmailVerificationDeleteArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
   /**
    * Filter which EmailVerification to delete.
    */
@@ -1243,4 +1488,8 @@ export type EmailVerificationDefaultArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the EmailVerification
    */
   omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
 }
