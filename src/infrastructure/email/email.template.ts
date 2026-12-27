@@ -190,3 +190,27 @@ export const emailChangedEmail = (data: {
     ],
     note: "If you made this change, you don't need to do anything. If you didn't, contact us straight away.",
   });
+
+export const passwordChangedEmail = (data: { email: string }) =>
+  buildEmail({
+    subject: 'Your Muhnro password was changed',
+    title: 'Password Changed',
+    intro: 'The password for your Muhnro account was changed.',
+    details: [['Account', data.email]],
+    note: "If you made this change, you don't need to do anything. If you didn't, reset your password and contact us straight away.",
+  });
+
+export const twoFactorChangedEmail = (data: {
+  email: string;
+  change: string;
+}) =>
+  buildEmail({
+    subject: 'Your two-factor authentication was changed',
+    title: 'Two-Factor Changed',
+    intro: 'The two-factor authentication on your Muhnro account was changed.',
+    details: [
+      ['Account', data.email],
+      ['Change', data.change],
+    ],
+    note: "If you made this change, you don't need to do anything. If you didn't, change your password and contact us straight away.",
+  });

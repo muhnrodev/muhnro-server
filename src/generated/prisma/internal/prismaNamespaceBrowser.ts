@@ -67,7 +67,7 @@ export const ModelName = {
   PasswordReset: 'PasswordReset',
   UserCredentialWebAuthn: 'UserCredentialWebAuthn',
   UserMFA: 'UserMFA',
-  OAuthToken: 'OAuthToken',
+  RecoveryCode: 'RecoveryCode',
   CaseStudy: 'CaseStudy',
   Article: 'Article',
   ArticleTopic: 'ArticleTopic',
@@ -371,7 +371,9 @@ export const UserMFAScalarFieldEnum = {
   userId: 'userId',
   method: 'method',
   secret: 'secret',
-  isEnabled: 'isEnabled',
+  pendingSecret: 'pendingSecret',
+  enabledAt: 'enabledAt',
+  lastUsedStep: 'lastUsedStep',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -379,18 +381,15 @@ export const UserMFAScalarFieldEnum = {
 export type UserMFAScalarFieldEnum = (typeof UserMFAScalarFieldEnum)[keyof typeof UserMFAScalarFieldEnum]
 
 
-export const OAuthTokenScalarFieldEnum = {
+export const RecoveryCodeScalarFieldEnum = {
   id: 'id',
-  userIdentityId: 'userIdentityId',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  expiresAt: 'expiresAt',
-  scope: 'scope',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  userId: 'userId',
+  codeHash: 'codeHash',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
 } as const
 
-export type OAuthTokenScalarFieldEnum = (typeof OAuthTokenScalarFieldEnum)[keyof typeof OAuthTokenScalarFieldEnum]
+export type RecoveryCodeScalarFieldEnum = (typeof RecoveryCodeScalarFieldEnum)[keyof typeof RecoveryCodeScalarFieldEnum]
 
 
 export const CaseStudyScalarFieldEnum = {

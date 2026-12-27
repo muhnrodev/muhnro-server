@@ -28,10 +28,12 @@ export type AggregateUserMFA = {
 
 export type UserMFAAvgAggregateOutputType = {
   id: number | null
+  lastUsedStep: number | null
 }
 
 export type UserMFASumAggregateOutputType = {
   id: number | null
+  lastUsedStep: number | null
 }
 
 export type UserMFAMinAggregateOutputType = {
@@ -39,7 +41,9 @@ export type UserMFAMinAggregateOutputType = {
   userId: string | null
   method: $Enums.MFAMethod | null
   secret: string | null
-  isEnabled: boolean | null
+  pendingSecret: string | null
+  enabledAt: Date | null
+  lastUsedStep: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -49,7 +53,9 @@ export type UserMFAMaxAggregateOutputType = {
   userId: string | null
   method: $Enums.MFAMethod | null
   secret: string | null
-  isEnabled: boolean | null
+  pendingSecret: string | null
+  enabledAt: Date | null
+  lastUsedStep: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,7 +65,9 @@ export type UserMFACountAggregateOutputType = {
   userId: number
   method: number
   secret: number
-  isEnabled: number
+  pendingSecret: number
+  enabledAt: number
+  lastUsedStep: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -68,10 +76,12 @@ export type UserMFACountAggregateOutputType = {
 
 export type UserMFAAvgAggregateInputType = {
   id?: true
+  lastUsedStep?: true
 }
 
 export type UserMFASumAggregateInputType = {
   id?: true
+  lastUsedStep?: true
 }
 
 export type UserMFAMinAggregateInputType = {
@@ -79,7 +89,9 @@ export type UserMFAMinAggregateInputType = {
   userId?: true
   method?: true
   secret?: true
-  isEnabled?: true
+  pendingSecret?: true
+  enabledAt?: true
+  lastUsedStep?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -89,7 +101,9 @@ export type UserMFAMaxAggregateInputType = {
   userId?: true
   method?: true
   secret?: true
-  isEnabled?: true
+  pendingSecret?: true
+  enabledAt?: true
+  lastUsedStep?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -99,7 +113,9 @@ export type UserMFACountAggregateInputType = {
   userId?: true
   method?: true
   secret?: true
-  isEnabled?: true
+  pendingSecret?: true
+  enabledAt?: true
+  lastUsedStep?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -195,8 +211,10 @@ export type UserMFAGroupByOutputType = {
   id: number
   userId: string
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled: boolean
+  secret: string | null
+  pendingSecret: string | null
+  enabledAt: Date | null
+  lastUsedStep: number | null
   createdAt: Date
   updatedAt: Date
   _count: UserMFACountAggregateOutputType | null
@@ -228,8 +246,10 @@ export type UserMFAWhereInput = {
   id?: Prisma.IntFilter<"UserMFA"> | number
   userId?: Prisma.StringFilter<"UserMFA"> | string
   method?: Prisma.EnumMFAMethodFilter<"UserMFA"> | $Enums.MFAMethod
-  secret?: Prisma.StringFilter<"UserMFA"> | string
-  isEnabled?: Prisma.BoolFilter<"UserMFA"> | boolean
+  secret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  pendingSecret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  enabledAt?: Prisma.DateTimeNullableFilter<"UserMFA"> | Date | string | null
+  lastUsedStep?: Prisma.IntNullableFilter<"UserMFA"> | number | null
   createdAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -239,8 +259,10 @@ export type UserMFAOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  secret?: Prisma.SortOrder
-  isEnabled?: Prisma.SortOrder
+  secret?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  enabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -248,24 +270,29 @@ export type UserMFAOrderByWithRelationInput = {
 
 export type UserMFAWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  userId_method?: Prisma.UserMFAUserIdMethodCompoundUniqueInput
   AND?: Prisma.UserMFAWhereInput | Prisma.UserMFAWhereInput[]
   OR?: Prisma.UserMFAWhereInput[]
   NOT?: Prisma.UserMFAWhereInput | Prisma.UserMFAWhereInput[]
   userId?: Prisma.StringFilter<"UserMFA"> | string
   method?: Prisma.EnumMFAMethodFilter<"UserMFA"> | $Enums.MFAMethod
-  secret?: Prisma.StringFilter<"UserMFA"> | string
-  isEnabled?: Prisma.BoolFilter<"UserMFA"> | boolean
+  secret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  pendingSecret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  enabledAt?: Prisma.DateTimeNullableFilter<"UserMFA"> | Date | string | null
+  lastUsedStep?: Prisma.IntNullableFilter<"UserMFA"> | number | null
   createdAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+}, "id" | "userId_method">
 
 export type UserMFAOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   method?: Prisma.SortOrder
-  secret?: Prisma.SortOrder
-  isEnabled?: Prisma.SortOrder
+  secret?: Prisma.SortOrderInput | Prisma.SortOrder
+  pendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  enabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserMFACountOrderByAggregateInput
@@ -282,16 +309,20 @@ export type UserMFAScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"UserMFA"> | number
   userId?: Prisma.StringWithAggregatesFilter<"UserMFA"> | string
   method?: Prisma.EnumMFAMethodWithAggregatesFilter<"UserMFA"> | $Enums.MFAMethod
-  secret?: Prisma.StringWithAggregatesFilter<"UserMFA"> | string
-  isEnabled?: Prisma.BoolWithAggregatesFilter<"UserMFA"> | boolean
+  secret?: Prisma.StringNullableWithAggregatesFilter<"UserMFA"> | string | null
+  pendingSecret?: Prisma.StringNullableWithAggregatesFilter<"UserMFA"> | string | null
+  enabledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UserMFA"> | Date | string | null
+  lastUsedStep?: Prisma.IntNullableWithAggregatesFilter<"UserMFA"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserMFA"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserMFA"> | Date | string
 }
 
 export type UserMFACreateInput = {
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserMFAsInput
@@ -301,16 +332,20 @@ export type UserMFAUncheckedCreateInput = {
   id?: number
   userId: string
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type UserMFAUpdateInput = {
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserMFAsNestedInput
@@ -320,8 +355,10 @@ export type UserMFAUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -330,16 +367,20 @@ export type UserMFACreateManyInput = {
   id?: number
   userId: string
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type UserMFAUpdateManyMutationInput = {
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -348,8 +389,10 @@ export type UserMFAUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -364,18 +407,26 @@ export type UserMFAOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserMFAUserIdMethodCompoundUniqueInput = {
+  userId: string
+  method: $Enums.MFAMethod
+}
+
 export type UserMFACountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   secret?: Prisma.SortOrder
-  isEnabled?: Prisma.SortOrder
+  pendingSecret?: Prisma.SortOrder
+  enabledAt?: Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserMFAAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrder
 }
 
 export type UserMFAMaxOrderByAggregateInput = {
@@ -383,7 +434,9 @@ export type UserMFAMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   secret?: Prisma.SortOrder
-  isEnabled?: Prisma.SortOrder
+  pendingSecret?: Prisma.SortOrder
+  enabledAt?: Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -393,13 +446,16 @@ export type UserMFAMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   method?: Prisma.SortOrder
   secret?: Prisma.SortOrder
-  isEnabled?: Prisma.SortOrder
+  pendingSecret?: Prisma.SortOrder
+  enabledAt?: Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserMFASumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  lastUsedStep?: Prisma.SortOrder
 }
 
 export type UserMFACreateNestedManyWithoutUserInput = {
@@ -448,10 +504,20 @@ export type EnumMFAMethodFieldUpdateOperationsInput = {
   set?: $Enums.MFAMethod
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type UserMFACreateWithoutUserInput = {
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -459,8 +525,10 @@ export type UserMFACreateWithoutUserInput = {
 export type UserMFAUncheckedCreateWithoutUserInput = {
   id?: number
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -498,8 +566,10 @@ export type UserMFAScalarWhereInput = {
   id?: Prisma.IntFilter<"UserMFA"> | number
   userId?: Prisma.StringFilter<"UserMFA"> | string
   method?: Prisma.EnumMFAMethodFilter<"UserMFA"> | $Enums.MFAMethod
-  secret?: Prisma.StringFilter<"UserMFA"> | string
-  isEnabled?: Prisma.BoolFilter<"UserMFA"> | boolean
+  secret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  pendingSecret?: Prisma.StringNullableFilter<"UserMFA"> | string | null
+  enabledAt?: Prisma.DateTimeNullableFilter<"UserMFA"> | Date | string | null
+  lastUsedStep?: Prisma.IntNullableFilter<"UserMFA"> | number | null
   createdAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserMFA"> | Date | string
 }
@@ -507,16 +577,20 @@ export type UserMFAScalarWhereInput = {
 export type UserMFACreateManyUserInput = {
   id?: number
   method: $Enums.MFAMethod
-  secret: string
-  isEnabled?: boolean
+  secret?: string | null
+  pendingSecret?: string | null
+  enabledAt?: Date | string | null
+  lastUsedStep?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type UserMFAUpdateWithoutUserInput = {
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -524,8 +598,10 @@ export type UserMFAUpdateWithoutUserInput = {
 export type UserMFAUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -533,8 +609,10 @@ export type UserMFAUncheckedUpdateWithoutUserInput = {
 export type UserMFAUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   method?: Prisma.EnumMFAMethodFieldUpdateOperationsInput | $Enums.MFAMethod
-  secret?: Prisma.StringFieldUpdateOperationsInput | string
-  isEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  secret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastUsedStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -546,7 +624,9 @@ export type UserMFASelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userId?: boolean
   method?: boolean
   secret?: boolean
-  isEnabled?: boolean
+  pendingSecret?: boolean
+  enabledAt?: boolean
+  lastUsedStep?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -557,7 +637,9 @@ export type UserMFASelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   method?: boolean
   secret?: boolean
-  isEnabled?: boolean
+  pendingSecret?: boolean
+  enabledAt?: boolean
+  lastUsedStep?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -568,7 +650,9 @@ export type UserMFASelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   method?: boolean
   secret?: boolean
-  isEnabled?: boolean
+  pendingSecret?: boolean
+  enabledAt?: boolean
+  lastUsedStep?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -579,12 +663,14 @@ export type UserMFASelectScalar = {
   userId?: boolean
   method?: boolean
   secret?: boolean
-  isEnabled?: boolean
+  pendingSecret?: boolean
+  enabledAt?: boolean
+  lastUsedStep?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserMFAOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "method" | "secret" | "isEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["userMFA"]>
+export type UserMFAOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "method" | "secret" | "pendingSecret" | "enabledAt" | "lastUsedStep" | "createdAt" | "updatedAt", ExtArgs["result"]["userMFA"]>
 export type UserMFAInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -604,8 +690,10 @@ export type $UserMFAPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     userId: string
     method: $Enums.MFAMethod
-    secret: string
-    isEnabled: boolean
+    secret: string | null
+    pendingSecret: string | null
+    enabledAt: Date | null
+    lastUsedStep: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["userMFA"]>
@@ -1036,7 +1124,9 @@ export interface UserMFAFieldRefs {
   readonly userId: Prisma.FieldRef<"UserMFA", 'String'>
   readonly method: Prisma.FieldRef<"UserMFA", 'MFAMethod'>
   readonly secret: Prisma.FieldRef<"UserMFA", 'String'>
-  readonly isEnabled: Prisma.FieldRef<"UserMFA", 'Boolean'>
+  readonly pendingSecret: Prisma.FieldRef<"UserMFA", 'String'>
+  readonly enabledAt: Prisma.FieldRef<"UserMFA", 'DateTime'>
+  readonly lastUsedStep: Prisma.FieldRef<"UserMFA", 'Int'>
   readonly createdAt: Prisma.FieldRef<"UserMFA", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserMFA", 'DateTime'>
 }

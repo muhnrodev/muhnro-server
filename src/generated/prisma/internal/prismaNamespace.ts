@@ -413,7 +413,7 @@ export const ModelName = {
   PasswordReset: 'PasswordReset',
   UserCredentialWebAuthn: 'UserCredentialWebAuthn',
   UserMFA: 'UserMFA',
-  OAuthToken: 'OAuthToken',
+  RecoveryCode: 'RecoveryCode',
   CaseStudy: 'CaseStudy',
   Article: 'Article',
   ArticleTopic: 'ArticleTopic',
@@ -495,7 +495,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "session" | "userIdentity" | "userCredential" | "emailVerification" | "passwordReset" | "userCredentialWebAuthn" | "userMFA" | "oAuthToken" | "caseStudy" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "articleResource" | "news" | "newsTopic" | "newsTag" | "newsAuthor" | "report" | "reportChart" | "reportImage" | "reportReference" | "reportIndustry" | "reportTopic" | "reportTag" | "reportServiceActivity" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote"
+    modelProps: "user" | "authEvent" | "privacySettings" | "location" | "serviceActivity" | "identityProvider" | "topic" | "tag" | "industry" | "session" | "userIdentity" | "userCredential" | "emailVerification" | "passwordReset" | "userCredentialWebAuthn" | "userMFA" | "recoveryCode" | "caseStudy" | "article" | "articleTopic" | "articleServiceActivity" | "articleTag" | "articleReference" | "articleVersion" | "articleComment" | "articleResource" | "news" | "newsTopic" | "newsTag" | "newsAuthor" | "report" | "reportChart" | "reportImage" | "reportReference" | "reportIndustry" | "reportTopic" | "reportTag" | "reportServiceActivity" | "service" | "servicePillar" | "serviceOffering" | "workCategory" | "work" | "website" | "webpage" | "pageBlock" | "pageComponent" | "component" | "componentField" | "objectSchema" | "objectSchemaField" | "componentFieldValue" | "media" | "heroImage" | "coverImage" | "articleImage" | "reportFile" | "notificationPreference" | "promotionalPreference" | "insightsPreference" | "teamMember" | "teamRole" | "client" | "clientContact" | "clientAddress" | "author" | "organization" | "articleAuthor" | "reportAuthor" | "stakeholder" | "project" | "projectIndustry" | "projectLocation" | "projectWork" | "projectTag" | "projectStakeholder" | "projectTeamMember" | "projectMetric" | "projectFeature" | "projectShowcaseBlock" | "projectPartner" | "projectImage" | "projectNote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1683,77 +1683,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    OAuthToken: {
-      payload: Prisma.$OAuthTokenPayload<ExtArgs>
-      fields: Prisma.OAuthTokenFieldRefs
+    RecoveryCode: {
+      payload: Prisma.$RecoveryCodePayload<ExtArgs>
+      fields: Prisma.RecoveryCodeFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.OAuthTokenFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload> | null
+          args: Prisma.RecoveryCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.OAuthTokenFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         findFirst: {
-          args: Prisma.OAuthTokenFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload> | null
+          args: Prisma.RecoveryCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.OAuthTokenFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         findMany: {
-          args: Prisma.OAuthTokenFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>[]
+          args: Prisma.RecoveryCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>[]
         }
         create: {
-          args: Prisma.OAuthTokenCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         createMany: {
-          args: Prisma.OAuthTokenCreateManyArgs<ExtArgs>
+          args: Prisma.RecoveryCodeCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.OAuthTokenCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>[]
+          args: Prisma.RecoveryCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>[]
         }
         delete: {
-          args: Prisma.OAuthTokenDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         update: {
-          args: Prisma.OAuthTokenUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         deleteMany: {
-          args: Prisma.OAuthTokenDeleteManyArgs<ExtArgs>
+          args: Prisma.RecoveryCodeDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.OAuthTokenUpdateManyArgs<ExtArgs>
+          args: Prisma.RecoveryCodeUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.OAuthTokenUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>[]
+          args: Prisma.RecoveryCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>[]
         }
         upsert: {
-          args: Prisma.OAuthTokenUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthTokenPayload>
+          args: Prisma.RecoveryCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecoveryCodePayload>
         }
         aggregate: {
-          args: Prisma.OAuthTokenAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateOAuthToken>
+          args: Prisma.RecoveryCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecoveryCode>
         }
         groupBy: {
-          args: Prisma.OAuthTokenGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.OAuthTokenGroupByOutputType>[]
+          args: Prisma.RecoveryCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecoveryCodeGroupByOutputType>[]
         }
         count: {
-          args: Prisma.OAuthTokenCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.OAuthTokenCountAggregateOutputType> | number
+          args: Prisma.RecoveryCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecoveryCodeCountAggregateOutputType> | number
         }
       }
     }
@@ -6899,7 +6899,9 @@ export const UserMFAScalarFieldEnum = {
   userId: 'userId',
   method: 'method',
   secret: 'secret',
-  isEnabled: 'isEnabled',
+  pendingSecret: 'pendingSecret',
+  enabledAt: 'enabledAt',
+  lastUsedStep: 'lastUsedStep',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -6907,18 +6909,15 @@ export const UserMFAScalarFieldEnum = {
 export type UserMFAScalarFieldEnum = (typeof UserMFAScalarFieldEnum)[keyof typeof UserMFAScalarFieldEnum]
 
 
-export const OAuthTokenScalarFieldEnum = {
+export const RecoveryCodeScalarFieldEnum = {
   id: 'id',
-  userIdentityId: 'userIdentityId',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  expiresAt: 'expiresAt',
-  scope: 'scope',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  userId: 'userId',
+  codeHash: 'codeHash',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
 } as const
 
-export type OAuthTokenScalarFieldEnum = (typeof OAuthTokenScalarFieldEnum)[keyof typeof OAuthTokenScalarFieldEnum]
+export type RecoveryCodeScalarFieldEnum = (typeof RecoveryCodeScalarFieldEnum)[keyof typeof RecoveryCodeScalarFieldEnum]
 
 
 export const CaseStudyScalarFieldEnum = {
@@ -8585,7 +8584,7 @@ export type GlobalOmitConfig = {
   passwordReset?: Prisma.PasswordResetOmit
   userCredentialWebAuthn?: Prisma.UserCredentialWebAuthnOmit
   userMFA?: Prisma.UserMFAOmit
-  oAuthToken?: Prisma.OAuthTokenOmit
+  recoveryCode?: Prisma.RecoveryCodeOmit
   caseStudy?: Prisma.CaseStudyOmit
   article?: Prisma.ArticleOmit
   articleTopic?: Prisma.ArticleTopicOmit

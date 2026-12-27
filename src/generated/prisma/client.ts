@@ -120,10 +120,10 @@ export type UserCredentialWebAuthn = Prisma.UserCredentialWebAuthnModel
  */
 export type UserMFA = Prisma.UserMFAModel
 /**
- * Model OAuthToken
+ * Model RecoveryCode
  * 
  */
-export type OAuthToken = Prisma.OAuthTokenModel
+export type RecoveryCode = Prisma.RecoveryCodeModel
 /**
  * Model CaseStudy
  * 

@@ -8,7 +8,10 @@ import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes } from 'node:crypto';
 import { AuthEventType } from '../../../generated/prisma/enums.js';
 import { EmailService } from '../../../infrastructure/email/email.service.js';
-import { passwordResetEmail } from '../../../infrastructure/email/email.template.js';
+import {
+  passwordChangedEmail,
+  passwordResetEmail,
+} from '../../../infrastructure/email/email.template.js';
 import { PrismaService } from '../../../prisma/prisma.service.js';
 import { UserService } from '../../user/user.service.js';
 import type { RequestContext } from '../request-context.js';
@@ -97,6 +100,11 @@ export class PasswordResetService {
       context.userAgent,
       { unlocked: user.isLocked },
     );
+    this.emailService
+      .send(user.email, passwordChangedEmail({ email: user.email }))
+      .catch((error) =>
+        this.logger.error('Failed to send password change notice', error),
+      );
   }
 
   private async sendLink(email: string, context: RequestContext) {

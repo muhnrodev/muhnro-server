@@ -3,7 +3,6 @@ import {
   ConflictException,
   Injectable,
   Logger,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { AuthEventType, UserRole } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -13,6 +12,10 @@ import * as bcrypt from 'bcrypt';
 import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
 import { EventService } from '../auth/services/event.service.js';
+import type { RequestContext } from '../auth/request-context.js';
+import { EmailService } from '../../infrastructure/email/email.service.js';
+import { passwordChangedEmail } from '../../infrastructure/email/email.template.js';
+import type { ChangePasswordDto } from './dto/change-password.dto.js';
 import { Prisma } from '../../generated/prisma/client.js';
 
 const RESERVED_USERNAMES = ['admin', 'help', 'muhnro', 'silban', 'support'];
@@ -24,6 +27,7 @@ export class UserService {
     private readonly prisma: PrismaService,
     private readonly generator: GeneratorService,
     private readonly eventService: EventService,
+    private readonly emailService: EmailService,
   ) {}
 
   async getUserById(userId: string) {
@@ -223,18 +227,16 @@ export class UserService {
 
   async changePassword(
     userId: string,
-    currentSessionId: string | undefined,
-    currentPassword: string,
-    newPassword: string,
+    currentSessionId: string,
+    {
+      currentPassword,
+      newPassword,
+      signOutOtherDevices = true,
+    }: ChangePasswordDto,
+    context: RequestContext,
   ) {
-    const credential = await this.getUserCredentials(userId);
-    if (
-      !credential ||
-      !(await bcrypt.compare(currentPassword, credential.passwordHash))
-    ) {
-      throw new UnauthorizedException('Your current password is incorrect');
-    }
-    if (await bcrypt.compare(newPassword, credential.passwordHash)) {
+    await this.assertPassword(userId, currentPassword);
+    if (currentPassword === newPassword) {
       throw new BadRequestException(
         'Choose a password different from your current one',
       );
@@ -250,18 +252,60 @@ export class UserService {
         mustChangePassword: false,
       },
     });
-    await this.prisma.session.deleteMany({
-      where: {
+    if (signOutOtherDevices) {
+      await this.prisma.session.deleteMany({
+        where: { userId, id: { not: currentSessionId } },
+      });
+    }
+    await this.recordPasswordChange(userId, context);
+
+    return { message: 'Password changed' };
+  }
+
+  async createPassword(
+    userId: string,
+    newPassword: string,
+    context: RequestContext,
+  ) {
+    const { count } = await this.prisma.userCredential.createMany({
+      data: {
         userId,
-        ...(currentSessionId ? { id: { not: currentSessionId } } : {}),
+        passwordHash: await this.hashPassword(newPassword),
+        passwordAlgo: 'bcrypt',
       },
+      skipDuplicates: true,
     });
+    if (count === 0) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: 'PASSWORD_EXISTS',
+        message: 'You already have a password. Change it instead.',
+      });
+    }
+    await this.recordPasswordChange(userId, context);
+
+    return {
+      message: 'Password created',
+      user: await this.getUserById(userId),
+    };
+  }
+
+  private async recordPasswordChange(userId: string, context: RequestContext) {
     await this.eventService.createAuthEvent(
       userId,
       AuthEventType.PASSWORD_CHANGED,
+      context.ipAddress,
+      context.userAgent,
     );
 
-    return { message: 'Password changed' };
+    const { email } = await this.prisma.user.findUniqueOrThrow({
+      where: { id: userId },
+    });
+    this.emailService
+      .send(email, passwordChangedEmail({ email }))
+      .catch((error) =>
+        this.logger.error('Failed to send password change notice', error),
+      );
   }
 
   async assertPassword(userId: string, password: string) {

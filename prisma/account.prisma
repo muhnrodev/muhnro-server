@@ -15,13 +15,13 @@ model User {
     deletedAt              DateTime?
     role                   UserRole @default(USER)
 
-    identities             UserIdentity[]
-    credential             UserCredential?
-    userMFAs               UserMFA[]
     privacy                PrivacySettings?
     notification            NotificationPreference?
     promotionalNotification PromotionalPreference?
     insightsNotification    InsightsPreference?
+    credential             UserCredential?
+    identities             UserIdentity[]
+    userMFAs               UserMFA[]
     sessions               Session[]
     emailVerifications      EmailVerification[]
     passwordResets         PasswordReset[]
@@ -30,6 +30,7 @@ model User {
     reports                Report[]
     media                  Media[]
     caseStudies            CaseStudy[]
+    recoveryCodes          RecoveryCode[]
 }
 
 model AuthEvent {

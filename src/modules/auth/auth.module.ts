@@ -24,6 +24,9 @@ import { SessionController } from './controllers/session.controller.js';
 import { EmailChangeController } from './controllers/email-change.controller.js';
 import { EmailChangeService } from './services/email-change.service.js';
 import { AccountStatusController } from './controllers/account-status.controller.js';
+import { TwoFactorController } from './controllers/two-factor.controller.js';
+import { SecretBoxService } from './services/secret-box.service.js';
+import { TwoFactorService } from './services/two-factor.service.js';
 
 @Module({
   imports: [
@@ -40,6 +43,7 @@ import { AccountStatusController } from './controllers/account-status.controller
     PasswordController,
     EmailChangeController,
     AccountStatusController,
+    TwoFactorController,
   ],
   providers: [
     AuthService,
@@ -50,6 +54,8 @@ import { AccountStatusController } from './controllers/account-status.controller
     PasswordResetService,
     EmailChangeService,
     AccountStatusService,
+    SecretBoxService,
+    TwoFactorService,
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,
