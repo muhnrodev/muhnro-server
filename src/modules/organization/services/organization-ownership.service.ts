@@ -1,6 +1,6 @@
 import { ConflictException, HttpStatus, Injectable } from '@nestjs/common';
-import { OrganizationRole } from '../../generated/prisma/enums.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { OrganizationRole } from '../../../generated/prisma/enums.js';
+import { PrismaService } from '../../../prisma/prisma.service.js';
 
 @Injectable()
 export class OrganizationOwnershipService {

@@ -27,7 +27,7 @@ export class DataExportService {
   }
 
   private async getAccount(userId: string) {
-    const { identities, passkeys, userMFAs, ...profile } =
+    const { identities, passkeys, userMFAs, organizations, ...profile } =
       await this.prisma.user.findUniqueOrThrow({
         where: { id: userId },
         select: {
@@ -56,6 +56,13 @@ export class DataExportService {
             },
           },
           userMFAs: { select: { method: true, enabledAt: true } },
+          organizations: {
+            select: {
+              role: true,
+              joinedAt: true,
+              organization: { select: { name: true, username: true } },
+            },
+          },
         },
       });
 
@@ -66,6 +73,10 @@ export class DataExportService {
         ...identity,
       })),
       passkeys,
+      organizations: organizations.map(({ organization, ...membership }) => ({
+        ...organization,
+        ...membership,
+      })),
       twoFactor: userMFAs.filter(({ enabledAt }) => enabledAt),
     };
   }

@@ -54,6 +54,8 @@ export class AccountErasureService {
       if (count === 0) return false;
 
       const where = { userId };
+      await tx.organizationMember.deleteMany({ where });
+      await tx.organizationJoinRequest.deleteMany({ where });
       await tx.session.deleteMany({ where });
       await tx.userIdentity.deleteMany({ where });
       await tx.userCredential.deleteMany({ where });

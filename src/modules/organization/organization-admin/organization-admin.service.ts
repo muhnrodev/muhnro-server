@@ -23,8 +23,8 @@ import type {
   ListOrganizationsQueryDto,
   OrganizationFilter,
 } from '../dto/organization-admin.dto.js';
-import { OrganizationEventService } from '../organization-event.service.js';
-import { OrganizationTreeService } from '../organization-tree.service.js';
+import { OrganizationTreeService } from '../services/organization-tree.service.js';
+import { OrganizationEventService } from '../services/organization-event.service.js';
 
 const LIST_LIMIT = 500;
 const MEMBER_LIMIT = 500;

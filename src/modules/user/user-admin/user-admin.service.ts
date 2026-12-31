@@ -9,7 +9,6 @@ import { GeneratorService } from 'src/common/generator/generator.service';
 import type { Prisma } from 'src/generated/prisma/client';
 import { UserRole, AuthEventType } from 'src/generated/prisma/enums';
 import { EventService } from 'src/modules/auth/services/event.service';
-import { OrganizationOwnershipService } from 'src/modules/organization/organization-ownership.service';
 import { PrismaService } from 'src/prisma/prisma.service';
 import {
   ListUsersQueryDto,
@@ -18,6 +17,7 @@ import {
 } from '../dto/admin-user.dto';
 import * as bcrypt from 'bcrypt';
 import { generateTemporaryPassword } from '../temporary-password';
+import { OrganizationOwnershipService } from 'src/modules/organization/services/organization-ownership.service';
 
 const STAFF: UserRole[] = [UserRole.ADMIN, UserRole.EDITOR];
 

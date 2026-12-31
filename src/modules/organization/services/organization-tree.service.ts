@@ -1,11 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '../../generated/prisma/client.js';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { Prisma } from '../../../generated/prisma/client.js';
+import {
+  PrismaService,
+  type TxClient,
+} from '../../../prisma/prisma.service.js';
+
+export const LEVEL_LIMIT = 5;
 
 export type OrganizationNode = {
   id: string;
   name: string;
   username: string;
+  logo: string | null;
   parentId: string | null;
   level: number;
 };
@@ -35,39 +41,46 @@ export class OrganizationTreeService {
     return new Map(rows.map(({ id, level }) => [id, level]));
   }
 
-  async getAncestors(id: string): Promise<OrganizationNode[]> {
-    return this.prisma.$queryRaw<OrganizationNode[]>`
+  async getAncestors(
+    id: string,
+    client: TxClient = this.prisma,
+  ): Promise<OrganizationNode[]> {
+    return client.$queryRaw<OrganizationNode[]>`
       WITH RECURSIVE climb AS (
-        SELECT parent."id", parent."name", parent."username", parent."parentId", 1 AS "distance"
+        SELECT parent."id", parent."name", parent."username", parent."logo", parent."parentId", 1 AS "distance"
         FROM "Organization" child
         JOIN "Organization" parent ON parent."id" = child."parentId"
         WHERE child."id" = ${id}
         UNION ALL
-        SELECT parent."id", parent."name", parent."username", parent."parentId", climb."distance" + 1
+        SELECT parent."id", parent."name", parent."username", parent."logo", parent."parentId", climb."distance" + 1
         FROM climb
         JOIN "Organization" parent ON parent."id" = climb."parentId"
       )
-      SELECT "id", "name", "username", "parentId",
+      SELECT "id", "name", "username", "logo", "parentId",
         (ROW_NUMBER() OVER (ORDER BY "distance" DESC))::int AS "level"
       FROM climb
       ORDER BY "level"
     `;
   }
 
-  async getDescendants(id: string, level: number): Promise<OrganizationNode[]> {
-    return this.prisma.$queryRaw<OrganizationNode[]>`
+  async getDescendants(
+    id: string,
+    level: number,
+    client: TxClient = this.prisma,
+  ): Promise<OrganizationNode[]> {
+    return client.$queryRaw<OrganizationNode[]>`
       WITH RECURSIVE descend AS (
-        SELECT "id", "name", "username", "parentId", ${level}::int + 1 AS "level",
+        SELECT "id", "name", "username", "logo", "parentId", ${level}::int + 1 AS "level",
           ARRAY[lower("name"), "id"] AS "path"
         FROM "Organization"
         WHERE "parentId" = ${id}
         UNION ALL
-        SELECT child."id", child."name", child."username", child."parentId", descend."level" + 1,
+        SELECT child."id", child."name", child."username", child."logo", child."parentId", descend."level" + 1,
           descend."path" || ARRAY[lower(child."name"), child."id"]
         FROM descend
         JOIN "Organization" child ON child."parentId" = descend."id"
       )
-      SELECT "id", "name", "username", "parentId", "level"
+      SELECT "id", "name", "username", "logo", "parentId", "level"
       FROM descend
       ORDER BY "path"
     `;

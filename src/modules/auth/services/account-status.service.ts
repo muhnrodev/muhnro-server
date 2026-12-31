@@ -19,6 +19,7 @@ import { UserService } from '../../user/user.service.js';
 import type { DeleteAccountDto } from '../dto/account-status.dto.js';
 import type { RequestContext } from '../request-context.js';
 import { EventService } from './event.service.js';
+import { OrganizationOwnershipService } from 'src/modules/organization/services/organization-ownership.service.js';
 
 const TOKEN_PURPOSE = 'reactivate-account';
 const TOKEN_LIFETIME_MS = 15 * 60 * 1000;
@@ -40,6 +41,7 @@ export class AccountStatusService {
     private readonly userService: UserService,
     private readonly eventService: EventService,
     private readonly emailService: EmailService,
+    private readonly ownership: OrganizationOwnershipService,
   ) {}
 
   async deactivate(
@@ -48,6 +50,7 @@ export class AccountStatusService {
     context: RequestContext,
   ) {
     await this.getMember(userId);
+    await this.assertOwnsNone(userId, 'deactivate');
     await this.userService.assertPassword(userId, currentPassword);
 
     await this.prisma.$transaction([
@@ -80,6 +83,8 @@ export class AccountStatusService {
       });
     }
     await this.userService.assertPassword(userId, currentPassword);
+
+    await this.assertOwnsNone(userId, 'delete');
 
     const deletionDate = new Date(Date.now() + DELETION_WAIT_MS);
     await this.prisma.$transaction([
@@ -174,6 +179,14 @@ export class AccountStatusService {
     );
 
     return { id, signInMethod };
+  }
+
+  private assertOwnsNone(userId: string, action: 'deactivate' | 'delete') {
+    return this.ownership.assertOwnsNone(
+      userId,
+      (names) =>
+        `You own ${names}. The owner has to be changed before you can ${action} your account.`,
+    );
   }
 
   private async getMember(userId: string) {

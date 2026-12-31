@@ -16,7 +16,6 @@ env:
   ECR_REPOSITORY: muhnro-server
   ECS_CLUSTER: muhnro
   ECS_SERVICE: muhnro-prod
-  TASK_FAMILY: muhnro-prod
   MIGRATION_TASK_FAMILY: muhnro-prod-migration
   CONTAINER_NAME: muhnro-server
   MIGRATION_CONTAINER_NAME: muhnro-migration
@@ -46,11 +45,19 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Check environment variable manifest
+        run: node scripts/check-env.mjs
+
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN_PROD }}
           aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync ECS secrets from Secrets Manager
+        env:
+          ECS_SECRET_ARN: ${{ vars.ECS_SECRET_ARN_PROD }}
+        run: bash scripts/sync-ecs-secrets.sh
 
       - name: Log in to Amazon ECR
         id: ecr
@@ -213,7 +220,7 @@ jobs:
           set -euo pipefail
 
           aws ecs describe-task-definition \
-            --task-definition "$TASK_FAMILY" \
+            --task-definition "$SYNCED_TASK_DEF_ARN" \
             --query taskDefinition \
             --output json > task-definition-source.json
 

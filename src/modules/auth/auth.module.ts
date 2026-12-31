@@ -4,6 +4,7 @@ import { AuthService } from './auth.service.js';
 import { ConfigModule } from '@nestjs/config';
 import googleOauthConfig from './config/google-oauth.config.js';
 import { GoogleStrategy } from './strategies/google.strategy.js';
+import { OrganizationOwnershipModule } from '../organization/organization-ownership.module.js';
 import { UserModule } from '../user/user.module.js';
 import { LocalStrategy } from './strategies/local.strategy.js';
 import { JwtModule } from '@nestjs/jwt';
@@ -40,6 +41,7 @@ import { GoogleAccountService } from './services/google-account.service.js';
     ConfigModule.forFeature(refreshJwtConfig),
     ConfigModule.forFeature(googleOauthConfig),
     JwtModule.registerAsync(jwtConfig.asProvider()),
+    OrganizationOwnershipModule,
     UserModule,
   ],
   controllers: [

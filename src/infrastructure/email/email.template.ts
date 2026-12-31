@@ -336,3 +336,149 @@ export const organizationReactivatedEmail = (data: { organization: string }) =>
     details: [['Organization', data.organization]],
     note: 'You don’t need to do anything.',
   });
+
+export const organizationJoinRequestedEmail = (data: {
+  organization: string;
+  organizationUsername: string;
+  name: string;
+  email: string;
+}) =>
+  buildEmail({
+    subject: `${data.name} wants to join ${data.organization}`,
+    title: 'New Join Request',
+    intro: `Someone asked to join ${data.organization} on Muhnro.`,
+    details: [
+      ['Name', data.name],
+      ['E-mail', data.email],
+    ],
+    button: {
+      label: 'Review Request',
+      url: `${ACCOUNTS_URL}/app/organizations/${data.organizationUsername}/requests`,
+    },
+    note: 'Only approve people you know. You’re getting this because you own or manage this organization.',
+  });
+
+export const organizationJoinApprovedEmail = (data: {
+  organization: string;
+  organizationUsername: string;
+}) =>
+  buildEmail({
+    subject: `You’re in ${data.organization}`,
+    title: 'Request Approved',
+    intro: `Your request to join ${data.organization} was approved.`,
+    details: [['Organization', data.organization]],
+    button: {
+      label: 'See Organization',
+      url: `${ACCOUNTS_URL}/app/organizations/${data.organizationUsername}`,
+    },
+    note: 'You keep your own account and login. You can leave the organization at any time.',
+  });
+
+export const organizationJoinDeclinedEmail = (data: { organization: string }) =>
+  buildEmail({
+    subject: `Your request to join ${data.organization}`,
+    title: 'Request Declined',
+    intro: `${data.organization} declined your request to join.`,
+    details: [['Organization', data.organization]],
+    note: 'Your own Muhnro account isn’t affected. If you think this is a mistake, contact the organization.',
+  });
+
+export const dependentInvitedEmail = (data: {
+  parent: string;
+  dependent: string;
+  dependentUsername: string;
+  invitedBy: string;
+  message?: string;
+}) =>
+  buildEmail({
+    subject: `${data.parent} wants to be the parent of ${data.dependent}`,
+    title: 'New Parent Invitation',
+    intro: `${data.parent} invited ${data.dependent} to become one of its dependents.`,
+    details: [
+      ['Parent', data.parent],
+      ['Sent by', data.invitedBy],
+      ...(data.message ? [['Message', data.message] as Detail] : []),
+    ],
+    button: {
+      label: 'Review Invitation',
+      url: `${ACCOUNTS_URL}/app/organizations/${data.dependentUsername}/parent`,
+    },
+    note: `If you accept, ${data.parent} can see and manage your members. Nothing changes until you do. You’re getting this because you own ${data.dependent}.`,
+  });
+
+export const dependentInviteAcceptedEmail = (data: {
+  parent: string;
+  parentUsername: string;
+  dependent: string;
+}) =>
+  buildEmail({
+    subject: `${data.dependent} accepted your invitation`,
+    title: 'Invitation Accepted',
+    intro: `${data.dependent} is now a dependent of ${data.parent}.`,
+    details: [
+      ['Parent', data.parent],
+      ['Dependent', data.dependent],
+    ],
+    button: {
+      label: 'See Dependents',
+      url: `${ACCOUNTS_URL}/app/organizations/${data.parentUsername}/dependents`,
+    },
+    note: `${data.dependent} still pays its own bill, and its owner can leave at any time.`,
+  });
+
+export const dependentInviteDeclinedEmail = (data: {
+  parent: string;
+  dependent: string;
+}) =>
+  buildEmail({
+    subject: `${data.dependent} declined your invitation`,
+    title: 'Invitation Declined',
+    intro: `${data.dependent} won’t become a dependent of ${data.parent}.`,
+    details: [
+      ['Parent', data.parent],
+      ['Invited', data.dependent],
+    ],
+    note: 'You don’t need to do anything.',
+  });
+
+export const parentJoinedEmail = (data: {
+  parent: string;
+  dependent: string;
+}) =>
+  buildEmail({
+    subject: `${data.dependent} is now part of ${data.parent}`,
+    title: 'New Parent Organization',
+    intro: `${data.dependent} became a dependent of ${data.parent}. The owners and admins of ${data.parent}, and of any organization above it, can now see and manage the members of ${data.dependent} and every organization below it.`,
+    details: [
+      ['Organization', data.dependent],
+      ['Parent', data.parent],
+    ],
+    note: 'They can see your name, username and e-mail. Your password, billing and personal services stay private.',
+  });
+
+export const parentLeftEmail = (data: { parent: string; dependent: string }) =>
+  buildEmail({
+    subject: `${data.dependent} left ${data.parent}`,
+    title: 'Dependent Left',
+    intro: `${data.dependent} is independent again. You can no longer see or manage it, or any organization below it.`,
+    details: [
+      ['Parent', data.parent],
+      ['Dependent', data.dependent],
+    ],
+    note: 'You don’t need to do anything.',
+  });
+
+export const dependentRemovedEmail = (data: {
+  parent: string;
+  dependent: string;
+}) =>
+  buildEmail({
+    subject: `${data.dependent} is no longer part of ${data.parent}`,
+    title: 'Parent Removed',
+    intro: `${data.parent} removed ${data.dependent} from its dependents. ${data.dependent} is independent again and keeps its members and its own dependents.`,
+    details: [
+      ['Organization', data.dependent],
+      ['Previous parent', data.parent],
+    ],
+    note: `${data.parent} can no longer see or manage your members.`,
+  });

@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { OrganizationEventType } from '../../generated/prisma/enums.js';
-import { PrismaService, type TxClient } from '../../prisma/prisma.service.js';
+import { OrganizationEventType } from '../../../generated/prisma/enums.js';
+import {
+  PrismaService,
+  type TxClient,
+} from '../../../prisma/prisma.service.js';
 
 export type OrganizationEventDetails = {
   userId?: string;
@@ -26,6 +29,32 @@ export class OrganizationEventService {
     await client.organizationEvent.create({
       data: { organizationId, actorId, eventType, metadata: details },
     });
+  }
+
+  async recordSplit(
+    parentId: string,
+    dependentId: string,
+    actorId: string,
+    client: TxClient,
+  ) {
+    await this.record(
+      {
+        organizationId: parentId,
+        actorId,
+        eventType: OrganizationEventType.DEPENDENT_REMOVED,
+        details: { organizationId: dependentId },
+      },
+      client,
+    );
+    await this.record(
+      {
+        organizationId: dependentId,
+        actorId,
+        eventType: OrganizationEventType.PARENT_LEFT,
+        details: { organizationId: parentId },
+      },
+      client,
+    );
   }
 
   async list(organizationId: string, take: number) {
