@@ -340,6 +340,36 @@ export type PromotionalPreference = Prisma.PromotionalPreferenceModel
  */
 export type InsightsPreference = Prisma.InsightsPreferenceModel
 /**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model OrganizationMember
+ * 
+ */
+export type OrganizationMember = Prisma.OrganizationMemberModel
+/**
+ * Model OrganizationJoinRequest
+ * 
+ */
+export type OrganizationJoinRequest = Prisma.OrganizationJoinRequestModel
+/**
+ * Model OrganizationInvite
+ * 
+ */
+export type OrganizationInvite = Prisma.OrganizationInviteModel
+/**
+ * Model DependentInvite
+ * 
+ */
+export type DependentInvite = Prisma.DependentInviteModel
+/**
+ * Model OrganizationEvent
+ * 
+ */
+export type OrganizationEvent = Prisma.OrganizationEventModel
+/**
  * Model TeamMember
  * 
  */
@@ -370,10 +400,10 @@ export type ClientAddress = Prisma.ClientAddressModel
  */
 export type Author = Prisma.AuthorModel
 /**
- * Model Organization
+ * Model AuthorOrganization
  * 
  */
-export type Organization = Prisma.OrganizationModel
+export type AuthorOrganization = Prisma.AuthorOrganizationModel
 /**
  * Model ArticleAuthor
  * 

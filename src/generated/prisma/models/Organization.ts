@@ -25,53 +25,95 @@ export type AggregateOrganization = {
 }
 
 export type OrganizationMinAggregateOutputType = {
-  organizationId: string | null
+  id: string | null
   name: string | null
-  type: string | null
-  websiteURL: string | null
+  username: string | null
+  logo: string | null
+  joinCode: string | null
+  isJoiningEnabled: boolean | null
+  requiresApproval: boolean | null
+  parentId: string | null
+  parentJoinedAt: Date | null
+  suspendedAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrganizationMaxAggregateOutputType = {
-  organizationId: string | null
+  id: string | null
   name: string | null
-  type: string | null
-  websiteURL: string | null
+  username: string | null
+  logo: string | null
+  joinCode: string | null
+  isJoiningEnabled: boolean | null
+  requiresApproval: boolean | null
+  parentId: string | null
+  parentJoinedAt: Date | null
+  suspendedAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrganizationCountAggregateOutputType = {
-  organizationId: number
+  id: number
   name: number
-  type: number
-  websiteURL: number
+  username: number
+  logo: number
+  joinCode: number
+  isJoiningEnabled: number
+  requiresApproval: number
+  parentId: number
+  parentJoinedAt: number
+  suspendedAt: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type OrganizationMinAggregateInputType = {
-  organizationId?: true
+  id?: true
   name?: true
-  type?: true
-  websiteURL?: true
+  username?: true
+  logo?: true
+  joinCode?: true
+  isJoiningEnabled?: true
+  requiresApproval?: true
+  parentId?: true
+  parentJoinedAt?: true
+  suspendedAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrganizationMaxAggregateInputType = {
-  organizationId?: true
+  id?: true
   name?: true
-  type?: true
-  websiteURL?: true
+  username?: true
+  logo?: true
+  joinCode?: true
+  isJoiningEnabled?: true
+  requiresApproval?: true
+  parentId?: true
+  parentJoinedAt?: true
+  suspendedAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrganizationCountAggregateInputType = {
-  organizationId?: true
+  id?: true
   name?: true
-  type?: true
-  websiteURL?: true
+  username?: true
+  logo?: true
+  joinCode?: true
+  isJoiningEnabled?: true
+  requiresApproval?: true
+  parentId?: true
+  parentJoinedAt?: true
+  suspendedAt?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -148,11 +190,18 @@ export type OrganizationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 export type OrganizationGroupByOutputType = {
-  organizationId: string
+  id: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo: string | null
+  joinCode: string
+  isJoiningEnabled: boolean
+  requiresApproval: boolean
+  parentId: string | null
+  parentJoinedAt: Date | null
+  suspendedAt: Date | null
   createdAt: Date
+  updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
   _min: OrganizationMinAggregateOutputType | null
   _max: OrganizationMaxAggregateOutputType | null
@@ -177,41 +226,90 @@ export type OrganizationWhereInput = {
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
-  organizationId?: Prisma.StringFilter<"Organization"> | string
+  id?: Prisma.StringFilter<"Organization"> | string
   name?: Prisma.StringFilter<"Organization"> | string
-  type?: Prisma.StringFilter<"Organization"> | string
-  websiteURL?: Prisma.StringFilter<"Organization"> | string
+  username?: Prisma.StringFilter<"Organization"> | string
+  logo?: Prisma.StringNullableFilter<"Organization"> | string | null
+  joinCode?: Prisma.StringFilter<"Organization"> | string
+  isJoiningEnabled?: Prisma.BoolFilter<"Organization"> | boolean
+  requiresApproval?: Prisma.BoolFilter<"Organization"> | boolean
+  parentId?: Prisma.StringNullableFilter<"Organization"> | string | null
+  parentJoinedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  suspendedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  authors?: Prisma.AuthorListRelationFilter
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  parent?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  dependents?: Prisma.OrganizationListRelationFilter
+  members?: Prisma.OrganizationMemberListRelationFilter
+  joinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  invites?: Prisma.OrganizationInviteListRelationFilter
+  sentDependentInvites?: Prisma.DependentInviteListRelationFilter
+  receivedDependentInvites?: Prisma.DependentInviteListRelationFilter
+  events?: Prisma.OrganizationEventListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
-  organizationId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  type?: Prisma.SortOrder
-  websiteURL?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinCode?: Prisma.SortOrder
+  isJoiningEnabled?: Prisma.SortOrder
+  requiresApproval?: Prisma.SortOrder
+  parentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentJoinedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  suspendedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  authors?: Prisma.AuthorOrderByRelationAggregateInput
+  updatedAt?: Prisma.SortOrder
+  parent?: Prisma.OrganizationOrderByWithRelationInput
+  dependents?: Prisma.OrganizationOrderByRelationAggregateInput
+  members?: Prisma.OrganizationMemberOrderByRelationAggregateInput
+  joinRequests?: Prisma.OrganizationJoinRequestOrderByRelationAggregateInput
+  invites?: Prisma.OrganizationInviteOrderByRelationAggregateInput
+  sentDependentInvites?: Prisma.DependentInviteOrderByRelationAggregateInput
+  receivedDependentInvites?: Prisma.DependentInviteOrderByRelationAggregateInput
+  events?: Prisma.OrganizationEventOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
-  organizationId?: string
+  id?: string
+  username?: string
+  joinCode?: string
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   name?: Prisma.StringFilter<"Organization"> | string
-  type?: Prisma.StringFilter<"Organization"> | string
-  websiteURL?: Prisma.StringFilter<"Organization"> | string
+  logo?: Prisma.StringNullableFilter<"Organization"> | string | null
+  isJoiningEnabled?: Prisma.BoolFilter<"Organization"> | boolean
+  requiresApproval?: Prisma.BoolFilter<"Organization"> | boolean
+  parentId?: Prisma.StringNullableFilter<"Organization"> | string | null
+  parentJoinedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  suspendedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
-  authors?: Prisma.AuthorListRelationFilter
-}, "organizationId">
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  parent?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  dependents?: Prisma.OrganizationListRelationFilter
+  members?: Prisma.OrganizationMemberListRelationFilter
+  joinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  invites?: Prisma.OrganizationInviteListRelationFilter
+  sentDependentInvites?: Prisma.DependentInviteListRelationFilter
+  receivedDependentInvites?: Prisma.DependentInviteListRelationFilter
+  events?: Prisma.OrganizationEventListRelationFilter
+}, "id" | "username" | "joinCode">
 
 export type OrganizationOrderByWithAggregationInput = {
-  organizationId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  type?: Prisma.SortOrder
-  websiteURL?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
+  joinCode?: Prisma.SortOrder
+  isJoiningEnabled?: Prisma.SortOrder
+  requiresApproval?: Prisma.SortOrder
+  parentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentJoinedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  suspendedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
   _max?: Prisma.OrganizationMaxOrderByAggregateInput
   _min?: Prisma.OrganizationMinOrderByAggregateInput
@@ -221,71 +319,150 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   AND?: Prisma.OrganizationScalarWhereWithAggregatesInput | Prisma.OrganizationScalarWhereWithAggregatesInput[]
   OR?: Prisma.OrganizationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OrganizationScalarWhereWithAggregatesInput | Prisma.OrganizationScalarWhereWithAggregatesInput[]
-  organizationId?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  id?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   name?: Prisma.StringWithAggregatesFilter<"Organization"> | string
-  type?: Prisma.StringWithAggregatesFilter<"Organization"> | string
-  websiteURL?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  username?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  logo?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  joinCode?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  isJoiningEnabled?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
+  requiresApproval?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
+  parentId?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  parentJoinedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Organization"> | Date | string | null
+  suspendedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Organization"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
 
 export type OrganizationCreateInput = {
-  organizationId?: string
+  id?: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
   createdAt?: Date | string
-  authors?: Prisma.AuthorCreateNestedManyWithoutOrganizationInput
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
-  organizationId?: string
+  id?: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
   createdAt?: Date | string
-  authors?: Prisma.AuthorUncheckedCreateNestedManyWithoutOrganizationInput
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  authors?: Prisma.AuthorUpdateManyWithoutOrganizationNestedInput
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  authors?: Prisma.AuthorUncheckedUpdateManyWithoutOrganizationNestedInput
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
-  organizationId?: string
+  id?: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrganizationUpdateManyMutationInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrganizationUncheckedUpdateManyInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrganizationNullableScalarRelationFilter = {
@@ -293,92 +470,1062 @@ export type OrganizationNullableScalarRelationFilter = {
   isNot?: Prisma.OrganizationWhereInput | null
 }
 
+export type OrganizationListRelationFilter = {
+  every?: Prisma.OrganizationWhereInput
+  some?: Prisma.OrganizationWhereInput
+  none?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type OrganizationCountOrderByAggregateInput = {
-  organizationId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  type?: Prisma.SortOrder
-  websiteURL?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  joinCode?: Prisma.SortOrder
+  isJoiningEnabled?: Prisma.SortOrder
+  requiresApproval?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
+  parentJoinedAt?: Prisma.SortOrder
+  suspendedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationMaxOrderByAggregateInput = {
-  organizationId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  type?: Prisma.SortOrder
-  websiteURL?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  joinCode?: Prisma.SortOrder
+  isJoiningEnabled?: Prisma.SortOrder
+  requiresApproval?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
+  parentJoinedAt?: Prisma.SortOrder
+  suspendedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationMinOrderByAggregateInput = {
-  organizationId?: Prisma.SortOrder
+  id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  type?: Prisma.SortOrder
-  websiteURL?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  joinCode?: Prisma.SortOrder
+  isJoiningEnabled?: Prisma.SortOrder
+  requiresApproval?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
+  parentJoinedAt?: Prisma.SortOrder
+  suspendedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
-export type OrganizationCreateNestedOneWithoutAuthorsInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuthorsInput, Prisma.OrganizationUncheckedCreateWithoutAuthorsInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuthorsInput
+export type OrganizationScalarRelationFilter = {
+  is?: Prisma.OrganizationWhereInput
+  isNot?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationCreateNestedOneWithoutDependentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDependentsInput, Prisma.OrganizationUncheckedCreateWithoutDependentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDependentsInput
   connect?: Prisma.OrganizationWhereUniqueInput
 }
 
-export type OrganizationUpdateOneWithoutAuthorsNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuthorsInput, Prisma.OrganizationUncheckedCreateWithoutAuthorsInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuthorsInput
-  upsert?: Prisma.OrganizationUpsertWithoutAuthorsInput
+export type OrganizationCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput> | Prisma.OrganizationCreateWithoutParentInput[] | Prisma.OrganizationUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParentInput | Prisma.OrganizationCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.OrganizationCreateManyParentInputEnvelope
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+}
+
+export type OrganizationUncheckedCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput> | Prisma.OrganizationCreateWithoutParentInput[] | Prisma.OrganizationUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParentInput | Prisma.OrganizationCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.OrganizationCreateManyParentInputEnvelope
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+}
+
+export type OrganizationUpdateOneWithoutDependentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDependentsInput, Prisma.OrganizationUncheckedCreateWithoutDependentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDependentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutDependentsInput
   disconnect?: Prisma.OrganizationWhereInput | boolean
   delete?: Prisma.OrganizationWhereInput | boolean
   connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAuthorsInput, Prisma.OrganizationUpdateWithoutAuthorsInput>, Prisma.OrganizationUncheckedUpdateWithoutAuthorsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutDependentsInput, Prisma.OrganizationUpdateWithoutDependentsInput>, Prisma.OrganizationUncheckedUpdateWithoutDependentsInput>
 }
 
-export type OrganizationCreateWithoutAuthorsInput = {
-  organizationId?: string
+export type OrganizationUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput> | Prisma.OrganizationCreateWithoutParentInput[] | Prisma.OrganizationUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParentInput | Prisma.OrganizationCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.OrganizationUpsertWithWhereUniqueWithoutParentInput | Prisma.OrganizationUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.OrganizationCreateManyParentInputEnvelope
+  set?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  disconnect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  delete?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  update?: Prisma.OrganizationUpdateWithWhereUniqueWithoutParentInput | Prisma.OrganizationUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.OrganizationUpdateManyWithWhereWithoutParentInput | Prisma.OrganizationUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+}
+
+export type OrganizationUncheckedUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput> | Prisma.OrganizationCreateWithoutParentInput[] | Prisma.OrganizationUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutParentInput | Prisma.OrganizationCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.OrganizationUpsertWithWhereUniqueWithoutParentInput | Prisma.OrganizationUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.OrganizationCreateManyParentInputEnvelope
+  set?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  disconnect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  delete?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  update?: Prisma.OrganizationUpdateWithWhereUniqueWithoutParentInput | Prisma.OrganizationUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.OrganizationUpdateManyWithWhereWithoutParentInput | Prisma.OrganizationUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+}
+
+export type OrganizationCreateNestedOneWithoutMembersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutMembersInput, Prisma.OrganizationUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutMembersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutMembersInput, Prisma.OrganizationUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutMembersInput
+  upsert?: Prisma.OrganizationUpsertWithoutMembersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutMembersInput, Prisma.OrganizationUpdateWithoutMembersInput>, Prisma.OrganizationUncheckedUpdateWithoutMembersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutJoinRequestsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedCreateWithoutJoinRequestsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutJoinRequestsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutJoinRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedCreateWithoutJoinRequestsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutJoinRequestsInput
+  upsert?: Prisma.OrganizationUpsertWithoutJoinRequestsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutJoinRequestsInput, Prisma.OrganizationUpdateWithoutJoinRequestsInput>, Prisma.OrganizationUncheckedUpdateWithoutJoinRequestsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvitesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitesInput, Prisma.OrganizationUncheckedCreateWithoutInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitesInput, Prisma.OrganizationUncheckedCreateWithoutInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitesInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitesInput, Prisma.OrganizationUpdateWithoutInvitesInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutSentDependentInvitesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutSentDependentInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSentDependentInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationCreateNestedOneWithoutReceivedDependentInvitesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutReceivedDependentInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReceivedDependentInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutSentDependentInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutSentDependentInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSentDependentInvitesInput
+  upsert?: Prisma.OrganizationUpsertWithoutSentDependentInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSentDependentInvitesInput, Prisma.OrganizationUpdateWithoutSentDependentInvitesInput>, Prisma.OrganizationUncheckedUpdateWithoutSentDependentInvitesInput>
+}
+
+export type OrganizationUpdateOneRequiredWithoutReceivedDependentInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutReceivedDependentInvitesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReceivedDependentInvitesInput
+  upsert?: Prisma.OrganizationUpsertWithoutReceivedDependentInvitesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutReceivedDependentInvitesInput, Prisma.OrganizationUpdateWithoutReceivedDependentInvitesInput>, Prisma.OrganizationUncheckedUpdateWithoutReceivedDependentInvitesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEventsInput, Prisma.OrganizationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEventsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEventsInput, Prisma.OrganizationUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.OrganizationUpsertWithoutEventsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutEventsInput, Prisma.OrganizationUpdateWithoutEventsInput>, Prisma.OrganizationUncheckedUpdateWithoutEventsInput>
+}
+
+export type OrganizationCreateWithoutDependentsInput = {
+  id?: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
 }
 
-export type OrganizationUncheckedCreateWithoutAuthorsInput = {
-  organizationId?: string
+export type OrganizationUncheckedCreateWithoutDependentsInput = {
+  id?: string
   name: string
-  type: string
-  websiteURL: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
-export type OrganizationCreateOrConnectWithoutAuthorsInput = {
+export type OrganizationCreateOrConnectWithoutDependentsInput = {
   where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuthorsInput, Prisma.OrganizationUncheckedCreateWithoutAuthorsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDependentsInput, Prisma.OrganizationUncheckedCreateWithoutDependentsInput>
 }
 
-export type OrganizationUpsertWithoutAuthorsInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuthorsInput, Prisma.OrganizationUncheckedUpdateWithoutAuthorsInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuthorsInput, Prisma.OrganizationUncheckedCreateWithoutAuthorsInput>
+export type OrganizationCreateWithoutParentInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutParentInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutParentInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput>
+}
+
+export type OrganizationCreateManyParentInputEnvelope = {
+  data: Prisma.OrganizationCreateManyParentInput | Prisma.OrganizationCreateManyParentInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrganizationUpsertWithoutDependentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutDependentsInput, Prisma.OrganizationUncheckedUpdateWithoutDependentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDependentsInput, Prisma.OrganizationUncheckedCreateWithoutDependentsInput>
   where?: Prisma.OrganizationWhereInput
 }
 
-export type OrganizationUpdateToOneWithWhereWithoutAuthorsInput = {
+export type OrganizationUpdateToOneWithWhereWithoutDependentsInput = {
   where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuthorsInput, Prisma.OrganizationUncheckedUpdateWithoutAuthorsInput>
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutDependentsInput, Prisma.OrganizationUncheckedUpdateWithoutDependentsInput>
 }
 
-export type OrganizationUpdateWithoutAuthorsInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+export type OrganizationUpdateWithoutDependentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
 }
 
-export type OrganizationUncheckedUpdateWithoutAuthorsInput = {
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+export type OrganizationUncheckedUpdateWithoutDependentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.StringFieldUpdateOperationsInput | string
-  websiteURL?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUpsertWithWhereUniqueWithoutParentInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutParentInput, Prisma.OrganizationUncheckedUpdateWithoutParentInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutParentInput, Prisma.OrganizationUncheckedCreateWithoutParentInput>
+}
+
+export type OrganizationUpdateWithWhereUniqueWithoutParentInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutParentInput, Prisma.OrganizationUncheckedUpdateWithoutParentInput>
+}
+
+export type OrganizationUpdateManyWithWhereWithoutParentInput = {
+  where: Prisma.OrganizationScalarWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateManyMutationInput, Prisma.OrganizationUncheckedUpdateManyWithoutParentInput>
+}
+
+export type OrganizationScalarWhereInput = {
+  AND?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+  OR?: Prisma.OrganizationScalarWhereInput[]
+  NOT?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Organization"> | string
+  name?: Prisma.StringFilter<"Organization"> | string
+  username?: Prisma.StringFilter<"Organization"> | string
+  logo?: Prisma.StringNullableFilter<"Organization"> | string | null
+  joinCode?: Prisma.StringFilter<"Organization"> | string
+  isJoiningEnabled?: Prisma.BoolFilter<"Organization"> | boolean
+  requiresApproval?: Prisma.BoolFilter<"Organization"> | boolean
+  parentId?: Prisma.StringNullableFilter<"Organization"> | string | null
+  parentJoinedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  suspendedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+}
+
+export type OrganizationCreateWithoutMembersInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutMembersInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutMembersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutMembersInput, Prisma.OrganizationUncheckedCreateWithoutMembersInput>
+}
+
+export type OrganizationUpsertWithoutMembersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutMembersInput, Prisma.OrganizationUncheckedUpdateWithoutMembersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutMembersInput, Prisma.OrganizationUncheckedCreateWithoutMembersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutMembersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutMembersInput, Prisma.OrganizationUncheckedUpdateWithoutMembersInput>
+}
+
+export type OrganizationUpdateWithoutMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutJoinRequestsInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutJoinRequestsInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutJoinRequestsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedCreateWithoutJoinRequestsInput>
+}
+
+export type OrganizationUpsertWithoutJoinRequestsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedUpdateWithoutJoinRequestsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedCreateWithoutJoinRequestsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutJoinRequestsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutJoinRequestsInput, Prisma.OrganizationUncheckedUpdateWithoutJoinRequestsInput>
+}
+
+export type OrganizationUpdateWithoutJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvitesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitesInput, Prisma.OrganizationUncheckedCreateWithoutInvitesInput>
+}
+
+export type OrganizationUpsertWithoutInvitesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutInvitesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitesInput, Prisma.OrganizationUncheckedCreateWithoutInvitesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvitesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutInvitesInput>
+}
+
+export type OrganizationUpdateWithoutInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSentDependentInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSentDependentInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSentDependentInvitesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutSentDependentInvitesInput>
+}
+
+export type OrganizationCreateWithoutReceivedDependentInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  events?: Prisma.OrganizationEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutReceivedDependentInvitesInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  events?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutReceivedDependentInvitesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutReceivedDependentInvitesInput>
+}
+
+export type OrganizationUpsertWithoutSentDependentInvitesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutSentDependentInvitesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutSentDependentInvitesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSentDependentInvitesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSentDependentInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutSentDependentInvitesInput>
+}
+
+export type OrganizationUpdateWithoutSentDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSentDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUpsertWithoutReceivedDependentInvitesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutReceivedDependentInvitesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedCreateWithoutReceivedDependentInvitesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutReceivedDependentInvitesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutReceivedDependentInvitesInput, Prisma.OrganizationUncheckedUpdateWithoutReceivedDependentInvitesInput>
+}
+
+export type OrganizationUpdateWithoutReceivedDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutReceivedDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parent?: Prisma.OrganizationCreateNestedOneWithoutDependentsInput
+  dependents?: Prisma.OrganizationCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutDependentInput
+}
+
+export type OrganizationUncheckedCreateWithoutEventsInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: string | null
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dependents?: Prisma.OrganizationUncheckedCreateNestedManyWithoutParentInput
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  invites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutOrganizationInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutParentInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutDependentInput
+}
+
+export type OrganizationCreateOrConnectWithoutEventsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEventsInput, Prisma.OrganizationUncheckedCreateWithoutEventsInput>
+}
+
+export type OrganizationUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutEventsInput, Prisma.OrganizationUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEventsInput, Prisma.OrganizationUncheckedCreateWithoutEventsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutEventsInput, Prisma.OrganizationUncheckedUpdateWithoutEventsInput>
+}
+
+export type OrganizationUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.OrganizationUpdateOneWithoutDependentsNestedInput
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+}
+
+export type OrganizationCreateManyParentInput = {
+  id?: string
+  name: string
+  username: string
+  logo?: string | null
+  joinCode: string
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentJoinedAt?: Date | string | null
+  suspendedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrganizationUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dependents?: Prisma.OrganizationUncheckedUpdateManyWithoutParentNestedInput
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  invites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutParentNestedInput
+  receivedDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutDependentNestedInput
+  events?: Prisma.OrganizationEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateManyWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinCode?: Prisma.StringFieldUpdateOperationsInput | string
+  isJoiningEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  requiresApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentJoinedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -387,11 +1534,23 @@ export type OrganizationUncheckedUpdateWithoutAuthorsInput = {
  */
 
 export type OrganizationCountOutputType = {
-  authors: number
+  dependents: number
+  members: number
+  joinRequests: number
+  invites: number
+  sentDependentInvites: number
+  receivedDependentInvites: number
+  events: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  authors?: boolean | OrganizationCountOutputTypeCountAuthorsArgs
+  dependents?: boolean | OrganizationCountOutputTypeCountDependentsArgs
+  members?: boolean | OrganizationCountOutputTypeCountMembersArgs
+  joinRequests?: boolean | OrganizationCountOutputTypeCountJoinRequestsArgs
+  invites?: boolean | OrganizationCountOutputTypeCountInvitesArgs
+  sentDependentInvites?: boolean | OrganizationCountOutputTypeCountSentDependentInvitesArgs
+  receivedDependentInvites?: boolean | OrganizationCountOutputTypeCountReceivedDependentInvitesArgs
+  events?: boolean | OrganizationCountOutputTypeCountEventsArgs
 }
 
 /**
@@ -407,64 +1566,168 @@ export type OrganizationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
 /**
  * OrganizationCountOutputType without action
  */
-export type OrganizationCountOutputTypeCountAuthorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AuthorWhereInput
+export type OrganizationCountOutputTypeCountDependentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationMemberWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountJoinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationJoinRequestWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationInviteWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountSentDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DependentInviteWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountReceivedDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DependentInviteWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationEventWhereInput
 }
 
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  organizationId?: boolean
+  id?: boolean
   name?: boolean
-  type?: boolean
-  websiteURL?: boolean
+  username?: boolean
+  logo?: boolean
+  joinCode?: boolean
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: boolean
+  parentJoinedAt?: boolean
+  suspendedAt?: boolean
   createdAt?: boolean
-  authors?: boolean | Prisma.Organization$authorsArgs<ExtArgs>
+  updatedAt?: boolean
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
+  dependents?: boolean | Prisma.Organization$dependentsArgs<ExtArgs>
+  members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
+  joinRequests?: boolean | Prisma.Organization$joinRequestsArgs<ExtArgs>
+  invites?: boolean | Prisma.Organization$invitesArgs<ExtArgs>
+  sentDependentInvites?: boolean | Prisma.Organization$sentDependentInvitesArgs<ExtArgs>
+  receivedDependentInvites?: boolean | Prisma.Organization$receivedDependentInvitesArgs<ExtArgs>
+  events?: boolean | Prisma.Organization$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  organizationId?: boolean
+  id?: boolean
   name?: boolean
-  type?: boolean
-  websiteURL?: boolean
+  username?: boolean
+  logo?: boolean
+  joinCode?: boolean
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: boolean
+  parentJoinedAt?: boolean
+  suspendedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  organizationId?: boolean
+  id?: boolean
   name?: boolean
-  type?: boolean
-  websiteURL?: boolean
+  username?: boolean
+  logo?: boolean
+  joinCode?: boolean
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: boolean
+  parentJoinedAt?: boolean
+  suspendedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type OrganizationSelectScalar = {
-  organizationId?: boolean
+  id?: boolean
   name?: boolean
-  type?: boolean
-  websiteURL?: boolean
+  username?: boolean
+  logo?: boolean
+  joinCode?: boolean
+  isJoiningEnabled?: boolean
+  requiresApproval?: boolean
+  parentId?: boolean
+  parentJoinedAt?: boolean
+  suspendedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"organizationId" | "name" | "type" | "websiteURL" | "createdAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "logo" | "joinCode" | "isJoiningEnabled" | "requiresApproval" | "parentId" | "parentJoinedAt" | "suspendedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  authors?: boolean | Prisma.Organization$authorsArgs<ExtArgs>
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
+  dependents?: boolean | Prisma.Organization$dependentsArgs<ExtArgs>
+  members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
+  joinRequests?: boolean | Prisma.Organization$joinRequestsArgs<ExtArgs>
+  invites?: boolean | Prisma.Organization$invitesArgs<ExtArgs>
+  sentDependentInvites?: boolean | Prisma.Organization$sentDependentInvitesArgs<ExtArgs>
+  receivedDependentInvites?: boolean | Prisma.Organization$receivedDependentInvitesArgs<ExtArgs>
+  events?: boolean | Prisma.Organization$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
+}
+export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parent?: boolean | Prisma.Organization$parentArgs<ExtArgs>
+}
 
 export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Organization"
   objects: {
-    authors: Prisma.$AuthorPayload<ExtArgs>[]
+    parent: Prisma.$OrganizationPayload<ExtArgs> | null
+    dependents: Prisma.$OrganizationPayload<ExtArgs>[]
+    members: Prisma.$OrganizationMemberPayload<ExtArgs>[]
+    joinRequests: Prisma.$OrganizationJoinRequestPayload<ExtArgs>[]
+    invites: Prisma.$OrganizationInvitePayload<ExtArgs>[]
+    sentDependentInvites: Prisma.$DependentInvitePayload<ExtArgs>[]
+    receivedDependentInvites: Prisma.$DependentInvitePayload<ExtArgs>[]
+    events: Prisma.$OrganizationEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    organizationId: string
+    id: string
     name: string
-    type: string
-    websiteURL: string
+    username: string
+    logo: string | null
+    joinCode: string
+    isJoiningEnabled: boolean
+    requiresApproval: boolean
+    parentId: string | null
+    parentJoinedAt: Date | null
+    suspendedAt: Date | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["organization"]>
   composites: {}
 }
@@ -548,8 +1811,8 @@ export interface OrganizationDelegate<ExtArgs extends runtime.Types.Extensions.I
    * // Get first 10 Organizations
    * const organizations = await prisma.organization.findMany({ take: 10 })
    * 
-   * // Only select the `organizationId`
-   * const organizationWithOrganizationIdOnly = await prisma.organization.findMany({ select: { organizationId: true } })
+   * // Only select the `id`
+   * const organizationWithIdOnly = await prisma.organization.findMany({ select: { id: true } })
    * 
    */
   findMany<T extends OrganizationFindManyArgs>(args?: Prisma.SelectSubset<T, OrganizationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -593,9 +1856,9 @@ export interface OrganizationDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Create many Organizations and only return the `organizationId`
-   * const organizationWithOrganizationIdOnly = await prisma.organization.createManyAndReturn({
-   *   select: { organizationId: true },
+   * // Create many Organizations and only return the `id`
+   * const organizationWithIdOnly = await prisma.organization.createManyAndReturn({
+   *   select: { id: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -684,9 +1947,9 @@ export interface OrganizationDelegate<ExtArgs extends runtime.Types.Extensions.I
    *   ]
    * })
    * 
-   * // Update zero or more Organizations and only return the `organizationId`
-   * const organizationWithOrganizationIdOnly = await prisma.organization.updateManyAndReturn({
-   *   select: { organizationId: true },
+   * // Update zero or more Organizations and only return the `id`
+   * const organizationWithIdOnly = await prisma.organization.updateManyAndReturn({
+   *   select: { id: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -859,7 +2122,14 @@ readonly fields: OrganizationFieldRefs;
  */
 export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  authors<T extends Prisma.Organization$authorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$authorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  parent<T extends Prisma.Organization$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$parentArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  dependents<T extends Prisma.Organization$dependentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$dependentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  members<T extends Prisma.Organization$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  joinRequests<T extends Prisma.Organization$joinRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$joinRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationJoinRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invites<T extends Prisma.Organization$invitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentDependentInvites<T extends Prisma.Organization$sentDependentInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$sentDependentInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DependentInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedDependentInvites<T extends Prisma.Organization$receivedDependentInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$receivedDependentInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DependentInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Organization$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -889,11 +2159,18 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
  * Fields of the Organization model
  */
 export interface OrganizationFieldRefs {
-  readonly organizationId: Prisma.FieldRef<"Organization", 'String'>
+  readonly id: Prisma.FieldRef<"Organization", 'String'>
   readonly name: Prisma.FieldRef<"Organization", 'String'>
-  readonly type: Prisma.FieldRef<"Organization", 'String'>
-  readonly websiteURL: Prisma.FieldRef<"Organization", 'String'>
+  readonly username: Prisma.FieldRef<"Organization", 'String'>
+  readonly logo: Prisma.FieldRef<"Organization", 'String'>
+  readonly joinCode: Prisma.FieldRef<"Organization", 'String'>
+  readonly isJoiningEnabled: Prisma.FieldRef<"Organization", 'Boolean'>
+  readonly requiresApproval: Prisma.FieldRef<"Organization", 'Boolean'>
+  readonly parentId: Prisma.FieldRef<"Organization", 'String'>
+  readonly parentJoinedAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly suspendedAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
     
 
@@ -1148,6 +2425,10 @@ export type OrganizationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.OrganizationCreateManyInput | Prisma.OrganizationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1218,6 +2499,10 @@ export type OrganizationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many Organizations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1287,27 +2572,190 @@ export type OrganizationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Organization.authors
+ * Organization.parent
  */
-export type Organization$authorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Organization$parentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Author
+   * Select specific fields to fetch from the Organization
    */
-  select?: Prisma.AuthorSelect<ExtArgs> | null
+  select?: Prisma.OrganizationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Author
+   * Omit specific fields from the Organization
    */
-  omit?: Prisma.AuthorOmit<ExtArgs> | null
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AuthorInclude<ExtArgs> | null
-  where?: Prisma.AuthorWhereInput
-  orderBy?: Prisma.AuthorOrderByWithRelationInput | Prisma.AuthorOrderByWithRelationInput[]
-  cursor?: Prisma.AuthorWhereUniqueInput
+  include?: Prisma.OrganizationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationWhereInput
+}
+
+/**
+ * Organization.dependents
+ */
+export type Organization$dependentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationWhereInput
+  orderBy?: Prisma.OrganizationOrderByWithRelationInput | Prisma.OrganizationOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.AuthorScalarFieldEnum | Prisma.AuthorScalarFieldEnum[]
+  distinct?: Prisma.OrganizationScalarFieldEnum | Prisma.OrganizationScalarFieldEnum[]
+}
+
+/**
+ * Organization.members
+ */
+export type Organization$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationMember
+   */
+  select?: Prisma.OrganizationMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationMember
+   */
+  omit?: Prisma.OrganizationMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationMemberInclude<ExtArgs> | null
+  where?: Prisma.OrganizationMemberWhereInput
+  orderBy?: Prisma.OrganizationMemberOrderByWithRelationInput | Prisma.OrganizationMemberOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationMemberScalarFieldEnum | Prisma.OrganizationMemberScalarFieldEnum[]
+}
+
+/**
+ * Organization.joinRequests
+ */
+export type Organization$joinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationJoinRequest
+   */
+  select?: Prisma.OrganizationJoinRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationJoinRequest
+   */
+  omit?: Prisma.OrganizationJoinRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationJoinRequestInclude<ExtArgs> | null
+  where?: Prisma.OrganizationJoinRequestWhereInput
+  orderBy?: Prisma.OrganizationJoinRequestOrderByWithRelationInput | Prisma.OrganizationJoinRequestOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationJoinRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationJoinRequestScalarFieldEnum | Prisma.OrganizationJoinRequestScalarFieldEnum[]
+}
+
+/**
+ * Organization.invites
+ */
+export type Organization$invitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationInvite
+   */
+  select?: Prisma.OrganizationInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationInvite
+   */
+  omit?: Prisma.OrganizationInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInviteInclude<ExtArgs> | null
+  where?: Prisma.OrganizationInviteWhereInput
+  orderBy?: Prisma.OrganizationInviteOrderByWithRelationInput | Prisma.OrganizationInviteOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationInviteScalarFieldEnum | Prisma.OrganizationInviteScalarFieldEnum[]
+}
+
+/**
+ * Organization.sentDependentInvites
+ */
+export type Organization$sentDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DependentInvite
+   */
+  select?: Prisma.DependentInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DependentInvite
+   */
+  omit?: Prisma.DependentInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DependentInviteInclude<ExtArgs> | null
+  where?: Prisma.DependentInviteWhereInput
+  orderBy?: Prisma.DependentInviteOrderByWithRelationInput | Prisma.DependentInviteOrderByWithRelationInput[]
+  cursor?: Prisma.DependentInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DependentInviteScalarFieldEnum | Prisma.DependentInviteScalarFieldEnum[]
+}
+
+/**
+ * Organization.receivedDependentInvites
+ */
+export type Organization$receivedDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DependentInvite
+   */
+  select?: Prisma.DependentInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DependentInvite
+   */
+  omit?: Prisma.DependentInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DependentInviteInclude<ExtArgs> | null
+  where?: Prisma.DependentInviteWhereInput
+  orderBy?: Prisma.DependentInviteOrderByWithRelationInput | Prisma.DependentInviteOrderByWithRelationInput[]
+  cursor?: Prisma.DependentInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DependentInviteScalarFieldEnum | Prisma.DependentInviteScalarFieldEnum[]
+}
+
+/**
+ * Organization.events
+ */
+export type Organization$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationEvent
+   */
+  select?: Prisma.OrganizationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationEvent
+   */
+  omit?: Prisma.OrganizationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationEventInclude<ExtArgs> | null
+  where?: Prisma.OrganizationEventWhereInput
+  orderBy?: Prisma.OrganizationEventOrderByWithRelationInput | Prisma.OrganizationEventOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationEventScalarFieldEnum | Prisma.OrganizationEventScalarFieldEnum[]
 }
 
 /**

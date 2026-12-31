@@ -22,6 +22,7 @@ import { AdminModule } from './modules/admin/admin.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { MediaModule } from './modules/media/media.module';
 import { AwsModule } from './infrastructure/aws.module.js';
+import { OrganizationModule } from './modules/organization/organization.module.js';
 import { WorkModule } from './modules/admin/work/work.module.js';
 
 @Module({
@@ -47,6 +48,7 @@ import { WorkModule } from './modules/admin/work/work.module.js';
     AuthModule,
 
     UserModule,
+    OrganizationModule,
     NotificationModule,
     WebsiteModule,
     ComponentModule,

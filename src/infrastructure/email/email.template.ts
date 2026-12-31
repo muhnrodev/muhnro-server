@@ -293,3 +293,46 @@ export const dataDeletedEmail = (data: { email: string }) =>
     ],
     note: "If you didn't ask for this, change your password and contact us straight away.",
   });
+
+export const organizationOwnerChangedEmail = (data: {
+  organization: string;
+  newOwner: string;
+  previousOwner?: string;
+}) =>
+  buildEmail({
+    subject: `${data.organization} has a new owner`,
+    title: 'Owner Changed',
+    intro: `Muhnro changed the owner of ${data.organization}.`,
+    details: [
+      ['Organization', data.organization],
+      ['New owner', data.newOwner],
+      ...(data.previousOwner
+        ? [['Previous owner', data.previousOwner] as Detail]
+        : []),
+    ],
+    note: 'The previous owner is now an admin. If you weren’t expecting this, contact us straight away.',
+  });
+
+export const organizationSuspendedEmail = (data: {
+  organization: string;
+  reason: string;
+}) =>
+  buildEmail({
+    subject: `${data.organization} was suspended`,
+    title: 'Organization Suspended',
+    intro: `Muhnro suspended ${data.organization}. Its members can’t use the services it gives them, and nobody new can join.`,
+    details: [
+      ['Organization', data.organization],
+      ['Reason', data.reason],
+    ],
+    note: 'Your own account and your members’ accounts still work.',
+  });
+
+export const organizationReactivatedEmail = (data: { organization: string }) =>
+  buildEmail({
+    subject: `${data.organization} is active again`,
+    title: 'Organization Reactivated',
+    intro: `${data.organization} is no longer suspended. Its members can use its services again.`,
+    details: [['Organization', data.organization]],
+    note: 'You don’t need to do anything.',
+  });

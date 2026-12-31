@@ -1,6 +1,6 @@
 ---
-description: Commit the current changes for a Zoho Projects task, following the CLAUDE.md commit and versioning rules
-argument-hint: <zoho-task-id>
+description: Commit the current changes for a Muhnro task, following the CLAUDE.md commit and versioning rules
+argument-hint: <muhnro-task-id>
 disable-model-invocation: true
 ---
 

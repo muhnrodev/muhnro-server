@@ -111,13 +111,19 @@ export const ModelName = {
   NotificationPreference: 'NotificationPreference',
   PromotionalPreference: 'PromotionalPreference',
   InsightsPreference: 'InsightsPreference',
+  Organization: 'Organization',
+  OrganizationMember: 'OrganizationMember',
+  OrganizationJoinRequest: 'OrganizationJoinRequest',
+  OrganizationInvite: 'OrganizationInvite',
+  DependentInvite: 'DependentInvite',
+  OrganizationEvent: 'OrganizationEvent',
   TeamMember: 'TeamMember',
   TeamRole: 'TeamRole',
   Client: 'Client',
   ClientContact: 'ClientContact',
   ClientAddress: 'ClientAddress',
   Author: 'Author',
-  Organization: 'Organization',
+  AuthorOrganization: 'AuthorOrganization',
   ArticleAuthor: 'ArticleAuthor',
   ReportAuthor: 'ReportAuthor',
   Stakeholder: 'Stakeholder',
@@ -1080,6 +1086,94 @@ export const InsightsPreferenceScalarFieldEnum = {
 export type InsightsPreferenceScalarFieldEnum = (typeof InsightsPreferenceScalarFieldEnum)[keyof typeof InsightsPreferenceScalarFieldEnum]
 
 
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  username: 'username',
+  logo: 'logo',
+  joinCode: 'joinCode',
+  isJoiningEnabled: 'isJoiningEnabled',
+  requiresApproval: 'requiresApproval',
+  parentId: 'parentId',
+  parentJoinedAt: 'parentJoinedAt',
+  suspendedAt: 'suspendedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const OrganizationMemberScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  role: 'role',
+  joinedVia: 'joinedVia',
+  joinedAt: 'joinedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationMemberScalarFieldEnum = (typeof OrganizationMemberScalarFieldEnum)[keyof typeof OrganizationMemberScalarFieldEnum]
+
+
+export const OrganizationJoinRequestScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  joinedVia: 'joinedVia',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  decidedAt: 'decidedAt',
+  decidedById: 'decidedById'
+} as const
+
+export type OrganizationJoinRequestScalarFieldEnum = (typeof OrganizationJoinRequestScalarFieldEnum)[keyof typeof OrganizationJoinRequestScalarFieldEnum]
+
+
+export const OrganizationInviteScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  email: 'email',
+  role: 'role',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  invitedById: 'invitedById',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type OrganizationInviteScalarFieldEnum = (typeof OrganizationInviteScalarFieldEnum)[keyof typeof OrganizationInviteScalarFieldEnum]
+
+
+export const DependentInviteScalarFieldEnum = {
+  id: 'id',
+  parentId: 'parentId',
+  dependentId: 'dependentId',
+  message: 'message',
+  status: 'status',
+  invitedById: 'invitedById',
+  respondedById: 'respondedById',
+  sentAt: 'sentAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type DependentInviteScalarFieldEnum = (typeof DependentInviteScalarFieldEnum)[keyof typeof DependentInviteScalarFieldEnum]
+
+
+export const OrganizationEventScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  eventType: 'eventType',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata'
+} as const
+
+export type OrganizationEventScalarFieldEnum = (typeof OrganizationEventScalarFieldEnum)[keyof typeof OrganizationEventScalarFieldEnum]
+
+
 export const TeamMemberScalarFieldEnum = {
   teamMemberId: 'teamMemberId',
   firstName: 'firstName',
@@ -1178,7 +1272,7 @@ export const AuthorScalarFieldEnum = {
 export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof AuthorScalarFieldEnum]
 
 
-export const OrganizationScalarFieldEnum = {
+export const AuthorOrganizationScalarFieldEnum = {
   organizationId: 'organizationId',
   name: 'name',
   type: 'type',
@@ -1186,7 +1280,7 @@ export const OrganizationScalarFieldEnum = {
   createdAt: 'createdAt'
 } as const
 
-export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+export type AuthorOrganizationScalarFieldEnum = (typeof AuthorOrganizationScalarFieldEnum)[keyof typeof AuthorOrganizationScalarFieldEnum]
 
 
 export const ArticleAuthorScalarFieldEnum = {

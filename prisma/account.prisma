@@ -34,6 +34,14 @@ model User {
     recoveryCodes          RecoveryCode[]
     passkeys               UserCredentialWebAuthn[]
     dataRequest            DataRequest?
+
+    organizations            OrganizationMember[]
+    joinRequests             OrganizationJoinRequest[] @relation("JoinRequestUser")
+    decidedJoinRequests      OrganizationJoinRequest[] @relation("JoinRequestDecider")
+    sentOrganizationInvites  OrganizationInvite[]
+    sentDependentInvites     DependentInvite[]         @relation("DependentInviteSender")
+    answeredDependentInvites DependentInvite[]         @relation("DependentInviteResponder")
+    organizationEvents       OrganizationEvent[]
 }
 
 model AuthEvent {
