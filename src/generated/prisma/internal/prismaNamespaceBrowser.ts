@@ -52,11 +52,6 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  UserCredentialWebAuthn: 'UserCredentialWebAuthn',
-  UserMFA: 'UserMFA',
-  OAuthToken: 'OAuthToken',
-  EmailVerification: 'EmailVerification',
-  PasswordReset: 'PasswordReset',
   AuthEvent: 'AuthEvent',
   PrivacySettings: 'PrivacySettings',
   Location: 'Location',
@@ -68,6 +63,11 @@ export const ModelName = {
   Session: 'Session',
   UserIdentity: 'UserIdentity',
   UserCredential: 'UserCredential',
+  EmailVerification: 'EmailVerification',
+  PasswordReset: 'PasswordReset',
+  UserCredentialWebAuthn: 'UserCredentialWebAuthn',
+  UserMFA: 'UserMFA',
+  RecoveryCode: 'RecoveryCode',
   CaseStudy: 'CaseStudy',
   Article: 'Article',
   ArticleTopic: 'ArticleTopic',
@@ -111,16 +111,23 @@ export const ModelName = {
   NotificationPreference: 'NotificationPreference',
   PromotionalPreference: 'PromotionalPreference',
   InsightsPreference: 'InsightsPreference',
+  Organization: 'Organization',
+  OrganizationMember: 'OrganizationMember',
+  OrganizationJoinRequest: 'OrganizationJoinRequest',
+  OrganizationInvite: 'OrganizationInvite',
+  DependentInvite: 'DependentInvite',
+  OrganizationEvent: 'OrganizationEvent',
   TeamMember: 'TeamMember',
   TeamRole: 'TeamRole',
   Client: 'Client',
   ClientContact: 'ClientContact',
   ClientAddress: 'ClientAddress',
   Author: 'Author',
-  Organization: 'Organization',
+  AuthorOrganization: 'AuthorOrganization',
   ArticleAuthor: 'ArticleAuthor',
   ReportAuthor: 'ReportAuthor',
   Stakeholder: 'Stakeholder',
+  DataRequest: 'DataRequest',
   Project: 'Project',
   ProjectIndustry: 'ProjectIndustry',
   ProjectLocation: 'ProjectLocation',
@@ -162,6 +169,9 @@ export const UserScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   lastLoginAt: 'lastLoginAt',
+  emailVerifiedAt: 'emailVerifiedAt',
+  deactivatedAt: 'deactivatedAt',
+  deletionScheduledAt: 'deletionScheduledAt',
   locale: 'locale',
   timezone: 'timezone',
   deletedAt: 'deletedAt',
@@ -169,73 +179,6 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const UserCredentialWebAuthnScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  credentialId: 'credentialId',
-  publicKey: 'publicKey',
-  signCount: 'signCount',
-  transports: 'transports',
-  createdAt: 'createdAt',
-  attestationFmt: 'attestationFmt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserCredentialWebAuthnScalarFieldEnum = (typeof UserCredentialWebAuthnScalarFieldEnum)[keyof typeof UserCredentialWebAuthnScalarFieldEnum]
-
-
-export const UserMFAScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  method: 'method',
-  secret: 'secret',
-  isEnabled: 'isEnabled',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserMFAScalarFieldEnum = (typeof UserMFAScalarFieldEnum)[keyof typeof UserMFAScalarFieldEnum]
-
-
-export const OAuthTokenScalarFieldEnum = {
-  id: 'id',
-  userIdentityId: 'userIdentityId',
-  accessToken: 'accessToken',
-  refreshToken: 'refreshToken',
-  expiresAt: 'expiresAt',
-  scope: 'scope',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type OAuthTokenScalarFieldEnum = (typeof OAuthTokenScalarFieldEnum)[keyof typeof OAuthTokenScalarFieldEnum]
-
-
-export const EmailVerificationScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  token: 'token',
-  sentAt: 'sentAt',
-  consumedAt: 'consumedAt',
-  expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
-} as const
-
-export type EmailVerificationScalarFieldEnum = (typeof EmailVerificationScalarFieldEnum)[keyof typeof EmailVerificationScalarFieldEnum]
-
-
-export const PasswordResetScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  token: 'token',
-  sentAt: 'sentAt',
-  consumedAt: 'consumedAt',
-  expiresAt: 'expiresAt'
-} as const
-
-export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
 
 
 export const AuthEventScalarFieldEnum = {
@@ -354,7 +297,11 @@ export const SessionScalarFieldEnum = {
   userId: 'userId',
   tokenHash: 'tokenHash',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  lastActiveAt: 'lastActiveAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  signInMethod: 'signInMethod'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -366,7 +313,6 @@ export const UserIdentityScalarFieldEnum = {
   providerId: 'providerId',
   providerUserId: 'providerUserId',
   emailAtProvider: 'emailAtProvider',
-  profileJson: 'profileJson',
   createdAt: 'createdAt'
 } as const
 
@@ -384,6 +330,75 @@ export const UserCredentialScalarFieldEnum = {
 } as const
 
 export type UserCredentialScalarFieldEnum = (typeof UserCredentialScalarFieldEnum)[keyof typeof UserCredentialScalarFieldEnum]
+
+
+export const EmailVerificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  sentAt: 'sentAt',
+  consumedAt: 'consumedAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type EmailVerificationScalarFieldEnum = (typeof EmailVerificationScalarFieldEnum)[keyof typeof EmailVerificationScalarFieldEnum]
+
+
+export const PasswordResetScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  sentAt: 'sentAt',
+  consumedAt: 'consumedAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
+
+
+export const UserCredentialWebAuthnScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  credentialId: 'credentialId',
+  publicKey: 'publicKey',
+  signCount: 'signCount',
+  transports: 'transports',
+  name: 'name',
+  deviceType: 'deviceType',
+  createdAt: 'createdAt',
+  lastUsedAt: 'lastUsedAt',
+  lastUsedOn: 'lastUsedOn'
+} as const
+
+export type UserCredentialWebAuthnScalarFieldEnum = (typeof UserCredentialWebAuthnScalarFieldEnum)[keyof typeof UserCredentialWebAuthnScalarFieldEnum]
+
+
+export const UserMFAScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  method: 'method',
+  secret: 'secret',
+  pendingSecret: 'pendingSecret',
+  enabledAt: 'enabledAt',
+  lastUsedStep: 'lastUsedStep',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserMFAScalarFieldEnum = (typeof UserMFAScalarFieldEnum)[keyof typeof UserMFAScalarFieldEnum]
+
+
+export const RecoveryCodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  codeHash: 'codeHash',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RecoveryCodeScalarFieldEnum = (typeof RecoveryCodeScalarFieldEnum)[keyof typeof RecoveryCodeScalarFieldEnum]
 
 
 export const CaseStudyScalarFieldEnum = {
@@ -1071,6 +1086,94 @@ export const InsightsPreferenceScalarFieldEnum = {
 export type InsightsPreferenceScalarFieldEnum = (typeof InsightsPreferenceScalarFieldEnum)[keyof typeof InsightsPreferenceScalarFieldEnum]
 
 
+export const OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  username: 'username',
+  logo: 'logo',
+  joinCode: 'joinCode',
+  isJoiningEnabled: 'isJoiningEnabled',
+  requiresApproval: 'requiresApproval',
+  parentId: 'parentId',
+  parentJoinedAt: 'parentJoinedAt',
+  suspendedAt: 'suspendedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const OrganizationMemberScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  role: 'role',
+  joinedVia: 'joinedVia',
+  joinedAt: 'joinedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationMemberScalarFieldEnum = (typeof OrganizationMemberScalarFieldEnum)[keyof typeof OrganizationMemberScalarFieldEnum]
+
+
+export const OrganizationJoinRequestScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  joinedVia: 'joinedVia',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  decidedAt: 'decidedAt',
+  decidedById: 'decidedById'
+} as const
+
+export type OrganizationJoinRequestScalarFieldEnum = (typeof OrganizationJoinRequestScalarFieldEnum)[keyof typeof OrganizationJoinRequestScalarFieldEnum]
+
+
+export const OrganizationInviteScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  email: 'email',
+  role: 'role',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  invitedById: 'invitedById',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type OrganizationInviteScalarFieldEnum = (typeof OrganizationInviteScalarFieldEnum)[keyof typeof OrganizationInviteScalarFieldEnum]
+
+
+export const DependentInviteScalarFieldEnum = {
+  id: 'id',
+  parentId: 'parentId',
+  dependentId: 'dependentId',
+  message: 'message',
+  status: 'status',
+  invitedById: 'invitedById',
+  respondedById: 'respondedById',
+  sentAt: 'sentAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type DependentInviteScalarFieldEnum = (typeof DependentInviteScalarFieldEnum)[keyof typeof DependentInviteScalarFieldEnum]
+
+
+export const OrganizationEventScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  eventType: 'eventType',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata'
+} as const
+
+export type OrganizationEventScalarFieldEnum = (typeof OrganizationEventScalarFieldEnum)[keyof typeof OrganizationEventScalarFieldEnum]
+
+
 export const TeamMemberScalarFieldEnum = {
   teamMemberId: 'teamMemberId',
   firstName: 'firstName',
@@ -1169,7 +1272,7 @@ export const AuthorScalarFieldEnum = {
 export type AuthorScalarFieldEnum = (typeof AuthorScalarFieldEnum)[keyof typeof AuthorScalarFieldEnum]
 
 
-export const OrganizationScalarFieldEnum = {
+export const AuthorOrganizationScalarFieldEnum = {
   organizationId: 'organizationId',
   name: 'name',
   type: 'type',
@@ -1177,7 +1280,7 @@ export const OrganizationScalarFieldEnum = {
   createdAt: 'createdAt'
 } as const
 
-export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+export type AuthorOrganizationScalarFieldEnum = (typeof AuthorOrganizationScalarFieldEnum)[keyof typeof AuthorOrganizationScalarFieldEnum]
 
 
 export const ArticleAuthorScalarFieldEnum = {
@@ -1217,6 +1320,18 @@ export const StakeholderScalarFieldEnum = {
 } as const
 
 export type StakeholderScalarFieldEnum = (typeof StakeholderScalarFieldEnum)[keyof typeof StakeholderScalarFieldEnum]
+
+
+export const DataRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sections: 'sections',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  availableUntil: 'availableUntil'
+} as const
+
+export type DataRequestScalarFieldEnum = (typeof DataRequestScalarFieldEnum)[keyof typeof DataRequestScalarFieldEnum]
 
 
 export const ProjectScalarFieldEnum = {

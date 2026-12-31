@@ -1,0 +1,169 @@
+enum OrganizationRole {
+    OWNER
+    ADMIN
+    MEMBER
+}
+
+enum OrganizationJoinMethod {
+    CREATED
+    CODE
+    LINK
+    EMAIL
+}
+
+enum OrganizationJoinRequestStatus {
+    PENDING
+    APPROVED
+    DECLINED
+    CANCELLED
+}
+
+enum OrganizationInviteStatus {
+    PENDING
+    ACCEPTED
+    DECLINED
+    CANCELLED
+}
+
+enum OrganizationEventType {
+    CREATED
+    DETAILS_UPDATED
+    OWNER_CHANGED
+    SUSPENDED
+    REINSTATED
+
+    JOIN_CODE_REPLACED
+    JOIN_SETTINGS_CHANGED
+    JOIN_REQUESTED
+    JOIN_REQUEST_APPROVED
+    JOIN_REQUEST_DECLINED
+
+    MEMBER_INVITED
+    MEMBER_JOINED
+    MEMBER_ROLE_CHANGED
+    MEMBER_REMOVED
+    MEMBER_LEFT
+
+    DEPENDENT_INVITED
+    DEPENDENT_ADDED
+    DEPENDENT_REMOVED
+    PARENT_JOINED
+    PARENT_LEFT
+}
+
+model Organization {
+    id                      String    @id @default(dbgenerated("gen_random_uuid()"))
+    name                    String
+    username                String    @unique
+    logo                    String?
+
+    joinCode                String    @unique
+    isJoiningEnabled        Boolean   @default(true)
+    requiresApproval        Boolean   @default(true)
+
+    parentId                String?
+    parentJoinedAt          DateTime?
+
+    suspendedAt             DateTime?
+    createdAt               DateTime  @default(now())
+    updatedAt               DateTime  @updatedAt
+
+    parent                  Organization?             @relation("OrganizationTree", fields: [parentId], references: [id], onDelete: SetNull)
+    dependents              Organization[]            @relation("OrganizationTree")
+    members                 OrganizationMember[]
+    joinRequests            OrganizationJoinRequest[]
+    invites                 OrganizationInvite[]
+    sentDependentInvites    DependentInvite[]         @relation("DependentInviteParent")
+    receivedDependentInvites DependentInvite[]        @relation("DependentInviteDependent")
+    events                  OrganizationEvent[]
+
+    @@index([parentId])
+    @@index([name])
+}
+
+model OrganizationMember {
+    id                      String                    @id @default(dbgenerated("gen_random_uuid()"))
+    organizationId          String
+    userId                  String
+    role                    OrganizationRole          @default(MEMBER)
+    joinedVia               OrganizationJoinMethod
+    joinedAt                DateTime                  @default(now())
+    updatedAt               DateTime                  @updatedAt
+
+    organization            Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    user                    User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([organizationId, userId])
+    @@index([userId])
+}
+
+model OrganizationJoinRequest {
+    id                      String                        @id @default(dbgenerated("gen_random_uuid()"))
+    organizationId          String
+    userId                  String
+    joinedVia               OrganizationJoinMethod
+    status                  OrganizationJoinRequestStatus @default(PENDING)
+    requestedAt             DateTime                      @default(now())
+    decidedAt               DateTime?
+    decidedById             String?
+
+    organization            Organization                  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    user                    User                          @relation("JoinRequestUser", fields: [userId], references: [id], onDelete: Cascade)
+    decidedBy               User?                         @relation("JoinRequestDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+
+    @@index([organizationId, status, requestedAt])
+    @@index([userId])
+}
+
+model OrganizationInvite {
+    id                      String                    @id @default(dbgenerated("gen_random_uuid()"))
+    organizationId          String
+    email                   String
+    role                    OrganizationRole          @default(MEMBER)
+    tokenHash               String                    @unique
+    status                  OrganizationInviteStatus  @default(PENDING)
+    invitedById             String?
+    sentAt                  DateTime                  @default(now())
+    expiresAt               DateTime
+    respondedAt             DateTime?
+
+    organization            Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    invitedBy               User?                     @relation(fields: [invitedById], references: [id], onDelete: SetNull)
+
+    @@index([organizationId, status, sentAt])
+    @@index([email])
+}
+
+model DependentInvite {
+    id                      String                    @id @default(dbgenerated("gen_random_uuid()"))
+    parentId                String
+    dependentId             String
+    message                 String?                   @db.Text
+    status                  OrganizationInviteStatus  @default(PENDING)
+    invitedById             String?
+    respondedById           String?
+    sentAt                  DateTime                  @default(now())
+    respondedAt             DateTime?
+
+    parent                  Organization              @relation("DependentInviteParent", fields: [parentId], references: [id], onDelete: Cascade)
+    dependent               Organization              @relation("DependentInviteDependent", fields: [dependentId], references: [id], onDelete: Cascade)
+    invitedBy               User?                     @relation("DependentInviteSender", fields: [invitedById], references: [id], onDelete: SetNull)
+    respondedBy             User?                     @relation("DependentInviteResponder", fields: [respondedById], references: [id], onDelete: SetNull)
+
+    @@index([parentId, status])
+    @@index([dependentId, status])
+}
+
+model OrganizationEvent {
+    id                      Int                       @id @default(autoincrement())
+    organizationId          String
+    actorId                 String?
+    eventType               OrganizationEventType
+    occurredAt              DateTime                  @default(now())
+    metadata                Json?
+
+    organization            Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+    actor                   User?                     @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+    @@index([organizationId, occurredAt])
+}

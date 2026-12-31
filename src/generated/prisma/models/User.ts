@@ -34,6 +34,9 @@ export type UserMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   lastLoginAt: Date | null
+  emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -50,6 +53,9 @@ export type UserMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   lastLoginAt: Date | null
+  emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string | null
   timezone: string | null
   deletedAt: Date | null
@@ -66,6 +72,9 @@ export type UserCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   lastLoginAt: number
+  emailVerifiedAt: number
+  deactivatedAt: number
+  deletionScheduledAt: number
   locale: number
   timezone: number
   deletedAt: number
@@ -84,6 +93,9 @@ export type UserMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   lastLoginAt?: true
+  emailVerifiedAt?: true
+  deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -100,6 +112,9 @@ export type UserMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   lastLoginAt?: true
+  emailVerifiedAt?: true
+  deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -116,6 +131,9 @@ export type UserCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   lastLoginAt?: true
+  emailVerifiedAt?: true
+  deactivatedAt?: true
+  deletionScheduledAt?: true
   locale?: true
   timezone?: true
   deletedAt?: true
@@ -205,6 +223,9 @@ export type UserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   lastLoginAt: Date | null
+  emailVerifiedAt: Date | null
+  deactivatedAt: Date | null
+  deletionScheduledAt: Date | null
   locale: string
   timezone: string
   deletedAt: Date | null
@@ -242,23 +263,38 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
-  identities?: Prisma.UserIdentityListRelationFilter
-  credential?: Prisma.XOR<Prisma.UserCredentialNullableScalarRelationFilter, Prisma.UserCredentialWhereInput> | null
-  userMFAs?: Prisma.UserMFAListRelationFilter
   privacy?: Prisma.XOR<Prisma.PrivacySettingsNullableScalarRelationFilter, Prisma.PrivacySettingsWhereInput> | null
   notification?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   promotionalNotification?: Prisma.XOR<Prisma.PromotionalPreferenceNullableScalarRelationFilter, Prisma.PromotionalPreferenceWhereInput> | null
   insightsNotification?: Prisma.XOR<Prisma.InsightsPreferenceNullableScalarRelationFilter, Prisma.InsightsPreferenceWhereInput> | null
+  credential?: Prisma.XOR<Prisma.UserCredentialNullableScalarRelationFilter, Prisma.UserCredentialWhereInput> | null
+  identities?: Prisma.UserIdentityListRelationFilter
+  userMFAs?: Prisma.UserMFAListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
+  emailVerifications?: Prisma.EmailVerificationListRelationFilter
+  passwordResets?: Prisma.PasswordResetListRelationFilter
   articles?: Prisma.ArticleListRelationFilter
   news?: Prisma.NewsListRelationFilter
   reports?: Prisma.ReportListRelationFilter
   media?: Prisma.MediaListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
+  recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
+  passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
+  dataRequest?: Prisma.XOR<Prisma.DataRequestNullableScalarRelationFilter, Prisma.DataRequestWhereInput> | null
+  organizations?: Prisma.OrganizationMemberListRelationFilter
+  joinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  sentOrganizationInvites?: Prisma.OrganizationInviteListRelationFilter
+  sentDependentInvites?: Prisma.DependentInviteListRelationFilter
+  answeredDependentInvites?: Prisma.DependentInviteListRelationFilter
+  organizationEvents?: Prisma.OrganizationEventListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -271,23 +307,38 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
-  identities?: Prisma.UserIdentityOrderByRelationAggregateInput
-  credential?: Prisma.UserCredentialOrderByWithRelationInput
-  userMFAs?: Prisma.UserMFAOrderByRelationAggregateInput
   privacy?: Prisma.PrivacySettingsOrderByWithRelationInput
   notification?: Prisma.NotificationPreferenceOrderByWithRelationInput
   promotionalNotification?: Prisma.PromotionalPreferenceOrderByWithRelationInput
   insightsNotification?: Prisma.InsightsPreferenceOrderByWithRelationInput
+  credential?: Prisma.UserCredentialOrderByWithRelationInput
+  identities?: Prisma.UserIdentityOrderByRelationAggregateInput
+  userMFAs?: Prisma.UserMFAOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
+  emailVerifications?: Prisma.EmailVerificationOrderByRelationAggregateInput
+  passwordResets?: Prisma.PasswordResetOrderByRelationAggregateInput
   articles?: Prisma.ArticleOrderByRelationAggregateInput
   news?: Prisma.NewsOrderByRelationAggregateInput
   reports?: Prisma.ReportOrderByRelationAggregateInput
   media?: Prisma.MediaOrderByRelationAggregateInput
   caseStudies?: Prisma.CaseStudyOrderByRelationAggregateInput
+  recoveryCodes?: Prisma.RecoveryCodeOrderByRelationAggregateInput
+  passkeys?: Prisma.UserCredentialWebAuthnOrderByRelationAggregateInput
+  dataRequest?: Prisma.DataRequestOrderByWithRelationInput
+  organizations?: Prisma.OrganizationMemberOrderByRelationAggregateInput
+  joinRequests?: Prisma.OrganizationJoinRequestOrderByRelationAggregateInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestOrderByRelationAggregateInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteOrderByRelationAggregateInput
+  sentDependentInvites?: Prisma.DependentInviteOrderByRelationAggregateInput
+  answeredDependentInvites?: Prisma.DependentInviteOrderByRelationAggregateInput
+  organizationEvents?: Prisma.OrganizationEventOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -303,23 +354,38 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   locale?: Prisma.StringFilter<"User"> | string
   timezone?: Prisma.StringFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
-  identities?: Prisma.UserIdentityListRelationFilter
-  credential?: Prisma.XOR<Prisma.UserCredentialNullableScalarRelationFilter, Prisma.UserCredentialWhereInput> | null
-  userMFAs?: Prisma.UserMFAListRelationFilter
   privacy?: Prisma.XOR<Prisma.PrivacySettingsNullableScalarRelationFilter, Prisma.PrivacySettingsWhereInput> | null
   notification?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   promotionalNotification?: Prisma.XOR<Prisma.PromotionalPreferenceNullableScalarRelationFilter, Prisma.PromotionalPreferenceWhereInput> | null
   insightsNotification?: Prisma.XOR<Prisma.InsightsPreferenceNullableScalarRelationFilter, Prisma.InsightsPreferenceWhereInput> | null
+  credential?: Prisma.XOR<Prisma.UserCredentialNullableScalarRelationFilter, Prisma.UserCredentialWhereInput> | null
+  identities?: Prisma.UserIdentityListRelationFilter
+  userMFAs?: Prisma.UserMFAListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
+  emailVerifications?: Prisma.EmailVerificationListRelationFilter
+  passwordResets?: Prisma.PasswordResetListRelationFilter
   articles?: Prisma.ArticleListRelationFilter
   news?: Prisma.NewsListRelationFilter
   reports?: Prisma.ReportListRelationFilter
   media?: Prisma.MediaListRelationFilter
   caseStudies?: Prisma.CaseStudyListRelationFilter
+  recoveryCodes?: Prisma.RecoveryCodeListRelationFilter
+  passkeys?: Prisma.UserCredentialWebAuthnListRelationFilter
+  dataRequest?: Prisma.XOR<Prisma.DataRequestNullableScalarRelationFilter, Prisma.DataRequestWhereInput> | null
+  organizations?: Prisma.OrganizationMemberListRelationFilter
+  joinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestListRelationFilter
+  sentOrganizationInvites?: Prisma.OrganizationInviteListRelationFilter
+  sentDependentInvites?: Prisma.DependentInviteListRelationFilter
+  answeredDependentInvites?: Prisma.DependentInviteListRelationFilter
+  organizationEvents?: Prisma.OrganizationEventListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -332,6 +398,9 @@ export type UserOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -354,6 +423,9 @@ export type UserScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  deactivatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   locale?: Prisma.StringWithAggregatesFilter<"User"> | string
   timezone?: Prisma.StringWithAggregatesFilter<"User"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -370,23 +442,38 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -399,23 +486,38 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -428,23 +530,38 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -457,23 +574,38 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -486,6 +618,9 @@ export type UserCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
@@ -502,6 +637,9 @@ export type UserUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -518,6 +656,9 @@ export type UserUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -534,6 +675,9 @@ export type UserCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -550,6 +694,9 @@ export type UserMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -566,6 +713,9 @@ export type UserMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -600,20 +750,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type EnumUserRoleFieldUpdateOperationsInput = {
   set?: $Enums.UserRole
-}
-
-export type UserCreateNestedOneWithoutUserMFAsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserMFAsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutUserMFAsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserMFAsInput
-  upsert?: Prisma.UserUpsertWithoutUserMFAsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserMFAsInput, Prisma.UserUpdateWithoutUserMFAsInput>, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
 }
 
 export type UserCreateNestedOneWithoutPrivacyInput = {
@@ -670,6 +806,76 @@ export type UserUpdateOneRequiredWithoutCredentialNestedInput = {
   upsert?: Prisma.UserUpsertWithoutCredentialInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCredentialInput, Prisma.UserUpdateWithoutCredentialInput>, Prisma.UserUncheckedUpdateWithoutCredentialInput>
+}
+
+export type UserCreateNestedOneWithoutEmailVerificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEmailVerificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmailVerificationsInput
+  upsert?: Prisma.UserUpsertWithoutEmailVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailVerificationsInput, Prisma.UserUpdateWithoutEmailVerificationsInput>, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
+}
+
+export type UserCreateNestedOneWithoutPasswordResetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasswordResetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetsInput
+  upsert?: Prisma.UserUpsertWithoutPasswordResetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetsInput, Prisma.UserUpdateWithoutPasswordResetsInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+}
+
+export type UserCreateNestedOneWithoutPasskeysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasskeysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasskeysInput
+  upsert?: Prisma.UserUpsertWithoutPasskeysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasskeysInput, Prisma.UserUpdateWithoutPasskeysInput>, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+}
+
+export type UserCreateNestedOneWithoutUserMFAsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserMFAsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserMFAsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserMFAsInput
+  upsert?: Prisma.UserUpsertWithoutUserMFAsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserMFAsInput, Prisma.UserUpdateWithoutUserMFAsInput>, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
+}
+
+export type UserCreateNestedOneWithoutRecoveryCodesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutRecoveryCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecoveryCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecoveryCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutRecoveryCodesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecoveryCodesInput
+  upsert?: Prisma.UserUpsertWithoutRecoveryCodesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecoveryCodesInput, Prisma.UserUpdateWithoutRecoveryCodesInput>, Prisma.UserUncheckedUpdateWithoutRecoveryCodesInput>
 }
 
 export type UserCreateNestedOneWithoutCaseStudiesInput = {
@@ -786,132 +992,126 @@ export type UserUpdateOneRequiredWithoutInsightsNotificationNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInsightsNotificationInput, Prisma.UserUpdateWithoutInsightsNotificationInput>, Prisma.UserUncheckedUpdateWithoutInsightsNotificationInput>
 }
 
-export type UserCreateWithoutUserMFAsInput = {
-  id?: string
-  email: string
-  username: string
-  displayName: string
-  isActive?: boolean
-  isLocked?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  lastLoginAt?: Date | string | null
-  locale?: string
-  timezone?: string
-  deletedAt?: Date | string | null
-  role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
-  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
-  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
-  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
-  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
-  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
-  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
-  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+export type UserCreateNestedOneWithoutOrganizationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizationsInput, Prisma.UserUncheckedCreateWithoutOrganizationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizationsInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUncheckedCreateWithoutUserMFAsInput = {
-  id?: string
-  email: string
-  username: string
-  displayName: string
-  isActive?: boolean
-  isLocked?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  lastLoginAt?: Date | string | null
-  locale?: string
-  timezone?: string
-  deletedAt?: Date | string | null
-  role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
-  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
-  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
-  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
-  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
-  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
-  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
-  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+export type UserUpdateOneRequiredWithoutOrganizationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizationsInput, Prisma.UserUncheckedCreateWithoutOrganizationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizationsInput
+  upsert?: Prisma.UserUpsertWithoutOrganizationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrganizationsInput, Prisma.UserUpdateWithoutOrganizationsInput>, Prisma.UserUncheckedUpdateWithoutOrganizationsInput>
 }
 
-export type UserCreateOrConnectWithoutUserMFAsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
+export type UserCreateNestedOneWithoutJoinRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJoinRequestsInput, Prisma.UserUncheckedCreateWithoutJoinRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJoinRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpsertWithoutUserMFAsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutUserMFAsInput, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
-  where?: Prisma.UserWhereInput
+export type UserCreateNestedOneWithoutDecidedJoinRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedCreateWithoutDecidedJoinRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDecidedJoinRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateToOneWithWhereWithoutUserMFAsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutUserMFAsInput, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
+export type UserUpdateOneRequiredWithoutJoinRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutJoinRequestsInput, Prisma.UserUncheckedCreateWithoutJoinRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutJoinRequestsInput
+  upsert?: Prisma.UserUpsertWithoutJoinRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutJoinRequestsInput, Prisma.UserUpdateWithoutJoinRequestsInput>, Prisma.UserUncheckedUpdateWithoutJoinRequestsInput>
 }
 
-export type UserUpdateWithoutUserMFAsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  locale?: Prisma.StringFieldUpdateOperationsInput | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
-  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
-  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
-  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
-  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
-  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
-  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
-  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+export type UserUpdateOneWithoutDecidedJoinRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedCreateWithoutDecidedJoinRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDecidedJoinRequestsInput
+  upsert?: Prisma.UserUpsertWithoutDecidedJoinRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDecidedJoinRequestsInput, Prisma.UserUpdateWithoutDecidedJoinRequestsInput>, Prisma.UserUncheckedUpdateWithoutDecidedJoinRequestsInput>
 }
 
-export type UserUncheckedUpdateWithoutUserMFAsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  locale?: Prisma.StringFieldUpdateOperationsInput | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
-  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
-  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
-  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
-  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
-  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
-  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
-  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+export type UserCreateNestedOneWithoutSentOrganizationInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedCreateWithoutSentOrganizationInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentOrganizationInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSentOrganizationInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedCreateWithoutSentOrganizationInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentOrganizationInvitesInput
+  upsert?: Prisma.UserUpsertWithoutSentOrganizationInvitesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentOrganizationInvitesInput, Prisma.UserUpdateWithoutSentOrganizationInvitesInput>, Prisma.UserUncheckedUpdateWithoutSentOrganizationInvitesInput>
+}
+
+export type UserCreateNestedOneWithoutSentDependentInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentDependentInvitesInput, Prisma.UserUncheckedCreateWithoutSentDependentInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentDependentInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAnsweredDependentInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedCreateWithoutAnsweredDependentInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnsweredDependentInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSentDependentInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentDependentInvitesInput, Prisma.UserUncheckedCreateWithoutSentDependentInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentDependentInvitesInput
+  upsert?: Prisma.UserUpsertWithoutSentDependentInvitesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentDependentInvitesInput, Prisma.UserUpdateWithoutSentDependentInvitesInput>, Prisma.UserUncheckedUpdateWithoutSentDependentInvitesInput>
+}
+
+export type UserUpdateOneWithoutAnsweredDependentInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedCreateWithoutAnsweredDependentInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAnsweredDependentInvitesInput
+  upsert?: Prisma.UserUpsertWithoutAnsweredDependentInvitesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAnsweredDependentInvitesInput, Prisma.UserUpdateWithoutAnsweredDependentInvitesInput>, Prisma.UserUncheckedUpdateWithoutAnsweredDependentInvitesInput>
+}
+
+export type UserCreateNestedOneWithoutOrganizationEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizationEventsInput, Prisma.UserUncheckedCreateWithoutOrganizationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizationEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutOrganizationEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOrganizationEventsInput, Prisma.UserUncheckedCreateWithoutOrganizationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOrganizationEventsInput
+  upsert?: Prisma.UserUpsertWithoutOrganizationEventsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrganizationEventsInput, Prisma.UserUpdateWithoutOrganizationEventsInput>, Prisma.UserUncheckedUpdateWithoutOrganizationEventsInput>
+}
+
+export type UserCreateNestedOneWithoutDataRequestInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDataRequestNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataRequestInput
+  upsert?: Prisma.UserUpsertWithoutDataRequestInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDataRequestInput, Prisma.UserUpdateWithoutDataRequestInput>, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
 }
 
 export type UserCreateWithoutPrivacyInput = {
@@ -924,22 +1124,37 @@ export type UserCreateWithoutPrivacyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPrivacyInput = {
@@ -952,22 +1167,37 @@ export type UserUncheckedCreateWithoutPrivacyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPrivacyInput = {
@@ -996,22 +1226,37 @@ export type UserUpdateWithoutPrivacyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPrivacyInput = {
@@ -1024,22 +1269,37 @@ export type UserUncheckedUpdateWithoutPrivacyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1052,22 +1312,37 @@ export type UserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1080,22 +1355,37 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1124,22 +1414,37 @@ export type UserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1152,22 +1457,37 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
@@ -1180,22 +1500,37 @@ export type UserCreateWithoutIdentitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
@@ -1208,22 +1543,37 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -1252,22 +1602,37 @@ export type UserUpdateWithoutIdentitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
@@ -1280,22 +1645,37 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutCredentialInput = {
@@ -1308,22 +1688,37 @@ export type UserCreateWithoutCredentialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutCredentialInput = {
@@ -1336,22 +1731,37 @@ export type UserUncheckedCreateWithoutCredentialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutCredentialInput = {
@@ -1380,22 +1790,37 @@ export type UserUpdateWithoutCredentialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialInput = {
@@ -1408,22 +1833,977 @@ export type UserUncheckedUpdateWithoutCredentialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutEmailVerificationsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutEmailVerificationsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutEmailVerificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+}
+
+export type UserUpsertWithoutEmailVerificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEmailVerificationsInput, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEmailVerificationsInput, Prisma.UserUncheckedCreateWithoutEmailVerificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEmailVerificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEmailVerificationsInput, Prisma.UserUncheckedUpdateWithoutEmailVerificationsInput>
+}
+
+export type UserUpdateWithoutEmailVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEmailVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutPasswordResetsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPasswordResetsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPasswordResetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+}
+
+export type UserUpsertWithoutPasswordResetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetsInput, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasswordResetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetsInput, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+}
+
+export type UserUpdateWithoutPasswordResetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasswordResetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutPasskeysInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutPasskeysInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutPasskeysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+}
+
+export type UserUpsertWithoutPasskeysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasskeysInput, Prisma.UserUncheckedCreateWithoutPasskeysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasskeysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasskeysInput, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+}
+
+export type UserUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasskeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutUserMFAsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutUserMFAsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutUserMFAsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
+}
+
+export type UserUpsertWithoutUserMFAsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserMFAsInput, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserMFAsInput, Prisma.UserUncheckedCreateWithoutUserMFAsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserMFAsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserMFAsInput, Prisma.UserUncheckedUpdateWithoutUserMFAsInput>
+}
+
+export type UserUpdateWithoutUserMFAsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserMFAsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutRecoveryCodesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutRecoveryCodesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutRecoveryCodesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutRecoveryCodesInput>
+}
+
+export type UserUpsertWithoutRecoveryCodesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecoveryCodesInput, Prisma.UserUncheckedUpdateWithoutRecoveryCodesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecoveryCodesInput, Prisma.UserUncheckedCreateWithoutRecoveryCodesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecoveryCodesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecoveryCodesInput, Prisma.UserUncheckedUpdateWithoutRecoveryCodesInput>
+}
+
+export type UserUpdateWithoutRecoveryCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecoveryCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutCaseStudiesInput = {
@@ -1436,22 +2816,37 @@ export type UserCreateWithoutCaseStudiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutCaseStudiesInput = {
@@ -1464,22 +2859,37 @@ export type UserUncheckedCreateWithoutCaseStudiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutCaseStudiesInput = {
@@ -1508,22 +2918,37 @@ export type UserUpdateWithoutCaseStudiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCaseStudiesInput = {
@@ -1536,22 +2961,37 @@ export type UserUncheckedUpdateWithoutCaseStudiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutArticlesInput = {
@@ -1564,22 +3004,37 @@ export type UserCreateWithoutArticlesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutArticlesInput = {
@@ -1592,22 +3047,37 @@ export type UserUncheckedCreateWithoutArticlesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutArticlesInput = {
@@ -1636,22 +3106,37 @@ export type UserUpdateWithoutArticlesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutArticlesInput = {
@@ -1664,22 +3149,37 @@ export type UserUncheckedUpdateWithoutArticlesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutNewsInput = {
@@ -1692,22 +3192,37 @@ export type UserCreateWithoutNewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutNewsInput = {
@@ -1720,22 +3235,37 @@ export type UserUncheckedCreateWithoutNewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutNewsInput = {
@@ -1764,22 +3294,37 @@ export type UserUpdateWithoutNewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNewsInput = {
@@ -1792,22 +3337,37 @@ export type UserUncheckedUpdateWithoutNewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutReportsInput = {
@@ -1820,22 +3380,37 @@ export type UserCreateWithoutReportsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutReportsInput = {
@@ -1848,22 +3423,37 @@ export type UserUncheckedCreateWithoutReportsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutReportsInput = {
@@ -1892,22 +3482,37 @@ export type UserUpdateWithoutReportsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReportsInput = {
@@ -1920,22 +3525,37 @@ export type UserUncheckedUpdateWithoutReportsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutMediaInput = {
@@ -1948,22 +3568,37 @@ export type UserCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutMediaInput = {
@@ -1976,22 +3611,37 @@ export type UserUncheckedCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutMediaInput = {
@@ -2020,22 +3670,37 @@ export type UserUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaInput = {
@@ -2048,22 +3713,37 @@ export type UserUncheckedUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutNotificationInput = {
@@ -2076,22 +3756,37 @@ export type UserCreateWithoutNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutNotificationInput = {
@@ -2104,22 +3799,37 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutNotificationInput = {
@@ -2148,22 +3858,37 @@ export type UserUpdateWithoutNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationInput = {
@@ -2176,22 +3901,37 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutPromotionalNotificationInput = {
@@ -2204,22 +3944,37 @@ export type UserCreateWithoutPromotionalNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
@@ -2232,22 +3987,37 @@ export type UserUncheckedCreateWithoutPromotionalNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPromotionalNotificationInput = {
@@ -2276,22 +4046,37 @@ export type UserUpdateWithoutPromotionalNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
@@ -2304,22 +4089,37 @@ export type UserUncheckedUpdateWithoutPromotionalNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutInsightsNotificationInput = {
@@ -2332,22 +4132,37 @@ export type UserCreateWithoutInsightsNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutInsightsNotificationInput = {
@@ -2360,22 +4175,37 @@ export type UserUncheckedCreateWithoutInsightsNotificationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
   locale?: string
   timezone?: string
   deletedAt?: Date | string | null
   role?: $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
-  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
   news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
   media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
   caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutInsightsNotificationInput = {
@@ -2404,22 +4234,37 @@ export type UserUpdateWithoutInsightsNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
@@ -2432,22 +4277,1541 @@ export type UserUncheckedUpdateWithoutInsightsNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
-  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
   news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
   media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
   caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutOrganizationsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutOrganizationsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutOrganizationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizationsInput, Prisma.UserUncheckedCreateWithoutOrganizationsInput>
+}
+
+export type UserUpsertWithoutOrganizationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOrganizationsInput, Prisma.UserUncheckedUpdateWithoutOrganizationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizationsInput, Prisma.UserUncheckedCreateWithoutOrganizationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOrganizationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOrganizationsInput, Prisma.UserUncheckedUpdateWithoutOrganizationsInput>
+}
+
+export type UserUpdateWithoutOrganizationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOrganizationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutJoinRequestsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutJoinRequestsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutJoinRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutJoinRequestsInput, Prisma.UserUncheckedCreateWithoutJoinRequestsInput>
+}
+
+export type UserCreateWithoutDecidedJoinRequestsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutDecidedJoinRequestsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutDecidedJoinRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedCreateWithoutDecidedJoinRequestsInput>
+}
+
+export type UserUpsertWithoutJoinRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutJoinRequestsInput, Prisma.UserUncheckedUpdateWithoutJoinRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutJoinRequestsInput, Prisma.UserUncheckedCreateWithoutJoinRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutJoinRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutJoinRequestsInput, Prisma.UserUncheckedUpdateWithoutJoinRequestsInput>
+}
+
+export type UserUpdateWithoutJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutDecidedJoinRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedUpdateWithoutDecidedJoinRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedCreateWithoutDecidedJoinRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDecidedJoinRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDecidedJoinRequestsInput, Prisma.UserUncheckedUpdateWithoutDecidedJoinRequestsInput>
+}
+
+export type UserUpdateWithoutDecidedJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDecidedJoinRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutSentOrganizationInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutSentOrganizationInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutSentOrganizationInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedCreateWithoutSentOrganizationInvitesInput>
+}
+
+export type UserUpsertWithoutSentOrganizationInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedUpdateWithoutSentOrganizationInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedCreateWithoutSentOrganizationInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentOrganizationInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentOrganizationInvitesInput, Prisma.UserUncheckedUpdateWithoutSentOrganizationInvitesInput>
+}
+
+export type UserUpdateWithoutSentOrganizationInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentOrganizationInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutSentDependentInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutSentDependentInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutSentDependentInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentDependentInvitesInput, Prisma.UserUncheckedCreateWithoutSentDependentInvitesInput>
+}
+
+export type UserCreateWithoutAnsweredDependentInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutAnsweredDependentInvitesInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutAnsweredDependentInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedCreateWithoutAnsweredDependentInvitesInput>
+}
+
+export type UserUpsertWithoutSentDependentInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentDependentInvitesInput, Prisma.UserUncheckedUpdateWithoutSentDependentInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentDependentInvitesInput, Prisma.UserUncheckedCreateWithoutSentDependentInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentDependentInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentDependentInvitesInput, Prisma.UserUncheckedUpdateWithoutSentDependentInvitesInput>
+}
+
+export type UserUpdateWithoutSentDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutAnsweredDependentInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedUpdateWithoutAnsweredDependentInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedCreateWithoutAnsweredDependentInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAnsweredDependentInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAnsweredDependentInvitesInput, Prisma.UserUncheckedUpdateWithoutAnsweredDependentInvitesInput>
+}
+
+export type UserUpdateWithoutAnsweredDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAnsweredDependentInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutOrganizationEventsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+}
+
+export type UserUncheckedCreateWithoutOrganizationEventsInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  dataRequest?: Prisma.DataRequestUncheckedCreateNestedOneWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+}
+
+export type UserCreateOrConnectWithoutOrganizationEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizationEventsInput, Prisma.UserUncheckedCreateWithoutOrganizationEventsInput>
+}
+
+export type UserUpsertWithoutOrganizationEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOrganizationEventsInput, Prisma.UserUncheckedUpdateWithoutOrganizationEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOrganizationEventsInput, Prisma.UserUncheckedCreateWithoutOrganizationEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOrganizationEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOrganizationEventsInput, Prisma.UserUncheckedUpdateWithoutOrganizationEventsInput>
+}
+
+export type UserUpdateWithoutOrganizationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOrganizationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  dataRequest?: Prisma.DataRequestUncheckedUpdateOneWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+}
+
+export type UserCreateWithoutDataRequestInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFACreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnCreateNestedManyWithoutUserInput
+  organizations?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutDataRequestInput = {
+  id?: string
+  email: string
+  username: string
+  displayName: string
+  isActive?: boolean
+  isLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  deactivatedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  locale?: string
+  timezone?: string
+  deletedAt?: Date | string | null
+  role?: $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedCreateNestedOneWithoutUserInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedCreateNestedOneWithoutUserInput
+  credential?: Prisma.UserCredentialUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
+  userMFAs?: Prisma.UserMFAUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  news?: Prisma.NewsUncheckedCreateNestedManyWithoutCreatedByInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCreatedByInput
+  media?: Prisma.MediaUncheckedCreateNestedManyWithoutCreatedByInput
+  caseStudies?: Prisma.CaseStudyUncheckedCreateNestedManyWithoutCreatedByInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedCreateNestedManyWithoutUserInput
+  organizations?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedCreateNestedManyWithoutDecidedByInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutInvitedByInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedCreateNestedManyWithoutRespondedByInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutDataRequestInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+}
+
+export type UserUpsertWithoutDataRequestInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDataRequestInput, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataRequestInput, Prisma.UserUncheckedCreateWithoutDataRequestInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDataRequestInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDataRequestInput, Prisma.UserUncheckedUpdateWithoutDataRequestInput>
+}
+
+export type UserUpdateWithoutDataRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUpdateManyWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDataRequestInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  privacy?: Prisma.PrivacySettingsUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  promotionalNotification?: Prisma.PromotionalPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  insightsNotification?: Prisma.InsightsPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  credential?: Prisma.UserCredentialUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
+  userMFAs?: Prisma.UserMFAUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerifications?: Prisma.EmailVerificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  news?: Prisma.NewsUncheckedUpdateManyWithoutCreatedByNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  media?: Prisma.MediaUncheckedUpdateManyWithoutCreatedByNestedInput
+  caseStudies?: Prisma.CaseStudyUncheckedUpdateManyWithoutCreatedByNestedInput
+  recoveryCodes?: Prisma.RecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.UserCredentialWebAuthnUncheckedUpdateManyWithoutUserNestedInput
+  organizations?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  joinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  decidedJoinRequests?: Prisma.OrganizationJoinRequestUncheckedUpdateManyWithoutDecidedByNestedInput
+  sentOrganizationInvites?: Prisma.OrganizationInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  sentDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+  answeredDependentInvites?: Prisma.DependentInviteUncheckedUpdateManyWithoutRespondedByNestedInput
+  organizationEvents?: Prisma.OrganizationEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 
@@ -2459,22 +5823,44 @@ export type UserCountOutputType = {
   identities: number
   userMFAs: number
   sessions: number
+  emailVerifications: number
+  passwordResets: number
   articles: number
   news: number
   reports: number
   media: number
   caseStudies: number
+  recoveryCodes: number
+  passkeys: number
+  organizations: number
+  joinRequests: number
+  decidedJoinRequests: number
+  sentOrganizationInvites: number
+  sentDependentInvites: number
+  answeredDependentInvites: number
+  organizationEvents: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   identities?: boolean | UserCountOutputTypeCountIdentitiesArgs
   userMFAs?: boolean | UserCountOutputTypeCountUserMFAsArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  emailVerifications?: boolean | UserCountOutputTypeCountEmailVerificationsArgs
+  passwordResets?: boolean | UserCountOutputTypeCountPasswordResetsArgs
   articles?: boolean | UserCountOutputTypeCountArticlesArgs
   news?: boolean | UserCountOutputTypeCountNewsArgs
   reports?: boolean | UserCountOutputTypeCountReportsArgs
   media?: boolean | UserCountOutputTypeCountMediaArgs
   caseStudies?: boolean | UserCountOutputTypeCountCaseStudiesArgs
+  recoveryCodes?: boolean | UserCountOutputTypeCountRecoveryCodesArgs
+  passkeys?: boolean | UserCountOutputTypeCountPasskeysArgs
+  organizations?: boolean | UserCountOutputTypeCountOrganizationsArgs
+  joinRequests?: boolean | UserCountOutputTypeCountJoinRequestsArgs
+  decidedJoinRequests?: boolean | UserCountOutputTypeCountDecidedJoinRequestsArgs
+  sentOrganizationInvites?: boolean | UserCountOutputTypeCountSentOrganizationInvitesArgs
+  sentDependentInvites?: boolean | UserCountOutputTypeCountSentDependentInvitesArgs
+  answeredDependentInvites?: boolean | UserCountOutputTypeCountAnsweredDependentInvitesArgs
+  organizationEvents?: boolean | UserCountOutputTypeCountOrganizationEventsArgs
 }
 
 /**
@@ -2506,6 +5892,20 @@ export type UserCountOutputTypeCountUserMFAsArgs<ExtArgs extends runtime.Types.E
  */
 export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEmailVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailVerificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasswordResetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PasswordResetWhereInput
 }
 
 /**
@@ -2543,6 +5943,69 @@ export type UserCountOutputTypeCountCaseStudiesArgs<ExtArgs extends runtime.Type
   where?: Prisma.CaseStudyWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecoveryCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecoveryCodeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasskeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCredentialWebAuthnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOrganizationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountJoinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationJoinRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDecidedJoinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationJoinRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentOrganizationInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DependentInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAnsweredDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DependentInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOrganizationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationEventWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2554,23 +6017,38 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   lastLoginAt?: boolean
+  emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
   role?: boolean
-  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
-  credential?: boolean | Prisma.User$credentialArgs<ExtArgs>
-  userMFAs?: boolean | Prisma.User$userMFAsArgs<ExtArgs>
   privacy?: boolean | Prisma.User$privacyArgs<ExtArgs>
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   promotionalNotification?: boolean | Prisma.User$promotionalNotificationArgs<ExtArgs>
   insightsNotification?: boolean | Prisma.User$insightsNotificationArgs<ExtArgs>
+  credential?: boolean | Prisma.User$credentialArgs<ExtArgs>
+  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  userMFAs?: boolean | Prisma.User$userMFAsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  emailVerifications?: boolean | Prisma.User$emailVerificationsArgs<ExtArgs>
+  passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   articles?: boolean | Prisma.User$articlesArgs<ExtArgs>
   news?: boolean | Prisma.User$newsArgs<ExtArgs>
   reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
+  recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
+  dataRequest?: boolean | Prisma.User$dataRequestArgs<ExtArgs>
+  organizations?: boolean | Prisma.User$organizationsArgs<ExtArgs>
+  joinRequests?: boolean | Prisma.User$joinRequestsArgs<ExtArgs>
+  decidedJoinRequests?: boolean | Prisma.User$decidedJoinRequestsArgs<ExtArgs>
+  sentOrganizationInvites?: boolean | Prisma.User$sentOrganizationInvitesArgs<ExtArgs>
+  sentDependentInvites?: boolean | Prisma.User$sentDependentInvitesArgs<ExtArgs>
+  answeredDependentInvites?: boolean | Prisma.User$answeredDependentInvitesArgs<ExtArgs>
+  organizationEvents?: boolean | Prisma.User$organizationEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2584,6 +6062,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   lastLoginAt?: boolean
+  emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -2600,6 +6081,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   lastLoginAt?: boolean
+  emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
@@ -2616,27 +6100,42 @@ export type UserSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   lastLoginAt?: boolean
+  emailVerifiedAt?: boolean
+  deactivatedAt?: boolean
+  deletionScheduledAt?: boolean
   locale?: boolean
   timezone?: boolean
   deletedAt?: boolean
   role?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "displayName" | "isActive" | "isLocked" | "createdAt" | "updatedAt" | "lastLoginAt" | "emailVerifiedAt" | "deactivatedAt" | "deletionScheduledAt" | "locale" | "timezone" | "deletedAt" | "role", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
-  credential?: boolean | Prisma.User$credentialArgs<ExtArgs>
-  userMFAs?: boolean | Prisma.User$userMFAsArgs<ExtArgs>
   privacy?: boolean | Prisma.User$privacyArgs<ExtArgs>
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   promotionalNotification?: boolean | Prisma.User$promotionalNotificationArgs<ExtArgs>
   insightsNotification?: boolean | Prisma.User$insightsNotificationArgs<ExtArgs>
+  credential?: boolean | Prisma.User$credentialArgs<ExtArgs>
+  identities?: boolean | Prisma.User$identitiesArgs<ExtArgs>
+  userMFAs?: boolean | Prisma.User$userMFAsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  emailVerifications?: boolean | Prisma.User$emailVerificationsArgs<ExtArgs>
+  passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   articles?: boolean | Prisma.User$articlesArgs<ExtArgs>
   news?: boolean | Prisma.User$newsArgs<ExtArgs>
   reports?: boolean | Prisma.User$reportsArgs<ExtArgs>
   media?: boolean | Prisma.User$mediaArgs<ExtArgs>
   caseStudies?: boolean | Prisma.User$caseStudiesArgs<ExtArgs>
+  recoveryCodes?: boolean | Prisma.User$recoveryCodesArgs<ExtArgs>
+  passkeys?: boolean | Prisma.User$passkeysArgs<ExtArgs>
+  dataRequest?: boolean | Prisma.User$dataRequestArgs<ExtArgs>
+  organizations?: boolean | Prisma.User$organizationsArgs<ExtArgs>
+  joinRequests?: boolean | Prisma.User$joinRequestsArgs<ExtArgs>
+  decidedJoinRequests?: boolean | Prisma.User$decidedJoinRequestsArgs<ExtArgs>
+  sentOrganizationInvites?: boolean | Prisma.User$sentOrganizationInvitesArgs<ExtArgs>
+  sentDependentInvites?: boolean | Prisma.User$sentDependentInvitesArgs<ExtArgs>
+  answeredDependentInvites?: boolean | Prisma.User$answeredDependentInvitesArgs<ExtArgs>
+  organizationEvents?: boolean | Prisma.User$organizationEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2645,19 +6144,31 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    identities: Prisma.$UserIdentityPayload<ExtArgs>[]
-    credential: Prisma.$UserCredentialPayload<ExtArgs> | null
-    userMFAs: Prisma.$UserMFAPayload<ExtArgs>[]
     privacy: Prisma.$PrivacySettingsPayload<ExtArgs> | null
     notification: Prisma.$NotificationPreferencePayload<ExtArgs> | null
     promotionalNotification: Prisma.$PromotionalPreferencePayload<ExtArgs> | null
     insightsNotification: Prisma.$InsightsPreferencePayload<ExtArgs> | null
+    credential: Prisma.$UserCredentialPayload<ExtArgs> | null
+    identities: Prisma.$UserIdentityPayload<ExtArgs>[]
+    userMFAs: Prisma.$UserMFAPayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
+    emailVerifications: Prisma.$EmailVerificationPayload<ExtArgs>[]
+    passwordResets: Prisma.$PasswordResetPayload<ExtArgs>[]
     articles: Prisma.$ArticlePayload<ExtArgs>[]
     news: Prisma.$NewsPayload<ExtArgs>[]
     reports: Prisma.$ReportPayload<ExtArgs>[]
     media: Prisma.$MediaPayload<ExtArgs>[]
     caseStudies: Prisma.$CaseStudyPayload<ExtArgs>[]
+    recoveryCodes: Prisma.$RecoveryCodePayload<ExtArgs>[]
+    passkeys: Prisma.$UserCredentialWebAuthnPayload<ExtArgs>[]
+    dataRequest: Prisma.$DataRequestPayload<ExtArgs> | null
+    organizations: Prisma.$OrganizationMemberPayload<ExtArgs>[]
+    joinRequests: Prisma.$OrganizationJoinRequestPayload<ExtArgs>[]
+    decidedJoinRequests: Prisma.$OrganizationJoinRequestPayload<ExtArgs>[]
+    sentOrganizationInvites: Prisma.$OrganizationInvitePayload<ExtArgs>[]
+    sentDependentInvites: Prisma.$DependentInvitePayload<ExtArgs>[]
+    answeredDependentInvites: Prisma.$DependentInvitePayload<ExtArgs>[]
+    organizationEvents: Prisma.$OrganizationEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2669,6 +6180,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdAt: Date
     updatedAt: Date
     lastLoginAt: Date | null
+    emailVerifiedAt: Date | null
+    deactivatedAt: Date | null
+    deletionScheduledAt: Date | null
     locale: string
     timezone: string
     deletedAt: Date | null
@@ -3067,19 +6581,31 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  identities<T extends Prisma.User$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  credential<T extends Prisma.User$credentialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialArgs<ExtArgs>>): Prisma.Prisma__UserCredentialClient<runtime.Types.Result.GetResult<Prisma.$UserCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  userMFAs<T extends Prisma.User$userMFAsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userMFAsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserMFAPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   privacy<T extends Prisma.User$privacyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$privacyArgs<ExtArgs>>): Prisma.Prisma__PrivacySettingsClient<runtime.Types.Result.GetResult<Prisma.$PrivacySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notification<T extends Prisma.User$notificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationArgs<ExtArgs>>): Prisma.Prisma__NotificationPreferenceClient<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   promotionalNotification<T extends Prisma.User$promotionalNotificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$promotionalNotificationArgs<ExtArgs>>): Prisma.Prisma__PromotionalPreferenceClient<runtime.Types.Result.GetResult<Prisma.$PromotionalPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   insightsNotification<T extends Prisma.User$insightsNotificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$insightsNotificationArgs<ExtArgs>>): Prisma.Prisma__InsightsPreferenceClient<runtime.Types.Result.GetResult<Prisma.$InsightsPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  credential<T extends Prisma.User$credentialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialArgs<ExtArgs>>): Prisma.Prisma__UserCredentialClient<runtime.Types.Result.GetResult<Prisma.$UserCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  identities<T extends Prisma.User$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userMFAs<T extends Prisma.User$userMFAsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userMFAsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserMFAPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  emailVerifications<T extends Prisma.User$emailVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResets<T extends Prisma.User$passwordResetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   articles<T extends Prisma.User$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   news<T extends Prisma.User$newsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$newsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reports<T extends Prisma.User$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   media<T extends Prisma.User$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   caseStudies<T extends Prisma.User$caseStudiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$caseStudiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaseStudyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recoveryCodes<T extends Prisma.User$recoveryCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recoveryCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passkeys<T extends Prisma.User$passkeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCredentialWebAuthnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dataRequest<T extends Prisma.User$dataRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dataRequestArgs<ExtArgs>>): Prisma.Prisma__DataRequestClient<runtime.Types.Result.GetResult<Prisma.$DataRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  organizations<T extends Prisma.User$organizationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  joinRequests<T extends Prisma.User$joinRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$joinRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationJoinRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  decidedJoinRequests<T extends Prisma.User$decidedJoinRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$decidedJoinRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationJoinRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentOrganizationInvites<T extends Prisma.User$sentOrganizationInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentOrganizationInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentDependentInvites<T extends Prisma.User$sentDependentInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentDependentInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DependentInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  answeredDependentInvites<T extends Prisma.User$answeredDependentInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$answeredDependentInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DependentInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  organizationEvents<T extends Prisma.User$organizationEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3118,6 +6644,9 @@ export interface UserFieldRefs {
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly deactivatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly deletionScheduledAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly locale: Prisma.FieldRef<"User", 'String'>
   readonly timezone: Prisma.FieldRef<"User", 'String'>
   readonly deletedAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -3515,73 +7044,6 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.identities
- */
-export type User$identitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UserIdentity
-   */
-  select?: Prisma.UserIdentitySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the UserIdentity
-   */
-  omit?: Prisma.UserIdentityOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserIdentityInclude<ExtArgs> | null
-  where?: Prisma.UserIdentityWhereInput
-  orderBy?: Prisma.UserIdentityOrderByWithRelationInput | Prisma.UserIdentityOrderByWithRelationInput[]
-  cursor?: Prisma.UserIdentityWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.UserIdentityScalarFieldEnum | Prisma.UserIdentityScalarFieldEnum[]
-}
-
-/**
- * User.credential
- */
-export type User$credentialArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UserCredential
-   */
-  select?: Prisma.UserCredentialSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the UserCredential
-   */
-  omit?: Prisma.UserCredentialOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserCredentialInclude<ExtArgs> | null
-  where?: Prisma.UserCredentialWhereInput
-}
-
-/**
- * User.userMFAs
- */
-export type User$userMFAsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UserMFA
-   */
-  select?: Prisma.UserMFASelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the UserMFA
-   */
-  omit?: Prisma.UserMFAOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserMFAInclude<ExtArgs> | null
-  where?: Prisma.UserMFAWhereInput
-  orderBy?: Prisma.UserMFAOrderByWithRelationInput | Prisma.UserMFAOrderByWithRelationInput[]
-  cursor?: Prisma.UserMFAWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.UserMFAScalarFieldEnum | Prisma.UserMFAScalarFieldEnum[]
-}
-
-/**
  * User.privacy
  */
 export type User$privacyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3658,6 +7120,73 @@ export type User$insightsNotificationArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * User.credential
+ */
+export type User$credentialArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCredential
+   */
+  select?: Prisma.UserCredentialSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCredential
+   */
+  omit?: Prisma.UserCredentialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialInclude<ExtArgs> | null
+  where?: Prisma.UserCredentialWhereInput
+}
+
+/**
+ * User.identities
+ */
+export type User$identitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserIdentity
+   */
+  select?: Prisma.UserIdentitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserIdentity
+   */
+  omit?: Prisma.UserIdentityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIdentityInclude<ExtArgs> | null
+  where?: Prisma.UserIdentityWhereInput
+  orderBy?: Prisma.UserIdentityOrderByWithRelationInput | Prisma.UserIdentityOrderByWithRelationInput[]
+  cursor?: Prisma.UserIdentityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserIdentityScalarFieldEnum | Prisma.UserIdentityScalarFieldEnum[]
+}
+
+/**
+ * User.userMFAs
+ */
+export type User$userMFAsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserMFA
+   */
+  select?: Prisma.UserMFASelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserMFA
+   */
+  omit?: Prisma.UserMFAOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserMFAInclude<ExtArgs> | null
+  where?: Prisma.UserMFAWhereInput
+  orderBy?: Prisma.UserMFAOrderByWithRelationInput | Prisma.UserMFAOrderByWithRelationInput[]
+  cursor?: Prisma.UserMFAWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserMFAScalarFieldEnum | Prisma.UserMFAScalarFieldEnum[]
+}
+
+/**
  * User.sessions
  */
 export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3679,6 +7208,54 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * User.emailVerifications
+ */
+export type User$emailVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailVerification
+   */
+  select?: Prisma.EmailVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailVerification
+   */
+  omit?: Prisma.EmailVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailVerificationInclude<ExtArgs> | null
+  where?: Prisma.EmailVerificationWhereInput
+  orderBy?: Prisma.EmailVerificationOrderByWithRelationInput | Prisma.EmailVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.EmailVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailVerificationScalarFieldEnum | Prisma.EmailVerificationScalarFieldEnum[]
+}
+
+/**
+ * User.passwordResets
+ */
+export type User$passwordResetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordReset
+   */
+  select?: Prisma.PasswordResetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordReset
+   */
+  omit?: Prisma.PasswordResetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetWhereInput
+  orderBy?: Prisma.PasswordResetOrderByWithRelationInput | Prisma.PasswordResetOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetScalarFieldEnum | Prisma.PasswordResetScalarFieldEnum[]
 }
 
 /**
@@ -3799,6 +7376,241 @@ export type User$caseStudiesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.CaseStudyScalarFieldEnum | Prisma.CaseStudyScalarFieldEnum[]
+}
+
+/**
+ * User.recoveryCodes
+ */
+export type User$recoveryCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecoveryCode
+   */
+  select?: Prisma.RecoveryCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecoveryCode
+   */
+  omit?: Prisma.RecoveryCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecoveryCodeInclude<ExtArgs> | null
+  where?: Prisma.RecoveryCodeWhereInput
+  orderBy?: Prisma.RecoveryCodeOrderByWithRelationInput | Prisma.RecoveryCodeOrderByWithRelationInput[]
+  cursor?: Prisma.RecoveryCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecoveryCodeScalarFieldEnum | Prisma.RecoveryCodeScalarFieldEnum[]
+}
+
+/**
+ * User.passkeys
+ */
+export type User$passkeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCredentialWebAuthn
+   */
+  select?: Prisma.UserCredentialWebAuthnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCredentialWebAuthn
+   */
+  omit?: Prisma.UserCredentialWebAuthnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCredentialWebAuthnInclude<ExtArgs> | null
+  where?: Prisma.UserCredentialWebAuthnWhereInput
+  orderBy?: Prisma.UserCredentialWebAuthnOrderByWithRelationInput | Prisma.UserCredentialWebAuthnOrderByWithRelationInput[]
+  cursor?: Prisma.UserCredentialWebAuthnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCredentialWebAuthnScalarFieldEnum | Prisma.UserCredentialWebAuthnScalarFieldEnum[]
+}
+
+/**
+ * User.dataRequest
+ */
+export type User$dataRequestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataRequest
+   */
+  select?: Prisma.DataRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataRequest
+   */
+  omit?: Prisma.DataRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataRequestInclude<ExtArgs> | null
+  where?: Prisma.DataRequestWhereInput
+}
+
+/**
+ * User.organizations
+ */
+export type User$organizationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationMember
+   */
+  select?: Prisma.OrganizationMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationMember
+   */
+  omit?: Prisma.OrganizationMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationMemberInclude<ExtArgs> | null
+  where?: Prisma.OrganizationMemberWhereInput
+  orderBy?: Prisma.OrganizationMemberOrderByWithRelationInput | Prisma.OrganizationMemberOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationMemberScalarFieldEnum | Prisma.OrganizationMemberScalarFieldEnum[]
+}
+
+/**
+ * User.joinRequests
+ */
+export type User$joinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationJoinRequest
+   */
+  select?: Prisma.OrganizationJoinRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationJoinRequest
+   */
+  omit?: Prisma.OrganizationJoinRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationJoinRequestInclude<ExtArgs> | null
+  where?: Prisma.OrganizationJoinRequestWhereInput
+  orderBy?: Prisma.OrganizationJoinRequestOrderByWithRelationInput | Prisma.OrganizationJoinRequestOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationJoinRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationJoinRequestScalarFieldEnum | Prisma.OrganizationJoinRequestScalarFieldEnum[]
+}
+
+/**
+ * User.decidedJoinRequests
+ */
+export type User$decidedJoinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationJoinRequest
+   */
+  select?: Prisma.OrganizationJoinRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationJoinRequest
+   */
+  omit?: Prisma.OrganizationJoinRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationJoinRequestInclude<ExtArgs> | null
+  where?: Prisma.OrganizationJoinRequestWhereInput
+  orderBy?: Prisma.OrganizationJoinRequestOrderByWithRelationInput | Prisma.OrganizationJoinRequestOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationJoinRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationJoinRequestScalarFieldEnum | Prisma.OrganizationJoinRequestScalarFieldEnum[]
+}
+
+/**
+ * User.sentOrganizationInvites
+ */
+export type User$sentOrganizationInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationInvite
+   */
+  select?: Prisma.OrganizationInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationInvite
+   */
+  omit?: Prisma.OrganizationInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInviteInclude<ExtArgs> | null
+  where?: Prisma.OrganizationInviteWhereInput
+  orderBy?: Prisma.OrganizationInviteOrderByWithRelationInput | Prisma.OrganizationInviteOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationInviteScalarFieldEnum | Prisma.OrganizationInviteScalarFieldEnum[]
+}
+
+/**
+ * User.sentDependentInvites
+ */
+export type User$sentDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DependentInvite
+   */
+  select?: Prisma.DependentInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DependentInvite
+   */
+  omit?: Prisma.DependentInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DependentInviteInclude<ExtArgs> | null
+  where?: Prisma.DependentInviteWhereInput
+  orderBy?: Prisma.DependentInviteOrderByWithRelationInput | Prisma.DependentInviteOrderByWithRelationInput[]
+  cursor?: Prisma.DependentInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DependentInviteScalarFieldEnum | Prisma.DependentInviteScalarFieldEnum[]
+}
+
+/**
+ * User.answeredDependentInvites
+ */
+export type User$answeredDependentInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DependentInvite
+   */
+  select?: Prisma.DependentInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DependentInvite
+   */
+  omit?: Prisma.DependentInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DependentInviteInclude<ExtArgs> | null
+  where?: Prisma.DependentInviteWhereInput
+  orderBy?: Prisma.DependentInviteOrderByWithRelationInput | Prisma.DependentInviteOrderByWithRelationInput[]
+  cursor?: Prisma.DependentInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DependentInviteScalarFieldEnum | Prisma.DependentInviteScalarFieldEnum[]
+}
+
+/**
+ * User.organizationEvents
+ */
+export type User$organizationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationEvent
+   */
+  select?: Prisma.OrganizationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationEvent
+   */
+  omit?: Prisma.OrganizationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationEventInclude<ExtArgs> | null
+  where?: Prisma.OrganizationEventWhereInput
+  orderBy?: Prisma.OrganizationEventOrderByWithRelationInput | Prisma.OrganizationEventOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationEventScalarFieldEnum | Prisma.OrganizationEventScalarFieldEnum[]
 }
 
 /**

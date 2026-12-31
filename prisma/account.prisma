@@ -8,83 +8,40 @@ model User {
     createdAt              DateTime @default(now())
     updatedAt              DateTime @updatedAt
     lastLoginAt            DateTime?
+    emailVerifiedAt         DateTime?
+    deactivatedAt          DateTime?
+    deletionScheduledAt    DateTime?
     locale                 String   @default("en-US")
     timezone               String   @default("UTC")
     deletedAt              DateTime?
     role                   UserRole @default(USER)
 
-    identities             UserIdentity[]
-    credential             UserCredential?
-    userMFAs               UserMFA[]
     privacy                PrivacySettings?
     notification            NotificationPreference?
     promotionalNotification PromotionalPreference?
     insightsNotification    InsightsPreference?
+    credential             UserCredential?
+    identities             UserIdentity[]
+    userMFAs               UserMFA[]
     sessions               Session[]
+    emailVerifications      EmailVerification[]
+    passwordResets         PasswordReset[]
     articles               Article[]
     news                   News[]
     reports                Report[]
     media                  Media[]
     caseStudies            CaseStudy[]
-}
+    recoveryCodes          RecoveryCode[]
+    passkeys               UserCredentialWebAuthn[]
+    dataRequest            DataRequest?
 
-
-
-model UserCredentialWebAuthn {
-    id              Int      @id @default(autoincrement())
-    userId          String
-    credentialId    String   @unique
-    publicKey       String
-    signCount       Int
-    transports      String
-    createdAt       DateTime @default(now())
-    attestationFmt  String
-    updatedAt       DateTime @updatedAt
-}
-
-model UserMFA {
-    id              Int      @id @default(autoincrement())
-    userId          String
-    method          MFAMethod
-    secret          String
-    isEnabled       Boolean  @default(false)
-    createdAt       DateTime @default(now())
-    updatedAt       DateTime @updatedAt
-
-    user            User     @relation(fields: [userId], references: [id])
-}
-
-model OAuthToken {
-    id              Int      @id @default(autoincrement())
-    userIdentityId  String
-    accessToken     Int
-    refreshToken    String
-    expiresAt       DateTime
-    scope           String
-    createdAt       DateTime @default(now())
-    updatedAt       DateTime @updatedAt
-
-}
-
-model EmailVerification {
-    id          Int      @id @default(autoincrement())
-    userId      String
-    token       String   @unique
-    sentAt      DateTime @default(now())
-    consumedAt  DateTime?
-    expiresAt   DateTime
-    createdAt   DateTime @default(now())
-
-
-}
-
-model PasswordReset {
-    id          Int      @id @default(autoincrement())
-    userId      String
-    token       String   @unique
-    sentAt      DateTime @default(now())
-    consumedAt  DateTime?
-    expiresAt   DateTime
+    organizations            OrganizationMember[]
+    joinRequests             OrganizationJoinRequest[] @relation("JoinRequestUser")
+    decidedJoinRequests      OrganizationJoinRequest[] @relation("JoinRequestDecider")
+    sentOrganizationInvites  OrganizationInvite[]
+    sentDependentInvites     DependentInvite[]         @relation("DependentInviteSender")
+    answeredDependentInvites DependentInvite[]         @relation("DependentInviteResponder")
+    organizationEvents       OrganizationEvent[]
 }
 
 model AuthEvent {
@@ -95,6 +52,8 @@ model AuthEvent {
     userAgent   String
     occurredAt  DateTime @default(now())
     metadata    Json?
+    
+    @@index([userId, occurredAt])
 }
 
 

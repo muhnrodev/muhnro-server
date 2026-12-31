@@ -112,7 +112,7 @@ model Author {
     createdAt           DateTime @default(now())
     updatedAt           DateTime @updatedAt
 
-    organization        Organization? @relation(fields: [organizationId], references: [organizationId])
+    organization        AuthorOrganization? @relation(fields: [organizationId], references: [organizationId])
     teamMember          TeamMember?   @relation(fields: [teamMemberId], references: [teamMemberId])
 
     articles            ArticleAuthor[]
@@ -120,7 +120,7 @@ model Author {
     reportAuthors       ReportAuthor[]
 }
 
-model Organization {
+model AuthorOrganization {
     organizationId String   @id @default(dbgenerated("gen_random_uuid()"))
     name           String
     type           String

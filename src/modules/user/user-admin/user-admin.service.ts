@@ -6,6 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { GeneratorService } from 'src/common/generator/generator.service';
+import type { Prisma } from 'src/generated/prisma/client';
 import { UserRole, AuthEventType } from 'src/generated/prisma/enums';
 import { EventService } from 'src/modules/auth/services/event.service';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -16,6 +17,7 @@ import {
 } from '../dto/admin-user.dto';
 import * as bcrypt from 'bcrypt';
 import { generateTemporaryPassword } from '../temporary-password';
+import { OrganizationOwnershipService } from 'src/modules/organization/services/organization-ownership.service';
 
 const STAFF: UserRole[] = [UserRole.ADMIN, UserRole.EDITOR];
 
@@ -31,7 +33,16 @@ const USER_FIELDS = {
   createdAt: true,
   updatedAt: true,
   credential: { select: { mustChangePassword: true } },
-} as const;
+  organizations: {
+    select: {
+      role: true,
+      organization: { select: { id: true, name: true } },
+    },
+    orderBy: { organization: { name: 'asc' } },
+  },
+} satisfies Prisma.UserSelect;
+
+type UserRecord = Prisma.UserGetPayload<{ select: typeof USER_FIELDS }>;
 
 type Actor = { id: string };
 
@@ -43,15 +54,18 @@ export class UserAdminService {
     private readonly prisma: PrismaService,
     private readonly generator: GeneratorService,
     private readonly eventService: EventService,
+    private readonly ownership: OrganizationOwnershipService,
   ) {}
 
-  private shape<
-    T extends { credential: { mustChangePassword: boolean } | null },
-  >(user: T) {
-    const { credential, ...rest } = user;
+  private shape(user: UserRecord) {
+    const { credential, organizations, ...rest } = user;
     return {
       ...rest,
       mustChangePassword: credential?.mustChangePassword ?? false,
+      organizations: organizations.map(({ role, organization }) => ({
+        ...organization,
+        role,
+      })),
     };
   }
 
@@ -231,12 +245,20 @@ export class UserAdminService {
     if (!isActive) {
       if (id === actor.id)
         throw new BadRequestException("You can't deactivate your own account");
+      await this.ownership.assertOwnsNone(
+        id,
+        (names) => `They own ${names}. Change the owner first.`,
+      );
       if (user.role === UserRole.ADMIN) await this.assertNotLastAdmin(id);
     }
 
     const updated = await this.prisma.user.update({
       where: { id },
-      data: { isActive },
+      data: {
+        isActive,
+        deactivatedAt: null,
+        ...(isActive ? { deletionScheduledAt: null } : {}),
+      },
       select: USER_FIELDS,
     });
     if (!isActive) await this.revokeSessions(id);

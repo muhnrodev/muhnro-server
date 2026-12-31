@@ -4,8 +4,14 @@ model Session {
   tokenHash         String
   expiresAt         DateTime
   createdAt         DateTime @default(now())
-  
+  lastActiveAt      DateTime @default(now())
+  ipAddress         String?
+  userAgent         String?
+  signInMethod      SignInMethod?
+
   user              User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
 }
 
 model UserIdentity {
@@ -14,11 +20,13 @@ model UserIdentity {
     providerId      Int
     providerUserId  String
     emailAtProvider String
-    profileJson      Json
     createdAt       DateTime @default(now())
 
-    user          User             @relation(fields: [userId], references: [id])
-    provider      IdentityProvider @relation(fields: [providerId], references: [id])
+    user            User             @relation(fields: [userId], references: [id])
+    provider        IdentityProvider @relation(fields: [providerId], references: [id])
+
+    @@unique([providerId, providerUserId])
+    @@unique([userId, providerId])
 }
 
 model UserCredential {
@@ -31,4 +39,78 @@ model UserCredential {
     mustChangePassword  Boolean  @default(false)
 
     user                User     @relation(fields: [userId], references: [id])
+}
+
+model EmailVerification {
+    id          Int       @id @default(autoincrement())
+    userId      String
+    email       String
+    codeHash    String
+    attempts    Int       @default(0)
+    sentAt      DateTime  @default(now())
+    consumedAt  DateTime?
+    expiresAt   DateTime
+
+    user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId, sentAt])
+}
+
+model PasswordReset {
+    id          Int       @id @default(autoincrement())
+    userId      String
+    tokenHash   String    @unique
+    sentAt      DateTime  @default(now())
+    consumedAt  DateTime?
+    expiresAt   DateTime
+
+    user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId, sentAt])
+}
+
+model UserCredentialWebAuthn {
+    id              String    @id @default(dbgenerated("gen_random_uuid()"))
+    userId          String
+    credentialId    String    @unique
+    publicKey       String
+    signCount       BigInt
+    transports      String[]
+    name            String
+    deviceType      String
+    createdAt       DateTime  @default(now())
+    lastUsedAt      DateTime?
+    lastUsedOn      String?
+
+    user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId])
+}
+
+model UserMFA {
+    id              Int       @id @default(autoincrement())
+    userId          String
+    method          MFAMethod
+    secret          String?
+    pendingSecret   String?
+    enabledAt       DateTime?
+    lastUsedStep    Int?
+    createdAt       DateTime  @default(now())
+    updatedAt       DateTime  @updatedAt
+
+    user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, method])
+}
+
+model RecoveryCode {
+    id              Int       @id @default(autoincrement())
+    userId          String
+    codeHash        String
+    usedAt          DateTime?
+    createdAt       DateTime  @default(now())
+
+    user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, codeHash])
 }

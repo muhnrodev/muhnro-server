@@ -74,6 +74,16 @@ export const MFAMethod = {
 export type MFAMethod = (typeof MFAMethod)[keyof typeof MFAMethod]
 
 
+export const SignInMethod = {
+  PASSWORD: 'PASSWORD',
+  GOOGLE: 'GOOGLE',
+  APPLE: 'APPLE',
+  PASSKEY: 'PASSKEY'
+} as const
+
+export type SignInMethod = (typeof SignInMethod)[keyof typeof SignInMethod]
+
+
 export const AuthEventType = {
   ACCOUNT_CREATED: 'ACCOUNT_CREATED',
   ACCOUNT_VERIFIED: 'ACCOUNT_VERIFIED',
@@ -301,3 +311,86 @@ export const PageTemplate = {
 } as const
 
 export type PageTemplate = (typeof PageTemplate)[keyof typeof PageTemplate]
+
+
+export const OrganizationRole = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER'
+} as const
+
+export type OrganizationRole = (typeof OrganizationRole)[keyof typeof OrganizationRole]
+
+
+export const OrganizationJoinMethod = {
+  CREATED: 'CREATED',
+  CODE: 'CODE',
+  LINK: 'LINK',
+  EMAIL: 'EMAIL'
+} as const
+
+export type OrganizationJoinMethod = (typeof OrganizationJoinMethod)[keyof typeof OrganizationJoinMethod]
+
+
+export const OrganizationJoinRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OrganizationJoinRequestStatus = (typeof OrganizationJoinRequestStatus)[keyof typeof OrganizationJoinRequestStatus]
+
+
+export const OrganizationInviteStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OrganizationInviteStatus = (typeof OrganizationInviteStatus)[keyof typeof OrganizationInviteStatus]
+
+
+export const OrganizationEventType = {
+  CREATED: 'CREATED',
+  DETAILS_UPDATED: 'DETAILS_UPDATED',
+  OWNER_CHANGED: 'OWNER_CHANGED',
+  SUSPENDED: 'SUSPENDED',
+  REINSTATED: 'REINSTATED',
+  JOIN_CODE_REPLACED: 'JOIN_CODE_REPLACED',
+  JOIN_SETTINGS_CHANGED: 'JOIN_SETTINGS_CHANGED',
+  JOIN_REQUESTED: 'JOIN_REQUESTED',
+  JOIN_REQUEST_APPROVED: 'JOIN_REQUEST_APPROVED',
+  JOIN_REQUEST_DECLINED: 'JOIN_REQUEST_DECLINED',
+  MEMBER_INVITED: 'MEMBER_INVITED',
+  MEMBER_JOINED: 'MEMBER_JOINED',
+  MEMBER_ROLE_CHANGED: 'MEMBER_ROLE_CHANGED',
+  MEMBER_REMOVED: 'MEMBER_REMOVED',
+  MEMBER_LEFT: 'MEMBER_LEFT',
+  DEPENDENT_INVITED: 'DEPENDENT_INVITED',
+  DEPENDENT_ADDED: 'DEPENDENT_ADDED',
+  DEPENDENT_REMOVED: 'DEPENDENT_REMOVED',
+  PARENT_JOINED: 'PARENT_JOINED',
+  PARENT_LEFT: 'PARENT_LEFT'
+} as const
+
+export type OrganizationEventType = (typeof OrganizationEventType)[keyof typeof OrganizationEventType]
+
+
+export const DataSection = {
+  ACCOUNT: 'ACCOUNT',
+  SETTINGS: 'SETTINGS',
+  LOGINS: 'LOGINS',
+  BILLING: 'BILLING'
+} as const
+
+export type DataSection = (typeof DataSection)[keyof typeof DataSection]
+
+
+export const DataRequestStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY'
+} as const
+
+export type DataRequestStatus = (typeof DataRequestStatus)[keyof typeof DataRequestStatus]

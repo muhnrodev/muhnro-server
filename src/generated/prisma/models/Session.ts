@@ -30,6 +30,10 @@ export type SessionMinAggregateOutputType = {
   tokenHash: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  lastActiveAt: Date | null
+  ipAddress: string | null
+  userAgent: string | null
+  signInMethod: $Enums.SignInMethod | null
 }
 
 export type SessionMaxAggregateOutputType = {
@@ -38,6 +42,10 @@ export type SessionMaxAggregateOutputType = {
   tokenHash: string | null
   expiresAt: Date | null
   createdAt: Date | null
+  lastActiveAt: Date | null
+  ipAddress: string | null
+  userAgent: string | null
+  signInMethod: $Enums.SignInMethod | null
 }
 
 export type SessionCountAggregateOutputType = {
@@ -46,6 +54,10 @@ export type SessionCountAggregateOutputType = {
   tokenHash: number
   expiresAt: number
   createdAt: number
+  lastActiveAt: number
+  ipAddress: number
+  userAgent: number
+  signInMethod: number
   _all: number
 }
 
@@ -56,6 +68,10 @@ export type SessionMinAggregateInputType = {
   tokenHash?: true
   expiresAt?: true
   createdAt?: true
+  lastActiveAt?: true
+  ipAddress?: true
+  userAgent?: true
+  signInMethod?: true
 }
 
 export type SessionMaxAggregateInputType = {
@@ -64,6 +80,10 @@ export type SessionMaxAggregateInputType = {
   tokenHash?: true
   expiresAt?: true
   createdAt?: true
+  lastActiveAt?: true
+  ipAddress?: true
+  userAgent?: true
+  signInMethod?: true
 }
 
 export type SessionCountAggregateInputType = {
@@ -72,6 +92,10 @@ export type SessionCountAggregateInputType = {
   tokenHash?: true
   expiresAt?: true
   createdAt?: true
+  lastActiveAt?: true
+  ipAddress?: true
+  userAgent?: true
+  signInMethod?: true
   _all?: true
 }
 
@@ -153,6 +177,10 @@ export type SessionGroupByOutputType = {
   tokenHash: string
   expiresAt: Date
   createdAt: Date
+  lastActiveAt: Date
+  ipAddress: string | null
+  userAgent: string | null
+  signInMethod: $Enums.SignInMethod | null
   _count: SessionCountAggregateOutputType | null
   _min: SessionMinAggregateOutputType | null
   _max: SessionMaxAggregateOutputType | null
@@ -182,6 +210,10 @@ export type SessionWhereInput = {
   tokenHash?: Prisma.StringFilter<"Session"> | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  lastActiveAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
+  signInMethod?: Prisma.EnumSignInMethodNullableFilter<"Session"> | $Enums.SignInMethod | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -191,6 +223,10 @@ export type SessionOrderByWithRelationInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  signInMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -203,6 +239,10 @@ export type SessionWhereUniqueInput = Prisma.AtLeast<{
   tokenHash?: Prisma.StringFilter<"Session"> | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  lastActiveAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
+  signInMethod?: Prisma.EnumSignInMethodNullableFilter<"Session"> | $Enums.SignInMethod | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
@@ -212,6 +252,10 @@ export type SessionOrderByWithAggregationInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  signInMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SessionCountOrderByAggregateInput
   _max?: Prisma.SessionMaxOrderByAggregateInput
   _min?: Prisma.SessionMinOrderByAggregateInput
@@ -226,6 +270,10 @@ export type SessionScalarWhereWithAggregatesInput = {
   tokenHash?: Prisma.StringWithAggregatesFilter<"Session"> | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
+  lastActiveAt?: Prisma.DateTimeWithAggregatesFilter<"Session"> | Date | string
+  ipAddress?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
+  userAgent?: Prisma.StringNullableWithAggregatesFilter<"Session"> | string | null
+  signInMethod?: Prisma.EnumSignInMethodNullableWithAggregatesFilter<"Session"> | $Enums.SignInMethod | null
 }
 
 export type SessionCreateInput = {
@@ -233,6 +281,10 @@ export type SessionCreateInput = {
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
   user: Prisma.UserCreateNestedOneWithoutSessionsInput
 }
 
@@ -242,6 +294,10 @@ export type SessionUncheckedCreateInput = {
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
 }
 
 export type SessionUpdateInput = {
@@ -249,6 +305,10 @@ export type SessionUpdateInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
   user?: Prisma.UserUpdateOneRequiredWithoutSessionsNestedInput
 }
 
@@ -258,6 +318,10 @@ export type SessionUncheckedUpdateInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 export type SessionCreateManyInput = {
@@ -266,6 +330,10 @@ export type SessionCreateManyInput = {
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
 }
 
 export type SessionUpdateManyMutationInput = {
@@ -273,6 +341,10 @@ export type SessionUpdateManyMutationInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 export type SessionUncheckedUpdateManyInput = {
@@ -281,6 +353,10 @@ export type SessionUncheckedUpdateManyInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 export type SessionListRelationFilter = {
@@ -299,6 +375,10 @@ export type SessionCountOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  ipAddress?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
+  signInMethod?: Prisma.SortOrder
 }
 
 export type SessionMaxOrderByAggregateInput = {
@@ -307,6 +387,10 @@ export type SessionMaxOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  ipAddress?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
+  signInMethod?: Prisma.SortOrder
 }
 
 export type SessionMinOrderByAggregateInput = {
@@ -315,6 +399,10 @@ export type SessionMinOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  lastActiveAt?: Prisma.SortOrder
+  ipAddress?: Prisma.SortOrder
+  userAgent?: Prisma.SortOrder
+  signInMethod?: Prisma.SortOrder
 }
 
 export type SessionCreateNestedManyWithoutUserInput = {
@@ -359,11 +447,19 @@ export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.SessionScalarWhereInput | Prisma.SessionScalarWhereInput[]
 }
 
+export type NullableEnumSignInMethodFieldUpdateOperationsInput = {
+  set?: $Enums.SignInMethod | null
+}
+
 export type SessionCreateWithoutUserInput = {
   id?: string
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
 }
 
 export type SessionUncheckedCreateWithoutUserInput = {
@@ -371,6 +467,10 @@ export type SessionUncheckedCreateWithoutUserInput = {
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
 }
 
 export type SessionCreateOrConnectWithoutUserInput = {
@@ -408,6 +508,10 @@ export type SessionScalarWhereInput = {
   tokenHash?: Prisma.StringFilter<"Session"> | string
   expiresAt?: Prisma.DateTimeFilter<"Session"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  lastActiveAt?: Prisma.DateTimeFilter<"Session"> | Date | string
+  ipAddress?: Prisma.StringNullableFilter<"Session"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"Session"> | string | null
+  signInMethod?: Prisma.EnumSignInMethodNullableFilter<"Session"> | $Enums.SignInMethod | null
 }
 
 export type SessionCreateManyUserInput = {
@@ -415,6 +519,10 @@ export type SessionCreateManyUserInput = {
   tokenHash: string
   expiresAt: Date | string
   createdAt?: Date | string
+  lastActiveAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  signInMethod?: $Enums.SignInMethod | null
 }
 
 export type SessionUpdateWithoutUserInput = {
@@ -422,6 +530,10 @@ export type SessionUpdateWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 export type SessionUncheckedUpdateWithoutUserInput = {
@@ -429,6 +541,10 @@ export type SessionUncheckedUpdateWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 export type SessionUncheckedUpdateManyWithoutUserInput = {
@@ -436,6 +552,10 @@ export type SessionUncheckedUpdateManyWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signInMethod?: Prisma.NullableEnumSignInMethodFieldUpdateOperationsInput | $Enums.SignInMethod | null
 }
 
 
@@ -446,6 +566,10 @@ export type SessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   tokenHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  lastActiveAt?: boolean
+  ipAddress?: boolean
+  userAgent?: boolean
+  signInMethod?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
@@ -455,6 +579,10 @@ export type SessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   tokenHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  lastActiveAt?: boolean
+  ipAddress?: boolean
+  userAgent?: boolean
+  signInMethod?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
@@ -464,6 +592,10 @@ export type SessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   tokenHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  lastActiveAt?: boolean
+  ipAddress?: boolean
+  userAgent?: boolean
+  signInMethod?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["session"]>
 
@@ -473,9 +605,13 @@ export type SessionSelectScalar = {
   tokenHash?: boolean
   expiresAt?: boolean
   createdAt?: boolean
+  lastActiveAt?: boolean
+  ipAddress?: boolean
+  userAgent?: boolean
+  signInMethod?: boolean
 }
 
-export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tokenHash" | "expiresAt" | "createdAt", ExtArgs["result"]["session"]>
+export type SessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tokenHash" | "expiresAt" | "createdAt" | "lastActiveAt" | "ipAddress" | "userAgent" | "signInMethod", ExtArgs["result"]["session"]>
 export type SessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -497,6 +633,10 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     tokenHash: string
     expiresAt: Date
     createdAt: Date
+    lastActiveAt: Date
+    ipAddress: string | null
+    userAgent: string | null
+    signInMethod: $Enums.SignInMethod | null
   }, ExtArgs["result"]["session"]>
   composites: {}
 }
@@ -926,6 +1066,10 @@ export interface SessionFieldRefs {
   readonly tokenHash: Prisma.FieldRef<"Session", 'String'>
   readonly expiresAt: Prisma.FieldRef<"Session", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Session", 'DateTime'>
+  readonly lastActiveAt: Prisma.FieldRef<"Session", 'DateTime'>
+  readonly ipAddress: Prisma.FieldRef<"Session", 'String'>
+  readonly userAgent: Prisma.FieldRef<"Session", 'String'>
+  readonly signInMethod: Prisma.FieldRef<"Session", 'SignInMethod'>
 }
     
 

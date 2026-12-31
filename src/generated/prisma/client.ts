@@ -45,31 +45,6 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model UserCredentialWebAuthn
- * 
- */
-export type UserCredentialWebAuthn = Prisma.UserCredentialWebAuthnModel
-/**
- * Model UserMFA
- * 
- */
-export type UserMFA = Prisma.UserMFAModel
-/**
- * Model OAuthToken
- * 
- */
-export type OAuthToken = Prisma.OAuthTokenModel
-/**
- * Model EmailVerification
- * 
- */
-export type EmailVerification = Prisma.EmailVerificationModel
-/**
- * Model PasswordReset
- * 
- */
-export type PasswordReset = Prisma.PasswordResetModel
-/**
  * Model AuthEvent
  * 
  */
@@ -124,6 +99,31 @@ export type UserIdentity = Prisma.UserIdentityModel
  * 
  */
 export type UserCredential = Prisma.UserCredentialModel
+/**
+ * Model EmailVerification
+ * 
+ */
+export type EmailVerification = Prisma.EmailVerificationModel
+/**
+ * Model PasswordReset
+ * 
+ */
+export type PasswordReset = Prisma.PasswordResetModel
+/**
+ * Model UserCredentialWebAuthn
+ * 
+ */
+export type UserCredentialWebAuthn = Prisma.UserCredentialWebAuthnModel
+/**
+ * Model UserMFA
+ * 
+ */
+export type UserMFA = Prisma.UserMFAModel
+/**
+ * Model RecoveryCode
+ * 
+ */
+export type RecoveryCode = Prisma.RecoveryCodeModel
 /**
  * Model CaseStudy
  * 
@@ -340,6 +340,36 @@ export type PromotionalPreference = Prisma.PromotionalPreferenceModel
  */
 export type InsightsPreference = Prisma.InsightsPreferenceModel
 /**
+ * Model Organization
+ * 
+ */
+export type Organization = Prisma.OrganizationModel
+/**
+ * Model OrganizationMember
+ * 
+ */
+export type OrganizationMember = Prisma.OrganizationMemberModel
+/**
+ * Model OrganizationJoinRequest
+ * 
+ */
+export type OrganizationJoinRequest = Prisma.OrganizationJoinRequestModel
+/**
+ * Model OrganizationInvite
+ * 
+ */
+export type OrganizationInvite = Prisma.OrganizationInviteModel
+/**
+ * Model DependentInvite
+ * 
+ */
+export type DependentInvite = Prisma.DependentInviteModel
+/**
+ * Model OrganizationEvent
+ * 
+ */
+export type OrganizationEvent = Prisma.OrganizationEventModel
+/**
  * Model TeamMember
  * 
  */
@@ -370,10 +400,10 @@ export type ClientAddress = Prisma.ClientAddressModel
  */
 export type Author = Prisma.AuthorModel
 /**
- * Model Organization
+ * Model AuthorOrganization
  * 
  */
-export type Organization = Prisma.OrganizationModel
+export type AuthorOrganization = Prisma.AuthorOrganizationModel
 /**
  * Model ArticleAuthor
  * 
@@ -389,6 +419,11 @@ export type ReportAuthor = Prisma.ReportAuthorModel
  * 
  */
 export type Stakeholder = Prisma.StakeholderModel
+/**
+ * Model DataRequest
+ * 
+ */
+export type DataRequest = Prisma.DataRequestModel
 /**
  * Model Project
  * 

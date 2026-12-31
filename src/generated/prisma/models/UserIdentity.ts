@@ -60,7 +60,6 @@ export type UserIdentityCountAggregateOutputType = {
   providerId: number
   providerUserId: number
   emailAtProvider: number
-  profileJson: number
   createdAt: number
   _all: number
 }
@@ -100,7 +99,6 @@ export type UserIdentityCountAggregateInputType = {
   providerId?: true
   providerUserId?: true
   emailAtProvider?: true
-  profileJson?: true
   createdAt?: true
   _all?: true
 }
@@ -197,7 +195,6 @@ export type UserIdentityGroupByOutputType = {
   providerId: number
   providerUserId: string
   emailAtProvider: string
-  profileJson: runtime.JsonValue
   createdAt: Date
   _count: UserIdentityCountAggregateOutputType | null
   _avg: UserIdentityAvgAggregateOutputType | null
@@ -230,7 +227,6 @@ export type UserIdentityWhereInput = {
   providerId?: Prisma.IntFilter<"UserIdentity"> | number
   providerUserId?: Prisma.StringFilter<"UserIdentity"> | string
   emailAtProvider?: Prisma.StringFilter<"UserIdentity"> | string
-  profileJson?: Prisma.JsonFilter<"UserIdentity">
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   provider?: Prisma.XOR<Prisma.IdentityProviderScalarRelationFilter, Prisma.IdentityProviderWhereInput>
@@ -242,7 +238,6 @@ export type UserIdentityOrderByWithRelationInput = {
   providerId?: Prisma.SortOrder
   providerUserId?: Prisma.SortOrder
   emailAtProvider?: Prisma.SortOrder
-  profileJson?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   provider?: Prisma.IdentityProviderOrderByWithRelationInput
@@ -250,6 +245,8 @@ export type UserIdentityOrderByWithRelationInput = {
 
 export type UserIdentityWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  providerId_providerUserId?: Prisma.UserIdentityProviderIdProviderUserIdCompoundUniqueInput
+  userId_providerId?: Prisma.UserIdentityUserIdProviderIdCompoundUniqueInput
   AND?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
   OR?: Prisma.UserIdentityWhereInput[]
   NOT?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
@@ -257,11 +254,10 @@ export type UserIdentityWhereUniqueInput = Prisma.AtLeast<{
   providerId?: Prisma.IntFilter<"UserIdentity"> | number
   providerUserId?: Prisma.StringFilter<"UserIdentity"> | string
   emailAtProvider?: Prisma.StringFilter<"UserIdentity"> | string
-  profileJson?: Prisma.JsonFilter<"UserIdentity">
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   provider?: Prisma.XOR<Prisma.IdentityProviderScalarRelationFilter, Prisma.IdentityProviderWhereInput>
-}, "id">
+}, "id" | "providerId_providerUserId" | "userId_providerId">
 
 export type UserIdentityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -269,7 +265,6 @@ export type UserIdentityOrderByWithAggregationInput = {
   providerId?: Prisma.SortOrder
   providerUserId?: Prisma.SortOrder
   emailAtProvider?: Prisma.SortOrder
-  profileJson?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserIdentityCountOrderByAggregateInput
   _avg?: Prisma.UserIdentityAvgOrderByAggregateInput
@@ -287,14 +282,12 @@ export type UserIdentityScalarWhereWithAggregatesInput = {
   providerId?: Prisma.IntWithAggregatesFilter<"UserIdentity"> | number
   providerUserId?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
   emailAtProvider?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
-  profileJson?: Prisma.JsonWithAggregatesFilter<"UserIdentity">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserIdentity"> | Date | string
 }
 
 export type UserIdentityCreateInput = {
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutIdentitiesInput
   provider: Prisma.IdentityProviderCreateNestedOneWithoutIdentitiesInput
@@ -306,14 +299,12 @@ export type UserIdentityUncheckedCreateInput = {
   providerId: number
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateInput = {
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutIdentitiesNestedInput
   provider?: Prisma.IdentityProviderUpdateOneRequiredWithoutIdentitiesNestedInput
@@ -325,7 +316,6 @@ export type UserIdentityUncheckedUpdateInput = {
   providerId?: Prisma.IntFieldUpdateOperationsInput | number
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -335,14 +325,12 @@ export type UserIdentityCreateManyInput = {
   providerId: number
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateManyMutationInput = {
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -352,7 +340,6 @@ export type UserIdentityUncheckedUpdateManyInput = {
   providerId?: Prisma.IntFieldUpdateOperationsInput | number
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -366,13 +353,22 @@ export type UserIdentityOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserIdentityProviderIdProviderUserIdCompoundUniqueInput = {
+  providerId: number
+  providerUserId: string
+}
+
+export type UserIdentityUserIdProviderIdCompoundUniqueInput = {
+  userId: string
+  providerId: number
+}
+
 export type UserIdentityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
   providerUserId?: Prisma.SortOrder
   emailAtProvider?: Prisma.SortOrder
-  profileJson?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -491,7 +487,6 @@ export type UserIdentityUncheckedUpdateManyWithoutProviderNestedInput = {
 export type UserIdentityCreateWithoutUserInput = {
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   provider: Prisma.IdentityProviderCreateNestedOneWithoutIdentitiesInput
 }
@@ -501,7 +496,6 @@ export type UserIdentityUncheckedCreateWithoutUserInput = {
   providerId: number
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -540,14 +534,12 @@ export type UserIdentityScalarWhereInput = {
   providerId?: Prisma.IntFilter<"UserIdentity"> | number
   providerUserId?: Prisma.StringFilter<"UserIdentity"> | string
   emailAtProvider?: Prisma.StringFilter<"UserIdentity"> | string
-  profileJson?: Prisma.JsonFilter<"UserIdentity">
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
 }
 
 export type UserIdentityCreateWithoutProviderInput = {
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutIdentitiesInput
 }
@@ -557,7 +549,6 @@ export type UserIdentityUncheckedCreateWithoutProviderInput = {
   userId: string
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -592,14 +583,12 @@ export type UserIdentityCreateManyUserInput = {
   providerId: number
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateWithoutUserInput = {
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   provider?: Prisma.IdentityProviderUpdateOneRequiredWithoutIdentitiesNestedInput
 }
@@ -609,7 +598,6 @@ export type UserIdentityUncheckedUpdateWithoutUserInput = {
   providerId?: Prisma.IntFieldUpdateOperationsInput | number
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -618,7 +606,6 @@ export type UserIdentityUncheckedUpdateManyWithoutUserInput = {
   providerId?: Prisma.IntFieldUpdateOperationsInput | number
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -627,14 +614,12 @@ export type UserIdentityCreateManyProviderInput = {
   userId: string
   providerUserId: string
   emailAtProvider: string
-  profileJson: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateWithoutProviderInput = {
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutIdentitiesNestedInput
 }
@@ -644,7 +629,6 @@ export type UserIdentityUncheckedUpdateWithoutProviderInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -653,7 +637,6 @@ export type UserIdentityUncheckedUpdateManyWithoutProviderInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   providerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   emailAtProvider?: Prisma.StringFieldUpdateOperationsInput | string
-  profileJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -665,7 +648,6 @@ export type UserIdentitySelect<ExtArgs extends runtime.Types.Extensions.Internal
   providerId?: boolean
   providerUserId?: boolean
   emailAtProvider?: boolean
-  profileJson?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   provider?: boolean | Prisma.IdentityProviderDefaultArgs<ExtArgs>
@@ -677,7 +659,6 @@ export type UserIdentitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   providerId?: boolean
   providerUserId?: boolean
   emailAtProvider?: boolean
-  profileJson?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   provider?: boolean | Prisma.IdentityProviderDefaultArgs<ExtArgs>
@@ -689,7 +670,6 @@ export type UserIdentitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   providerId?: boolean
   providerUserId?: boolean
   emailAtProvider?: boolean
-  profileJson?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   provider?: boolean | Prisma.IdentityProviderDefaultArgs<ExtArgs>
@@ -701,11 +681,10 @@ export type UserIdentitySelectScalar = {
   providerId?: boolean
   providerUserId?: boolean
   emailAtProvider?: boolean
-  profileJson?: boolean
   createdAt?: boolean
 }
 
-export type UserIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "providerId" | "providerUserId" | "emailAtProvider" | "profileJson" | "createdAt", ExtArgs["result"]["userIdentity"]>
+export type UserIdentityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "providerId" | "providerUserId" | "emailAtProvider" | "createdAt", ExtArgs["result"]["userIdentity"]>
 export type UserIdentityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   provider?: boolean | Prisma.IdentityProviderDefaultArgs<ExtArgs>
@@ -731,7 +710,6 @@ export type $UserIdentityPayload<ExtArgs extends runtime.Types.Extensions.Intern
     providerId: number
     providerUserId: string
     emailAtProvider: string
-    profileJson: runtime.JsonValue
     createdAt: Date
   }, ExtArgs["result"]["userIdentity"]>
   composites: {}
@@ -1163,7 +1141,6 @@ export interface UserIdentityFieldRefs {
   readonly providerId: Prisma.FieldRef<"UserIdentity", 'Int'>
   readonly providerUserId: Prisma.FieldRef<"UserIdentity", 'String'>
   readonly emailAtProvider: Prisma.FieldRef<"UserIdentity", 'String'>
-  readonly profileJson: Prisma.FieldRef<"UserIdentity", 'Json'>
   readonly createdAt: Prisma.FieldRef<"UserIdentity", 'DateTime'>
 }
     

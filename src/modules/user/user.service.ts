@@ -3,17 +3,21 @@ import {
   ConflictException,
   Injectable,
   Logger,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { AuthEventType, UserRole } from '../../generated/prisma/enums.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { GeneratorService } from '../../common/generator/generator.service.js';
 import * as bcrypt from 'bcrypt';
-import { NotificationPreferenceDto } from './dto/notification_preference.dto.js';
 import { PrivacySettingsDto } from './dto/privacy_settings.dto.js';
 import { EventService } from '../auth/services/event.service.js';
+import type { RequestContext } from '../auth/request-context.js';
+import { EmailService } from '../../infrastructure/email/email.service.js';
+import { passwordChangedEmail } from '../../infrastructure/email/email.template.js';
+import type { ChangePasswordDto } from './dto/change-password.dto.js';
+import { Prisma } from '../../generated/prisma/client.js';
 
+const RESERVED_USERNAMES = ['admin', 'help', 'muhnro', 'silban', 'support'];
 @Injectable()
 export class UserService {
   private readonly logger = new Logger(UserService.name);
@@ -22,6 +26,7 @@ export class UserService {
     private readonly prisma: PrismaService,
     private readonly generator: GeneratorService,
     private readonly eventService: EventService,
+    private readonly emailService: EmailService,
   ) {}
 
   async getUserById(userId: string) {
@@ -39,7 +44,7 @@ export class UserService {
 
   async findByEmail(email: string) {
     return this.prisma.user.findUnique({
-      where: { email },
+      where: { email: email.trim().toLowerCase() },
     });
   }
 
@@ -67,8 +72,8 @@ export class UserService {
 
       const user = await this.prisma.user.create({
         data: {
-          email: data.email,
-          displayName: `${data.firstName} ${data.lastName}`,
+          email: data.email.trim().toLowerCase(),
+          displayName: `${data.firstName} ${data.lastName}`.trim(),
           username,
           role: data.role ?? UserRole.USER,
         },
@@ -86,7 +91,9 @@ export class UserService {
         metadata,
       );
 
-      await this.createUserCredentials(user.id, data.password);
+      if (data.password) {
+        await this.createUserCredentials(user.id, data.password);
+      }
 
       return {
         message: 'User created successfully',
@@ -97,99 +104,83 @@ export class UserService {
     }
   }
 
-  async updateNotificationPreferences(
-    userId: string,
-    data: NotificationPreferenceDto,
-  ) {
-    try {
-      // await this.prisma.notificationPreference.upsert({
-      //   where: { userId },
-      //   update: {
-      //     pushNotifications: data.pushNotifications,
-      //     monthlyNewsletter: data.monthlyNewsletter,
-      //     vacancies: data.vacancies,
-      //     dataInsights: data.dataInsights,
-      //     productAnnouncements: data.productAnnouncements,
-      //     specialOffers: data.specialOffers,
-      //     eventInvitations: data.eventInvitations,
-      //     projectUpdates: data.projectUpdates,
-      //     subscriptionReminders: data.subscriptionReminders,
-      //   },
-      //   create: {
-      //     id: data.id,
-      //     userId,
-      //     pushNotifications: data.pushNotifications,
-      //     monthlyNewsletter: data.monthlyNewsletter,
-      //     vacancies: data.vacancies,
-      //     dataInsights: data.dataInsights,
-      //     productAnnouncements: data.productAnnouncements,
-      //     specialOffers: data.specialOffers,
-      //     eventInvitations: data.eventInvitations,
-      //     projectUpdates: data.projectUpdates,
-      //     subscriptionReminders: data.subscriptionReminders,
-      //   },
-      // });
+  async updateName(userId: string, displayName: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { displayName },
+    });
 
-      const user = await this.getUserById(userId);
-      return {
-        message: 'Notification preferences updated successfully',
-        user: user,
-      };
-    } catch (error) {}
+    return { message: 'Name updated', user: await this.getUserById(userId) };
+  }
+
+  async updateUsername(userId: string, username: string) {
+    if (RESERVED_USERNAMES.includes(username)) throw this.usernameTaken();
+
+    try {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { username },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw this.usernameTaken();
+      }
+      throw error;
+    }
+
+    return {
+      message: 'Username updated',
+      user: await this.getUserById(userId),
+    };
+  }
+
+  private usernameTaken() {
+    return new ConflictException({
+      statusCode: 409,
+      code: 'USERNAME_TAKEN',
+      message: 'That username is taken. Try another.',
+    });
   }
 
   async updatePrivacySettings(userId: string, data: PrivacySettingsDto) {
-    try {
-      await this.prisma.privacySettings.upsert({
-        where: { userId },
-        update: {
-          trackUserBehavior: data.trackUserBehavior,
-          essentialCookies: data.essentialCookies,
-          performanceCookies: data.performanceCookies,
-          functionalCookies: data.functionalCookies,
-          advertisingCookies: data.advertisingCookies,
-          thirdPartyCookies: data.thirdPartyCookies,
-          socialMediaCookies: data.socialMediaCookies,
-          preferenceCookies: data.preferenceCookies,
-        },
-        create: {
-          id: data.id,
-          userId,
-          trackUserBehavior: data.trackUserBehavior,
-          essentialCookies: data.essentialCookies,
-          performanceCookies: data.performanceCookies,
-          functionalCookies: data.functionalCookies,
-          advertisingCookies: data.advertisingCookies,
-          thirdPartyCookies: data.thirdPartyCookies,
-          socialMediaCookies: data.socialMediaCookies,
-          preferenceCookies: data.preferenceCookies,
-        },
-      });
+    const settings = {
+      trackUserBehavior: data.trackUserBehavior,
+      essentialCookies: true,
+      performanceCookies: data.performanceCookies,
+      functionalCookies: data.functionalCookies,
+      advertisingCookies: data.advertisingCookies,
+      thirdPartyCookies: data.thirdPartyCookies,
+      socialMediaCookies: data.socialMediaCookies,
+      preferenceCookies: data.preferenceCookies,
+    };
 
-      const user = await this.getUserById(userId);
-      return {
-        message: 'Privacy Settings updated successfully',
-        user: user,
-      };
-    } catch (error) {
-      throw new Error('Failed to update privacy settings');
-    }
+    await this.prisma.privacySettings.upsert({
+      where: { userId },
+      update: settings,
+      create: { userId, ...settings },
+    });
+
+    return {
+      message: 'Privacy settings updated',
+      user: await this.getUserById(userId),
+    };
   }
 
   async changePassword(
     userId: string,
-    currentSessionId: string | undefined,
-    currentPassword: string,
-    newPassword: string,
+    currentSessionId: string,
+    {
+      currentPassword,
+      newPassword,
+      signOutOtherDevices = true,
+    }: ChangePasswordDto,
+    context: RequestContext,
   ) {
-    const credential = await this.getUserCredentials(userId);
-    if (
-      !credential ||
-      !(await bcrypt.compare(currentPassword, credential.passwordHash))
-    ) {
-      throw new UnauthorizedException('Your current password is incorrect');
-    }
-    if (await bcrypt.compare(newPassword, credential.passwordHash)) {
+    await this.assertPassword(userId, currentPassword);
+    if (currentPassword === newPassword) {
       throw new BadRequestException(
         'Choose a password different from your current one',
       );
@@ -205,18 +196,79 @@ export class UserService {
         mustChangePassword: false,
       },
     });
-    await this.prisma.session.deleteMany({
-      where: {
+    if (signOutOtherDevices) {
+      await this.prisma.session.deleteMany({
+        where: { userId, id: { not: currentSessionId } },
+      });
+    }
+    await this.recordPasswordChange(userId, context);
+
+    return { message: 'Password changed' };
+  }
+
+  async createPassword(
+    userId: string,
+    newPassword: string,
+    context: RequestContext,
+  ) {
+    const { count } = await this.prisma.userCredential.createMany({
+      data: {
         userId,
-        ...(currentSessionId ? { id: { not: currentSessionId } } : {}),
+        passwordHash: await this.hashPassword(newPassword),
+        passwordAlgo: 'bcrypt',
       },
+      skipDuplicates: true,
     });
+    if (count === 0) {
+      throw new ConflictException({
+        statusCode: 409,
+        code: 'PASSWORD_EXISTS',
+        message: 'You already have a password. Change it instead.',
+      });
+    }
+    await this.recordPasswordChange(userId, context);
+
+    return {
+      message: 'Password created',
+      user: await this.getUserById(userId),
+    };
+  }
+
+  private async recordPasswordChange(userId: string, context: RequestContext) {
     await this.eventService.createAuthEvent(
       userId,
       AuthEventType.PASSWORD_CHANGED,
+      context.ipAddress,
+      context.userAgent,
     );
 
-    return { message: 'Password changed' };
+    const { email } = await this.prisma.user.findUniqueOrThrow({
+      where: { id: userId },
+    });
+    this.emailService
+      .send(email, passwordChangedEmail({ email }))
+      .catch((error) =>
+        this.logger.error('Failed to send password change notice', error),
+      );
+  }
+
+  async assertPassword(userId: string, password: string) {
+    const credential = await this.getUserCredentials(userId);
+
+    if (!credential) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'PASSWORD_REQUIRED',
+        message: 'Create a password first, then try again.',
+      });
+    }
+    if (!(await bcrypt.compare(password, credential.passwordHash))) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'WRONG_PASSWORD',
+        message: 'Your current password is incorrect',
+      });
+    }
   }
 
   async createUserCredentials(userId: string, password: string) {

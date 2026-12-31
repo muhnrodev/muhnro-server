@@ -709,14 +709,6 @@ export type EnumFieldTypeFieldUpdateOperationsInput = {
   set?: $Enums.FieldType
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type NullableEnumFieldTypeFieldUpdateOperationsInput = {
   set?: $Enums.FieldType | null
 }

@@ -1,0 +1,22 @@
+enum DataSection {
+    ACCOUNT
+    SETTINGS
+    LOGINS
+    BILLING
+}
+
+enum DataRequestStatus {
+    PENDING
+    READY
+}
+
+model DataRequest {
+    id              String              @id @default(dbgenerated("gen_random_uuid()"))
+    userId          String              @unique
+    sections        DataSection[]
+    status          DataRequestStatus   @default(PENDING)
+    requestedAt     DateTime            @default(now())
+    availableUntil  DateTime?
+
+    user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
